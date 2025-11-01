@@ -87,7 +87,7 @@ class MainActivity : AppCompatActivity(), CameraDialog.CameraDialogParent {
                         val surface = Surface(surfaceTexture)
                         uvcCamera?.setPreviewDisplay(surface)
                         uvcCamera?.startPreview()
-                        uvcCamera?.setFrameCallback(frameCallback, UVCCamera.PIXEL_FORMAT_YUV420SP)
+                        uvcCamera?.setFrameCallback(frameCallback, UVCCamera.PIXEL_FORMAT_MJPEG)
                         
                         runOnUiThread {
                             binding.statusText.text = getString(R.string.camera_connected)
