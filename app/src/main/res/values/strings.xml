@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">USB Camera Streamer</string>
+    <string name="start_streaming">Start Streaming</string>
+    <string name="stop_streaming">Stop Streaming</string>
+    <string name="no_camera">No USB camera detected</string>
+    <string name="camera_connected">USB camera connected</string>
+    <string name="streaming_at">Streaming at:</string>
+    <string name="connect_info">Open this URL in a browser on any device in your local network</string>
+    <string name="port">Port: 8080</string>
+</resources>
