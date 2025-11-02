@@ -1,0 +1,28 @@
+===============================================
+   HOW TO GET THIS ANDROID APP PROJECT
+===============================================
+
+The file you need is: USBCameraStreamer.tar.gz
+
+It's in this Replit workspace.
+
+TO DOWNLOAD:
+1. Look at the LEFT side of the Replit screen
+2. Find "USBCameraStreamer.tar.gz" in the file list
+3. Click on it
+4. It will download to your computer
+
+IMPORTANT:
+This is an Android app SOURCE CODE, not a ready app.
+You need Android Studio to build it into an installable app.
+
+===============================================
+
+ALTERNATIVE - EASIER OPTION:
+
+If this is too complicated, I can create a WEB VERSION
+that runs directly in your browser - no download needed!
+
+Just ask me to "create web version instead"
+
+===============================================
