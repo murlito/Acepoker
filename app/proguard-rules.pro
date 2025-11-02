@@ -1,0 +1,3 @@
+-keep class com.serenegiant.** { *; }
+-keepclassmembers class com.serenegiant.** { *; }
+-dontwarn com.serenegiant.**

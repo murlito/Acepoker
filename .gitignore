@@ -1,37 +1,23 @@
-# Built application files
+# Android
 *.apk
 *.aar
 *.ap_
 *.aab
-
-# Files for the ART/Dalvik VM
 *.dex
-
-# Java class files
 *.class
-
-# Generated files
 bin/
 gen/
 out/
 release/
-
-# Gradle files
 .gradle/
 build/
 gradle-app.setting
 !gradle-wrapper.jar
-
-# Local configuration file
 local.properties
-
-# Android Studio
 *.iml
 .idea/
 .DS_Store
 /captures
 .externalNativeBuild
 .cxx
-
-# Android NDK
 obj/
