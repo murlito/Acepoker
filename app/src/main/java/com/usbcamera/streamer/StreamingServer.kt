@@ -5,18 +5,15 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
-import java.nio.ByteBuffer
 
 class StreamingServer(port: Int) : NanoHTTPD(port) {
     
     private var currentFrame: ByteArray? = null
     private val frameSync = Object()
     
-    fun updateFrame(frame: ByteBuffer) {
+    fun updateFrame(frame: ByteArray) {
         synchronized(frameSync) {
-            val bytes = ByteArray(frame.remaining())
-            frame.get(bytes)
-            currentFrame = bytes
+            currentFrame = frame
         }
     }
     
