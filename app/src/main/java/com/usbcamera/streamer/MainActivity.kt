@@ -41,8 +41,11 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
     private fun handleUsbIntent(intent: android.content.Intent?) {
         if (intent?.action == android.hardware.usb.UsbManager.ACTION_USB_DEVICE_ATTACHED) {
             Toast.makeText(this, "USB Camera detected!", Toast.LENGTH_SHORT).show()
-            // Request permission for the newly attached device
-            mCameraHelper?.requestPermission(0)
+            try {
+                mCameraHelper?.requestPermission(0)
+            } catch (e: SecurityException) {
+                // Permission will be requested through checkForConnectedCameras instead
+            }
         }
     }
     
@@ -94,8 +97,13 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
             val deviceList = mCameraHelper?.getUsbDeviceList()
             if (deviceList != null && deviceList.isNotEmpty()) {
                 Toast.makeText(this, "Found ${deviceList.size} USB device(s)", Toast.LENGTH_SHORT).show()
+                
                 // Request permission for the first camera
-                mCameraHelper?.requestPermission(0)
+                try {
+                    mCameraHelper?.requestPermission(0)
+                } catch (e: SecurityException) {
+                    // Permission already handled, will try to connect anyway
+                }
                 
                 // Try to connect after a delay (in case permission was already granted)
                 binding.cameraView.postDelayed({
@@ -144,7 +152,13 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
             runOnUiThread {
                 Toast.makeText(this@MainActivity, "Camera attached, requesting permission...", Toast.LENGTH_SHORT).show()
             }
-            mCameraHelper?.requestPermission(0)
+            try {
+                mCameraHelper?.requestPermission(0)
+            } catch (e: SecurityException) {
+                runOnUiThread {
+                    Toast.makeText(this@MainActivity, "USB permission error, please reconnect camera", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
         
         override fun onDettachDev(device: UsbDevice?) {
