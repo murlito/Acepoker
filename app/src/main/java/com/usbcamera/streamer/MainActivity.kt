@@ -134,11 +134,14 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
                 return
             }
             
-            Toast.makeText(this, "Attempting to start camera preview...", Toast.LENGTH_SHORT).show()
             runOnUiThread {
                 binding.statusText.text = "Starting camera..."
+                Toast.makeText(this, "Opening camera with default settings...", Toast.LENGTH_SHORT).show()
             }
             
+            // Try to open the camera with the device index
+            mCameraHelper?.updateResolution(640, 480)  // Start with lower resolution
+            Thread.sleep(200)
             mCameraHelper?.startPreview(binding.cameraView)
             
             // Check if camera opened successfully after delay
@@ -150,16 +153,36 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
                         Toast.makeText(this, "Camera connected successfully!", Toast.LENGTH_SHORT).show()
                     }
                 } else {
+                    // Try again with different resolution
                     runOnUiThread {
-                        binding.statusText.text = "Camera failed to open. Check USB permissions or try a different camera."
-                        Toast.makeText(this, "Camera model may not be supported", Toast.LENGTH_LONG).show()
+                        binding.statusText.text = "Retrying with 1280x720..."
+                        Toast.makeText(this, "Trying different resolution...", Toast.LENGTH_SHORT).show()
                     }
+                    
+                    mCameraHelper?.updateResolution(1280, 720)
+                    Thread.sleep(200)
+                    mCameraHelper?.startPreview(binding.cameraView)
+                    
+                    binding.cameraView.postDelayed({
+                        if (mCameraHelper?.isCameraOpened == true) {
+                            runOnUiThread {
+                                binding.statusText.text = getString(R.string.camera_connected)
+                                binding.streamButton.isEnabled = true
+                                Toast.makeText(this, "Camera connected at 720p!", Toast.LENGTH_SHORT).show()
+                            }
+                        } else {
+                            runOnUiThread {
+                                binding.statusText.text = "Camera model not compatible with this app. Try 'USB Camera' app instead."
+                                Toast.makeText(this, "Incompatible camera. Use 'USB Camera' app from Play Store.", Toast.LENGTH_LONG).show()
+                            }
+                        }
+                    }, 2000)
                 }
             }, 2000)
         } catch (e: Exception) {
             e.printStackTrace()
             runOnUiThread {
-                val errorMsg = "Camera error: ${e.javaClass.simpleName} - ${e.message}"
+                val errorMsg = "Error: ${e.message ?: "Unknown"}"
                 Toast.makeText(this, errorMsg, Toast.LENGTH_LONG).show()
                 binding.statusText.text = errorMsg
             }
