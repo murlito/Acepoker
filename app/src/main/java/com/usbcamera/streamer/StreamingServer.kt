@@ -79,7 +79,7 @@ class StreamingServer(port: Int) : NanoHTTPD(port) {
     }
     
     private fun serveMJPEGStream(): Response {
-        return object : Response(Response.Status.OK, "multipart/x-mixed-replace; boundary=--boundary", MJPEGInputStream()) {
+        return object : Response(Response.Status.OK, "multipart/x-mixed-replace; boundary=--boundary", MJPEGInputStream(), -1) {
             init {
                 addHeader("Cache-Control", "no-cache, no-store, must-revalidate")
                 addHeader("Pragma", "no-cache")

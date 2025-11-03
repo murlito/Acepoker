@@ -74,7 +74,7 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
         
         override fun onConnectDev(device: UsbDevice?, isConnected: Boolean) {
             if (isConnected) {
-                mCameraHelper?.startPreview()
+                mCameraHelper?.startPreview(binding.cameraView)
                 runOnUiThread {
                     binding.statusText.text = getString(R.string.camera_connected)
                     binding.streamButton.isEnabled = true
@@ -132,13 +132,13 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
         }
     }
     
-    override fun onSurfaceCreated(view: CameraViewInterface, surface: Surface) {
+    override fun onSurfaceCreated(p0: CameraViewInterface, p1: Surface) {
     }
     
-    override fun onSurfaceChanged(view: CameraViewInterface, surface: Surface, format: Int, width: Int, height: Int) {
+    override fun onSurfaceChanged(p0: CameraViewInterface, p1: Surface, p2: Int, p3: Int) {
     }
     
-    override fun onSurfaceDestroy(view: CameraViewInterface, surface: Surface) {
+    override fun onSurfaceDestroy(p0: CameraViewInterface, p1: Surface) {
     }
     
     override fun onDestroy() {
