@@ -68,9 +68,6 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
             mCameraHelper?.setOnPreviewFrameListener { data ->
                 streamingServer?.updateFrame(data)
             }
-            
-            // Register for USB events
-            mCameraHelper?.registerUSB()
         } catch (e: SecurityException) {
             runOnUiThread {
                 binding.statusText.text = "USB Permission Error. Please reconnect camera."
