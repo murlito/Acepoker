@@ -1,0 +1,87 @@
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:12:20 Unresolved reference: usbcamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:13:24 Unresolved reference: usb
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:14:24 Unresolved reference: usb
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:17:43 Unresolved reference: CameraViewInterface
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:20:32 Unresolved reference: UVCCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:44:21 Cannot access class 'UVCCameraTextureView'. Check your module classpath for missing or conflicting dependencies
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:44:32 Unresolved reference: postDelayed
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:71:17 Cannot access class 'UVCCameraTextureView'. Check your module classpath for missing or conflicting dependencies
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:71:28 Unresolved reference: setCallback
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:75:29 Unresolved reference: UVCCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:79:50 Unresolved reference: UVCCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:82:57 Cannot access class 'UVCCameraTextureView'. Check your module classpath for missing or conflicting dependencies
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:85:56 Cannot infer a type for this parameter. Please specify it explicitly.
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:90:21 Cannot access class 'UVCCameraTextureView'. Check your module classpath for missing or conflicting dependencies
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:90:32 Unresolved reference: postDelayed
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:166:57 Cannot access class 'UVCCameraTextureView'. Check your module classpath for missing or conflicting dependencies
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:200:37 Unresolved reference: UVCCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:201:9 'onAttachDev' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:216:9 'onDettachDev' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:228:9 'onConnectDev' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:235:29 Cannot access class 'UVCCameraTextureView'. Check your module classpath for missing or conflicting dependencies
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:235:40 Unresolved reference: postDelayed
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:245:9 'onDisConnectDev' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:303:5 'onSurfaceCreated' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:303:39 Unresolved reference: CameraViewInterface
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:306:5 'onSurfaceChanged' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:306:39 Unresolved reference: CameraViewInterface
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:309:5 'onSurfaceDestroy' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:309:39 Unresolved reference: CameraViewInterface
+Ask Gemini
+

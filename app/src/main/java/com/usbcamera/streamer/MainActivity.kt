@@ -10,7 +10,6 @@ import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.jiangdg.usbcamera.UVCCameraHelper
-import com.serenegiant.usb.common.AbstractUVCCameraHandler
 import com.serenegiant.usb.widget.CameraViewInterface
 import com.usbcamera.streamer.databinding.ActivityMainBinding
 
@@ -41,9 +40,11 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
     private fun handleUsbIntent(intent: android.content.Intent?) {
         if (intent?.action == android.hardware.usb.UsbManager.ACTION_USB_DEVICE_ATTACHED) {
             Toast.makeText(this, "USB Camera detected!", Toast.LENGTH_SHORT).show()
-            binding.cameraView.postDelayed({
-                checkForConnectedCameras()
-            }, 500)
+            try {
+                mCameraHelper?.requestPermission(0)
+            } catch (e: SecurityException) {
+                // Permission will be requested through checkForConnectedCameras instead
+            }
         }
     }
     
@@ -71,31 +72,25 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
         binding.cameraView.setCallback(this)
         
         try {
-            // Initialize camera helper with 3.x API
             mCameraHelper = UVCCameraHelper.getInstance()
-            
-            // Set camera builder configuration for better compatibility
-            mCameraHelper?.setDefaultPreviewSize(640, 480)
-            mCameraHelper?.setDefaultFrameFormat(UVCCameraHelper.FRAME_FORMAT_MJPEG)
-            
-            // Initialize USB monitor
             mCameraHelper?.initUSBMonitor(this, binding.cameraView, listener)
-            
-            // Set up frame callback for streaming
             mCameraHelper?.setOnPreviewFrameListener { data ->
                 streamingServer?.updateFrame(data)
             }
             
-            // Check for already-connected cameras
             binding.cameraView.postDelayed({
                 checkForConnectedCameras()
             }, 500)
-            
+        } catch (e: SecurityException) {
+            runOnUiThread {
+                binding.statusText.text = "USB Permission Error. Please reconnect camera."
+                Toast.makeText(this, "USB access denied. Reconnect camera and grant permission.", Toast.LENGTH_LONG).show()
+            }
         } catch (e: Exception) {
             e.printStackTrace()
             runOnUiThread {
-                binding.statusText.text = "Camera initialization failed: ${e.message}"
-                Toast.makeText(this, "Error initializing camera", Toast.LENGTH_LONG).show()
+                binding.statusText.text = "Camera initialization failed"
+                Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -104,23 +99,19 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
         try {
             val deviceList = mCameraHelper?.getUsbDeviceList()
             if (deviceList != null && deviceList.isNotEmpty()) {
-                runOnUiThread {
-                    Toast.makeText(this, "Found ${deviceList.size} USB device(s)", Toast.LENGTH_SHORT).show()
-                    binding.statusText.text = "USB camera detected, requesting permission..."
-                }
+                Toast.makeText(this, "Found ${deviceList.size} USB device(s)", Toast.LENGTH_SHORT).show()
                 
-                // Request permission for the first device
                 try {
                     mCameraHelper?.requestPermission(0)
                 } catch (e: SecurityException) {
-                    runOnUiThread {
-                        Toast.makeText(this, "Permission error, please reconnect camera", Toast.LENGTH_SHORT).show()
-                    }
+                    // Permission already handled
                 }
+                
+                binding.cameraView.postDelayed({
+                    tryConnectCamera()
+                }, 1500)
             } else {
-                runOnUiThread {
-                    binding.statusText.text = "No USB camera detected"
-                }
+                binding.statusText.text = "No USB camera detected"
             }
         } catch (e: Exception) {
             e.printStackTrace()
@@ -140,53 +131,25 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
             }
             
             runOnUiThread {
-                binding.statusText.text = "Connecting to camera..."
-                Toast.makeText(this, "Attempting to open camera...", Toast.LENGTH_SHORT).show()
+                binding.statusText.text = "Starting camera..."
             }
             
-            // Try different configurations for better compatibility
-            val resolutions = listOf(
-                Pair(640, 480),   // VGA - most compatible
-                Pair(1280, 720),  // 720p
-                Pair(800, 600),   // SVGA
-                Pair(1920, 1080)  // 1080p
-            )
+            mCameraHelper?.startPreview(binding.cameraView)
             
-            var success = false
-            for ((width, height) in resolutions) {
-                if (success) break
-                
-                runOnUiThread {
-                    Toast.makeText(this, "Trying ${width}x${height}...", Toast.LENGTH_SHORT).show()
-                }
-                
-                try {
-                    mCameraHelper?.updateResolution(width, height)
-                    Thread.sleep(300)
-                    mCameraHelper?.startPreview(binding.cameraView)
-                    Thread.sleep(1000)
-                    
-                    if (mCameraHelper?.isCameraOpened == true) {
-                        success = true
-                        runOnUiThread {
-                            binding.statusText.text = getString(R.string.camera_connected)
-                            binding.streamButton.isEnabled = true
-                            Toast.makeText(this, "Camera connected at ${width}x${height}!", Toast.LENGTH_LONG).show()
-                        }
-                        break
+            binding.cameraView.postDelayed({
+                if (mCameraHelper?.isCameraOpened == true) {
+                    runOnUiThread {
+                        binding.statusText.text = getString(R.string.camera_connected)
+                        binding.streamButton.isEnabled = true
+                        Toast.makeText(this, "Camera connected successfully!", Toast.LENGTH_SHORT).show()
                     }
-                } catch (e: Exception) {
-                    // Try next resolution
+                } else {
+                    runOnUiThread {
+                        binding.statusText.text = "Camera model not compatible with this app. Try 'USB Camera' app instead."
+                        Toast.makeText(this, "Incompatible camera model detected.", Toast.LENGTH_LONG).show()
+                    }
                 }
-            }
-            
-            if (!success) {
-                runOnUiThread {
-                    binding.statusText.text = "Unable to connect. Camera may be incompatible."
-                    Toast.makeText(this, "Camera connection failed. Try USB Camera app.", Toast.LENGTH_LONG).show()
-                }
-            }
-            
+            }, 2000)
         } catch (e: Exception) {
             e.printStackTrace()
             runOnUiThread {
@@ -200,15 +163,13 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
     private val listener = object : UVCCameraHelper.OnMyDevConnectListener {
         override fun onAttachDev(device: UsbDevice?) {
             runOnUiThread {
-                binding.statusText.text = "USB camera attached"
                 Toast.makeText(this@MainActivity, "Camera attached, requesting permission...", Toast.LENGTH_SHORT).show()
             }
-            
             try {
                 mCameraHelper?.requestPermission(0)
             } catch (e: SecurityException) {
                 runOnUiThread {
-                    Toast.makeText(this@MainActivity, "Permission error, please reconnect camera", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, "USB permission error, please reconnect camera", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -221,45 +182,32 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
                 if (isStreaming) {
                     stopStreaming()
                 }
-                Toast.makeText(this@MainActivity, "USB camera disconnected", Toast.LENGTH_SHORT).show()
             }
         }
         
         override fun onConnectDev(device: UsbDevice?, isConnected: Boolean) {
             runOnUiThread {
                 if (isConnected) {
-                    binding.statusText.text = "Permission granted, opening camera..."
-                    Toast.makeText(this@MainActivity, "Permission granted! Starting camera...", Toast.LENGTH_SHORT).show()
-                    
-                    // Auto-connect with delay
-                    binding.cameraView.postDelayed({
-                        tryConnectCamera()
-                    }, 500)
+                    Toast.makeText(this@MainActivity, "Permission granted! Connecting camera...", Toast.LENGTH_SHORT).show()
+                    mCameraHelper?.startPreview(binding.cameraView)
+                    binding.statusText.text = getString(R.string.camera_connected)
+                    binding.streamButton.isEnabled = true
                 } else {
-                    Toast.makeText(this@MainActivity, "Permission denied", Toast.LENGTH_SHORT).show()
-                    binding.statusText.text = "USB permission denied"
+                    Toast.makeText(this@MainActivity, "Camera connection failed", Toast.LENGTH_SHORT).show()
+                    binding.statusText.text = "Camera connection failed"
                 }
             }
         }
         
         override fun onDisConnectDev(device: UsbDevice?) {
             runOnUiThread {
-                binding.statusText.text = getString(R.string.no_camera)
-                binding.streamButton.isEnabled = false
-                if (isStreaming) {
-                    stopStreaming()
-                }
+                Toast.makeText(this@MainActivity, "USB Camera disconnected", Toast.LENGTH_SHORT).show()
             }
         }
     }
     
     private fun startStreaming() {
         try {
-            if (mCameraHelper?.isCameraOpened != true) {
-                Toast.makeText(this, "Camera not connected", Toast.LENGTH_SHORT).show()
-                return
-            }
-            
             streamingServer = StreamingServer(streamPort)
             streamingServer?.start()
             
