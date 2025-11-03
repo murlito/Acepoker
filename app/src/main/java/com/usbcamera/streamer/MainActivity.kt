@@ -132,13 +132,13 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
         }
     }
     
-    override fun onSurfaceCreated(view: CameraViewInterface?, surface: Surface?) {
+    override fun onSurfaceCreated(view: CameraViewInterface, surface: Surface) {
     }
     
-    override fun onSurfaceChanged(view: CameraViewInterface?, surface: Surface?, format: Int, width: Int, height: Int) {
+    override fun onSurfaceChanged(view: CameraViewInterface, surface: Surface, format: Int, width: Int, height: Int) {
     }
     
-    override fun onSurfaceDestroy(view: CameraViewInterface?, surface: Surface?) {
+    override fun onSurfaceDestroy(view: CameraViewInterface, surface: Surface) {
     }
     
     override fun onDestroy() {
