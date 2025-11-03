@@ -54,6 +54,10 @@ dependencies {
     implementation("com.github.jiangdongguo.AndroidUSBCamera:libausbc:3.1.7") {
         exclude(group = "com.android.support")
         exclude(group = "androidx.core", module = "core")
+        exclude(group = "com.gr.immersionbar")
+        exclude(module = "immersionbar")
+        exclude(group = "com.zlc.glide")
+        exclude(module = "webpdecoder")
     }
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
