@@ -71,7 +71,9 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
     
     private val listener = object : UVCCameraHelper.OnMyDevConnectListener {
         override fun onAttachDev(device: UsbDevice?) {
-            mCameraHelper?.requestPermission(0)
+            device?.let {
+                mCameraHelper?.requestPermission(it)
+            }
         }
         
         override fun onDettachDev(device: UsbDevice?) {
