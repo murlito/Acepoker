@@ -51,7 +51,7 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     
-    implementation("com.github.jiangdongguo.AndroidUSBCamera:libausbc:3.2.7") {
+    implementation("com.github.jiangdongguo.AndroidUSBCamera:libausbc:3.1.7") {
         exclude(group = "com.android.support")
         exclude(group = "androidx.core", module = "core")
     }
