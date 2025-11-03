@@ -1,0 +1,222 @@
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:7:1 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:7:2 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:8:1 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:8:2 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:8:3 imports are only allowed in the beginning of file
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:175:75 Missing '}
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:20:5 Class 'MainActivity' is not abstract and does not implement abstract member public abstract fun onSurfaceCreated(p0: CameraViewInterface!, p1: Surface!): Unit defined in com.serenegiant.usb.widget.CameraViewInterface.Callback
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:26:38 Unresolved reference: StreamingServer
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:30:56 Unresolved reference: OnFrameCallback
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:31:13 'onFrame' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:45:13 Unresolved reference: initializeUSBMonitor
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:46:13 Unresolved reference: initCamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:56:9 Val cannot be reassigned
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:56:39 Unresolved reference: onDeviceConnectListener
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:58:9 Modifier 'private' is not applicable to 'local function'
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:59:13 Unresolved reference: binding
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:61:13 Unresolved reference: mCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:62:13 Unresolved reference: mCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:63:13 Unresolved reference: mCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:63:49 Unresolved reference: binding
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:63:69 Unresolved reference: listener
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:64:13 Unresolved reference: mCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:64:56 Cannot infer a type for this parameter. Please specify it explicitly.
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:65:17 Unresolved reference: streamingServer
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:69:9 Modifier 'private' is not applicable to 'local variable'
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:75:17 Modifier 'private' is not applicable to 'local variable'
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:77:25 Unresolved reference: mCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:80:21 'onConnect' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:83:33 Unresolved reference: uvcCamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:84:33 Unresolved reference: uvcCamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:86:54 Unresolved reference: binding
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:88:37 Unresolved reference: uvcCamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:94:51 Unresolved reference: Surface
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:95:37 Unresolved reference: uvcCamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:96:37 Unresolved reference: uvcCamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:97:37 Unresolved reference: uvcCamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:97:65 Unresolved reference: frameCallback
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:97:90 Unresolved reference: PIXEL_FORMAT_MJPEG
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:100:41 Unresolved reference: binding
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:100:60 Variable expected
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:101:41 Unresolved reference: binding
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:101:62 Variable expected
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:111:21 'onDisconnect' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:112:25 Unresolved reference: uvcCamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:113:25 Unresolved reference: uvcCamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:115:25 Modifier 'override' is not applicable to 'local function'
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:116:29 Unresolved reference: mCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:118:33 Unresolved reference: binding
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:118:52 Variable expected
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:119:33 Unresolved reference: binding
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:119:54 Variable expected
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:125:25 Modifier 'override' is not applicable to 'local function'
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:127:29 Modifier 'override' is not applicable to 'local function'
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:129:37 Unresolved reference: mCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:131:41 Unresolved reference: binding
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:131:60 Variable expected
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:132:41 Unresolved reference: binding
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:132:62 Variable expected
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:138:29 Modifier 'override' is not applicable to 'local function'
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:140:33 Modifier 'override' is not applicable to 'local function'
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:152:21 'onSurfaceCreated' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:152:88 Unresolved reference: Surface
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:155:21 'onSurfaceChanged' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:155:88 Unresolved reference: Surface
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:158:21 'onSurfaceDestroy' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:158:88 Unresolved reference: Surface
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:161:21 'onDestroy' overrides nothing
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:162:25 Unresolved reference: uvcCamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:163:25 Unresolved reference: uvcCamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:167:25 Val cannot be reassigned
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:169:25 Unresolved reference: mCameraHelper
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:170:25 Unresolved reference: streamingServer
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:172:31 Unresolved reference: onDestroy
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/MainActivity.kt:175:21 'getUSBMonitor' overrides nothing
+Ask Gemini
+
