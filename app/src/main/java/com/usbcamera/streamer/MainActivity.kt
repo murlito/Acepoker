@@ -41,6 +41,8 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
     private fun handleUsbIntent(intent: android.content.Intent?) {
         if (intent?.action == android.hardware.usb.UsbManager.ACTION_USB_DEVICE_ATTACHED) {
             Toast.makeText(this, "USB Camera detected!", Toast.LENGTH_SHORT).show()
+            // Request permission for the newly attached device
+            mCameraHelper?.requestPermission(0)
         }
     }
     
@@ -68,6 +70,11 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
             mCameraHelper?.setOnPreviewFrameListener { data ->
                 streamingServer?.updateFrame(data)
             }
+            
+            // Check for already-connected cameras after a short delay
+            binding.cameraView.postDelayed({
+                checkForConnectedCameras()
+            }, 500)
         } catch (e: SecurityException) {
             runOnUiThread {
                 binding.statusText.text = "USB Permission Error. Please reconnect camera."
@@ -79,6 +86,21 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
                 binding.statusText.text = "Camera initialization failed"
                 Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
             }
+        }
+    }
+    
+    private fun checkForConnectedCameras() {
+        try {
+            val deviceList = mCameraHelper?.getUsbDeviceList()
+            if (deviceList != null && deviceList.isNotEmpty()) {
+                Toast.makeText(this, "Found ${deviceList.size} USB device(s)", Toast.LENGTH_SHORT).show()
+                // Request permission for the first camera
+                mCameraHelper?.requestPermission(0)
+            } else {
+                binding.statusText.text = "No USB camera detected"
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
     
