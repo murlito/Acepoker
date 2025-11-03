@@ -106,6 +106,9 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
     
     private val listener = object : UVCCameraHelper.OnMyDevConnectListener {
         override fun onAttachDev(device: UsbDevice?) {
+            runOnUiThread {
+                Toast.makeText(this@MainActivity, "Camera attached, requesting permission...", Toast.LENGTH_SHORT).show()
+            }
             mCameraHelper?.requestPermission(0)
         }
         
@@ -121,12 +124,15 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
         }
         
         override fun onConnectDev(device: UsbDevice?, isConnected: Boolean) {
-            if (isConnected) {
-                mCameraHelper?.startPreview(binding.cameraView)
-                runOnUiThread {
+            runOnUiThread {
+                if (isConnected) {
+                    Toast.makeText(this@MainActivity, "Permission granted! Connecting camera...", Toast.LENGTH_SHORT).show()
+                    mCameraHelper?.startPreview(binding.cameraView)
                     binding.statusText.text = getString(R.string.camera_connected)
                     binding.streamButton.isEnabled = true
-                    Toast.makeText(this@MainActivity, "USB Camera connected", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this@MainActivity, "Camera connection failed", Toast.LENGTH_SHORT).show()
+                    binding.statusText.text = "Camera connection failed"
                 }
             }
         }
