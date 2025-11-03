@@ -61,6 +61,14 @@
             android:visibility="gone" />
 
         <Button
+            android:id="@+id/retryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Retry Camera Connection"
+            android:backgroundTint="@color/teal_200"
+            android:layout_marginBottom="8dp" />
+
+        <Button
             android:id="@+id/streamButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

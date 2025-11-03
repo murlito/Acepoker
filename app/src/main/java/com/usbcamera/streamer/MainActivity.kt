@@ -58,6 +58,11 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
             }
         }
         
+        binding.retryButton.setOnClickListener {
+            Toast.makeText(this, "Retrying camera connection...", Toast.LENGTH_SHORT).show()
+            tryConnectCamera()
+        }
+        
         val ipAddress = getLocalIpAddress()
         if (ipAddress.isNotEmpty()) {
             binding.ipAddressText.text = "http://$ipAddress:$streamPort"
@@ -119,30 +124,44 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
     
     private fun tryConnectCamera() {
         try {
-            if (mCameraHelper?.isCameraOpened == false) {
-                Toast.makeText(this, "Attempting to start camera preview...", Toast.LENGTH_SHORT).show()
-                mCameraHelper?.startPreview(binding.cameraView)
-                
-                // Check if camera opened successfully
-                binding.cameraView.postDelayed({
-                    if (mCameraHelper?.isCameraOpened == true) {
-                        runOnUiThread {
-                            binding.statusText.text = getString(R.string.camera_connected)
-                            binding.streamButton.isEnabled = true
-                            Toast.makeText(this, "Camera connected successfully!", Toast.LENGTH_SHORT).show()
-                        }
-                    } else {
-                        runOnUiThread {
-                            binding.statusText.text = "Camera failed to open. Try unplugging and reconnecting."
-                        }
-                    }
-                }, 1000)
+            val deviceList = mCameraHelper?.getUsbDeviceList()
+            
+            if (deviceList == null || deviceList.isEmpty()) {
+                runOnUiThread {
+                    binding.statusText.text = "No USB camera detected. Please connect a camera."
+                    Toast.makeText(this, "No USB camera found", Toast.LENGTH_SHORT).show()
+                }
+                return
             }
+            
+            Toast.makeText(this, "Attempting to start camera preview...", Toast.LENGTH_SHORT).show()
+            runOnUiThread {
+                binding.statusText.text = "Starting camera..."
+            }
+            
+            mCameraHelper?.startPreview(binding.cameraView)
+            
+            // Check if camera opened successfully after delay
+            binding.cameraView.postDelayed({
+                if (mCameraHelper?.isCameraOpened == true) {
+                    runOnUiThread {
+                        binding.statusText.text = getString(R.string.camera_connected)
+                        binding.streamButton.isEnabled = true
+                        Toast.makeText(this, "Camera connected successfully!", Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    runOnUiThread {
+                        binding.statusText.text = "Camera failed to open. Check USB permissions or try a different camera."
+                        Toast.makeText(this, "Camera model may not be supported", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }, 2000)
         } catch (e: Exception) {
             e.printStackTrace()
             runOnUiThread {
-                Toast.makeText(this, "Camera error: ${e.message}", Toast.LENGTH_LONG).show()
-                binding.statusText.text = "Camera error: ${e.message}"
+                val errorMsg = "Camera error: ${e.javaClass.simpleName} - ${e.message}"
+                Toast.makeText(this, errorMsg, Toast.LENGTH_LONG).show()
+                binding.statusText.text = errorMsg
             }
         }
     }
