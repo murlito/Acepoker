@@ -96,11 +96,46 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
                 Toast.makeText(this, "Found ${deviceList.size} USB device(s)", Toast.LENGTH_SHORT).show()
                 // Request permission for the first camera
                 mCameraHelper?.requestPermission(0)
+                
+                // Try to connect after a delay (in case permission was already granted)
+                binding.cameraView.postDelayed({
+                    tryConnectCamera()
+                }, 1500)
             } else {
                 binding.statusText.text = "No USB camera detected"
             }
         } catch (e: Exception) {
             e.printStackTrace()
+        }
+    }
+    
+    private fun tryConnectCamera() {
+        try {
+            if (mCameraHelper?.isCameraOpened == false) {
+                Toast.makeText(this, "Attempting to start camera preview...", Toast.LENGTH_SHORT).show()
+                mCameraHelper?.startPreview(binding.cameraView)
+                
+                // Check if camera opened successfully
+                binding.cameraView.postDelayed({
+                    if (mCameraHelper?.isCameraOpened == true) {
+                        runOnUiThread {
+                            binding.statusText.text = getString(R.string.camera_connected)
+                            binding.streamButton.isEnabled = true
+                            Toast.makeText(this, "Camera connected successfully!", Toast.LENGTH_SHORT).show()
+                        }
+                    } else {
+                        runOnUiThread {
+                            binding.statusText.text = "Camera failed to open. Try unplugging and reconnecting."
+                        }
+                    }
+                }, 1000)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            runOnUiThread {
+                Toast.makeText(this, "Camera error: ${e.message}", Toast.LENGTH_LONG).show()
+                binding.statusText.text = "Camera error: ${e.message}"
+            }
         }
     }
     
