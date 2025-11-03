@@ -28,6 +28,20 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
         
         setupUI()
         initCamera()
+        
+        // Handle USB device attachment if app was launched by USB intent
+        handleUsbIntent(intent)
+    }
+    
+    override fun onNewIntent(intent: android.content.Intent?) {
+        super.onNewIntent(intent)
+        handleUsbIntent(intent)
+    }
+    
+    private fun handleUsbIntent(intent: android.content.Intent?) {
+        if (intent?.action == android.hardware.usb.UsbManager.ACTION_USB_DEVICE_ATTACHED) {
+            Toast.makeText(this, "USB Camera detected!", Toast.LENGTH_SHORT).show()
+        }
     }
     
     private fun setupUI() {
@@ -54,6 +68,9 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
             mCameraHelper?.setOnPreviewFrameListener { data ->
                 streamingServer?.updateFrame(data)
             }
+            
+            // Register for USB events
+            mCameraHelper?.registerUSB()
         } catch (e: SecurityException) {
             runOnUiThread {
                 binding.statusText.text = "USB Permission Error. Please reconnect camera."
@@ -151,6 +168,16 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
     }
     
     override fun onSurfaceDestroy(p0: CameraViewInterface, p1: Surface) {
+    }
+    
+    override fun onStart() {
+        super.onStart()
+        mCameraHelper?.registerUSB()
+    }
+    
+    override fun onStop() {
+        mCameraHelper?.unregisterUSB()
+        super.onStop()
     }
     
     override fun onDestroy() {
