@@ -48,11 +48,24 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
     private fun initCamera() {
         binding.cameraView.setCallback(this)
         
-        mCameraHelper = UVCCameraHelper.getInstance()
-        mCameraHelper?.setDefaultFrameFormat(UVCCameraHelper.FRAME_FORMAT_MJPEG)
-        mCameraHelper?.initUSBMonitor(this, binding.cameraView, listener)
-        mCameraHelper?.setOnPreviewFrameListener { data ->
-            streamingServer?.updateFrame(data)
+        try {
+            mCameraHelper = UVCCameraHelper.getInstance()
+            mCameraHelper?.setDefaultFrameFormat(UVCCameraHelper.FRAME_FORMAT_MJPEG)
+            mCameraHelper?.initUSBMonitor(this, binding.cameraView, listener)
+            mCameraHelper?.setOnPreviewFrameListener { data ->
+                streamingServer?.updateFrame(data)
+            }
+        } catch (e: SecurityException) {
+            runOnUiThread {
+                binding.statusText.text = "USB Permission Error. Please reconnect camera."
+                Toast.makeText(this, "USB access denied. Reconnect camera and grant permission.", Toast.LENGTH_LONG).show()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            runOnUiThread {
+                binding.statusText.text = "Camera initialization failed"
+                Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+            }
         }
     }
     
