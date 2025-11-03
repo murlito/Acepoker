@@ -50,7 +50,6 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
         
         try {
             mCameraHelper = UVCCameraHelper.getInstance()
-            mCameraHelper?.setDefaultFrameFormat(UVCCameraHelper.FRAME_FORMAT_MJPEG)
             mCameraHelper?.initUSBMonitor(this, binding.cameraView, listener)
             mCameraHelper?.setOnPreviewFrameListener { data ->
                 streamingServer?.updateFrame(data)
