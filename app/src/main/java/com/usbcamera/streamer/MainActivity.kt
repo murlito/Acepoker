@@ -1,7 +1,6 @@
 package com.usbcamera.streamer
 
 import android.content.Context
-import android.graphics.SurfaceTexture
 import android.hardware.usb.UsbDevice
 import android.net.wifi.WifiManager
 import android.os.Bundle
@@ -10,28 +9,17 @@ import android.view.Surface
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.serenegiant.usb.CameraDialog
-import com.serenegiant.usb.USBMonitor
-import com.serenegiant.usb.UVCCamera
+import com.jiangdg.usbcamera.UVCCameraHelper
+import com.serenegiant.usb.widget.CameraViewInterface
 import com.usbcamera.streamer.databinding.ActivityMainBinding
-import java.nio.ByteBuffer
 
-class MainActivity : AppCompatActivity(), CameraDialog.CameraDialogParent {
+class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
     
     private lateinit var binding: ActivityMainBinding
-    private var usbMonitor: USBMonitor? = null
-    private var uvcCamera: UVCCamera? = null
+    private var mCameraHelper: UVCCameraHelper? = null
     private var streamingServer: StreamingServer? = null
     private var isStreaming = false
     private val streamPort = 8080
-    
-    private val frameCallback = object : UVCCamera.OnFrameCallback {
-        override fun onFrame(frame: ByteBuffer?) {
-            frame?.let {
-                streamingServer?.updateFrame(it)
-            }
-        }
-    }
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,7 +27,7 @@ class MainActivity : AppCompatActivity(), CameraDialog.CameraDialogParent {
         setContentView(binding.root)
         
         setupUI()
-        initializeUSBMonitor()
+        initCamera()
     }
     
     private fun setupUI() {
@@ -57,54 +45,24 @@ class MainActivity : AppCompatActivity(), CameraDialog.CameraDialogParent {
         }
     }
     
-    private fun initializeUSBMonitor() {
-        usbMonitor = USBMonitor(this, onDeviceConnectListener)
-        usbMonitor?.register()
+    private fun initCamera() {
+        binding.cameraView.setCallback(this)
+        
+        mCameraHelper = UVCCameraHelper.getInstance()
+        mCameraHelper?.setDefaultFrameFormat(UVCCameraHelper.FRAME_FORMAT_MJPEG)
+        mCameraHelper?.initUSBMonitor(this, binding.cameraView, listener)
+        mCameraHelper?.setOnPreviewFrameListener { data ->
+            streamingServer?.updateFrame(data)
+        }
     }
     
-    private val onDeviceConnectListener = object : USBMonitor.OnDeviceConnectListener {
-        override fun onAttach(device: UsbDevice?) {
-            device?.let {
-                Toast.makeText(this@MainActivity, "USB Camera detected", Toast.LENGTH_SHORT).show()
-                usbMonitor?.requestPermission(it)
-            }
+    private val listener = object : UVCCameraHelper.OnMyDevConnectListener {
+        override fun onAttachDev(device: UsbDevice?) {
+            mCameraHelper?.requestPermission(0)
         }
         
-        override fun onConnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
-            ctrlBlock?.let { block ->
-                try {
-                    uvcCamera = UVCCamera()
-                    uvcCamera?.open(block)
-                    
-                    val surfaceTexture = binding.cameraView.surfaceTexture
-                    if (surfaceTexture != null) {
-                        uvcCamera?.setPreviewSize(
-                            UVCCamera.DEFAULT_PREVIEW_WIDTH,
-                            UVCCamera.DEFAULT_PREVIEW_HEIGHT,
-                            UVCCamera.FRAME_FORMAT_MJPEG
-                        )
-                        
-                        val surface = Surface(surfaceTexture)
-                        uvcCamera?.setPreviewDisplay(surface)
-                        uvcCamera?.startPreview()
-                        uvcCamera?.setFrameCallback(frameCallback, UVCCamera.PIXEL_FORMAT_MJPEG)
-                        
-                        runOnUiThread {
-                            binding.statusText.text = getString(R.string.camera_connected)
-                            binding.streamButton.isEnabled = true
-                        }
-                    }
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                    Toast.makeText(this@MainActivity, "Error opening camera: ${e.message}", Toast.LENGTH_LONG).show()
-                }
-            }
-        }
-        
-        override fun onDisconnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?) {
-            uvcCamera?.close()
-            uvcCamera = null
-            
+        override fun onDettachDev(device: UsbDevice?) {
+            mCameraHelper?.closeCamera()
             runOnUiThread {
                 binding.statusText.text = getString(R.string.no_camera)
                 binding.streamButton.isEnabled = false
@@ -114,12 +72,21 @@ class MainActivity : AppCompatActivity(), CameraDialog.CameraDialogParent {
             }
         }
         
-        override fun onDettach(device: UsbDevice?) {
-            Toast.makeText(this@MainActivity, "USB Camera disconnected", Toast.LENGTH_SHORT).show()
+        override fun onConnectDev(device: UsbDevice?, isConnected: Boolean) {
+            if (isConnected) {
+                mCameraHelper?.startPreview()
+                runOnUiThread {
+                    binding.statusText.text = getString(R.string.camera_connected)
+                    binding.streamButton.isEnabled = true
+                    Toast.makeText(this@MainActivity, "USB Camera connected", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
         
-        override fun onCancel(device: UsbDevice?) {
-            Toast.makeText(this@MainActivity, "Permission denied", Toast.LENGTH_SHORT).show()
+        override fun onDisConnectDev(device: UsbDevice?) {
+            runOnUiThread {
+                Toast.makeText(this@MainActivity, "USB Camera disconnected", Toast.LENGTH_SHORT).show()
+            }
         }
     }
     
@@ -165,18 +132,18 @@ class MainActivity : AppCompatActivity(), CameraDialog.CameraDialogParent {
         }
     }
     
-    override fun onDestroy() {
-        uvcCamera?.close()
-        uvcCamera = null
-        
-        usbMonitor?.unregister()
-        usbMonitor?.destroy()
-        usbMonitor = null
-        
-        streamingServer?.stop()
-        
-        super.onDestroy()
+    override fun onSurfaceCreated(view: CameraViewInterface?, surface: Surface?) {
     }
     
-    override fun getUSBMonitor(): USBMonitor? = usbMonitor
+    override fun onSurfaceChanged(view: CameraViewInterface?, surface: Surface?, format: Int, width: Int, height: Int) {
+    }
+    
+    override fun onSurfaceDestroy(view: CameraViewInterface?, surface: Surface?) {
+    }
+    
+    override fun onDestroy() {
+        mCameraHelper?.release()
+        streamingServer?.stop()
+        super.onDestroy()
+    }
 }
