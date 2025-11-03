@@ -42,7 +42,6 @@ dependencies {
     implementation 'com.google.android.material:material:1.11.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     
-    implementation 'com.github.saki4510t:UVCCamera:2.4.6'
+    implementation 'com.github.jiangdongguo:AndroidUSBCamera:2.2.8'
     implementation 'org.nanohttpd:nanohttpd:2.3.1'
-    implementation 'org.nanohttpd:nanohttpd-webserver:2.3.1'
 }
