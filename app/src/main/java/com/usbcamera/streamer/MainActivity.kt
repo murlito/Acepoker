@@ -167,16 +167,6 @@ class MainActivity : AppCompatActivity(), CameraViewInterface.Callback {
     override fun onSurfaceDestroy(p0: CameraViewInterface, p1: Surface) {
     }
     
-    override fun onStart() {
-        super.onStart()
-        mCameraHelper?.registerUSB()
-    }
-    
-    override fun onStop() {
-        mCameraHelper?.unregisterUSB()
-        super.onStop()
-    }
-    
     override fun onDestroy() {
         mCameraHelper?.release()
         streamingServer?.stop()
