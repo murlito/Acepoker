@@ -15,7 +15,6 @@ import com.serenegiant.usb.IFrameCallback
 import com.serenegiant.usb.USBMonitor
 import com.serenegiant.usb.UVCCamera
 import com.usbcamera.streamer.databinding.ActivityMainBinding
-import java.nio.ByteBuffer
 
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
@@ -32,11 +31,17 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
         
-        setupUI()
-        initCamera()
+        try {
+            binding = ActivityMainBinding.inflate(layoutInflater)
+            setContentView(binding.root)
+            
+            setupUI()
+            initCamera()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Toast.makeText(this, "Error initializing app: ${e.message}", Toast.LENGTH_LONG).show()
+        }
     }
     
     private fun setupUI() {
@@ -65,8 +70,14 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     }
     
     private fun initCamera() {
-        mUSBMonitor = USBMonitor(this, mOnDeviceConnectListener)
-        mUSBMonitor?.register()
+        try {
+            mUSBMonitor = USBMonitor(this, mOnDeviceConnectListener)
+            mUSBMonitor?.register()
+            Toast.makeText(this, "USB Monitor initialized", Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Toast.makeText(this, "Failed to initialize USB Monitor: ${e.message}", Toast.LENGTH_LONG).show()
+        }
     }
     
     override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
@@ -155,7 +166,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                                 mUVCCamera = camera
                             }
                             
-                            binding.statusText.text = getString(R.string.camera_connected)
+                            binding.statusText.text = "USB camera connected"
                             binding.streamButton.isEnabled = true
                             Toast.makeText(this@MainActivity, "Camera connected successfully!", Toast.LENGTH_SHORT).show()
                         } else {
@@ -178,7 +189,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         override fun onDisconnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?) {
             runOnUiThread {
                 Toast.makeText(this@MainActivity, "USB Camera disconnected", Toast.LENGTH_SHORT).show()
-                binding.statusText.text = getString(R.string.no_camera)
+                binding.statusText.text = "No USB camera detected"
                 binding.streamButton.isEnabled = false
                 if (isStreaming) {
                     stopStreaming()
@@ -205,10 +216,14 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     private val mIFrameCallback = IFrameCallback { frame ->
         if (isStreaming && frame != null) {
-            val data = ByteArray(frame.remaining())
-            frame.get(data)
-            streamingServer?.updateFrame(data)
-            frame.clear()
+            try {
+                val data = ByteArray(frame.remaining())
+                frame.get(data)
+                streamingServer?.updateFrame(data)
+                frame.clear()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
     
@@ -237,7 +252,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             streamingServer?.start()
             
             isStreaming = true
-            binding.streamButton.text = getString(R.string.stop_streaming)
+            binding.streamButton.text = "Stop Streaming"
             binding.streamButton.backgroundTintList = getColorStateList(R.color.red)
             binding.ipAddressText.visibility = View.VISIBLE
             binding.infoText.visibility = View.VISIBLE
@@ -254,7 +269,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         streamingServer = null
         
         isStreaming = false
-        binding.streamButton.text = getString(R.string.start_streaming)
+        binding.streamButton.text = "Start Streaming"
         binding.streamButton.backgroundTintList = getColorStateList(R.color.green)
         binding.ipAddressText.visibility = View.GONE
         binding.infoText.visibility = View.GONE

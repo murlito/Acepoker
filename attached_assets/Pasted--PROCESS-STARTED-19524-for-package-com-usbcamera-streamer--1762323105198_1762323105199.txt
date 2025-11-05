@@ -1,0 +1,32 @@
+---------------------------- PROCESS STARTED (19524) for package com.usbcamera.streamer ----------------------------
+2025-11-05 00:11:12.049 19524-19524 AndroidRuntime          com.usbcamera.streamer               E  FATAL EXCEPTION: main (Ask Gemini)
+                                                                                                    Process: com.usbcamera.streamer, PID: 19524
+                                                                                                    java.lang.RuntimeException: Unable to start activity ComponentInfo{com.usbcamera.streamer/com.usbcamera.streamer.MainActivity}: java.lang.IllegalArgumentException: com.usbcamera.streamer: Targeting S+ (version 31 and above) requires that one of FLAG_IMMUTABLE or FLAG_MUTABLE be specified when creating a PendingIntent.
+                                                                                                    Strongly consider using FLAG_IMMUTABLE, only use FLAG_MUTABLE if some functionality depends on the PendingIntent being mutable, e.g. if it needs to be used with inline replies or bubbles.
+                                                                                                    	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4119)
+                                                                                                    	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4306)
+                                                                                                    	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+                                                                                                    	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2695)
+                                                                                                    	at android.os.Handler.dispatchMessage(Handler.java:107)
+                                                                                                    	at android.os.Looper.loopOnce(Looper.java:232)
+                                                                                                    	at android.os.Looper.loop(Looper.java:317)
+                                                                                                    	at android.app.ActivityThread.main(ActivityThread.java:8842)
+                                                                                                    	at java.lang.reflect.Method.invoke(Native Method)
+                                                                                                    	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:681)
+                                                                                                    	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:902)
+                                                                                                    Caused by: java.lang.IllegalArgumentException: com.usbcamera.streamer: Targeting S+ (version 31 and above) requires that one of FLAG_IMMUTABLE or FLAG_MUTABLE be specified when creating a PendingIntent.
+                                                                                                    Strongly consider using FLAG_IMMUTABLE, only use FLAG_MUTABLE if some functionality depends on the PendingIntent being mutable, e.g. if it needs to be used with inline replies or bubbles.
+                                                                                                    	at android.app.PendingIntent.checkPendingIntent(PendingIntent.java:458)
+                                                                                                    	at android.app.PendingIntent.getBroadcastAsUser(PendingIntent.java:761)
+                                                                                                    	at android.app.PendingIntent.getBroadcast(PendingIntent.java:748)
+                                                                                                    	at com.serenegiant.usb.USBMonitor.register(USBMonitor.java:170)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.initCamera(MainActivity.kt:69)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.onCreate(MainActivity.kt:39)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9064)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9042)
+                                                                                                    	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+                                                                                                    	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4100)
+                                                                                                    	... 13 more
