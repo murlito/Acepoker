@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace = "com.usbcamera.streamer"
-    compileSdk = 34
+    compileSdk = 33
 
     defaultConfig {
         applicationId = "com.usbcamera.streamer"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 30
         versionCode = 1
         versionName = "1.0"
     }
