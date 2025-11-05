@@ -29,8 +29,17 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private var isStreaming = false
     private val streamPort = 8080
     
+    private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
+        if (throwable is SecurityException && throwable.message?.contains("getSerialNumber") == true) {
+            return@UncaughtExceptionHandler
+        }
+        Thread.getDefaultUncaughtExceptionHandler()?.uncaughtException(thread, throwable)
+    }
+    
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        
+        Thread.setDefaultUncaughtExceptionHandler(uncaughtExceptionHandler)
         
         try {
             binding = ActivityMainBinding.inflate(layoutInflater)
@@ -60,7 +69,14 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             synchronized(mSync) {
                 releaseCamera()
             }
-            mUSBMonitor?.register()
+            try {
+                mUSBMonitor?.unregister()
+                mUSBMonitor?.destroy()
+                mUSBMonitor = null
+                initCamera()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
         
         val ipAddress = getLocalIpAddress()
@@ -72,8 +88,25 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private fun initCamera() {
         try {
             mUSBMonitor = USBMonitor(this, mOnDeviceConnectListener)
-            mUSBMonitor?.register()
-            Toast.makeText(this, "USB Monitor initialized", Toast.LENGTH_SHORT).show()
+            
+            Thread {
+                try {
+                    Thread.sleep(500)
+                    runOnUiThread {
+                        try {
+                            mUSBMonitor?.register()
+                            Toast.makeText(this, "USB Monitor initialized", Toast.LENGTH_SHORT).show()
+                        } catch (e: SecurityException) {
+                            if (!e.message.toString().contains("getSerialNumber")) {
+                                throw e
+                            }
+                        }
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }.start()
+            
         } catch (e: Exception) {
             e.printStackTrace()
             Toast.makeText(this, "Failed to initialize USB Monitor: ${e.message}", Toast.LENGTH_LONG).show()
@@ -102,7 +135,13 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 binding.statusText.text = "USB Camera attached!"
                 Toast.makeText(this@MainActivity, "USB Camera detected, requesting permission...", Toast.LENGTH_SHORT).show()
             }
-            mUSBMonitor?.requestPermission(device)
+            try {
+                mUSBMonitor?.requestPermission(device)
+            } catch (e: SecurityException) {
+                if (!e.message.toString().contains("getSerialNumber")) {
+                    throw e
+                }
+            }
         }
         
         override fun onConnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
@@ -291,13 +330,21 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     override fun onStart() {
         super.onStart()
         synchronized(mSync) {
-            mUVCCamera?.startPreview()
+            try {
+                mUVCCamera?.startPreview()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
     
     override fun onStop() {
         synchronized(mSync) {
-            mUVCCamera?.stopPreview()
+            try {
+                mUVCCamera?.stopPreview()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
         super.onStop()
     }
@@ -305,7 +352,12 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     override fun onDestroy() {
         synchronized(mSync) {
             releaseCamera()
-            mUSBMonitor?.destroy()
+            try {
+                mUSBMonitor?.unregister()
+                mUSBMonitor?.destroy()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
             mUSBMonitor = null
         }
         streamingServer?.stop()
