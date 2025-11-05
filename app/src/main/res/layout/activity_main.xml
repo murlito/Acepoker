@@ -8,7 +8,7 @@
     android:background="@color/black"
     tools:context=".MainActivity">
 
-    <com.serenegiant.widget.SimpleUVCCameraTextureView
+    <TextureView
         android:id="@+id/cameraView"
         android:layout_width="0dp"
         android:layout_height="0dp"

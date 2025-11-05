@@ -7,6 +7,7 @@ import android.net.wifi.WifiManager
 import android.os.Bundle
 import android.text.format.Formatter
 import android.view.Surface
+import android.view.TextureView
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -16,7 +17,7 @@ import com.serenegiant.usb.UVCCamera
 import com.usbcamera.streamer.databinding.ActivityMainBinding
 import java.nio.ByteBuffer
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     private lateinit var binding: ActivityMainBinding
     private val mSync = Any()
@@ -39,6 +40,8 @@ class MainActivity : AppCompatActivity() {
     }
     
     private fun setupUI() {
+        binding.cameraView.surfaceTextureListener = this
+        
         binding.streamButton.setOnClickListener {
             if (isStreaming) {
                 stopStreaming()
@@ -59,15 +62,27 @@ class MainActivity : AppCompatActivity() {
         if (ipAddress.isNotEmpty()) {
             binding.ipAddressText.text = "http://$ipAddress:$streamPort"
         }
-        
-        binding.cameraView.setAspectRatio(
-            UVCCamera.DEFAULT_PREVIEW_WIDTH.toFloat() / UVCCamera.DEFAULT_PREVIEW_HEIGHT
-        )
     }
     
     private fun initCamera() {
         mUSBMonitor = USBMonitor(this, mOnDeviceConnectListener)
         mUSBMonitor?.register()
+    }
+    
+    override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
+    }
+    
+    override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {
+    }
+    
+    override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+        synchronized(mSync) {
+            releaseCamera()
+        }
+        return true
+    }
+    
+    override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {
     }
     
     private val mOnDeviceConnectListener = object : USBMonitor.OnDeviceConnectListener {
