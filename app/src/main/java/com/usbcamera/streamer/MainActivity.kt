@@ -44,7 +44,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private val minZoom = 1.0f
     private val maxZoom = 3.0f
     
-    private var cardDetector: CardDetector? = null
+    private var cardDetectorYolo: CardDetectorYolo? = null
     private var lastDetectionTime = 0L
     private val detectionInterval = 200L
     private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -68,14 +68,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             
             Log.d(TAG, "MainActivity created")
             
-            if (OpenCVLoader.initDebug()) {
-                Log.d(TAG, "OpenCV loaded successfully")
-                cardDetector = CardDetector()
-                Toast.makeText(this, "Card detection ENABLED! 🎴", Toast.LENGTH_SHORT).show()
-            } else {
-                Log.e(TAG, "OpenCV initialization failed")
-                Toast.makeText(this, "Card detection ERROR - check OpenCV files", Toast.LENGTH_LONG).show()
-            }
+            cardDetectorYolo = CardDetectorYolo(this)
+            Toast.makeText(this, "YOLOv8 Card Recognition ENABLED! 🎴✨", Toast.LENGTH_LONG).show()
             
             setupUI()
             initCamera()
@@ -380,12 +374,12 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 }
                 
                 val currentTime = System.currentTimeMillis()
-                if (cardDetector != null && currentTime - lastDetectionTime > detectionInterval) {
+                if (cardDetectorYolo != null && currentTime - lastDetectionTime > detectionInterval) {
                     lastDetectionTime = currentTime
                     
                     detectionExecutor.execute {
                         try {
-                            val detectedCards = cardDetector?.detectCards(data.clone(), PREVIEW_WIDTH, PREVIEW_HEIGHT)
+                            val detectedCards = cardDetectorYolo?.detectCards(data.clone(), PREVIEW_WIDTH, PREVIEW_HEIGHT)
                             if (detectedCards != null) {
                                 runOnUiThread {
                                     binding.cardOverlay.updateCards(detectedCards, PREVIEW_WIDTH, PREVIEW_HEIGHT)
@@ -504,6 +498,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         }
         streamingServer?.stop()
         detectionExecutor.shutdown()
+        cardDetectorYolo?.release()
         super.onDestroy()
     }
 }

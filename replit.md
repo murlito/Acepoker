@@ -105,8 +105,10 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
-- 2025-11-06: **Card detection WORKING!** 🎴✨ - detects poker cards and draws green bounding boxes
-- 2025-11-06: Simplified to detection-only (template matching removed due to low accuracy)
+- 2025-11-06: **YOLOv8 Integration!** 🚀 - integrated custom trained YOLOv8 model for 52-card recognition
+- 2025-11-06: Added TensorFlow Lite 2.13.0 for YOLOv8 inference on Android
+- 2025-11-06: Created CardDetectorYolo.kt with NMS (Non-Maximum Suppression) algorithm
+- 2025-11-06: Model recognizes all 52 cards: 10C, 2D, AH, KS, etc. (format: rank+suit)
 - 2025-11-06: Successfully integrated OpenCV 4.5.1 AAR + native libraries (32-bit only)
 - 2025-11-06: Application fully operational on Samsung 32-bit tablet with Logitech C270
 - 2025-11-06: Note: 64-bit tablets (arm64-v8a) not supported due to UVCCamera 32-bit limitation

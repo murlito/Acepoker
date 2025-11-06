@@ -28,11 +28,11 @@ class CardOverlayView @JvmOverloads constructor(
         setShadowLayer(4f, 2f, 2f, Color.BLACK)
     }
     
-    private var detectedCards: List<CardDetector.DetectedCard> = emptyList()
+    private var detectedCards: List<CardDetectorYolo.DetectedCard> = emptyList()
     private var scaleX = 1f
     private var scaleY = 1f
     
-    fun updateCards(cards: List<CardDetector.DetectedCard>, videoWidth: Int, videoHeight: Int) {
+    fun updateCards(cards: List<CardDetectorYolo.DetectedCard>, videoWidth: Int, videoHeight: Int) {
         detectedCards = cards
         
         scaleX = width.toFloat() / videoWidth.toFloat()
@@ -67,9 +67,9 @@ class CardOverlayView @JvmOverloads constructor(
             canvas.drawCircle(scaledRect.left.toFloat(), scaledRect.bottom.toFloat(), cornerRadius, paint)
             canvas.drawCircle(scaledRect.right.toFloat(), scaledRect.bottom.toFloat(), cornerRadius, paint)
             
-            val confidenceText = "${(card.confidence * 100).toInt()}%"
+            val cardText = "${card.cardName} ${(card.confidence * 100).toInt()}%"
             canvas.drawText(
-                confidenceText,
+                cardText,
                 scaledRect.left.toFloat() + 10f,
                 scaledRect.top.toFloat() - 10f,
                 textPaint

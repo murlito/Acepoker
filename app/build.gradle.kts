@@ -40,12 +40,17 @@ android {
 
     buildFeatures {
         viewBinding = true
+        mlModelBinding = true
     }
 
     packaging {
         resources {
             excludes += setOf("META-INF/DEPENDENCIES", "META-INF/LICENSE", "META-INF/NOTICE")
         }
+    }
+    
+    aaptOptions {
+        noCompress("tflite")
     }
 }
 
@@ -68,4 +73,8 @@ dependencies {
     
     // OpenCV AAR file (manually added to app/libs/)
     implementation(files("libs/opencv.aar"))
+    
+    // TensorFlow Lite for YOLOv8
+    implementation("org.tensorflow:tensorflow-lite:2.13.0")
+    implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
 }
