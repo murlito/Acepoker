@@ -66,6 +66,6 @@ dependencies {
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     
-    // Official OpenCV from Maven Central (no manual AAR needed!)
-    implementation("org.opencv:opencv:4.10.0")
+    // OpenCV disabled for now - will add manually later
+    // implementation("org.opencv:opencv:4.10.0")
 }
