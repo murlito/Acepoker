@@ -33,10 +33,21 @@ class CardDetector {
             val blurred = Mat()
             Imgproc.GaussianBlur(gray, blurred, Size(5.0, 5.0), 0.0)
             
-            val edges = Mat()
-            Imgproc.Canny(blurred, edges, 30.0, 100.0)
+            val binary = Mat()
+            Imgproc.adaptiveThreshold(
+                blurred, binary, 
+                255.0, 
+                Imgproc.ADAPTIVE_THRESH_GAUSSIAN_C, 
+                Imgproc.THRESH_BINARY, 
+                11, 
+                2.0
+            )
             
-            val kernel = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, Size(3.0, 3.0))
+            val edges = Mat()
+            Imgproc.Canny(binary, edges, 20.0, 60.0)
+            
+            val kernel = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, Size(5.0, 5.0))
+            Imgproc.dilate(edges, edges, kernel)
             Imgproc.dilate(edges, edges, kernel)
             
             val contours = ArrayList<MatOfPoint>()
@@ -117,6 +128,7 @@ class CardDetector {
             mat.release()
             gray.release()
             blurred.release()
+            binary.release()
             edges.release()
             kernel.release()
             hierarchy.release()
