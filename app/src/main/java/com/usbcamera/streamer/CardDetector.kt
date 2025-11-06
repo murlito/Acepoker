@@ -11,9 +11,10 @@ class CardDetector {
     companion object {
         private const val TAG = "CardDetector"
         private const val CARD_ASPECT_RATIO = 0.71 // 63.5mm / 88.9mm for poker cards
-        private const val ASPECT_RATIO_TOLERANCE = 0.35 // Увеличили допуск!
-        private const val MIN_CARD_AREA = 1500.0 // Снизили минимум!
-        private const val MAX_CARD_AREA = 400000.0 // Увеличили максимум!
+        private const val ASPECT_RATIO_TOLERANCE = 0.20 // Только реальные карты!
+        private const val MIN_CARD_AREA = 1500.0
+        private const val MAX_CARD_AREA = 400000.0
+        private const val MIN_CONFIDENCE = 0.50 // Минимум 50% уверенности
     }
     
     data class DetectedCard(
@@ -87,19 +88,23 @@ class CardDetector {
                         val targetRatio = if (verticalCard) CARD_ASPECT_RATIO else (1 / CARD_ASPECT_RATIO)
                         val confidence = 1.0f - (abs(aspectRatio - targetRatio) / ASPECT_RATIO_TOLERANCE).toFloat()
                         
-                        Log.d(TAG, "   ✅ CARD DETECTED! Confidence: ${(confidence * 100).toInt()}%")
-                        
-                        detectedCards.add(
-                            DetectedCard(
-                                bounds = Rect(
-                                    boundRect.x,
-                                    boundRect.y,
-                                    boundRect.x + boundRect.width,
-                                    boundRect.y + boundRect.height
-                                ),
-                                confidence = confidence.coerceIn(0f, 1f)
+                        if (confidence >= MIN_CONFIDENCE) {
+                            Log.d(TAG, "   ✅ CARD DETECTED! Confidence: ${(confidence * 100).toInt()}%")
+                            
+                            detectedCards.add(
+                                DetectedCard(
+                                    bounds = Rect(
+                                        boundRect.x,
+                                        boundRect.y,
+                                        boundRect.x + boundRect.width,
+                                        boundRect.y + boundRect.height
+                                    ),
+                                    confidence = confidence.coerceIn(0f, 1f)
+                                )
                             )
-                        )
+                        } else {
+                            Log.d(TAG, "   ⚠️ Low confidence: ${(confidence * 100).toInt()}% (need ≥${(MIN_CONFIDENCE * 100).toInt()}%)")
+                        }
                     }
                 } else if (checkedContours <= 10) {
                     Log.d(TAG, "   ❌ Skipped: area=${area.toInt()}, corners=$corners")
