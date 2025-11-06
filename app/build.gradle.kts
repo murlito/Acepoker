@@ -66,5 +66,5 @@ dependencies {
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     
-    implementation(project(":opencv"))
+    // implementation(project(":opencv"))  // Disabled - OpenCV module not imported yet
 }
