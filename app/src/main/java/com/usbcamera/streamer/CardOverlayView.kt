@@ -67,14 +67,9 @@ class CardOverlayView @JvmOverloads constructor(
             canvas.drawCircle(scaledRect.left.toFloat(), scaledRect.bottom.toFloat(), cornerRadius, paint)
             canvas.drawCircle(scaledRect.right.toFloat(), scaledRect.bottom.toFloat(), cornerRadius, paint)
             
-            val displayText = if (card.cardName != null) {
-                "${card.cardName} ${(card.matchScore * 100).toInt()}%"
-            } else {
-                "${(card.confidence * 100).toInt()}%"
-            }
-            
+            val confidenceText = "${(card.confidence * 100).toInt()}%"
             canvas.drawText(
-                displayText,
+                confidenceText,
                 scaledRect.left.toFloat() + 10f,
                 scaledRect.top.toFloat() - 10f,
                 textPaint

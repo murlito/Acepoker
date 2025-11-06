@@ -70,8 +70,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             
             if (OpenCVLoader.initDebug()) {
                 Log.d(TAG, "OpenCV loaded successfully")
-                cardDetector = CardDetector(this)
-                Toast.makeText(this, "Card detection & recognition ENABLED! 🎴", Toast.LENGTH_SHORT).show()
+                cardDetector = CardDetector()
+                Toast.makeText(this, "Card detection ENABLED! 🎴", Toast.LENGTH_SHORT).show()
             } else {
                 Log.e(TAG, "OpenCV initialization failed")
                 Toast.makeText(this, "Card detection ERROR - check OpenCV files", Toast.LENGTH_LONG).show()
@@ -504,7 +504,6 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         }
         streamingServer?.stop()
         detectionExecutor.shutdown()
-        cardDetector?.release()
         super.onDestroy()
     }
 }
