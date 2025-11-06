@@ -15,7 +15,7 @@ android {
         versionName = "1.0"
         
         ndk {
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
+            abiFilters.addAll(listOf("armeabi-v7a"))
         }
     }
 
@@ -55,7 +55,14 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     
-    implementation("com.github.jiangdongguo.AndroidUSBCamera:libausbc:3.3.0")
+    implementation("com.github.jie-meng.UVCCamera:libuvccamera:v1.0.3") {
+        exclude(group = "com.android.support")
+        exclude(group = "androidx.core", module = "core")
+    }
+    implementation("com.github.jie-meng.UVCCamera:usbCameraCommon:v1.0.3") {
+        exclude(group = "com.android.support")
+        exclude(group = "androidx.core", module = "core")
+    }
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     

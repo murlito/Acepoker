@@ -1,7 +1,8 @@
 # USB Camera Streamer - Android App
 
 ## Project Status
-✅ **FULLY WORKING** - Application running on Samsung tablet with card detection!
+✅ **FULLY WORKING** - Application running on Samsung 32-bit tablets with card detection!
+⚠️ **Note:** Only works on 32-bit devices (armeabi-v7a) due to UVCCamera library limitations
 
 ## What This Is
 A complete Android application for detecting poker cards in real-time using USB webcam (Logitech C270) on Samsung tablets. Displays green bounding boxes around detected cards.
@@ -104,11 +105,13 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
+- 2025-11-06: **Improved CardDetector algorithm** - detects white/light-gray cards with brightness filter (≥70%)
 - 2025-11-06: **Card detection WORKING with manual OpenCV installation!** 🎴✨
-- 2025-11-06: Successfully integrated OpenCV 4.5.1 AAR + native libraries
-- 2025-11-06: Application fully operational on Samsung tablet with Logitech C270
+- 2025-11-06: Successfully integrated OpenCV 4.5.1 AAR + native libraries (32-bit only)
+- 2025-11-06: Application fully operational on Samsung 32-bit tablet with Logitech C270
 - 2025-11-06: Fixed JDK configuration issues (switched to JDK 17)
 - 2025-11-06: Resolved all Gradle dependency conflicts
+- 2025-11-06: Note: 64-bit tablets (arm64-v8a) not supported due to UVCCamera 32-bit limitation
 - 2025-11-05: Implemented CardDetector with edge detection and contour analysis
 - 2025-11-05: Created CardOverlayView for drawing green bounding boxes
 - 2025-11-05: Resized video window to 400x300dp (like 2 poker cards side by side)
