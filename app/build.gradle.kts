@@ -65,4 +65,6 @@ dependencies {
     }
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
+    
+    implementation("org.opencv:opencv:4.8.0")
 }

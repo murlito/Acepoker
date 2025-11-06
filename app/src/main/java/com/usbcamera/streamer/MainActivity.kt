@@ -16,6 +16,7 @@ import com.serenegiant.usb.IFrameCallback
 import com.serenegiant.usb.USBMonitor
 import com.serenegiant.usb.UVCCamera
 import com.usbcamera.streamer.databinding.ActivityMainBinding
+import org.opencv.android.OpenCVLoader
 
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
@@ -38,6 +39,10 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private var isStreaming = false
     private val streamPort = 8080
     
+    private var cardDetector: CardDetector? = null
+    private var lastDetectionTime = 0L
+    private val detectionInterval = 200L
+    
     private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
         if (throwable is SecurityException && throwable.message?.contains("getSerialNumber") == true) {
             Log.w(TAG, "Ignoring SecurityException for getSerialNumber on Android 10+")
@@ -56,6 +61,15 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             setContentView(binding.root)
             
             Log.d(TAG, "MainActivity created")
+            
+            if (OpenCVLoader.initDebug()) {
+                Log.d(TAG, "OpenCV loaded successfully")
+                cardDetector = CardDetector()
+            } else {
+                Log.e(TAG, "OpenCV initialization failed")
+                Toast.makeText(this, "Card detection not available", Toast.LENGTH_SHORT).show()
+            }
+            
             setupUI()
             initCamera()
         } catch (e: Exception) {
@@ -321,11 +335,33 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     }
     
     private val mIFrameCallback = IFrameCallback { frame ->
-        if (isStreaming && frame != null) {
+        if (frame != null) {
             try {
                 val data = ByteArray(frame.remaining())
                 frame.get(data)
-                streamingServer?.updateFrame(data)
+                
+                if (isStreaming) {
+                    streamingServer?.updateFrame(data)
+                }
+                
+                val currentTime = System.currentTimeMillis()
+                if (cardDetector != null && currentTime - lastDetectionTime > detectionInterval) {
+                    lastDetectionTime = currentTime
+                    
+                    Thread {
+                        try {
+                            val detectedCards = cardDetector?.detectCards(data, PREVIEW_WIDTH, PREVIEW_HEIGHT)
+                            if (detectedCards != null) {
+                                runOnUiThread {
+                                    binding.cardOverlay.updateCards(detectedCards, PREVIEW_WIDTH, PREVIEW_HEIGHT)
+                                }
+                            }
+                        } catch (e: Exception) {
+                            Log.e(TAG, "Card detection error", e)
+                        }
+                    }.start()
+                }
+                
                 frame.clear()
             } catch (e: Exception) {
                 Log.e(TAG, "Frame callback error", e)
