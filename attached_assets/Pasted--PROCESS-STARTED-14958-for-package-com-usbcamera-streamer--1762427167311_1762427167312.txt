@@ -1,0 +1,14 @@
+---------------------------- PROCESS STARTED (14958) for package com.usbcamera.streamer ----------------------------
+2025-11-06 05:03:32.677 14958-15018 CardDetector            com.usbcamera.streamer               D  🔍 Best match: ca with score 8% (threshold: 50%, templates: 52)
+2025-11-06 05:03:44.514 14958-15018 CardDetector            com.usbcamera.streamer               D  🔍 Best match: hj with score 14% (threshold: 50%, templates: 52)
+2025-11-06 05:03:45.449 14958-15018 CardDetector            com.usbcamera.streamer               D  🔍 Best match: null with score 0% (threshold: 50%, templates: 52)
+2025-11-06 05:03:47.718 14958-15018 CardDetector            com.usbcamera.streamer               D  🔍 Best match: null with score 0% (threshold: 50%, templates: 52)
+2025-11-06 05:03:52.134 14958-15018 CardDetector            com.usbcamera.streamer               D  🔍 Best match: hj with score 17% (threshold: 50%, templates: 52)
+2025-11-06 05:04:05.381 14958-15018 CardDetector            com.usbcamera.streamer               D  🔍 Best match: null with score 0% (threshold: 50%, templates: 52)
+2025-11-06 05:04:29.668 14958-15018 CardDetector            com.usbcamera.streamer               D  🔍 Best match: null with score 0% (threshold: 50%, templates: 52)
+2025-11-06 05:04:36.344 14958-15018 CardDetector            com.usbcamera.streamer               D  🔍 Best match: sa with score 0% (threshold: 50%, templates: 52)
+---------------------------- PROCESS ENDED (14958) for package com.usbcamera.streamer ----------------------------
+---------------------------- PROCESS STARTED (15197) for package com.usbcamera.streamer ----------------------------
+2025-11-06 05:05:48.961 15197-15256 CardDetector            com.usbcamera.streamer               D  🔍 Best match: cj with score 0% (threshold: 50%, templates: 52)
+2025-11-06 05:05:51.951 15197-15256 CardDetector            com.usbcamera.streamer               D  🔍 Best match: sj with score 0% (threshold: 50%, templates: 52)
+2025-11-06 05:05:52.480 15197-15256 CardDetector            com.usbcamera.streamer               D  🔍 Best match: hq with score 25% (threshold: 50%, templates: 52)

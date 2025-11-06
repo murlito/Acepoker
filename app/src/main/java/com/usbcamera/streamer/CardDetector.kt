@@ -15,7 +15,7 @@ class CardDetector(context: Context? = null) {
         private const val ASPECT_RATIO_TOLERANCE = 0.25
         private const val MIN_CARD_AREA = 2000.0
         private const val MAX_CARD_AREA = 300000.0
-        private const val MIN_MATCH_SCORE = 0.50
+        private const val MIN_MATCH_SCORE = 0.20
     }
     
     private var templates: List<CardTemplate> = emptyList()
