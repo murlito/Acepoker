@@ -23,23 +23,7 @@ class CardOverlayView @JvmOverloads constructor(
     private val textPaint = Paint().apply {
         color = Color.WHITE
         textSize = 32f
-        isAntiAlias = true2025-11-06 03:33:37.596  1311-1510  WifiStaIfaceHidlImpl    system_server                        D  getCachedScanData is not implemented by HIDL
-        --------- beginning of main
-        2025-11-06 03:29:11.599  5149-5149  USBCameraStreamer       com.usbcamera.streamer               D  MainActivity created
-        2025-11-06 03:29:11.715  5149-5149  USBCameraStreamer       com.usbcamera.streamer               D  OpenCV loaded successfully
-        2025-11-06 03:29:11.727  5149-5149  USBCameraStreamer       com.usbcamera.streamer               D  Initializing camera
-        2025-11-06 03:29:11.867  5149-5149  USBCameraStreamer       com.usbcamera.streamer               D  SurfaceTexture available: 533x399
-        2025-11-06 03:29:12.238  5149-5149  USBCameraStreamer       com.usbcamera.streamer               D  USB Monitor registered
-        2025-11-06 03:29:13.247  5149-5185  USBCameraStreamer       com.usbcamera.streamer               D  USB device attached: /dev/bus/usb/001/002
-        2025-11-06 03:29:13.988  5149-5185  USBCameraStreamer       com.usbcamera.streamer               D  USB device connected, permission granted
-        2025-11-06 03:29:13.988  5149-5185  USBCameraStreamer       com.usbcamera.streamer               D  Surface ready, opening camera immediately
-        2025-11-06 03:29:13.989  5149-5209  USBCameraStreamer       com.usbcamera.streamer               D  Opening UVCCamera...
-        2025-11-06 03:29:14.014  5149-5209  USBCameraStreamer       com.usbcamera.streamer               D  Camera opened, setting preview size...
-        2025-11-06 03:29:14.014  5149-5209  USBCameraStreamer       com.usbcamera.streamer               D  Trying 640x480 MJPEG
-        2025-11-06 03:29:14.046  5149-5209  USBCameraStreamer       com.usbcamera.streamer               D  Preview size set: 640x480 MJPEG
-        2025-11-06 03:29:14.046  5149-5149  USBCameraStreamer       com.usbcamera.streamer               D  SurfaceTexture available, starting preview
-        2025-11-06 03:29:14.047  5149-5149  USBCameraStreamer       com.usbcamera.streamer               D  Preview started successfully!
-
+        isAntiAlias = true
         style = Paint.Style.FILL
         setShadowLayer(4f, 2f, 2f, Color.BLACK)
     }
@@ -83,9 +67,14 @@ class CardOverlayView @JvmOverloads constructor(
             canvas.drawCircle(scaledRect.left.toFloat(), scaledRect.bottom.toFloat(), cornerRadius, paint)
             canvas.drawCircle(scaledRect.right.toFloat(), scaledRect.bottom.toFloat(), cornerRadius, paint)
             
-            val confidenceText = "${(card.confidence * 100).toInt()}%"
+            val displayText = if (card.cardName != null) {
+                "${card.cardName} ${(card.matchScore * 100).toInt()}%"
+            } else {
+                "${(card.confidence * 100).toInt()}%"
+            }
+            
             canvas.drawText(
-                confidenceText,
+                displayText,
                 scaledRect.left.toFloat() + 10f,
                 scaledRect.top.toFloat() - 10f,
                 textPaint

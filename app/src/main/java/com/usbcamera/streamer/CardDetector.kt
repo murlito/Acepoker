@@ -1,12 +1,13 @@
 package com.usbcamera.streamer
 
+import android.content.Context
 import android.graphics.Rect
 import android.util.Log
 import org.opencv.core.*
 import org.opencv.imgproc.Imgproc
 import kotlin.math.abs
 
-class CardDetector {
+class CardDetector(context: Context? = null) {
     
     companion object {
         private const val TAG = "CardDetector"
@@ -14,11 +15,25 @@ class CardDetector {
         private const val ASPECT_RATIO_TOLERANCE = 0.25
         private const val MIN_CARD_AREA = 2000.0
         private const val MAX_CARD_AREA = 300000.0
+        private const val MIN_MATCH_SCORE = 0.65
+    }
+    
+    private var templates: List<CardTemplate> = emptyList()
+    
+    init {
+        if (context != null) {
+            templates = CardTemplate.loadTemplatesFromAssets(context)
+            Log.d(TAG, "Initialized with ${templates.size} card templates")
+        } else {
+            Log.d(TAG, "Initialized without templates (context not provided)")
+        }
     }
     
     data class DetectedCard(
         val bounds: Rect,
-        val confidence: Float
+        val confidence: Float,
+        val cardName: String? = null,
+        val matchScore: Float = 0f
     )
     
     fun detectCards(frameData: ByteArray, width: Int, height: Int): List<DetectedCard> {
@@ -72,6 +87,14 @@ class CardDetector {
                         val targetRatio = if (verticalCard) CARD_ASPECT_RATIO else (1 / CARD_ASPECT_RATIO)
                         val confidence = 1.0f - (abs(aspectRatio - targetRatio) / ASPECT_RATIO_TOLERANCE).toFloat()
                         
+                        val roi = gray.submat(boundRect)
+                        val (cardName, matchScore) = if (templates.isNotEmpty()) {
+                            matchCardTemplate(roi)
+                        } else {
+                            Pair(null, 0f)
+                        }
+                        roi.release()
+                        
                         detectedCards.add(
                             DetectedCard(
                                 bounds = Rect(
@@ -80,7 +103,9 @@ class CardDetector {
                                     boundRect.x + boundRect.width,
                                     boundRect.y + boundRect.height
                                 ),
-                                confidence = confidence.coerceIn(0f, 1f)
+                                confidence = confidence.coerceIn(0f, 1f),
+                                cardName = cardName,
+                                matchScore = matchScore
                             )
                         )
                     }
@@ -100,6 +125,11 @@ class CardDetector {
             
             if (detectedCards.isNotEmpty()) {
                 Log.d(TAG, "✅ Detected ${detectedCards.size} cards!")
+                detectedCards.forEach { card ->
+                    if (card.cardName != null) {
+                        Log.d(TAG, "   🎴 ${card.cardName} (match: ${(card.matchScore * 100).toInt()}%)")
+                    }
+                }
             }
             return detectedCards
             
@@ -107,5 +137,53 @@ class CardDetector {
             Log.e(TAG, "Error detecting cards", e)
             return emptyList()
         }
+    }
+    
+    private fun matchCardTemplate(cardRoi: Mat): Pair<String?, Float> {
+        if (templates.isEmpty()) {
+            return Pair(null, 0f)
+        }
+        
+        val resized = Mat()
+        try {
+            Imgproc.resize(cardRoi, resized, Size(100.0, 140.0))
+            
+            var bestMatch: String? = null
+            var bestScore = 0.0
+            
+            for (template in templates) {
+                val result = Mat()
+                try {
+                    Imgproc.matchTemplate(resized, template.template, result, Imgproc.TM_CCOEFF_NORMED)
+                    
+                    val minMaxResult = Core.minMaxLoc(result)
+                    val score = minMaxResult.maxVal
+                    
+                    if (score > bestScore) {
+                        bestScore = score
+                        bestMatch = template.name
+                    }
+                } finally {
+                    result.release()
+                }
+            }
+            
+            return if (bestScore >= MIN_MATCH_SCORE) {
+                Pair(bestMatch, bestScore.toFloat())
+            } else {
+                Pair(null, 0f)
+            }
+            
+        } catch (e: Exception) {
+            Log.e(TAG, "Error matching template", e)
+            return Pair(null, 0f)
+        } finally {
+            resized.release()
+        }
+    }
+    
+    fun release() {
+        templates.forEach { it.release() }
+        templates = emptyList()
     }
 }

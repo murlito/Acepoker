@@ -105,12 +105,15 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
+- 2025-11-06: **NEW! Card recognition with template matching** 🎯 - identifies specific cards from 52-card database
+- 2025-11-06: Added CardTemplate class to load card images from assets/cards/
+- 2025-11-06: Extended CardDetector with OpenCV matchTemplate (TM_CCOEFF_NORMED, 65% threshold)
+- 2025-11-06: Updated CardOverlayView to display card names above bounding boxes (e.g., "7S 87%")
+- 2025-11-06: Created HOW_TO_ADD_CARD_TEMPLATES.md - comprehensive guide for adding card images
 - 2025-11-06: **Improved CardDetector algorithm** - detects white/light-gray cards with brightness filter (≥70%)
 - 2025-11-06: **Card detection WORKING with manual OpenCV installation!** 🎴✨
 - 2025-11-06: Successfully integrated OpenCV 4.5.1 AAR + native libraries (32-bit only)
 - 2025-11-06: Application fully operational on Samsung 32-bit tablet with Logitech C270
-- 2025-11-06: Fixed JDK configuration issues (switched to JDK 17)
-- 2025-11-06: Resolved all Gradle dependency conflicts
 - 2025-11-06: Note: 64-bit tablets (arm64-v8a) not supported due to UVCCamera 32-bit limitation
 - 2025-11-05: Implemented CardDetector with edge detection and contour analysis
 - 2025-11-05: Created CardOverlayView for drawing green bounding boxes
