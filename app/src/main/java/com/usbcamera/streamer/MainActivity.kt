@@ -1,7 +1,6 @@
 package com.usbcamera.streamer
 
 import android.content.Context
-import android.graphics.Matrix
 import android.graphics.SurfaceTexture
 import android.hardware.usb.UsbDevice
 import android.net.wifi.WifiManager
@@ -133,7 +132,6 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         synchronized(mSync) {
             isSurfaceReady = true
             surface.setDefaultBufferSize(PREVIEW_WIDTH, PREVIEW_HEIGHT)
-            configureTransform(width, height)
             
             if (mPendingControlBlock != null) {
                 Log.d(TAG, "Surface ready, opening pending camera")
@@ -146,7 +144,6 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {
         Log.d(TAG, "SurfaceTexture size changed: ${width}x${height}")
         surface.setDefaultBufferSize(PREVIEW_WIDTH, PREVIEW_HEIGHT)
-        configureTransform(width, height)
     }
     
     override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
@@ -159,31 +156,6 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     }
     
     override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {
-    }
-    
-    private fun configureTransform(viewWidth: Int, viewHeight: Int) {
-        val matrix = Matrix()
-        val centerX = viewWidth / 2f
-        val centerY = viewHeight / 2f
-        
-        val videoAspect = PREVIEW_WIDTH.toFloat() / PREVIEW_HEIGHT.toFloat()
-        val viewAspect = viewWidth.toFloat() / viewHeight.toFloat()
-        
-        val scaleX: Float
-        val scaleY: Float
-        
-        if (viewAspect > videoAspect) {
-            scaleY = viewHeight.toFloat() / PREVIEW_HEIGHT.toFloat()
-            scaleX = scaleY * videoAspect / viewAspect
-        } else {
-            scaleX = viewWidth.toFloat() / PREVIEW_WIDTH.toFloat()
-            scaleY = scaleX * viewAspect / videoAspect
-        }
-        
-        matrix.setScale(scaleX, scaleY, centerX, centerY)
-        
-        binding.cameraView.setTransform(matrix)
-        Log.d(TAG, "Transform configured: view=${viewWidth}x${viewHeight}, video=${PREVIEW_WIDTH}x${PREVIEW_HEIGHT}, scale=${scaleX}x${scaleY}")
     }
     
     private val mOnDeviceConnectListener = object : USBMonitor.OnDeviceConnectListener {
