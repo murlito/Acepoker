@@ -1,6 +1,7 @@
 package com.usbcamera.streamer
 
 import android.content.Context
+import android.graphics.Matrix
 import android.graphics.SurfaceTexture
 import android.hardware.usb.UsbDevice
 import android.net.wifi.WifiManager
@@ -16,12 +17,13 @@ import com.serenegiant.usb.IFrameCallback
 import com.serenegiant.usb.USBMonitor
 import com.serenegiant.usb.UVCCamera
 import com.usbcamera.streamer.databinding.ActivityMainBinding
-import java.nio.ByteBuffer
 
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     companion object {
         private const val TAG = "USBCameraStreamer"
+        private const val PREVIEW_WIDTH = 640
+        private const val PREVIEW_HEIGHT = 480
     }
     
     private lateinit var binding: ActivityMainBinding
@@ -130,7 +132,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         Log.d(TAG, "SurfaceTexture available: ${width}x${height}")
         synchronized(mSync) {
             isSurfaceReady = true
-            surface.setDefaultBufferSize(640, 480)
+            surface.setDefaultBufferSize(PREVIEW_WIDTH, PREVIEW_HEIGHT)
+            configureTransform(width, height)
             
             if (mPendingControlBlock != null) {
                 Log.d(TAG, "Surface ready, opening pending camera")
@@ -142,7 +145,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {
         Log.d(TAG, "SurfaceTexture size changed: ${width}x${height}")
-        surface.setDefaultBufferSize(640, 480)
+        surface.setDefaultBufferSize(PREVIEW_WIDTH, PREVIEW_HEIGHT)
+        configureTransform(width, height)
     }
     
     override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
@@ -155,6 +159,28 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     }
     
     override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {
+    }
+    
+    private fun configureTransform(viewWidth: Int, viewHeight: Int) {
+        val matrix = Matrix()
+        val viewRect = android.graphics.RectF(0f, 0f, viewWidth.toFloat(), viewHeight.toFloat())
+        val bufferRect = android.graphics.RectF(0f, 0f, PREVIEW_HEIGHT.toFloat(), PREVIEW_WIDTH.toFloat())
+        val centerX = viewRect.centerX()
+        val centerY = viewRect.centerY()
+        
+        bufferRect.offset(centerX - bufferRect.centerX(), centerY - bufferRect.centerY())
+        matrix.setRectToRect(viewRect, bufferRect, Matrix.ScaleToFit.CENTER)
+        
+        val scale = Math.max(
+            viewWidth.toFloat() / PREVIEW_WIDTH,
+            viewHeight.toFloat() / PREVIEW_HEIGHT
+        )
+        
+        matrix.postScale(scale, scale, centerX, centerY)
+        matrix.postRotate(0f, centerX, centerY)
+        
+        binding.cameraView.setTransform(matrix)
+        Log.d(TAG, "Transform configured for ${viewWidth}x${viewHeight}")
     }
     
     private val mOnDeviceConnectListener = object : USBMonitor.OnDeviceConnectListener {
@@ -240,12 +266,12 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 var previewStarted = false
                 
                 try {
-                    Log.d(TAG, "Trying 640x480 MJPEG")
-                    camera.setPreviewSize(640, 480, UVCCamera.FRAME_FORMAT_MJPEG)
+                    Log.d(TAG, "Trying ${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG")
+                    camera.setPreviewSize(PREVIEW_WIDTH, PREVIEW_HEIGHT, UVCCamera.FRAME_FORMAT_MJPEG)
                     previewStarted = true
-                    Log.d(TAG, "Preview size set: 640x480 MJPEG")
+                    Log.d(TAG, "Preview size set: ${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG")
                 } catch (e: IllegalArgumentException) {
-                    Log.w(TAG, "640x480 MJPEG not supported: ${e.message}")
+                    Log.w(TAG, "${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG not supported: ${e.message}")
                     
                     try {
                         Log.d(TAG, "Trying default preview mode")
@@ -277,7 +303,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                     if (st != null) {
                         Log.d(TAG, "SurfaceTexture available, starting preview")
                         
-                        st.setDefaultBufferSize(640, 480)
+                        st.setDefaultBufferSize(PREVIEW_WIDTH, PREVIEW_HEIGHT)
                         
                         mPreviewSurface = Surface(st)
                         camera.setPreviewDisplay(mPreviewSurface)
