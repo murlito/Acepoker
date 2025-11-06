@@ -39,6 +39,11 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private var isStreaming = false
     private val streamPort = 8080
     
+    private var currentZoom = 1.0f
+    private val zoomStep = 0.2f
+    private val minZoom = 1.0f
+    private val maxZoom = 3.0f
+    
     // Card detection disabled - OpenCV not imported yet
     // private var cardDetector: CardDetector? = null
     // private var lastDetectionTime = 0L
@@ -125,23 +130,20 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     }
     
     private fun adjustZoom(direction: Int) {
-        synchronized(mSync) {
-            mUVCCamera?.let { camera ->
-                try {
-                    val currentZoom = camera.zoom
-                    val newZoom = (currentZoom + direction).coerceIn(0, 10)
-                    camera.zoom = newZoom
-                    runOnUiThread {
-                        Toast.makeText(this, "Zoom: $newZoom", Toast.LENGTH_SHORT).show()
-                    }
-                    Log.d(TAG, "Zoom adjusted to: $newZoom")
-                } catch (e: Exception) {
-                    Log.w(TAG, "Zoom control not supported", e)
-                    runOnUiThread {
-                        Toast.makeText(this, "Zoom not supported", Toast.LENGTH_SHORT).show()
-                    }
-                }
-            }
+        val newZoom = if (direction > 0) {
+            (currentZoom + zoomStep).coerceAtMost(maxZoom)
+        } else {
+            (currentZoom - zoomStep).coerceAtLeast(minZoom)
+        }
+        
+        if (newZoom != currentZoom) {
+            currentZoom = newZoom
+            binding.cameraView.scaleX = currentZoom
+            binding.cameraView.scaleY = currentZoom
+            
+            val zoomPercent = ((currentZoom - 1.0f) / (maxZoom - 1.0f) * 100).toInt()
+            Toast.makeText(this, "Zoom: $zoomPercent%", Toast.LENGTH_SHORT).show()
+            Log.d(TAG, "Digital zoom adjusted to: $currentZoom")
         }
     }
     
@@ -338,6 +340,10 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                             synchronized(mSync) {
                                 mUVCCamera = camera
                             }
+                            
+                            currentZoom = 1.0f
+                            binding.cameraView.scaleX = currentZoom
+                            binding.cameraView.scaleY = currentZoom
                             
                             binding.statusText.text = "USB camera connected"
                             binding.streamButton.isEnabled = true
