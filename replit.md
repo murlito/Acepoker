@@ -1,25 +1,31 @@
 # USB Camera Streamer - Android App
 
 ## Project Status
-✅ **Complete** - Ready to build in Android Studio
+✅ **WORKING** - Application successfully running on Samsung tablet!
 
 ## What This Is
-A complete Android application source code for streaming USB webcam video from Samsung tablets to local network devices.
+A complete Android application for streaming USB webcam (Logitech C270) video from Samsung tablets to local network devices via HTTP.
 
-## Key Features
-- USB camera detection using UVCCamera library
-- **Real-time poker card detection with bounding boxes** (OpenCV)
-- Live MJPEG streaming over HTTP (port 8080)
-- Web-based viewer for any browser
-- Local network streaming
-- Compact UI in corner with video window sized like 2 poker cards
+## Currently Working Features
+✅ USB camera detection using UVCCamera library
+✅ Live MJPEG streaming over HTTP (port 8080)
+✅ Digital zoom (Z+/Z- buttons, 1.0x - 3.0x scale)
+✅ Web-based viewer for any browser
+✅ Local network streaming
+✅ Compact UI in corner with video window (400x300dp, 4:3 ratio)
+✅ START/STOP streaming control
+
+## Optional Feature (Currently Disabled)
+❌ Real-time poker card detection with bounding boxes (OpenCV)
+   - Code ready but library not installed
+   - Can be added manually (see HOW_TO_ADD_OPENCV_MANUALLY.md)
 
 ## Technical Stack
 - **Language**: Kotlin
 - **Platform**: Android (minSdk 24, targetSdk 30, compileSdk 34)
 - **Build System**: Gradle 8.4.0 with AGP 8.2.0
 - **USB Camera**: jie-meng/UVCCamera:v1.0.3 (original UVCCamera API)
-- **Computer Vision**: OpenCV 4.8.0 (card detection - requires manual setup)
+- **Computer Vision**: OpenCV (optional, for card detection - currently disabled)
 - **HTTP Server**: NanoHTTPD v2.3.1
 - **Architecture**: 32-bit (armeabi-v7a) for compatibility
 
@@ -41,26 +47,23 @@ app/src/main/
 ### Requirements
 - Android Studio (latest version)
 - Android SDK with API 34
-- Java 17
-- **OpenCV Android SDK 4.8.0** (for card detection - see README_OPENCV_SETUP.md)
+- JDK 17
+- Samsung tablet with USB OTG support
+- Logitech C270 USB webcam (or compatible UVC camera)
 
 ### Build Steps
 
-**ВЫБЕРИТЕ ОДИН ИЗ ВАРИАНТОВ:**
-
-#### 🚀 **Быстрый старт (БЕЗ детекции карт):**
 1. Download this entire Replit project (☰ menu → Download as zip)
-2. Extract the ZIP file
+2. Extract the ZIP file to C:\TEMP\ (or any folder)
 3. Open the folder in Android Studio
-4. **Follow `QUICK_START.md`** to disable card detection
-5. Wait for Gradle sync → Build → Run
+4. File → Settings → Build Tools → Gradle → Gradle JDK: **Select JDK 17**
+5. File → Sync Project with Gradle Files
+6. Build → Rebuild Project
+7. Connect Samsung tablet via USB
+8. Click ▶️ Run
 
-#### 🎴 **Полная установка (С детекцией карт):**
-1. Download this entire Replit project (☰ menu → Download as zip)
-2. Extract the ZIP file
-3. Open the folder in Android Studio
-4. **Follow `README_OPENCV_SETUP.md`** to add OpenCV library (10-15 min)
-5. Wait for Gradle sync → Build → Run
+### Optional: Add Card Detection
+To enable card detection with bounding boxes, see **`HOW_TO_ADD_OPENCV_MANUALLY.md`**
 
 ### Command Line Build
 ```bash
@@ -100,9 +103,12 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
-- 2025-11-05: Added real-time poker card detection with OpenCV (bounding boxes)
-- 2025-11-05: Implemented CardDetector with edge detection and contour analysis
-- 2025-11-05: Created CardOverlayView for drawing detection results
+- 2025-11-06: **Application successfully running on Samsung tablet!**
+- 2025-11-06: Fixed JDK configuration issues (switched to JDK 17)
+- 2025-11-06: Removed opencv module dependency conflicts
+- 2025-11-06: Temporarily disabled card detection (can be re-enabled manually)
+- 2025-11-05: Implemented CardDetector with edge detection and contour analysis (code ready)
+- 2025-11-05: Created CardOverlayView for drawing detection results (code ready)
 - 2025-11-05: Resized video window to 400x300dp (like 2 poker cards side by side)
 - 2025-11-05: Fixed aspect ratio to prevent video stretching (4:3 ratio)
 - 2025-11-05: Moved UI controls to compact panel in bottom-right corner
