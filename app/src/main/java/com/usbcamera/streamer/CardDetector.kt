@@ -11,9 +11,9 @@ class CardDetector {
     companion object {
         private const val TAG = "CardDetector"
         private const val CARD_ASPECT_RATIO = 0.71 // 63.5mm / 88.9mm for poker cards
-        private const val ASPECT_RATIO_TOLERANCE = 0.15
-        private const val MIN_CARD_AREA = 5000.0
-        private const val MAX_CARD_AREA = 200000.0
+        private const val ASPECT_RATIO_TOLERANCE = 0.25
+        private const val MIN_CARD_AREA = 2000.0
+        private const val MAX_CARD_AREA = 300000.0
     }
     
     data class DetectedCard(
@@ -33,7 +33,7 @@ class CardDetector {
             Imgproc.GaussianBlur(gray, blurred, Size(5.0, 5.0), 0.0)
             
             val edges = Mat()
-            Imgproc.Canny(blurred, edges, 50.0, 150.0)
+            Imgproc.Canny(blurred, edges, 30.0, 100.0)
             
             val kernel = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, Size(3.0, 3.0))
             Imgproc.dilate(edges, edges, kernel)
@@ -41,6 +41,8 @@ class CardDetector {
             val contours = ArrayList<MatOfPoint>()
             val hierarchy = Mat()
             Imgproc.findContours(edges, contours, hierarchy, Imgproc.RETR_EXTERNAL, Imgproc.CHAIN_APPROX_SIMPLE)
+            
+            Log.d(TAG, "Found ${contours.size} contours")
             
             val detectedCards = mutableListOf<DetectedCard>()
             
@@ -60,6 +62,8 @@ class CardDetector {
                     val boundRect = Imgproc.boundingRect(contour)
                     
                     val aspectRatio = boundRect.width.toFloat() / boundRect.height.toFloat()
+                    
+                    Log.d(TAG, "4-corner shape: area=$area, aspectRatio=$aspectRatio, size=${boundRect.width}x${boundRect.height}")
                     
                     val verticalCard = abs(aspectRatio - CARD_ASPECT_RATIO) < ASPECT_RATIO_TOLERANCE
                     val horizontalCard = abs(aspectRatio - (1 / CARD_ASPECT_RATIO)) < ASPECT_RATIO_TOLERANCE
@@ -94,7 +98,9 @@ class CardDetector {
             hierarchy.release()
             contours.forEach { it.release() }
             
-            Log.d(TAG, "Detected ${detectedCards.size} cards")
+            if (detectedCards.isNotEmpty()) {
+                Log.d(TAG, "✅ Detected ${detectedCards.size} cards!")
+            }
             return detectedCards
             
         } catch (e: Exception) {
