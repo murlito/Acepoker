@@ -163,24 +163,27 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     private fun configureTransform(viewWidth: Int, viewHeight: Int) {
         val matrix = Matrix()
-        val viewRect = android.graphics.RectF(0f, 0f, viewWidth.toFloat(), viewHeight.toFloat())
-        val bufferRect = android.graphics.RectF(0f, 0f, PREVIEW_HEIGHT.toFloat(), PREVIEW_WIDTH.toFloat())
-        val centerX = viewRect.centerX()
-        val centerY = viewRect.centerY()
+        val centerX = viewWidth / 2f
+        val centerY = viewHeight / 2f
         
-        bufferRect.offset(centerX - bufferRect.centerX(), centerY - bufferRect.centerY())
-        matrix.setRectToRect(viewRect, bufferRect, Matrix.ScaleToFit.CENTER)
+        val videoAspect = PREVIEW_WIDTH.toFloat() / PREVIEW_HEIGHT.toFloat()
+        val viewAspect = viewWidth.toFloat() / viewHeight.toFloat()
         
-        val scale = Math.max(
-            viewWidth.toFloat() / PREVIEW_WIDTH,
-            viewHeight.toFloat() / PREVIEW_HEIGHT
-        )
+        val scaleX: Float
+        val scaleY: Float
         
-        matrix.postScale(scale, scale, centerX, centerY)
-        matrix.postRotate(0f, centerX, centerY)
+        if (viewAspect > videoAspect) {
+            scaleY = viewHeight.toFloat() / PREVIEW_HEIGHT.toFloat()
+            scaleX = scaleY * videoAspect / viewAspect
+        } else {
+            scaleX = viewWidth.toFloat() / PREVIEW_WIDTH.toFloat()
+            scaleY = scaleX * viewAspect / videoAspect
+        }
+        
+        matrix.setScale(scaleX, scaleY, centerX, centerY)
         
         binding.cameraView.setTransform(matrix)
-        Log.d(TAG, "Transform configured for ${viewWidth}x${viewHeight}")
+        Log.d(TAG, "Transform configured: view=${viewWidth}x${viewHeight}, video=${PREVIEW_WIDTH}x${PREVIEW_HEIGHT}, scale=${scaleX}x${scaleY}")
     }
     
     private val mOnDeviceConnectListener = object : USBMonitor.OnDeviceConnectListener {
