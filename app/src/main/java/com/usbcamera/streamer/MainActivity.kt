@@ -110,9 +110,38 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             }
         }
         
+        binding.zoomOutButton.setOnClickListener {
+            adjustZoom(-1)
+        }
+        
+        binding.zoomInButton.setOnClickListener {
+            adjustZoom(1)
+        }
+        
         val ipAddress = getLocalIpAddress()
         if (ipAddress.isNotEmpty()) {
             binding.ipAddressText.text = "http://$ipAddress:$streamPort"
+        }
+    }
+    
+    private fun adjustZoom(direction: Int) {
+        synchronized(mSync) {
+            mUVCCamera?.let { camera ->
+                try {
+                    val currentZoom = camera.zoom
+                    val newZoom = (currentZoom + direction).coerceIn(0, 10)
+                    camera.zoom = newZoom
+                    runOnUiThread {
+                        Toast.makeText(this, "Zoom: $newZoom", Toast.LENGTH_SHORT).show()
+                    }
+                    Log.d(TAG, "Zoom adjusted to: $newZoom")
+                } catch (e: Exception) {
+                    Log.w(TAG, "Zoom control not supported", e)
+                    runOnUiThread {
+                        Toast.makeText(this, "Zoom not supported", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
         }
     }
     
@@ -257,13 +286,11 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 
                 Log.d(TAG, "Camera opened, setting preview size...")
                 
-                var previewStarted = false
-                
-                try {
+                val previewStarted: Boolean = try {
                     Log.d(TAG, "Trying ${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG")
                     camera.setPreviewSize(PREVIEW_WIDTH, PREVIEW_HEIGHT, UVCCamera.FRAME_FORMAT_MJPEG)
-                    previewStarted = true
                     Log.d(TAG, "Preview size set: ${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG")
+                    true
                 } catch (e: IllegalArgumentException) {
                     Log.w(TAG, "${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG not supported: ${e.message}")
                     
@@ -274,8 +301,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                             UVCCamera.DEFAULT_PREVIEW_HEIGHT, 
                             UVCCamera.DEFAULT_PREVIEW_MODE
                         )
-                        previewStarted = true
                         Log.d(TAG, "Preview size set: DEFAULT")
+                        true
                     } catch (e2: IllegalArgumentException) {
                         Log.e(TAG, "Failed to set any preview size", e2)
                         camera.destroy()
@@ -430,6 +457,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         Toast.makeText(this, "Streaming stopped", Toast.LENGTH_SHORT).show()
     }
     
+    @Suppress("DEPRECATION")
     private fun getLocalIpAddress(): String {
         return try {
             val wifiManager = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
