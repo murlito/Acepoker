@@ -1,0 +1,111 @@
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:26:36 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:28:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:29:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:30:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:31:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:32:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:33:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:34:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:35:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:36:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:37:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:38:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:39:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:40:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:41:18 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:26:23 Unresolved reference: true2025
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:26:36 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:27:11 Variable expected
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:27:13 Variable expected
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:27:15 Variable expected
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:27:17 Variable expected
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:27:19 Unresolved reference: beginning
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:27:32 Unresolved reference: main
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:28:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:29:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:30:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:31:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:32:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:33:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:34:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:35:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:36:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:37:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:38:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:39:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:40:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardOverlayView.kt:41:18 Unsupported [literal prefixes and suffixes]
+Ask Gemini
+
