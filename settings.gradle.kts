@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "USBCameraStreamer"
 include(":app")
+include(":opencv")
