@@ -3,12 +3,6 @@ plugins {
     id("kotlin-android")
 }
 
-repositories {
-    flatDir {
-        dirs("libs")
-    }
-}
-
 android {
     namespace = "com.usbcamera.streamer"
     compileSdk = 34
@@ -72,6 +66,6 @@ dependencies {
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     
-    // OpenCV AAR file (opencv.aar must be in app/libs/ folder!)
-    implementation(name = "opencv", ext = "aar")
+    // OpenCV temporarily disabled - uncomment after adding opencv.aar to app/libs/
+    // implementation(name = "opencv", ext = "aar")
 }
