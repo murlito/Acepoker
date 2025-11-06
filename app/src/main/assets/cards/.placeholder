@@ -2,10 +2,10 @@ Place your 52 card images here (JPG or PNG format).
 
 See HOW_TO_ADD_CARD_TEMPLATES.md in project root for detailed instructions.
 
-Example filenames:
-- 2S.jpg, 3S.jpg, 4S.jpg, ... AS.jpg (Spades)
-- 2H.jpg, 3H.jpg, 4H.jpg, ... AH.jpg (Hearts)
-- 2D.jpg, 3D.jpg, 4D.jpg, ... AD.jpg (Diamonds)
-- 2C.jpg, 3C.jpg, 4C.jpg, ... AC.jpg (Clubs)
+Example filenames (your format: suit+rank):
+- s2.jpg, s3.jpg, s4.jpg, ... sa.jpg (Spades ♠)
+- h2.jpg, h3.jpg, h4.jpg, ... ha.jpg (Hearts ♥)
+- d2.jpg, d3.jpg, d4.jpg, ... da.jpg (Diamonds ♦)
+- c2.jpg, c3.jpg, c4.jpg, ... ca.jpg (Clubs ♣)
 
 Total: 52 images

@@ -35,7 +35,7 @@ A_spades.jpg
 ...
 ```
 
-### Вариант 2: Короткие названия
+### Вариант 2: Короткие названия (номинал+масть)
 ```
 2S.jpg, 3S.jpg, 4S.jpg, 5S.jpg, 6S.jpg, 7S.jpg, 8S.jpg, 9S.jpg, 10S.jpg, JS.jpg, QS.jpg, KS.jpg, AS.jpg
 2H.jpg, 3H.jpg, 4H.jpg, 5H.jpg, 6H.jpg, 7H.jpg, 8H.jpg, 9H.jpg, 10H.jpg, JH.jpg, QH.jpg, KH.jpg, AH.jpg
@@ -43,13 +43,35 @@ A_spades.jpg
 2C.jpg, 3C.jpg, 4C.jpg, 5C.jpg, 6C.jpg, 7C.jpg, 8C.jpg, 9C.jpg, 10C.jpg, JC.jpg, QC.jpg, KC.jpg, AC.jpg
 ```
 
-### Вариант 3: Русские названия
+### Вариант 3: Короткие названия (масть+номинал) ⭐ **ВАШ ФОРМАТ**
+```
+s2.jpg, s3.jpg, s4.jpg, s5.jpg, s6.jpg, s7.jpg, s8.jpg, s9.jpg, s10.jpg, sj.jpg, sq.jpg, sk.jpg, sa.jpg
+h2.jpg, h3.jpg, h4.jpg, h5.jpg, h6.jpg, h7.jpg, h8.jpg, h9.jpg, h10.jpg, hj.jpg, hq.jpg, hk.jpg, ha.jpg
+d2.jpg, d3.jpg, d4.jpg, d5.jpg, d6.jpg, d7.jpg, d8.jpg, d9.jpg, d10.jpg, dj.jpg, dq.jpg, dk.jpg, da.jpg
+c2.jpg, c3.jpg, c4.jpg, c5.jpg, c6.jpg, c7.jpg, c8.jpg, c9.jpg, c10.jpg, cj.jpg, cq.jpg, ck.jpg, ca.jpg
+```
+Где:
+- **s** = Spades (Пики ♠)
+- **h** = Hearts (Червы ♥)
+- **d** = Diamonds (Бубны ♦)
+- **c** = Clubs (Трефы ♣)
+
+### Вариант 4: Русские названия
 ```
 2_piki.jpg, 3_piki.jpg, ..., A_piki.jpg
 2_chervi.jpg, 3_chervi.jpg, ..., A_chervi.jpg
 2_bubny.jpg, 3_bubny.jpg, ..., A_bubny.jpg
 2_trefy.jpg, 3_trefy.jpg, ..., A_trefy.jpg
 ```
+
+---
+
+## 📝 **ВАЖНО: Формат названия = то, что вы увидите на экране!**
+
+Если ваш файл называется **`s2.jpg`**, на экране вы увидите: **`s2 87%`**  
+Если ваш файл называется **`7S.jpg`**, на экране вы увидите: **`7S 87%`**
+
+Используйте **любой** формат, который вам удобен!
 
 ## 📸 Требования к изображениям
 
@@ -73,17 +95,25 @@ A_spades.jpg
 3. Находится лучшее совпадение (≥65% схожести)
 4. Название карты показывается над зелёной рамкой
 
-## 📊 Пример структуры
+## 📊 Пример структуры (ваш формат s2, d5, h3)
 
 ```
 app/src/main/assets/cards/
-├── 2S.jpg
-├── 3S.jpg
+├── s2.jpg
+├── s3.jpg
 ├── ...
-├── AS.jpg
-├── 2H.jpg
+├── sa.jpg
+├── h2.jpg
+├── h3.jpg
 ├── ...
-└── AC.jpg
+├── ha.jpg
+├── d2.jpg
+├── d5.jpg
+├── ...
+├── da.jpg
+├── c2.jpg
+├── ...
+└── ca.jpg
 ```
 
 **Всего должно быть 52 файла!**
@@ -108,4 +138,7 @@ private const val MIN_MATCH_SCORE = 0.65  // 65% (по умолчанию)
 3. Поднесите карту к камере
 4. Увидите название карты над зелёной рамкой!
 
-Например: **7S 87%** (семёрка пик, 87% совпадение)
+**Примеры (с вашим форматом):**
+- **s2 87%** (двойка пик, 87% совпадение)
+- **d5 92%** (пятёрка бубен, 92% совпадение)
+- **h3 85%** (тройка черв, 85% совпадение)
