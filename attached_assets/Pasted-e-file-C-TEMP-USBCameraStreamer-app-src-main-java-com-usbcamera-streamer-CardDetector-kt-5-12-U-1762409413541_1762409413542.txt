@@ -1,0 +1,98 @@
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:5:12 Unresolved reference: opencv
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:6:12 Unresolved reference: opencv
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:26:23 Unresolved reference: Mat
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:26:55 Unresolved reference: CvType
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:29:24 Unresolved reference: Mat
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:30:13 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:30:41 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:32:27 Unresolved reference: Mat
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:33:13 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:33:49 Unresolved reference: Size
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:35:25 Unresolved reference: Mat
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:36:13 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:38:26 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:38:56 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:38:76 Unresolved reference: Size
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:39:13 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:41:38 Unresolved reference: MatOfPoint
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:42:29 Unresolved reference: Mat
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:43:13 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:43:62 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:43:85 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:48:28 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:54:30 Unresolved reference: MatOfPoint2f
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:55:33 Unresolved reference: MatOfPoint2f
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:56:28 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:57:17 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:57:62 Overload resolution ambiguity: 
+public final operator fun times(other: Byte): Double defined in kotlin.Double
+public final operator fun times(other: Double): Double defined in kotlin.Double
+public final operator fun times(other: Float): Double defined in kotlin.Double
+public final operator fun times(other: Int): Double defined in kotlin.Double
+public final operator fun times(other: Long): Double defined in kotlin.Double
+public final operator fun times(other: Short): Double defined in kotlin.Double
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:60:37 Unresolved reference: Imgproc
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:95:22 Overload resolution ambiguity: 
+public inline fun <T> Iterable<TypeVariable(T)>.forEach(action: (TypeVariable(T)) -> Unit): Unit defined in kotlin.collections
+public inline fun <K, V> Map<out TypeVariable(K), TypeVariable(V)>.forEach(action: (Map.Entry<TypeVariable(K), TypeVariable(V)>) -> Unit): Unit defined in kotlin.collections
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/src/main/java/com/usbcamera/streamer/CardDetector.kt:95:32 Unresolved reference: it
+Ask Gemini
+
