@@ -1,0 +1,2174 @@
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:1:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:1:2: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:1:14: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:1:29: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:1:37: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:1:38: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:2:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:3:6: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:4:6: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:5:6: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:6:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:7:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:8:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:9:6: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:9:31: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:11:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:12:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:13:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:14:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:15:4: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:16:4: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:17:4: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:18:4: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:19:4: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:20:4: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:21:4: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:21:43: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:23:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:24:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:25:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:25:38: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:27:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:28:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:29:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:30:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:30:39: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:32:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:33:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:34:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:35:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:35:39: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:37:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:37:2: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:37:15: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:39:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:39:2: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:39:37: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:41:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:42:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:43:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:44:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:45:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:46:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:47:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:48:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:49:4: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:50:4: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:50:43: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:52:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:53:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:54:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:55:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:56:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:57:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:58:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:59:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:60:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:61:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:61:26: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:63:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:64:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:65:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:66:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:67:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:68:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:69:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:70:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:71:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:72:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:72:23: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:74:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:75:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:76:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:77:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:78:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:79:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:80:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:81:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:82:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:83:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:83:23: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:85:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:86:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:87:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:88:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:89:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:90:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:91:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:92:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:93:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:94:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:94:27: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:96:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:97:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:98:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:99:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:100:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:101:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:102:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:103:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:104:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:105:8: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:105:27: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:107:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:107:2: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:107:16: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:109:1: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:109:2: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:109:53: Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:1:3: Unresolved reference: xml
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:1:21: Unresolved reference: encoding
+Ask Gemini
+
+w: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:1:30: The expression is unused
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:2:11: Unresolved reference: constraintlayout
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:3:1: Unresolved reference: xmlns
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:3:7: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:4:1: Unresolved reference: xmlns
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:4:7: Unresolved reference: app
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:5:1: Unresolved reference: xmlns
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:5:7: Unresolved reference: tools
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:6:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:6:9: Unresolved reference: layout_width
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:7:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:7:9: Unresolved reference: layout_height
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:8:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:8:9: Unresolved reference: background
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:9:1: Unresolved reference: tools
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:9:7: Unresolved reference: context
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:11:11: Unresolved reference: cardview
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:12:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:12:9: Unresolved reference: id
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:13:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:13:9: Unresolved reference: layout_width
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:14:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:14:9: Unresolved reference: layout_height
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:15:1: Unresolved reference: app
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:15:5: Unresolved reference: cardCornerRadius
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:16:1: Unresolved reference: app
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:16:5: Unresolved reference: cardElevation
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:17:1: Unresolved reference: app
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:17:5: Unresolved reference: cardBackgroundColor
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:18:1: Unresolved reference: app
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:18:5: Unresolved reference: layout_constraintTop_toTopOf
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:19:1: Unresolved reference: app
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:19:5: Unresolved reference: layout_constraintBottom_toBottomOf
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:20:1: Unresolved reference: app
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:20:5: Unresolved reference: layout_constraintStart_toStartOf
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:21:1: Unresolved reference: app
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:21:5: Unresolved reference: layout_constraintEnd_toEndOf
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:23:2: Unresolved reference: FrameLayout
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:24:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:24:9: Unresolved reference: layout_width
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:25:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:25:9: Unresolved reference: layout_height
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:27:2: Unresolved reference: TextureView
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:28:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:28:9: Unresolved reference: id
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:29:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:29:9: Unresolved reference: layout_width
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:30:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:30:9: Unresolved reference: layout_height
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:30:38: Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:32:6: Unresolved reference: usbcamera
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:33:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:33:9: Unresolved reference: id
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:34:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:34:9: Unresolved reference: layout_width
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:35:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:35:9: Unresolved reference: layout_height
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:35:38: Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:37:3: Unresolved reference: FrameLayout
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:39:12: Unresolved reference: cardview
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:41:2: Unresolved reference: LinearLayout
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:42:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:42:9: Unresolved reference: id
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:43:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:43:9: Unresolved reference: layout_width
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:44:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:44:9: Unresolved reference: layout_height
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:45:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:45:9: Unresolved reference: orientation
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:46:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:46:9: Unresolved reference: padding
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:47:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:47:9: Unresolved reference: background
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:48:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:48:9: Unresolved reference: layout_margin
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:49:1: Unresolved reference: app
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:49:5: Unresolved reference: layout_constraintBottom_toBottomOf
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:50:1: Unresolved reference: app
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:50:5: Unresolved reference: layout_constraintEnd_toEndOf
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:52:2: Unresolved reference: TextView
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:53:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:53:9: Unresolved reference: id
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:54:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:54:9: Unresolved reference: layout_width
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:55:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:55:9: Unresolved reference: layout_height
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:56:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:56:9: Unresolved reference: text
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:57:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:57:9: Unresolved reference: textColor
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:58:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:58:9: Unresolved reference: textSize
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:59:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:59:9: Unresolved reference: paddingBottom
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:60:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:60:9: Unresolved reference: maxLines
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:61:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:61:9: Unresolved reference: ellipsize
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:61:25: Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:63:2: Unresolved reference: TextView
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:64:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:64:9: Unresolved reference: id
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:65:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:65:9: Unresolved reference: layout_width
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:66:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:66:9: Unresolved reference: layout_height
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:67:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:67:9: Unresolved reference: textColor
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:68:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:68:9: Unresolved reference: textSize
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:69:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:69:9: Unresolved reference: textStyle
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:70:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:70:9: Unresolved reference: paddingBottom
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:71:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:71:9: Unresolved reference: visibility
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:72:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:72:9: Unresolved reference: maxLines
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:72:22: Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:74:2: Unresolved reference: TextView
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:75:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:75:9: Unresolved reference: id
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:76:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:76:9: Unresolved reference: layout_width
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:77:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:77:9: Unresolved reference: layout_height
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:78:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:78:9: Unresolved reference: text
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:79:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:79:9: Unresolved reference: textColor
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:80:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:80:9: Unresolved reference: textSize
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:81:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:81:9: Unresolved reference: paddingBottom
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:82:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:82:9: Unresolved reference: visibility
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:83:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:83:9: Unresolved reference: maxLines
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:83:22: Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:85:2: Unresolved reference: Button
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:86:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:86:9: Unresolved reference: id
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:87:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:87:9: Unresolved reference: layout_width
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:88:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:88:9: Unresolved reference: layout_height
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:89:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:89:9: Unresolved reference: text
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:90:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:90:9: Unresolved reference: textSize
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:91:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:91:9: Unresolved reference: backgroundTint
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:92:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:92:9: Unresolved reference: layout_marginBottom
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:93:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:93:9: Unresolved reference: paddingStart
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:94:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:94:9: Unresolved reference: paddingEnd
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:94:26: Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:96:2: Unresolved reference: Button
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:97:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:97:9: Unresolved reference: id
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:98:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:98:9: Unresolved reference: layout_width
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:99:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:99:9: Unresolved reference: layout_height
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:100:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:100:9: Unresolved reference: text
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:101:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:101:9: Unresolved reference: textSize
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:102:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:102:9: Unresolved reference: enabled
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:103:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:103:9: Unresolved reference: backgroundTint
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:104:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:104:9: Unresolved reference: paddingStart
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:105:1: Expression expected, but a package name found
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:105:9: Unresolved reference: paddingEnd
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:105:26: Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:107:3: Unresolved reference: LinearLayout
+Ask Gemini
+
+e: file:///C:/TEMP/USBCameraStreamer/app/build.gradle.kts:109:12: Unresolved reference: constraintlayout
+Ask Gemini
+
+Build file 'C:\TEMP\USBCameraStreamer\app\build.gradle.kts' line: 1
+
+Script compilation errors:
+
+  Line 001: <?xml version="1.0" encoding="utf-8"?>
+            ^ Expecting an element
+
+  Line 001: <?xml version="1.0" encoding="utf-8"?>
+             ^ Expecting an element
+
+  Line 001: <?xml version="1.0" encoding="utf-8"?>
+                         ^ Expecting an element
+
+  Line 001: <?xml version="1.0" encoding="utf-8"?>
+                                        ^ Expecting an element
+
+  Line 001: <?xml version="1.0" encoding="utf-8"?>
+                                                ^ Expecting an element
+
+  Line 001: <?xml version="1.0" encoding="utf-8"?>
+                                                 ^ Expecting an element
+
+  Line 001: <?xml version="1.0" encoding="utf-8"?>
+              ^ Unresolved reference: xml
+
+  Line 001: <?xml version="1.0" encoding="utf-8"?>
+                                ^ Unresolved reference: encoding
+
+  Line 002: <androidx.constraintlayout.widget.ConstraintLayout
+            ^ Expecting an element
+
+  Line 002: <androidx.constraintlayout.widget.ConstraintLayout
+                      ^ Unresolved reference: constraintlayout
+
+  Line 003: xmlns:android="http://schemas.android.com/apk/res/android"
+                 ^ Expecting an element
+
+  Line 003: xmlns:android="http://schemas.android.com/apk/res/android"
+            ^ Unresolved reference: xmlns
+
+  Line 003: xmlns:android="http://schemas.android.com/apk/res/android"
+                  ^ Expression expected, but a package name found
+
+  Line 004: xmlns:app="http://schemas.android.com/apk/res-auto"
+                 ^ Expecting an element
+
+  Line 004: xmlns:app="http://schemas.android.com/apk/res-auto"
+            ^ Unresolved reference: xmlns
+
+  Line 004: xmlns:app="http://schemas.android.com/apk/res-auto"
+                  ^ Unresolved reference: app
+
+  Line 005: xmlns:tools="http://schemas.android.com/tools"
+                 ^ Expecting an element
+
+  Line 005: xmlns:tools="http://schemas.android.com/tools"
+            ^ Unresolved reference: xmlns
+
+  Line 005: xmlns:tools="http://schemas.android.com/tools"
+                  ^ Unresolved reference: tools
+
+  Line 006: android:layout_width="match_parent"
+                   ^ Expecting an element
+
+  Line 006: android:layout_width="match_parent"
+            ^ Expression expected, but a package name found
+
+  Line 006: android:layout_width="match_parent"
+                    ^ Unresolved reference: layout_width
+
+  Line 007: android:layout_height="match_parent"
+                   ^ Expecting an element
+
+  Line 007: android:layout_height="match_parent"
+            ^ Expression expected, but a package name found
+
+  Line 007: android:layout_height="match_parent"
+                    ^ Unresolved reference: layout_height
+
+  Line 008: android:background="@color/black"
+                   ^ Expecting an element
+
+  Line 008: android:background="@color/black"
+            ^ Expression expected, but a package name found
+
+  Line 008: android:background="@color/black"
+                    ^ Unresolved reference: background
+
+  Line 009: tools:context=".MainActivity">
+                 ^ Expecting an element
+
+  Line 009: tools:context=".MainActivity">
+                                          ^ Expecting an element
+
+  Line 009: tools:context=".MainActivity">
+            ^ Unresolved reference: tools
+
+  Line 009: tools:context=".MainActivity">
+                  ^ Unresolved reference: context
+
+  Line 011: <androidx.cardview.widget.CardView
+            ^ Expecting an element
+
+  Line 011: <androidx.cardview.widget.CardView
+                      ^ Unresolved reference: cardview
+
+  Line 012: android:id="@+id/videoCard"
+                   ^ Expecting an element
+
+  Line 012: android:id="@+id/videoCard"
+            ^ Expression expected, but a package name found
+
+  Line 012: android:id="@+id/videoCard"
+                    ^ Unresolved reference: id
+
+  Line 013: android:layout_width="400dp"
+                   ^ Expecting an element
+
+  Line 013: android:layout_width="400dp"
+            ^ Expression expected, but a package name found
+
+  Line 013: android:layout_width="400dp"
+                    ^ Unresolved reference: layout_width
+
+  Line 014: android:layout_height="300dp"
+                   ^ Expecting an element
+
+  Line 014: android:layout_height="300dp"
+            ^ Expression expected, but a package name found
+
+  Line 014: android:layout_height="300dp"
+                    ^ Unresolved reference: layout_height
+
+  Line 015: app:cardCornerRadius="8dp"
+               ^ Expecting an element
+
+  Line 015: app:cardCornerRadius="8dp"
+            ^ Unresolved reference: app
+
+  Line 015: app:cardCornerRadius="8dp"
+                ^ Unresolved reference: cardCornerRadius
+
+  Line 016: app:cardElevation="8dp"
+               ^ Expecting an element
+
+  Line 016: app:cardElevation="8dp"
+            ^ Unresolved reference: app
+
+  Line 016: app:cardElevation="8dp"
+                ^ Unresolved reference: cardElevation
+
+  Line 017: app:cardBackgroundColor="@color/black"
+               ^ Expecting an element
+
+  Line 017: app:cardBackgroundColor="@color/black"
+            ^ Unresolved reference: app
+
+  Line 017: app:cardBackgroundColor="@color/black"
+                ^ Unresolved reference: cardBackgroundColor
+
+  Line 018: app:layout_constraintTop_toTopOf="parent"
+               ^ Expecting an element
+
+  Line 018: app:layout_constraintTop_toTopOf="parent"
+            ^ Unresolved reference: app
+
+  Line 018: app:layout_constraintTop_toTopOf="parent"
+                ^ Unresolved reference: layout_constraintTop_toTopOf
+
+  Line 019: app:layout_constraintBottom_toBottomOf="parent"
+               ^ Expecting an element
+
+  Line 019: app:layout_constraintBottom_toBottomOf="parent"
+            ^ Unresolved reference: app
+
+  Line 019: app:layout_constraintBottom_toBottomOf="parent"
+                ^ Unresolved reference: layout_constraintBottom_toBottomOf
+
+  Line 020: app:layout_constraintStart_toStartOf="parent"
+               ^ Expecting an element
+
+  Line 020: app:layout_constraintStart_toStartOf="parent"
+            ^ Unresolved reference: app
+
+  Line 020: app:layout_constraintStart_toStartOf="parent"
+                ^ Unresolved reference: layout_constraintStart_toStartOf
+
+  Line 021: app:layout_constraintEnd_toEndOf="parent">
+               ^ Expecting an element
+
+  Line 021: app:layout_constraintEnd_toEndOf="parent">
+                                                      ^ Expecting an element
+
+  Line 021: app:layout_constraintEnd_toEndOf="parent">
+            ^ Unresolved reference: app
+
+  Line 021: app:layout_constraintEnd_toEndOf="parent">
+                ^ Unresolved reference: layout_constraintEnd_toEndOf
+
+  Line 023: <FrameLayout
+            ^ Expecting an element
+
+  Line 023: <FrameLayout
+             ^ Unresolved reference: FrameLayout
+
+  Line 024: android:layout_width="match_parent"
+                   ^ Expecting an element
+
+  Line 024: android:layout_width="match_parent"
+            ^ Expression expected, but a package name found
+
+  Line 024: android:layout_width="match_parent"
+                    ^ Unresolved reference: layout_width
+
+  Line 025: android:layout_height="match_parent">
+                   ^ Expecting an element
+
+  Line 025: android:layout_height="match_parent">
+                                                 ^ Expecting an element
+
+  Line 025: android:layout_height="match_parent">
+            ^ Expression expected, but a package name found
+
+  Line 025: android:layout_height="match_parent">
+                    ^ Unresolved reference: layout_height
+
+  Line 027: <TextureView
+            ^ Expecting an element
+
+  Line 027: <TextureView
+             ^ Unresolved reference: TextureView
+
+  Line 028: android:id="@+id/cameraView"
+                   ^ Expecting an element
+
+  Line 028: android:id="@+id/cameraView"
+            ^ Expression expected, but a package name found
+
+  Line 028: android:id="@+id/cameraView"
+                    ^ Unresolved reference: id
+
+  Line 029: android:layout_width="match_parent"
+                   ^ Expecting an element
+
+  Line 029: android:layout_width="match_parent"
+            ^ Expression expected, but a package name found
+
+  Line 029: android:layout_width="match_parent"
+                    ^ Unresolved reference: layout_width
+
+  Line 030: android:layout_height="match_parent" />
+                   ^ Expecting an element
+
+  Line 030: android:layout_height="match_parent" />
+                                                  ^ Expecting an element
+
+  Line 030: android:layout_height="match_parent" />
+            ^ Expression expected, but a package name found
+
+  Line 030: android:layout_height="match_parent" />
+                    ^ Unresolved reference: layout_height
+
+  Line 030: android:layout_height="match_parent" />
+                                                 ^ Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+                                                     public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+                                                     public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+
+  Line 032: <com.usbcamera.streamer.CardOverlayView
+            ^ Expecting an element
+
+  Line 032: <com.usbcamera.streamer.CardOverlayView
+                 ^ Unresolved reference: usbcamera
+
+  Line 033: android:id="@+id/cardOverlay"
+                   ^ Expecting an element
+
+  Line 033: android:id="@+id/cardOverlay"
+            ^ Expression expected, but a package name found
+
+  Line 033: android:id="@+id/cardOverlay"
+                    ^ Unresolved reference: id
+
+  Line 034: android:layout_width="match_parent"
+                   ^ Expecting an element
+
+  Line 034: android:layout_width="match_parent"
+            ^ Expression expected, but a package name found
+
+  Line 034: android:layout_width="match_parent"
+                    ^ Unresolved reference: layout_width
+
+  Line 035: android:layout_height="match_parent" />
+                   ^ Expecting an element
+
+  Line 035: android:layout_height="match_parent" />
+                                                  ^ Expecting an element
+
+  Line 035: android:layout_height="match_parent" />
+            ^ Expression expected, but a package name found
+
+  Line 035: android:layout_height="match_parent" />
+                    ^ Unresolved reference: layout_height
+
+  Line 035: android:layout_height="match_parent" />
+                                                 ^ Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+                                                     public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+                                                     public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+
+  Line 037: </FrameLayout>
+            ^ Expecting an element
+
+  Line 037: </FrameLayout>
+             ^ Expecting an element
+
+  Line 037: </FrameLayout>
+                          ^ Expecting an element
+
+  Line 037: </FrameLayout>
+              ^ Unresolved reference: FrameLayout
+
+  Line 039: </androidx.cardview.widget.CardView>
+            ^ Expecting an element
+
+  Line 039: </androidx.cardview.widget.CardView>
+             ^ Expecting an element
+
+  Line 039: </androidx.cardview.widget.CardView>
+                                                ^ Expecting an element
+
+  Line 039: </androidx.cardview.widget.CardView>
+                       ^ Unresolved reference: cardview
+
+  Line 041: <LinearLayout
+            ^ Expecting an element
+
+  Line 041: <LinearLayout
+             ^ Unresolved reference: LinearLayout
+
+  Line 042: android:id="@+id/controlPanel"
+                   ^ Expecting an element
+
+  Line 042: android:id="@+id/controlPanel"
+            ^ Expression expected, but a package name found
+
+  Line 042: android:id="@+id/controlPanel"
+                    ^ Unresolved reference: id
+
+  Line 043: android:layout_width="wrap_content"
+                   ^ Expecting an element
+
+  Line 043: android:layout_width="wrap_content"
+            ^ Expression expected, but a package name found
+
+  Line 043: android:layout_width="wrap_content"
+                    ^ Unresolved reference: layout_width
+
+  Line 044: android:layout_height="wrap_content"
+                   ^ Expecting an element
+
+  Line 044: android:layout_height="wrap_content"
+            ^ Expression expected, but a package name found
+
+  Line 044: android:layout_height="wrap_content"
+                    ^ Unresolved reference: layout_height
+
+  Line 045: android:orientation="vertical"
+                   ^ Expecting an element
+
+  Line 045: android:orientation="vertical"
+            ^ Expression expected, but a package name found
+
+  Line 045: android:orientation="vertical"
+                    ^ Unresolved reference: orientation
+
+  Line 046: android:padding="12dp"
+                   ^ Expecting an element
+
+  Line 046: android:padding="12dp"
+            ^ Expression expected, but a package name found
+
+  Line 046: android:padding="12dp"
+                    ^ Unresolved reference: padding
+
+  Line 047: android:background="#99000000"
+                   ^ Expecting an element
+
+  Line 047: android:background="#99000000"
+            ^ Expression expected, but a package name found
+
+  Line 047: android:background="#99000000"
+                    ^ Unresolved reference: background
+
+  Line 048: android:layout_margin="16dp"
+                   ^ Expecting an element
+
+  Line 048: android:layout_margin="16dp"
+            ^ Expression expected, but a package name found
+
+  Line 048: android:layout_margin="16dp"
+                    ^ Unresolved reference: layout_margin
+
+  Line 049: app:layout_constraintBottom_toBottomOf="parent"
+               ^ Expecting an element
+
+  Line 049: app:layout_constraintBottom_toBottomOf="parent"
+            ^ Unresolved reference: app
+
+  Line 049: app:layout_constraintBottom_toBottomOf="parent"
+                ^ Unresolved reference: layout_constraintBottom_toBottomOf
+
+  Line 050: app:layout_constraintEnd_toEndOf="parent">
+               ^ Expecting an element
+
+  Line 050: app:layout_constraintEnd_toEndOf="parent">
+                                                      ^ Expecting an element
+
+  Line 050: app:layout_constraintEnd_toEndOf="parent">
+            ^ Unresolved reference: app
+
+  Line 050: app:layout_constraintEnd_toEndOf="parent">
+                ^ Unresolved reference: layout_constraintEnd_toEndOf
+
+  Line 052: <TextView
+            ^ Expecting an element
+
+  Line 052: <TextView
+             ^ Unresolved reference: TextView
+
+  Line 053: android:id="@+id/statusText"
+                   ^ Expecting an element
+
+  Line 053: android:id="@+id/statusText"
+            ^ Expression expected, but a package name found
+
+  Line 053: android:id="@+id/statusText"
+                    ^ Unresolved reference: id
+
+  Line 054: android:layout_width="wrap_content"
+                   ^ Expecting an element
+
+  Line 054: android:layout_width="wrap_content"
+            ^ Expression expected, but a package name found
+
+  Line 054: android:layout_width="wrap_content"
+                    ^ Unresolved reference: layout_width
+
+  Line 055: android:layout_height="wrap_content"
+                   ^ Expecting an element
+
+  Line 055: android:layout_height="wrap_content"
+            ^ Expression expected, but a package name found
+
+  Line 055: android:layout_height="wrap_content"
+                    ^ Unresolved reference: layout_height
+
+  Line 056: android:text="@string/no_camera"
+                   ^ Expecting an element
+
+  Line 056: android:text="@string/no_camera"
+            ^ Expression expected, but a package name found
+
+  Line 056: android:text="@string/no_camera"
+                    ^ Unresolved reference: text
+
+  Line 057: android:textColor="@color/white"
+                   ^ Expecting an element
+
+  Line 057: android:textColor="@color/white"
+            ^ Expression expected, but a package name found
+
+  Line 057: android:textColor="@color/white"
+                    ^ Unresolved reference: textColor
+
+  Line 058: android:textSize="12sp"
+                   ^ Expecting an element
+
+  Line 058: android:textSize="12sp"
+            ^ Expression expected, but a package name found
+
+  Line 058: android:textSize="12sp"
+                    ^ Unresolved reference: textSize
+
+  Line 059: android:paddingBottom="6dp"
+                   ^ Expecting an element
+
+  Line 059: android:paddingBottom="6dp"
+            ^ Expression expected, but a package name found
+
+  Line 059: android:paddingBottom="6dp"
+                    ^ Unresolved reference: paddingBottom
+
+  Line 060: android:maxLines="1"
+                   ^ Expecting an element
+
+  Line 060: android:maxLines="1"
+            ^ Expression expected, but a package name found
+
+  Line 060: android:maxLines="1"
+                    ^ Unresolved reference: maxLines
+
+  Line 061: android:ellipsize="end" />
+                   ^ Expecting an element
+
+  Line 061: android:ellipsize="end" />
+                                     ^ Expecting an element
+
+  Line 061: android:ellipsize="end" />
+            ^ Expression expected, but a package name found
+
+  Line 061: android:ellipsize="end" />
+                    ^ Unresolved reference: ellipsize
+
+  Line 061: android:ellipsize="end" />
+                                    ^ Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+                                        public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+                                        public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+
+  Line 063: <TextView
+            ^ Expecting an element
+
+  Line 063: <TextView
+             ^ Unresolved reference: TextView
+
+  Line 064: android:id="@+id/ipAddressText"
+                   ^ Expecting an element
+
+  Line 064: android:id="@+id/ipAddressText"
+            ^ Expression expected, but a package name found
+
+  Line 064: android:id="@+id/ipAddressText"
+                    ^ Unresolved reference: id
+
+  Line 065: android:layout_width="wrap_content"
+                   ^ Expecting an element
+
+  Line 065: android:layout_width="wrap_content"
+            ^ Expression expected, but a package name found
+
+  Line 065: android:layout_width="wrap_content"
+                    ^ Unresolved reference: layout_width
+
+  Line 066: android:layout_height="wrap_content"
+                   ^ Expecting an element
+
+  Line 066: android:layout_height="wrap_content"
+            ^ Expression expected, but a package name found
+
+  Line 066: android:layout_height="wrap_content"
+                    ^ Unresolved reference: layout_height
+
+  Line 067: android:textColor="@color/teal_200"
+                   ^ Expecting an element
+
+  Line 067: android:textColor="@color/teal_200"
+            ^ Expression expected, but a package name found
+
+  Line 067: android:textColor="@color/teal_200"
+                    ^ Unresolved reference: textColor
+
+  Line 068: android:textSize="14sp"
+                   ^ Expecting an element
+
+  Line 068: android:textSize="14sp"
+            ^ Expression expected, but a package name found
+
+  Line 068: android:textSize="14sp"
+                    ^ Unresolved reference: textSize
+
+  Line 069: android:textStyle="bold"
+                   ^ Expecting an element
+
+  Line 069: android:textStyle="bold"
+            ^ Expression expected, but a package name found
+
+  Line 069: android:textStyle="bold"
+                    ^ Unresolved reference: textStyle
+
+  Line 070: android:paddingBottom="4dp"
+                   ^ Expecting an element
+
+  Line 070: android:paddingBottom="4dp"
+            ^ Expression expected, but a package name found
+
+  Line 070: android:paddingBottom="4dp"
+                    ^ Unresolved reference: paddingBottom
+
+  Line 071: android:visibility="gone"
+                   ^ Expecting an element
+
+  Line 071: android:visibility="gone"
+            ^ Expression expected, but a package name found
+
+  Line 071: android:visibility="gone"
+                    ^ Unresolved reference: visibility
+
+  Line 072: android:maxLines="1" />
+                   ^ Expecting an element
+
+  Line 072: android:maxLines="1" />
+                                  ^ Expecting an element
+
+  Line 072: android:maxLines="1" />
+            ^ Expression expected, but a package name found
+
+  Line 072: android:maxLines="1" />
+                    ^ Unresolved reference: maxLines
+
+  Line 072: android:maxLines="1" />
+                                 ^ Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+                                     public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+                                     public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+
+  Line 074: <TextView
+            ^ Expecting an element
+
+  Line 074: <TextView
+             ^ Unresolved reference: TextView
+
+  Line 075: android:id="@+id/infoText"
+                   ^ Expecting an element
+
+  Line 075: android:id="@+id/infoText"
+            ^ Expression expected, but a package name found
+
+  Line 075: android:id="@+id/infoText"
+                    ^ Unresolved reference: id
+
+  Line 076: android:layout_width="wrap_content"
+                   ^ Expecting an element
+
+  Line 076: android:layout_width="wrap_content"
+            ^ Expression expected, but a package name found
+
+  Line 076: android:layout_width="wrap_content"
+                    ^ Unresolved reference: layout_width
+
+  Line 077: android:layout_height="wrap_content"
+                   ^ Expecting an element
+
+  Line 077: android:layout_height="wrap_content"
+            ^ Expression expected, but a package name found
+
+  Line 077: android:layout_height="wrap_content"
+                    ^ Unresolved reference: layout_height
+
+  Line 078: android:text="@string/connect_info"
+                   ^ Expecting an element
+
+  Line 078: android:text="@string/connect_info"
+            ^ Expression expected, but a package name found
+
+  Line 078: android:text="@string/connect_info"
+                    ^ Unresolved reference: text
+
+  Line 079: android:textColor="@color/white"
+                   ^ Expecting an element
+
+  Line 079: android:textColor="@color/white"
+            ^ Expression expected, but a package name found
+
+  Line 079: android:textColor="@color/white"
+                    ^ Unresolved reference: textColor
+
+  Line 080: android:textSize="10sp"
+                   ^ Expecting an element
+
+  Line 080: android:textSize="10sp"
+            ^ Expression expected, but a package name found
+
+  Line 080: android:textSize="10sp"
+                    ^ Unresolved reference: textSize
+
+  Line 081: android:paddingBottom="6dp"
+                   ^ Expecting an element
+
+  Line 081: android:paddingBottom="6dp"
+            ^ Expression expected, but a package name found
+
+  Line 081: android:paddingBottom="6dp"
+                    ^ Unresolved reference: paddingBottom
+
+  Line 082: android:visibility="gone"
+                   ^ Expecting an element
+
+  Line 082: android:visibility="gone"
+            ^ Expression expected, but a package name found
+
+  Line 082: android:visibility="gone"
+                    ^ Unresolved reference: visibility
+
+  Line 083: android:maxLines="2" />
+                   ^ Expecting an element
+
+  Line 083: android:maxLines="2" />
+                                  ^ Expecting an element
+
+  Line 083: android:maxLines="2" />
+            ^ Expression expected, but a package name found
+
+  Line 083: android:maxLines="2" />
+                    ^ Unresolved reference: maxLines
+
+  Line 083: android:maxLines="2" />
+                                 ^ Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+                                     public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+                                     public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+
+  Line 085: <Button
+            ^ Expecting an element
+
+  Line 085: <Button
+             ^ Unresolved reference: Button
+
+  Line 086: android:id="@+id/retryButton"
+                   ^ Expecting an element
+
+  Line 086: android:id="@+id/retryButton"
+            ^ Expression expected, but a package name found
+
+  Line 086: android:id="@+id/retryButton"
+                    ^ Unresolved reference: id
+
+  Line 087: android:layout_width="140dp"
+                   ^ Expecting an element
+
+  Line 087: android:layout_width="140dp"
+            ^ Expression expected, but a package name found
+
+  Line 087: android:layout_width="140dp"
+                    ^ Unresolved reference: layout_width
+
+  Line 088: android:layout_height="40dp"
+                   ^ Expecting an element
+
+  Line 088: android:layout_height="40dp"
+            ^ Expression expected, but a package name found
+
+  Line 088: android:layout_height="40dp"
+                    ^ Unresolved reference: layout_height
+
+  Line 089: android:text="Retry"
+                   ^ Expecting an element
+
+  Line 089: android:text="Retry"
+            ^ Expression expected, but a package name found
+
+  Line 089: android:text="Retry"
+                    ^ Unresolved reference: text
+
+  Line 090: android:textSize="12sp"
+                   ^ Expecting an element
+
+  Line 090: android:textSize="12sp"
+            ^ Expression expected, but a package name found
+
+  Line 090: android:textSize="12sp"
+                    ^ Unresolved reference: textSize
+
+  Line 091: android:backgroundTint="@color/teal_200"
+                   ^ Expecting an element
+
+  Line 091: android:backgroundTint="@color/teal_200"
+            ^ Expression expected, but a package name found
+
+  Line 091: android:backgroundTint="@color/teal_200"
+                    ^ Unresolved reference: backgroundTint
+
+  Line 092: android:layout_marginBottom="6dp"
+                   ^ Expecting an element
+
+  Line 092: android:layout_marginBottom="6dp"
+            ^ Expression expected, but a package name found
+
+  Line 092: android:layout_marginBottom="6dp"
+                    ^ Unresolved reference: layout_marginBottom
+
+  Line 093: android:paddingStart="8dp"
+                   ^ Expecting an element
+
+  Line 093: android:paddingStart="8dp"
+            ^ Expression expected, but a package name found
+
+  Line 093: android:paddingStart="8dp"
+                    ^ Unresolved reference: paddingStart
+
+  Line 094: android:paddingEnd="8dp" />
+                   ^ Expecting an element
+
+  Line 094: android:paddingEnd="8dp" />
+                                      ^ Expecting an element
+
+  Line 094: android:paddingEnd="8dp" />
+            ^ Expression expected, but a package name found
+
+  Line 094: android:paddingEnd="8dp" />
+                    ^ Unresolved reference: paddingEnd
+
+  Line 094: android:paddingEnd="8dp" />
+                                     ^ Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+                                         public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+                                         public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+
+  Line 096: <Button
+            ^ Expecting an element
+
+  Line 096: <Button
+             ^ Unresolved reference: Button
+
+  Line 097: android:id="@+id/streamButton"
+                   ^ Expecting an element
+
+  Line 097: android:id="@+id/streamButton"
+            ^ Expression expected, but a package name found
+
+  Line 097: android:id="@+id/streamButton"
+                    ^ Unresolved reference: id
+
+  Line 098: android:layout_width="140dp"
+                   ^ Expecting an element
+
+  Line 098: android:layout_width="140dp"
+            ^ Expression expected, but a package name found
+
+  Line 098: android:layout_width="140dp"
+                    ^ Unresolved reference: layout_width
+
+  Line 099: android:layout_height="40dp"
+                   ^ Expecting an element
+
+  Line 099: android:layout_height="40dp"
+            ^ Expression expected, but a package name found
+
+  Line 099: android:layout_height="40dp"
+                    ^ Unresolved reference: layout_height
+
+  Line 100: android:text="@string/start_streaming"
+                   ^ Expecting an element
+
+  Line 100: android:text="@string/start_streaming"
+            ^ Expression expected, but a package name found
+
+  Line 100: android:text="@string/start_streaming"
+                    ^ Unresolved reference: text
+
+  Line 101: android:textSize="12sp"
+                   ^ Expecting an element
+
+  Line 101: android:textSize="12sp"
+            ^ Expression expected, but a package name found
+
+  Line 101: android:textSize="12sp"
+                    ^ Unresolved reference: textSize
+
+  Line 102: android:enabled="false"
+                   ^ Expecting an element
+
+  Line 102: android:enabled="false"
+            ^ Expression expected, but a package name found
+
+  Line 102: android:enabled="false"
+                    ^ Unresolved reference: enabled
+
+  Line 103: android:backgroundTint="@color/green"
+                   ^ Expecting an element
+
+  Line 103: android:backgroundTint="@color/green"
+            ^ Expression expected, but a package name found
+
+  Line 103: android:backgroundTint="@color/green"
+                    ^ Unresolved reference: backgroundTint
+
+  Line 104: android:paddingStart="8dp"
+                   ^ Expecting an element
+
+  Line 104: android:paddingStart="8dp"
+            ^ Expression expected, but a package name found
+
+  Line 104: android:paddingStart="8dp"
+                    ^ Unresolved reference: paddingStart
+
+  Line 105: android:paddingEnd="8dp" />
+                   ^ Expecting an element
+
+  Line 105: android:paddingEnd="8dp" />
+                                      ^ Expecting an element
+
+  Line 105: android:paddingEnd="8dp" />
+            ^ Expression expected, but a package name found
+
+  Line 105: android:paddingEnd="8dp" />
+                    ^ Unresolved reference: paddingEnd
+
+  Line 105: android:paddingEnd="8dp" />
+                                     ^ Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+                                         public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+                                         public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin
+
+  Line 107: </LinearLayout>
+            ^ Expecting an element
+
+  Line 107: </LinearLayout>
+             ^ Expecting an element
+
+  Line 107: </LinearLayout>
+                           ^ Expecting an element
+
+  Line 107: </LinearLayout>
+              ^ Unresolved reference: LinearLayout
+
+  Line 109: </androidx.constraintlayout.widget.ConstraintLayout>
+            ^ Expecting an element
+
+  Line 109: </androidx.constraintlayout.widget.ConstraintLayout>
+             ^ Expecting an element
+
+  Line 109: </androidx.constraintlayout.widget.ConstraintLayout>
+                                                                ^ Expecting an element
+
+  Line 109: </androidx.constraintlayout.widget.ConstraintLayout>
+                       ^ Unresolved reference: constraintlayout
+
+301 errors
+
+* Try:
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+* Exception is:
+ScriptCompilationException(scriptCompilationErrors=[ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (1:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (1:2)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (1:14)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (1:29)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (1:37)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (1:38)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (2:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (3:6)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (4:6)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (5:6)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (6:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (7:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (8:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (9:6)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (9:31)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (11:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (12:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (13:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (14:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (15:4)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (16:4)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (17:4)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (18:4)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (19:4)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (20:4)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (21:4)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (21:43)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (23:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (24:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (25:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (25:38)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (27:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (28:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (29:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (30:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (30:39)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (32:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (33:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (34:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (35:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (35:39)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (37:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (37:2)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (37:15)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (39:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (39:2)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (39:37)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (41:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (42:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (43:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (44:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (45:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (46:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (47:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (48:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (49:4)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (50:4)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (50:43)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (52:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (53:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (54:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (55:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (56:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (57:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (58:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (59:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (60:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (61:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (61:26)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (63:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (64:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (65:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (66:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (67:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (68:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (69:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (70:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (71:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (72:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (72:23)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (74:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (75:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (76:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (77:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (78:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (79:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (80:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (81:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (82:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (83:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (83:23)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (85:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (86:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (87:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (88:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (89:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (90:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (91:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (92:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (93:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (94:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (94:27)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (96:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (97:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (98:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (99:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (100:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (101:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (102:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (103:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (104:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (105:8)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (105:27)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (107:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (107:2)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (107:16)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (109:1)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (109:2)), ScriptCompilationError(message=Expecting an element, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (109:53)), ScriptCompilationError(message=Unresolved reference: xml, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (1:3)), ScriptCompilationError(message=Unresolved reference: encoding, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (1:21)), ScriptCompilationError(message=Unresolved reference: constraintlayout, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (2:11)), ScriptCompilationError(message=Unresolved reference: xmlns, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (3:1)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (3:7)), ScriptCompilationError(message=Unresolved reference: xmlns, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (4:1)), ScriptCompilationError(message=Unresolved reference: app, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (4:7)), ScriptCompilationError(message=Unresolved reference: xmlns, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (5:1)), ScriptCompilationError(message=Unresolved reference: tools, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (5:7)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (6:1)), ScriptCompilationError(message=Unresolved reference: layout_width, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (6:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (7:1)), ScriptCompilationError(message=Unresolved reference: layout_height, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (7:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (8:1)), ScriptCompilationError(message=Unresolved reference: background, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (8:9)), ScriptCompilationError(message=Unresolved reference: tools, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (9:1)), ScriptCompilationError(message=Unresolved reference: context, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (9:7)), ScriptCompilationError(message=Unresolved reference: cardview, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (11:11)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (12:1)), ScriptCompilationError(message=Unresolved reference: id, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (12:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (13:1)), ScriptCompilationError(message=Unresolved reference: layout_width, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (13:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (14:1)), ScriptCompilationError(message=Unresolved reference: layout_height, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (14:9)), ScriptCompilationError(message=Unresolved reference: app, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (15:1)), ScriptCompilationError(message=Unresolved reference: cardCornerRadius, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (15:5)), ScriptCompilationError(message=Unresolved reference: app, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (16:1)), ScriptCompilationError(message=Unresolved reference: cardElevation, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (16:5)), ScriptCompilationError(message=Unresolved reference: app, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (17:1)), ScriptCompilationError(message=Unresolved reference: cardBackgroundColor, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (17:5)), ScriptCompilationError(message=Unresolved reference: app, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (18:1)), ScriptCompilationError(message=Unresolved reference: layout_constraintTop_toTopOf, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (18:5)), ScriptCompilationError(message=Unresolved reference: app, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (19:1)), ScriptCompilationError(message=Unresolved reference: layout_constraintBottom_toBottomOf, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (19:5)), ScriptCompilationError(message=Unresolved reference: app, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (20:1)), ScriptCompilationError(message=Unresolved reference: layout_constraintStart_toStartOf, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (20:5)), ScriptCompilationError(message=Unresolved reference: app, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (21:1)), ScriptCompilationError(message=Unresolved reference: layout_constraintEnd_toEndOf, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (21:5)), ScriptCompilationError(message=Unresolved reference: FrameLayout, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (23:2)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (24:1)), ScriptCompilationError(message=Unresolved reference: layout_width, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (24:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (25:1)), ScriptCompilationError(message=Unresolved reference: layout_height, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (25:9)), ScriptCompilationError(message=Unresolved reference: TextureView, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (27:2)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (28:1)), ScriptCompilationError(message=Unresolved reference: id, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (28:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (29:1)), ScriptCompilationError(message=Unresolved reference: layout_width, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (29:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (30:1)), ScriptCompilationError(message=Unresolved reference: layout_height, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (30:9)), ScriptCompilationError(message=Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (30:38)), ScriptCompilationError(message=Unresolved reference: usbcamera, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (32:6)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (33:1)), ScriptCompilationError(message=Unresolved reference: id, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (33:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (34:1)), ScriptCompilationError(message=Unresolved reference: layout_width, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (34:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (35:1)), ScriptCompilationError(message=Unresolved reference: layout_height, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (35:9)), ScriptCompilationError(message=Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (35:38)), ScriptCompilationError(message=Unresolved reference: FrameLayout, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (37:3)), ScriptCompilationError(message=Unresolved reference: cardview, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (39:12)), ScriptCompilationError(message=Unresolved reference: LinearLayout, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (41:2)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (42:1)), ScriptCompilationError(message=Unresolved reference: id, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (42:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (43:1)), ScriptCompilationError(message=Unresolved reference: layout_width, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (43:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (44:1)), ScriptCompilationError(message=Unresolved reference: layout_height, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (44:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (45:1)), ScriptCompilationError(message=Unresolved reference: orientation, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (45:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (46:1)), ScriptCompilationError(message=Unresolved reference: padding, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (46:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (47:1)), ScriptCompilationError(message=Unresolved reference: background, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (47:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (48:1)), ScriptCompilationError(message=Unresolved reference: layout_margin, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (48:9)), ScriptCompilationError(message=Unresolved reference: app, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (49:1)), ScriptCompilationError(message=Unresolved reference: layout_constraintBottom_toBottomOf, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (49:5)), ScriptCompilationError(message=Unresolved reference: app, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (50:1)), ScriptCompilationError(message=Unresolved reference: layout_constraintEnd_toEndOf, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (50:5)), ScriptCompilationError(message=Unresolved reference: TextView, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (52:2)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (53:1)), ScriptCompilationError(message=Unresolved reference: id, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (53:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (54:1)), ScriptCompilationError(message=Unresolved reference: layout_width, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (54:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (55:1)), ScriptCompilationError(message=Unresolved reference: layout_height, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (55:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (56:1)), ScriptCompilationError(message=Unresolved reference: text, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (56:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (57:1)), ScriptCompilationError(message=Unresolved reference: textColor, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (57:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (58:1)), ScriptCompilationError(message=Unresolved reference: textSize, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (58:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (59:1)), ScriptCompilationError(message=Unresolved reference: paddingBottom, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (59:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (60:1)), ScriptCompilationError(message=Unresolved reference: maxLines, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (60:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (61:1)), ScriptCompilationError(message=Unresolved reference: ellipsize, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (61:9)), ScriptCompilationError(message=Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (61:25)), ScriptCompilationError(message=Unresolved reference: TextView, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (63:2)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (64:1)), ScriptCompilationError(message=Unresolved reference: id, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (64:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (65:1)), ScriptCompilationError(message=Unresolved reference: layout_width, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (65:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (66:1)), ScriptCompilationError(message=Unresolved reference: layout_height, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (66:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (67:1)), ScriptCompilationError(message=Unresolved reference: textColor, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (67:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (68:1)), ScriptCompilationError(message=Unresolved reference: textSize, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (68:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (69:1)), ScriptCompilationError(message=Unresolved reference: textStyle, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (69:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (70:1)), ScriptCompilationError(message=Unresolved reference: paddingBottom, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (70:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (71:1)), ScriptCompilationError(message=Unresolved reference: visibility, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (71:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (72:1)), ScriptCompilationError(message=Unresolved reference: maxLines, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (72:9)), ScriptCompilationError(message=Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (72:22)), ScriptCompilationError(message=Unresolved reference: TextView, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (74:2)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (75:1)), ScriptCompilationError(message=Unresolved reference: id, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (75:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (76:1)), ScriptCompilationError(message=Unresolved reference: layout_width, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (76:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (77:1)), ScriptCompilationError(message=Unresolved reference: layout_height, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (77:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (78:1)), ScriptCompilationError(message=Unresolved reference: text, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (78:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (79:1)), ScriptCompilationError(message=Unresolved reference: textColor, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (79:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (80:1)), ScriptCompilationError(message=Unresolved reference: textSize, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (80:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (81:1)), ScriptCompilationError(message=Unresolved reference: paddingBottom, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (81:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (82:1)), ScriptCompilationError(message=Unresolved reference: visibility, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (82:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (83:1)), ScriptCompilationError(message=Unresolved reference: maxLines, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (83:9)), ScriptCompilationError(message=Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (83:22)), ScriptCompilationError(message=Unresolved reference: Button, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (85:2)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (86:1)), ScriptCompilationError(message=Unresolved reference: id, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (86:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (87:1)), ScriptCompilationError(message=Unresolved reference: layout_width, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (87:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (88:1)), ScriptCompilationError(message=Unresolved reference: layout_height, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (88:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (89:1)), ScriptCompilationError(message=Unresolved reference: text, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (89:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (90:1)), ScriptCompilationError(message=Unresolved reference: textSize, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (90:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (91:1)), ScriptCompilationError(message=Unresolved reference: backgroundTint, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (91:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (92:1)), ScriptCompilationError(message=Unresolved reference: layout_marginBottom, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (92:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (93:1)), ScriptCompilationError(message=Unresolved reference: paddingStart, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (93:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (94:1)), ScriptCompilationError(message=Unresolved reference: paddingEnd, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (94:9)), ScriptCompilationError(message=Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (94:26)), ScriptCompilationError(message=Unresolved reference: Button, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (96:2)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (97:1)), ScriptCompilationError(message=Unresolved reference: id, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (97:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (98:1)), ScriptCompilationError(message=Unresolved reference: layout_width, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (98:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (99:1)), ScriptCompilationError(message=Unresolved reference: layout_height, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (99:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (100:1)), ScriptCompilationError(message=Unresolved reference: text, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (100:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (101:1)), ScriptCompilationError(message=Unresolved reference: textSize, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (101:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (102:1)), ScriptCompilationError(message=Unresolved reference: enabled, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (102:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (103:1)), ScriptCompilationError(message=Unresolved reference: backgroundTint, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (103:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (104:1)), ScriptCompilationError(message=Unresolved reference: paddingStart, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (104:9)), ScriptCompilationError(message=Expression expected, but a package name found, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (105:1)), ScriptCompilationError(message=Unresolved reference: paddingEnd, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (105:9)), ScriptCompilationError(message=Unresolved reference. None of the following candidates is applicable because of receiver type mismatch: 
+public inline operator fun BigDecimal.div(other: BigDecimal): BigDecimal defined in kotlin
+public inline operator fun BigInteger.div(other: BigInteger): BigInteger defined in kotlin, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (105:26)), ScriptCompilationError(message=Unresolved reference: LinearLayout, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (107:3)), ScriptCompilationError(message=Unresolved reference: constraintlayout, location=C:\Users\Murlito\.gradle\.tmp\gradle-kotlin-dsl-11335119475585409581.tmp\build.gradle.kts (109:12))])
+	at org.gradle.kotlin.dsl.support.KotlinCompilerKt.compileKotlinScriptModuleTo(KotlinCompiler.kt:189)
+	at org.gradle.kotlin.dsl.support.KotlinCompilerKt.compileKotlinScriptToDirectory(KotlinCompiler.kt:147)
+	at org.gradle.kotlin.dsl.execution.ResidualProgramCompiler$compileScript$1.invoke(ResidualProgramCompiler.kt:712)
+	at org.gradle.kotlin.dsl.execution.ResidualProgramCompiler$compileScript$1.invoke(ResidualProgramCompiler.kt:711)
+	at org.gradle.kotlin.dsl.provider.StandardKotlinScriptEvaluator$InterpreterHost$runCompileBuildOperation$1.call(KotlinScriptEvaluator.kt:187)
+	at org.gradle.kotlin.dsl.provider.StandardKotlinScriptEvaluator$InterpreterHost$runCompileBuildOperation$1.call(KotlinScriptEvaluator.kt:184)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:78)
+	at org.gradle.kotlin.dsl.provider.StandardKotlinScriptEvaluator$InterpreterHost.runCompileBuildOperation(KotlinScriptEvaluator.kt:184)
+	at org.gradle.kotlin.dsl.execution.Interpreter$ProgramHost$compileSecondStageOf$cacheDir$1$1$1$1$1.invoke(Interpreter.kt:494)
+	at org.gradle.kotlin.dsl.execution.Interpreter$ProgramHost$compileSecondStageOf$cacheDir$1$1$1$1$1.invoke(Interpreter.kt:494)
+	at org.gradle.kotlin.dsl.execution.ResidualProgramCompiler.compileScript-C5AE47M(ResidualProgramCompiler.kt:711)
+	at org.gradle.kotlin.dsl.execution.ResidualProgramCompiler.compileScript-C5AE47M$default(ResidualProgramCompiler.kt:704)
+	at org.gradle.kotlin.dsl.execution.ResidualProgramCompiler.emitStage2ProgramFor(ResidualProgramCompiler.kt:365)
+	at org.gradle.kotlin.dsl.execution.Interpreter$ProgramHost$compileSecondStageOf$cacheDir$1.invoke(Interpreter.kt:495)
+	at org.gradle.kotlin.dsl.execution.Interpreter$ProgramHost$compileSecondStageOf$cacheDir$1.invoke(Interpreter.kt:470)
+	at org.gradle.kotlin.dsl.provider.CompileKotlinScript.execute(KotlinScriptEvaluator.kt:417)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:78)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:37)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:41)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:74)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.CreateOutputsStep.execute(CreateOutputsStep.java:50)
+	at org.gradle.internal.execution.steps.CreateOutputsStep.execute(CreateOutputsStep.java:28)
+	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.executeDelegateBroadcastingChanges(CaptureStateAfterExecutionStep.java:100)
+	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.execute(CaptureStateAfterExecutionStep.java:72)
+	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.execute(CaptureStateAfterExecutionStep.java:50)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:40)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:179)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:139)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$4(BuildCacheStep.java:106)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$5(BuildCacheStep.java:106)
+	at org.gradle.internal.Try$Success.map(Try.java:164)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:80)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:69)
+	at org.gradle.internal.Either$Left.fold(Either.java:115)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:59)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:68)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:25)
+	at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:36)
+	at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:22)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:91)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:55)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:55)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:37)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:77)
+	at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:38)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:108)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:55)
+	at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:71)
+	at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.executeWithNonEmptySources(SkipEmptyWorkStep.java:177)
+	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:81)
+	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:53)
+	at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:32)
+	at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:21)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:75)
+	at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:41)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:66)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:66)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:38)
+	at org.gradle.internal.execution.steps.AssignWorkspaceStep.lambda$execute$0(AssignWorkspaceStep.java:32)
+	at org.gradle.internal.execution.workspace.impl.DefaultImmutableWorkspaceProvider.lambda$withWorkspace$3(DefaultImmutableWorkspaceProvider.java:140)
+	at org.gradle.cache.internal.LockOnDemandCrossProcessCacheAccess.withFileLock(LockOnDemandCrossProcessCacheAccess.java:90)
+	at org.gradle.cache.internal.DefaultCacheCoordinator.withFileLock(DefaultCacheCoordinator.java:219)
+	at org.gradle.cache.internal.DefaultPersistentDirectoryStore.withFileLock(DefaultPersistentDirectoryStore.java:179)
+	at org.gradle.cache.internal.DefaultCacheFactory$ReferenceTrackingCache.withFileLock(DefaultCacheFactory.java:214)
+	at org.gradle.internal.execution.workspace.impl.DefaultImmutableWorkspaceProvider.withWorkspace(DefaultImmutableWorkspaceProvider.java:137)
+	at org.gradle.kotlin.dsl.cache.KotlinDslWorkspaceProvider$subWorkspace$1.withWorkspace(KotlinDslWorkspaceProvider.kt:63)
+	at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:30)
+	at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:21)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:37)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:27)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:47)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:34)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:64)
+	at org.gradle.kotlin.dsl.provider.StandardKotlinScriptEvaluator$InterpreterHost.cachedDirFor(KotlinScriptEvaluator.kt:277)
+	at org.gradle.kotlin.dsl.execution.Interpreter$ProgramHost.compileSecondStageOf(Interpreter.kt:470)
+	at Program.loadSecondStageFor(Unknown Source)
+	at org.gradle.kotlin.dsl.execution.Interpreter$ProgramHost.evaluateSecondStageOf(Interpreter.kt:434)
+	at Program.execute(Unknown Source)
+	at org.gradle.kotlin.dsl.execution.Interpreter$ProgramHost.eval(Interpreter.kt:518)
+	at org.gradle.kotlin.dsl.execution.Interpreter.eval(Interpreter.kt:215)
+	at org.gradle.kotlin.dsl.provider.StandardKotlinScriptEvaluator.evaluate(KotlinScriptEvaluator.kt:121)
+	at org.gradle.kotlin.dsl.provider.KotlinScriptPluginFactory$create$1.invoke(KotlinScriptPluginFactory.kt:51)
+	at org.gradle.kotlin.dsl.provider.KotlinScriptPluginFactory$create$1.invoke(KotlinScriptPluginFactory.kt:48)
+	at org.gradle.kotlin.dsl.provider.KotlinScriptPlugin.apply(KotlinScriptPlugin.kt:35)
+	at org.gradle.configuration.BuildOperationScriptPlugin$1.run(BuildOperationScriptPlugin.java:65)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+	at org.gradle.internal.operations.DefaultBuildOperationExecutor.run(DefaultBuildOperationExecutor.java:73)
+	at org.gradle.configuration.BuildOperationScriptPlugin.lambda$apply$0(BuildOperationScriptPlugin.java:62)
+	at org.gradle.configuration.internal.DefaultUserCodeApplicationContext.apply(DefaultUserCodeApplicationContext.java:44)
+	at org.gradle.configuration.BuildOperationScriptPlugin.apply(BuildOperationScriptPlugin.java:62)
+	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.lambda$applyToMutableState$1(DefaultProjectStateRegistry.java:406)
+	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.fromMutableState(DefaultProjectStateRegistry.java:424)
+	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.applyToMutableState(DefaultProjectStateRegistry.java:405)
+	at org.gradle.configuration.project.BuildScriptProcessor.execute(BuildScriptProcessor.java:46)
+	at org.gradle.configuration.project.BuildScriptProcessor.execute(BuildScriptProcessor.java:27)
+	at org.gradle.configuration.project.ConfigureActionsProjectEvaluator.evaluate(ConfigureActionsProjectEvaluator.java:35)
+	at org.gradle.configuration.project.LifecycleProjectEvaluator$EvaluateProject.lambda$run$0(LifecycleProjectEvaluator.java:109)
+	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.lambda$applyToMutableState$1(DefaultProjectStateRegistry.java:406)
+	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.lambda$fromMutableState$2(DefaultProjectStateRegistry.java:429)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withReplacedLocks(DefaultWorkerLeaseService.java:360)
+	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.fromMutableState(DefaultProjectStateRegistry.java:429)
+	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.applyToMutableState(DefaultProjectStateRegistry.java:405)
+	at org.gradle.configuration.project.LifecycleProjectEvaluator$EvaluateProject.run(LifecycleProjectEvaluator.java:100)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+	at org.gradle.internal.operations.DefaultBuildOperationExecutor.run(DefaultBuildOperationExecutor.java:73)
+	at org.gradle.configuration.project.LifecycleProjectEvaluator.evaluate(LifecycleProjectEvaluator.java:72)
+	at org.gradle.api.internal.project.DefaultProject.evaluate(DefaultProject.java:788)
+	at org.gradle.api.internal.project.DefaultProject.evaluate(DefaultProject.java:156)
+	at org.gradle.api.internal.project.ProjectLifecycleController.lambda$ensureSelfConfigured$2(ProjectLifecycleController.java:84)
+	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$14(StateTransitionController.java:255)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:254)
+	at org.gradle.internal.model.StateTransitionController.lambda$maybeTransitionIfNotCurrentlyTransitioning$10(StateTransitionController.java:199)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:34)
+	at org.gradle.internal.model.StateTransitionController.maybeTransitionIfNotCurrentlyTransitioning(StateTransitionController.java:195)
+	at org.gradle.api.internal.project.ProjectLifecycleController.ensureSelfConfigured(ProjectLifecycleController.java:84)
+	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.ensureConfigured(DefaultProjectStateRegistry.java:380)
+	at org.gradle.execution.TaskPathProjectEvaluator.configure(TaskPathProjectEvaluator.java:34)
+	at org.gradle.execution.TaskPathProjectEvaluator.configureHierarchy(TaskPathProjectEvaluator.java:50)
+	at org.gradle.configuration.DefaultProjectsPreparer.prepareProjects(DefaultProjectsPreparer.java:42)
+	at org.gradle.configuration.BuildTreePreparingProjectsPreparer.prepareProjects(BuildTreePreparingProjectsPreparer.java:65)
+	at org.gradle.configuration.BuildOperationFiringProjectsPreparer$ConfigureBuild.run(BuildOperationFiringProjectsPreparer.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+	at org.gradle.internal.operations.DefaultBuildOperationExecutor.run(DefaultBuildOperationExecutor.java:73)
+	at org.gradle.configuration.BuildOperationFiringProjectsPreparer.prepareProjects(BuildOperationFiringProjectsPreparer.java:40)
+	at org.gradle.initialization.VintageBuildModelController.lambda$prepareProjects$2(VintageBuildModelController.java:84)
+	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$14(StateTransitionController.java:255)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:254)
+	at org.gradle.internal.model.StateTransitionController.lambda$transitionIfNotPreviously$11(StateTransitionController.java:213)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:34)
+	at org.gradle.internal.model.StateTransitionController.transitionIfNotPreviously(StateTransitionController.java:209)
+	at org.gradle.initialization.VintageBuildModelController.prepareProjects(VintageBuildModelController.java:84)
+	at org.gradle.initialization.VintageBuildModelController.getConfiguredModel(VintageBuildModelController.java:64)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$withProjectsConfigured$1(DefaultBuildLifecycleController.java:133)
+	at org.gradle.internal.model.StateTransitionController.lambda$notInState$3(StateTransitionController.java:132)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:44)
+	at org.gradle.internal.model.StateTransitionController.notInState(StateTransitionController.java:128)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.withProjectsConfigured(DefaultBuildLifecycleController.java:133)
+	at org.gradle.internal.build.DefaultBuildToolingModelController.locateBuilderForTarget(DefaultBuildToolingModelController.java:57)
+	at org.gradle.internal.buildtree.DefaultBuildTreeModelCreator$DefaultBuildTreeModelController.lambda$locateBuilderForTarget$0(DefaultBuildTreeModelCreator.java:73)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.withToolingModels(DefaultBuildLifecycleController.java:327)
+	at org.gradle.internal.build.AbstractBuildState.withToolingModels(AbstractBuildState.java:140)
+	at org.gradle.internal.buildtree.DefaultBuildTreeModelCreator$DefaultBuildTreeModelController.locateBuilderForTarget(DefaultBuildTreeModelCreator.java:73)
+	at org.gradle.internal.buildtree.DefaultBuildTreeModelCreator$DefaultBuildTreeModelController.locateBuilderForDefaultTarget(DefaultBuildTreeModelCreator.java:68)
+	at org.gradle.tooling.internal.provider.runner.DefaultBuildController.getTarget(DefaultBuildController.java:157)
+	at org.gradle.tooling.internal.provider.runner.DefaultBuildController.getModel(DefaultBuildController.java:101)
+	at org.gradle.tooling.internal.consumer.connection.ParameterAwareBuildControllerAdapter.getModel(ParameterAwareBuildControllerAdapter.java:40)
+	at org.gradle.tooling.internal.consumer.connection.UnparameterizedBuildController.getModel(UnparameterizedBuildController.java:116)
+	at org.gradle.tooling.internal.consumer.connection.NestedActionAwareBuildControllerAdapter.getModel(NestedActionAwareBuildControllerAdapter.java:32)
+	at org.gradle.tooling.internal.consumer.connection.UnparameterizedBuildController.getModel(UnparameterizedBuildController.java:79)
+	at org.gradle.tooling.internal.consumer.connection.NestedActionAwareBuildControllerAdapter.getModel(NestedActionAwareBuildControllerAdapter.java:32)
+	at org.gradle.tooling.internal.consumer.connection.UnparameterizedBuildController.getModel(UnparameterizedBuildController.java:64)
+	at org.gradle.tooling.internal.consumer.connection.NestedActionAwareBuildControllerAdapter.getModel(NestedActionAwareBuildControllerAdapter.java:32)
+	at com.intellij.gradle.toolingExtension.impl.modelSerialization.ToolingSerializerConverter.lambda$new$0(ToolingSerializerConverter.java:24)
+	at com.intellij.gradle.toolingExtension.impl.telemetry.GradleOpenTelemetry.callWithSpan(GradleOpenTelemetry.java:55)
+	at com.intellij.gradle.toolingExtension.impl.telemetry.GradleOpenTelemetry.callWithSpan(GradleOpenTelemetry.java:31)
+	at com.intellij.gradle.toolingExtension.impl.modelSerialization.ToolingSerializerConverter.<init>(ToolingSerializerConverter.java:23)
+	at com.intellij.gradle.toolingExtension.impl.modelAction.GradleModelFetchAction.lambda$initAction$9(GradleModelFetchAction.java:171)
+	at com.intellij.gradle.toolingExtension.impl.telemetry.GradleOpenTelemetry.callWithSpan(GradleOpenTelemetry.java:55)
+	at com.intellij.gradle.toolingExtension.impl.telemetry.GradleOpenTelemetry.callWithSpan(GradleOpenTelemetry.java:31)
+	at com.intellij.gradle.toolingExtension.impl.modelAction.GradleModelFetchAction.initAction(GradleModelFetchAction.java:170)
+	at com.intellij.gradle.toolingExtension.impl.modelAction.GradleModelFetchAction.lambda$doExecute$4(GradleModelFetchAction.java:118)
+	at com.intellij.gradle.toolingExtension.impl.telemetry.GradleOpenTelemetry.callWithSpan(GradleOpenTelemetry.java:55)
+	at com.intellij.gradle.toolingExtension.impl.telemetry.GradleOpenTelemetry.callWithSpan(GradleOpenTelemetry.java:31)
+	at com.intellij.gradle.toolingExtension.impl.modelAction.GradleModelFetchAction.doExecute(GradleModelFetchAction.java:117)
+	at com.intellij.gradle.toolingExtension.impl.modelAction.GradleModelFetchAction.lambda$execute$1(GradleModelFetchAction.java:103)
+	at com.intellij.gradle.toolingExtension.impl.telemetry.GradleOpenTelemetry.callWithSpan(GradleOpenTelemetry.java:55)
+	at com.intellij.gradle.toolingExtension.impl.telemetry.GradleOpenTelemetry.callWithSpan(GradleOpenTelemetry.java:31)
+	at com.intellij.gradle.toolingExtension.impl.modelAction.GradleModelFetchAction.lambda$execute$2(GradleModelFetchAction.java:102)
+	at com.intellij.gradle.toolingExtension.impl.modelAction.GradleModelFetchAction.withOpenTelemetry(GradleModelFetchAction.java:297)
+	at com.intellij.gradle.toolingExtension.impl.modelAction.GradleModelFetchAction.lambda$execute$3(GradleModelFetchAction.java:101)
+	at com.intellij.gradle.toolingExtension.impl.util.GradleExecutorServiceUtil.withSingleThreadExecutor(GradleExecutorServiceUtil.java:18)
+	at com.intellij.gradle.toolingExtension.impl.modelAction.GradleModelFetchAction.execute(GradleModelFetchAction.java:100)
+	at com.intellij.gradle.toolingExtension.impl.modelAction.GradleModelFetchAction.execute(GradleModelFetchAction.java:33)
+	at org.gradle.tooling.internal.consumer.connection.InternalBuildActionAdapter.execute(InternalBuildActionAdapter.java:65)
+	at org.gradle.tooling.internal.provider.runner.AbstractClientProvidedBuildActionRunner$ActionAdapter.runAction(AbstractClientProvidedBuildActionRunner.java:131)
+	at org.gradle.tooling.internal.provider.runner.AbstractClientProvidedBuildActionRunner$ActionAdapter.beforeTasks(AbstractClientProvidedBuildActionRunner.java:99)
+	at org.gradle.internal.buildtree.DefaultBuildTreeModelCreator.beforeTasks(DefaultBuildTreeModelCreator.java:52)
+	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.lambda$fromBuildModel$2(DefaultBuildTreeLifecycleController.java:74)
+	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.lambda$runBuild$4(DefaultBuildTreeLifecycleController.java:98)
+	at org.gradle.internal.model.StateTransitionController.lambda$transition$6(StateTransitionController.java:169)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+	at org.gradle.internal.model.StateTransitionController.lambda$transition$7(StateTransitionController.java:169)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:44)
+	at org.gradle.internal.model.StateTransitionController.transition(StateTransitionController.java:169)
+	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.runBuild(DefaultBuildTreeLifecycleController.java:95)
+	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.fromBuildModel(DefaultBuildTreeLifecycleController.java:73)
+	at org.gradle.tooling.internal.provider.runner.AbstractClientProvidedBuildActionRunner.runClientAction(AbstractClientProvidedBuildActionRunner.java:43)
+	at org.gradle.tooling.internal.provider.runner.ClientProvidedPhasedActionRunner.run(ClientProvidedPhasedActionRunner.java:53)
+	at org.gradle.launcher.exec.ChainingBuildActionRunner.run(ChainingBuildActionRunner.java:35)
+	at org.gradle.internal.buildtree.ProblemReportingBuildActionRunner.run(ProblemReportingBuildActionRunner.java:49)
+	at org.gradle.launcher.exec.BuildOutcomeReportingBuildActionRunner.run(BuildOutcomeReportingBuildActionRunner.java:65)
+	at org.gradle.tooling.internal.provider.FileSystemWatchingBuildActionRunner.run(FileSystemWatchingBuildActionRunner.java:140)
+	at org.gradle.launcher.exec.BuildCompletionNotifyingBuildActionRunner.run(BuildCompletionNotifyingBuildActionRunner.java:41)
+	at org.gradle.launcher.exec.RootBuildLifecycleBuildActionExecutor.lambda$execute$0(RootBuildLifecycleBuildActionExecutor.java:40)
+	at org.gradle.composite.internal.DefaultRootBuildState.run(DefaultRootBuildState.java:123)
+	at org.gradle.launcher.exec.RootBuildLifecycleBuildActionExecutor.execute(RootBuildLifecycleBuildActionExecutor.java:40)
+	at org.gradle.internal.buildtree.InitDeprecationLoggingActionExecutor.execute(InitDeprecationLoggingActionExecutor.java:62)
+	at org.gradle.internal.buildtree.InitProblems.execute(InitProblems.java:38)
+	at org.gradle.internal.buildtree.DefaultBuildTreeContext.execute(DefaultBuildTreeContext.java:40)
+	at org.gradle.launcher.exec.BuildTreeLifecycleBuildActionExecutor.lambda$execute$0(BuildTreeLifecycleBuildActionExecutor.java:65)
+	at org.gradle.internal.buildtree.BuildTreeState.run(BuildTreeState.java:58)
+	at org.gradle.launcher.exec.BuildTreeLifecycleBuildActionExecutor.execute(BuildTreeLifecycleBuildActionExecutor.java:65)
+	at org.gradle.launcher.exec.RunAsBuildOperationBuildActionExecutor$3.call(RunAsBuildOperationBuildActionExecutor.java:61)
+	at org.gradle.launcher.exec.RunAsBuildOperationBuildActionExecutor$3.call(RunAsBuildOperationBuildActionExecutor.java:57)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:78)
+	at org.gradle.launcher.exec.RunAsBuildOperationBuildActionExecutor.execute(RunAsBuildOperationBuildActionExecutor.java:57)
+	at org.gradle.launcher.exec.RunAsWorkerThreadBuildActionExecutor.lambda$execute$0(RunAsWorkerThreadBuildActionExecutor.java:36)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+	at org.gradle.launcher.exec.RunAsWorkerThreadBuildActionExecutor.execute(RunAsWorkerThreadBuildActionExecutor.java:36)
+	at org.gradle.tooling.internal.provider.continuous.ContinuousBuildActionExecutor.execute(ContinuousBuildActionExecutor.java:110)
+	at org.gradle.tooling.internal.provider.SubscribableBuildActionExecutor.execute(SubscribableBuildActionExecutor.java:64)
+	at org.gradle.internal.session.DefaultBuildSessionContext.execute(DefaultBuildSessionContext.java:46)
+	at org.gradle.tooling.internal.provider.BuildSessionLifecycleBuildActionExecuter$ActionImpl.apply(BuildSessionLifecycleBuildActionExecuter.java:92)
+	at org.gradle.tooling.internal.provider.BuildSessionLifecycleBuildActionExecuter$ActionImpl.apply(BuildSessionLifecycleBuildActionExecuter.java:80)
+	at org.gradle.internal.session.BuildSessionState.run(BuildSessionState.java:69)
+	at org.gradle.tooling.internal.provider.BuildSessionLifecycleBuildActionExecuter.execute(BuildSessionLifecycleBuildActionExecuter.java:62)
+	at org.gradle.tooling.internal.provider.BuildSessionLifecycleBuildActionExecuter.execute(BuildSessionLifecycleBuildActionExecuter.java:41)
+	at org.gradle.tooling.internal.provider.StartParamsValidatingActionExecuter.execute(StartParamsValidatingActionExecuter.java:64)
+	at org.gradle.tooling.internal.provider.StartParamsValidatingActionExecuter.execute(StartParamsValidatingActionExecuter.java:32)
+	at org.gradle.tooling.internal.provider.SessionFailureReportingActionExecuter.execute(SessionFailureReportingActionExecuter.java:51)
+	at org.gradle.tooling.internal.provider.SessionFailureReportingActionExecuter.execute(SessionFailureReportingActionExecuter.java:39)
+	at org.gradle.tooling.internal.provider.SetupLoggingActionExecuter.execute(SetupLoggingActionExecuter.java:47)
+	at org.gradle.tooling.internal.provider.SetupLoggingActionExecuter.execute(SetupLoggingActionExecuter.java:31)
+	at org.gradle.launcher.daemon.server.exec.ExecuteBuild.doBuild(ExecuteBuild.java:65)
+	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+	at org.gradle.launcher.daemon.server.exec.WatchForDisconnection.execute(WatchForDisconnection.java:39)
+	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+	at org.gradle.launcher.daemon.server.exec.ResetDeprecationLogger.execute(ResetDeprecationLogger.java:29)
+	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+	at org.gradle.launcher.daemon.server.exec.RequestStopIfSingleUsedDaemon.execute(RequestStopIfSingleUsedDaemon.java:35)
+	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+	at org.gradle.launcher.daemon.server.exec.ForwardClientInput$2.create(ForwardClientInput.java:78)
+	at org.gradle.launcher.daemon.server.exec.ForwardClientInput$2.create(ForwardClientInput.java:75)
+	at org.gradle.util.internal.Swapper.swap(Swapper.java:38)
+	at org.gradle.launcher.daemon.server.exec.ForwardClientInput.execute(ForwardClientInput.java:75)
+	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+	at org.gradle.launcher.daemon.server.exec.LogAndCheckHealth.execute(LogAndCheckHealth.java:64)
+	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+	at org.gradle.launcher.daemon.server.exec.LogToClient.doBuild(LogToClient.java:63)
+	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+	at org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment.doBuild(EstablishBuildEnvironment.java:84)
+	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+	at org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy$1.run(StartBuildOrRespondWithBusy.java:52)
+	at org.gradle.launcher.daemon.server.DaemonStateCoordinator$1.run(DaemonStateCoordinator.java:297)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Ask Gemini
+
