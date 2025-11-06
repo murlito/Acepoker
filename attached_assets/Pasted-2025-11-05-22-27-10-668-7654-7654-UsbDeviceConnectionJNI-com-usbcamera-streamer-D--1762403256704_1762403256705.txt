@@ -1,0 +1,26 @@
+2025-11-05 22:27:10.668  7654-7654  UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-05 22:27:12.207  7654-8242  UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-05 22:27:12.207  7654-8242  USBMonitor              com.usbcamera.streamer               I  name=/dev/bus/usb/001/002,desc=164,busnum=1,devnum=2,rawDesc=[B@b274130
+2025-11-05 22:27:12.208  7654-8246  camera.streamer         com.usbcamera.streamer               I  Rejecting re-init on previously-failed class java.lang.Class<com.serenegiant.usb.UVCCamera>: java.lang.UnsatisfiedLinkError: dlopen failed: library "libjpeg-turbo1500.so" not found
+                                                                                                    (Throwable with no stack trace)
+2025-11-05 22:27:12.209  7654-8246  AndroidRuntime          com.usbcamera.streamer               E  FATAL EXCEPTION: Thread-8 (Ask Gemini)
+                                                                                                    Process: com.usbcamera.streamer, PID: 7654
+                                                                                                    java.lang.NoClassDefFoundError: com.serenegiant.usb.UVCCamera
+                                                                                                    	at com.usbcamera.streamer.MainActivity$mOnDeviceConnectListener$1.onConnect$lambda$8(MainActivity.kt:159)
+                                                                                                    	at com.usbcamera.streamer.MainActivity$mOnDeviceConnectListener$1.$r8$lambda$EG8tWvNdNHEBMAlk2H3nmEm_zRM(Unknown Source:0)
+                                                                                                    	at com.usbcamera.streamer.MainActivity$mOnDeviceConnectListener$1$$ExternalSyntheticLambda5.run(Unknown Source:4)
+                                                                                                    	at java.lang.Thread.run(Thread.java:1119)
+                                                                                                    Caused by: java.lang.UnsatisfiedLinkError: dlopen failed: library "libjpeg-turbo1500.so" not found
+                                                                                                    	at java.lang.Runtime.loadLibrary0(Runtime.java:1090)
+                                                                                                    	at java.lang.Runtime.loadLibrary0(Runtime.java:1012)
+                                                                                                    	at java.lang.System.loadLibrary(System.java:1765)
+                                                                                                    	at com.serenegiant.usb.UVCCamera.<clinit>(UVCCamera.java:119)
+                                                                                                    	at com.usbcamera.streamer.MainActivity$mOnDeviceConnectListener$1.onConnect$lambda$8(MainActivity.kt:159) 
+                                                                                                    	at com.usbcamera.streamer.MainActivity$mOnDeviceConnectListener$1.$r8$lambda$EG8tWvNdNHEBMAlk2H3nmEm_zRM(Unknown Source:0) 
+                                                                                                    	at com.usbcamera.streamer.MainActivity$mOnDeviceConnectListener$1$$ExternalSyntheticLambda5.run(Unknown Source:4) 
+                                                                                                    	at java.lang.Thread.run(Thread.java:1119) 
+2025-11-05 22:27:13.267  1311-1330  NotificationService     system_server                        W  Toast already killed. pkg=com.usbcamera.streamer token=android.os.BinderProxy@30c4784
+2025-11-05 22:27:15.870  1311-1330  NotificationService     system_server                        W  Toast already killed. pkg=com.usbcamera.streamer token=android.os.BinderProxy@a62c89e
+2025-11-05 22:27:18.455  1311-1330  NotificationService     system_server                        W  Toast already killed. pkg=com.usbcamera.streamer token=android.os.BinderProxy@dc2abd
+2025-11-05 22:27:21.023  1311-1330  NotificationService     system_server                        W  Toast already killed. pkg=com.usbcamera.streamer token=android.os.BinderProxy@1de3ff3
+2025-11-05 22:27:23.606  1311-4785  NotificationService     system_server                        W  Toast already killed. pkg=com.usbcamera.streamer token=android.os.BinderProxy@fa7d155

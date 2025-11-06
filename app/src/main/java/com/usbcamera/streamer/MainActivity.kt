@@ -6,6 +6,7 @@ import android.hardware.usb.UsbDevice
 import android.net.wifi.WifiManager
 import android.os.Bundle
 import android.text.format.Formatter
+import android.util.Log
 import android.view.Surface
 import android.view.TextureView
 import android.view.View
@@ -15,11 +16,36 @@ import com.serenegiant.usb.IFrameCallback
 import com.serenegiant.usb.USBMonitor
 import com.serenegiant.usb.UVCCamera
 import com.usbcamera.streamer.databinding.ActivityMainBinding
+import java.nio.ByteBuffer
 
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
+    companion object {
+        private const val TAG = "USBCameraStreamer"
+    }
+    
     private lateinit var binding: ActivityMainBinding
-    private val mSync = An9ZSZBundle?) {
+    private val mSync = Any()
+    
+    private var mUSBMonitor: USBMonitor? = null
+    private var mUVCCamera: UVCCamera? = null
+    private var mPreviewSurface: Surface? = null
+    private var mPendingControlBlock: USBMonitor.UsbControlBlock? = null
+    private var isSurfaceReady = false
+    
+    private var streamingServer: StreamingServer? = null
+    private var isStreaming = false
+    private val streamPort = 8080
+    
+    private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
+        if (throwable is SecurityException && throwable.message?.contains("getSerialNumber") == true) {
+            Log.w(TAG, "Ignoring SecurityException for getSerialNumber on Android 10+")
+            return@UncaughtExceptionHandler
+        }
+        Thread.getDefaultUncaughtExceptionHandler()?.uncaughtException(thread, throwable)
+    }
+    
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
         Thread.setDefaultUncaughtExceptionHandler(uncaughtExceptionHandler)
@@ -28,10 +54,11 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             binding = ActivityMainBinding.inflate(layoutInflater)
             setContentView(binding.root)
             
+            Log.d(TAG, "MainActivity created")
             setupUI()
             initCamera()
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e(TAG, "Error initializing app", e)
             Toast.makeText(this, "Error initializing app: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
@@ -48,6 +75,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         }
         
         binding.retryButton.setOnClickListener {
+            Log.d(TAG, "Retry button clicked")
             Toast.makeText(this, "Retrying camera connection...", Toast.LENGTH_SHORT).show()
             synchronized(mSync) {
                 releaseCamera()
@@ -58,7 +86,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 mUSBMonitor = null
                 initCamera()
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.e(TAG, "Error during retry", e)
             }
         }
         
@@ -69,6 +97,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     }
     
     private fun initCamera() {
+        Log.d(TAG, "Initializing camera")
         try {
             mUSBMonitor = USBMonitor(this, mOnDeviceConnectListener)
             
@@ -78,6 +107,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                     runOnUiThread {
                         try {
                             mUSBMonitor?.register()
+                            Log.d(TAG, "USB Monitor registered")
                             Toast.makeText(this, "USB Monitor initialized", Toast.LENGTH_SHORT).show()
                         } catch (e: SecurityException) {
                             if (!e.message.toString().contains("getSerialNumber")) {
@@ -86,24 +116,39 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    Log.e(TAG, "Error registering USB Monitor", e)
                 }
             }.start()
             
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e(TAG, "Failed to initialize USB Monitor", e)
             Toast.makeText(this, "Failed to initialize USB Monitor: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
     
     override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
+        Log.d(TAG, "SurfaceTexture available: ${width}x${height}")
+        synchronized(mSync) {
+            isSurfaceReady = true
+            surface.setDefaultBufferSize(640, 480)
+            
+            if (mPendingControlBlock != null) {
+                Log.d(TAG, "Surface ready, opening pending camera")
+                openCameraInternal(mPendingControlBlock!!)
+                mPendingControlBlock = null
+            }
+        }
     }
     
     override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) {
+        Log.d(TAG, "SurfaceTexture size changed: ${width}x${height}")
+        surface.setDefaultBufferSize(640, 480)
     }
     
     override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+        Log.d(TAG, "SurfaceTexture destroyed")
         synchronized(mSync) {
+            isSurfaceReady = false
             releaseCamera()
         }
         return true
@@ -114,6 +159,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     private val mOnDeviceConnectListener = object : USBMonitor.OnDeviceConnectListener {
         override fun onAttach(device: UsbDevice?) {
+            Log.d(TAG, "USB device attached: ${device?.deviceName}")
             runOnUiThread {
                 binding.statusText.text = "USB Camera attached!"
                 Toast.makeText(this@MainActivity, "USB Camera detected, requesting permission...", Toast.LENGTH_SHORT).show()
@@ -128,6 +174,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         }
         
         override fun onConnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
+            Log.d(TAG, "USB device connected, permission granted")
             runOnUiThread {
                 binding.statusText.text = "Connecting camera..."
                 Toast.makeText(this@MainActivity, "Permission granted, opening camera...", Toast.LENGTH_SHORT).show()
@@ -135,80 +182,22 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             
             synchronized(mSync) {
                 releaseCamera()
-            }
-            
-            Thread {
-                try {
-                    val camera = UVCCamera()
-                    camera.open(ctrlBlock)
-                    
+                
+                if (isSurfaceReady) {
+                    Log.d(TAG, "Surface ready, opening camera immediately")
+                    openCameraInternal(ctrlBlock!!)
+                } else {
+                    Log.d(TAG, "Surface not ready, storing control block")
+                    mPendingControlBlock = ctrlBlock
                     runOnUiThread {
-                        Toast.makeText(this@MainActivity, "Camera opened! Setting up preview...", Toast.LENGTH_SHORT).show()
-                    }
-                    
-                    if (mPreviewSurface != null) {
-                        mPreviewSurface?.release()
-                        mPreviewSurface = null
-                    }
-                    
-                    try {
-                        camera.setPreviewSize(
-                            UVCCamera.DEFAULT_PREVIEW_WIDTH, 
-                            UVCCamera.DEFAULT_PREVIEW_HEIGHT, 
-                            UVCCamera.FRAME_FORMAT_MJPEG
-                        )
-                    } catch (e: IllegalArgumentException) {
-                        try {
-                            camera.setPreviewSize(
-                                UVCCamera.DEFAULT_PREVIEW_WIDTH, 
-                                UVCCamera.DEFAULT_PREVIEW_HEIGHT, 
-                                UVCCamera.DEFAULT_PREVIEW_MODE
-                            )
-                        } catch (e1: IllegalArgumentException) {
-                            camera.destroy()
-                            runOnUiThread {
-                                binding.statusText.text = "Failed to set preview size"
-                                Toast.makeText(this@MainActivity, "Camera configuration failed", Toast.LENGTH_LONG).show()
-                            }
-                            return@Thread
-                        }
-                    }
-                    
-                    runOnUiThread {
-                        val st = binding.cameraView.surfaceTexture
-                        if (st != null) {
-                            mPreviewSurface = Surface(st)
-                            camera.setPreviewDisplay(mPreviewSurface)
-                            
-                            camera.setFrameCallback(mIFrameCallback, UVCCamera.PIXEL_FORMAT_YUV420SP)
-                            
-                            camera.startPreview()
-                            
-                            synchronized(mSync) {
-                                mUVCCamera = camera
-                            }
-                            
-                            binding.statusText.text = "USB camera connected"
-                            binding.streamButton.isEnabled = true
-                            Toast.makeText(this@MainActivity, "Camera connected successfully!", Toast.LENGTH_SHORT).show()
-                        } else {
-                            camera.destroy()
-                            binding.statusText.text = "SurfaceTexture not ready"
-                            Toast.makeText(this@MainActivity, "Display surface not ready", Toast.LENGTH_SHORT).show()
-                        }
-                    }
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                    runOnUiThread {
-                        val errorMsg = "Camera error: ${e.message}"
-                        binding.statusText.text = errorMsg
-                        Toast.makeText(this@MainActivity, errorMsg, Toast.LENGTH_LONG).show()
+                        Toast.makeText(this@MainActivity, "Waiting for display surface...", Toast.LENGTH_SHORT).show()
                     }
                 }
-            }.start()
+            }
         }
         
         override fun onDisconnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?) {
+            Log.d(TAG, "USB device disconnected")
             runOnUiThread {
                 Toast.makeText(this@MainActivity, "USB Camera disconnected", Toast.LENGTH_SHORT).show()
                 binding.statusText.text = "No USB camera detected"
@@ -218,22 +207,116 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 }
             }
             synchronized(mSync) {
+                mPendingControlBlock = null
                 releaseCamera()
             }
         }
         
         override fun onDettach(device: UsbDevice?) {
+            Log.d(TAG, "USB device detached")
             runOnUiThread {
                 Toast.makeText(this@MainActivity, "USB Camera detached", Toast.LENGTH_SHORT).show()
             }
         }
         
         override fun onCancel(device: UsbDevice?) {
+            Log.d(TAG, "USB permission cancelled")
             runOnUiThread {
                 Toast.makeText(this@MainActivity, "Permission denied for camera", Toast.LENGTH_SHORT).show()
                 binding.statusText.text = "Camera permission denied"
             }
         }
+    }
+    
+    private fun openCameraInternal(ctrlBlock: USBMonitor.UsbControlBlock) {
+        Thread {
+            try {
+                Log.d(TAG, "Opening UVCCamera...")
+                val camera = UVCCamera()
+                camera.open(ctrlBlock)
+                
+                Log.d(TAG, "Camera opened, setting preview size...")
+                
+                var previewStarted = false
+                
+                try {
+                    Log.d(TAG, "Trying 640x480 MJPEG")
+                    camera.setPreviewSize(640, 480, UVCCamera.FRAME_FORMAT_MJPEG)
+                    previewStarted = true
+                    Log.d(TAG, "Preview size set: 640x480 MJPEG")
+                } catch (e: IllegalArgumentException) {
+                    Log.w(TAG, "640x480 MJPEG not supported: ${e.message}")
+                    
+                    try {
+                        Log.d(TAG, "Trying default preview mode")
+                        camera.setPreviewSize(
+                            UVCCamera.DEFAULT_PREVIEW_WIDTH, 
+                            UVCCamera.DEFAULT_PREVIEW_HEIGHT, 
+                            UVCCamera.DEFAULT_PREVIEW_MODE
+                        )
+                        previewStarted = true
+                        Log.d(TAG, "Preview size set: DEFAULT")
+                    } catch (e2: IllegalArgumentException) {
+                        Log.e(TAG, "Failed to set any preview size", e2)
+                        camera.destroy()
+                        runOnUiThread {
+                            binding.statusText.text = "Camera format not supported"
+                            Toast.makeText(this@MainActivity, "Camera configuration failed: ${e2.message}", Toast.LENGTH_LONG).show()
+                        }
+                        return@Thread
+                    }
+                }
+                
+                if (!previewStarted) {
+                    camera.destroy()
+                    return@Thread
+                }
+                
+                runOnUiThread {
+                    val st = binding.cameraView.surfaceTexture
+                    if (st != null) {
+                        Log.d(TAG, "SurfaceTexture available, starting preview")
+                        
+                        st.setDefaultBufferSize(640, 480)
+                        
+                        mPreviewSurface = Surface(st)
+                        camera.setPreviewDisplay(mPreviewSurface)
+                        
+                        camera.setFrameCallback(mIFrameCallback, UVCCamera.PIXEL_FORMAT_YUV420SP)
+                        
+                        try {
+                            camera.startPreview()
+                            Log.d(TAG, "Preview started successfully!")
+                            
+                            synchronized(mSync) {
+                                mUVCCamera = camera
+                            }
+                            
+                            binding.statusText.text = "USB camera connected"
+                            binding.streamButton.isEnabled = true
+                            Toast.makeText(this@MainActivity, "Camera connected successfully!", Toast.LENGTH_SHORT).show()
+                        } catch (e: Exception) {
+                            Log.e(TAG, "Failed to start preview", e)
+                            camera.destroy()
+                            binding.statusText.text = "Preview failed: ${e.message}"
+                            Toast.makeText(this@MainActivity, "Failed to start preview: ${e.message}", Toast.LENGTH_LONG).show()
+                        }
+                    } else {
+                        Log.e(TAG, "SurfaceTexture is null!")
+                        camera.destroy()
+                        binding.statusText.text = "SurfaceTexture not ready"
+                        Toast.makeText(this@MainActivity, "Display surface not ready", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Camera error", e)
+                runOnUiThread {
+                    val errorMsg = "Camera error: ${e.message}"
+                    binding.statusText.text = errorMsg
+                    Toast.makeText(this@MainActivity, errorMsg, Toast.LENGTH_LONG).show()
+                }
+            }
+        }.start()
     }
     
     private val mIFrameCallback = IFrameCallback { frame ->
@@ -244,7 +327,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 streamingServer?.updateFrame(data)
                 frame.clear()
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.e(TAG, "Frame callback error", e)
             }
         }
     }
@@ -253,12 +336,13 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         synchronized(mSync) {
             mUVCCamera?.let { camera ->
                 try {
+                    Log.d(TAG, "Releasing camera")
                     camera.stopPreview()
                     camera.setFrameCallback(null, 0)
                     camera.close()
                     camera.destroy()
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    Log.e(TAG, "Error releasing camera", e)
                 }
             }
             mUVCCamera = null
@@ -279,9 +363,10 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             binding.ipAddressText.visibility = View.VISIBLE
             binding.infoText.visibility = View.VISIBLE
             
+            Log.d(TAG, "Streaming started on port $streamPort")
             Toast.makeText(this, "Streaming started on port $streamPort", Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e(TAG, "Failed to start streaming", e)
             Toast.makeText(this, "Failed to start streaming: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
@@ -296,6 +381,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         binding.ipAddressText.visibility = View.GONE
         binding.infoText.visibility = View.GONE
         
+        Log.d(TAG, "Streaming stopped")
         Toast.makeText(this, "Streaming stopped", Toast.LENGTH_SHORT).show()
     }
     
@@ -305,7 +391,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             val ipAddress = wifiManager.connectionInfo.ipAddress
             Formatter.formatIpAddress(ipAddress)
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e(TAG, "Error getting IP address", e)
             ""
         }
     }
@@ -316,7 +402,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             try {
                 mUVCCamera?.startPreview()
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.e(TAG, "Error in onStart", e)
             }
         }
     }
@@ -326,7 +412,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             try {
                 mUVCCamera?.stopPreview()
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.e(TAG, "Error in onStop", e)
             }
         }
         super.onStop()
@@ -339,7 +425,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 mUSBMonitor?.unregister()
                 mUSBMonitor?.destroy()
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.e(TAG, "Error destroying USB Monitor", e)
             }
             mUSBMonitor = null
         }
