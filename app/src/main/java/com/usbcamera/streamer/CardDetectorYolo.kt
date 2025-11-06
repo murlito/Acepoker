@@ -114,8 +114,8 @@ class CardDetectorYolo(private val context: Context) {
                 val uvIndex = uvOffset + (y / 2) * width + (x and 1.inv())
                 
                 val yValue = (yuvData[yIndex].toInt() and 0xFF) - 16
-                val uValue = (yuvData.getOrElse(uvIndex) { 128 }.toInt() and 0xFF) - 128
-                val vValue = (yuvData.getOrElse(uvIndex + 1) { 128 }.toInt() and 0xFF) - 128
+                val uValue = (yuvData.getOrElse(uvIndex) { 128.toByte() }.toInt() and 0xFF) - 128
+                val vValue = (yuvData.getOrElse(uvIndex + 1) { 128.toByte() }.toInt() and 0xFF) - 128
                 
                 var r = (1.164f * yValue + 1.596f * vValue).toInt()
                 var g = (1.164f * yValue - 0.392f * uValue - 0.813f * vValue).toInt()
