@@ -23,4 +23,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "USBCameraStreamer"
 include(":app")
-include(":opencv")
+// include(":opencv")  // Using AAR instead of module
