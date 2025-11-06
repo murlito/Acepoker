@@ -66,5 +66,5 @@ dependencies {
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     
-    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.aar"))))
+    implementation("com.quickbirdstudios:opencv:4.5.3.0")
 }
