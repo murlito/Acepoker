@@ -29,11 +29,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 
-            <!-- CardOverlayView disabled - re-enable when OpenCV is added -->
-            <!-- <com.usbcamera.streamer.CardOverlayView
+            <com.usbcamera.streamer.CardOverlayView
                 android:id="@+id/cardOverlay"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" /> -->
+                android:layout_height="match_parent" />
 
         </FrameLayout>
 
