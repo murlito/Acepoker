@@ -13,6 +13,10 @@ android {
         targetSdk = 30
         versionCode = 1
         versionName = "1.0"
+        
+        ndk {
+            abiFilters.addAll(listOf("armeabi-v7a"))
+        }
     }
 
     buildTypes {

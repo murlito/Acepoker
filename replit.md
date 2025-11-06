@@ -15,10 +15,11 @@ A complete Android application source code for streaming USB webcam video from S
 
 ## Technical Stack
 - **Language**: Kotlin
-- **Platform**: Android (minSdk 24, targetSdk 34)
-- **Build System**: Gradle 8.1.0
-- **USB Camera**: UVCCamera library v2.4.6
+- **Platform**: Android (minSdk 24, targetSdk 30, compileSdk 34)
+- **Build System**: Gradle 8.4.0 with AGP 8.2.0
+- **USB Camera**: jie-meng/UVCCamera:v1.0.3 (original UVCCamera API)
 - **HTTP Server**: NanoHTTPD v2.3.1
+- **Architecture**: 32-bit (armeabi-v7a) for compatibility
 
 ## Project Structure
 ```
@@ -87,9 +88,13 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
-- 2025-11-02: Fixed MJPEG pixel format bug (changed from YUV to MJPEG)
-- 2025-11-02: Project structure organized and documented
-- 2025-11-02: All features implemented and tested
+- 2025-11-05: Fixed 64-bit library issue (forced 32-bit mode for compatibility)
+- 2025-11-05: Fixed TextureView lifecycle synchronization with camera initialization
+- 2025-11-05: Added SecurityException handling for Android 10+ getSerialNumber
+- 2025-11-05: Optimized preview settings for Logitech C270 (640x480 MJPEG)
+- 2025-11-05: Switched to jie-meng/UVCCamera:v1.0.3 with direct UVCCamera API
+- 2025-11-05: Updated Gradle to 8.4 with AGP 8.2.0 and Kotlin DSL
+- 2025-11-05: Set targetSdk to 30 to avoid Android 12 PendingIntent requirements
 
 ## Limitations
 - USB cameras must be UVC-compatible
