@@ -42,6 +42,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private var cardDetector: CardDetector? = null
     private var lastDetectionTime = 0L
     private val detectionInterval = 200L
+    private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
     
     private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
         if (throwable is SecurityException && throwable.message?.contains("getSerialNumber") == true) {
@@ -348,9 +349,9 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 if (cardDetector != null && currentTime - lastDetectionTime > detectionInterval) {
                     lastDetectionTime = currentTime
                     
-                    Thread {
+                    detectionExecutor.execute {
                         try {
-                            val detectedCards = cardDetector?.detectCards(data, PREVIEW_WIDTH, PREVIEW_HEIGHT)
+                            val detectedCards = cardDetector?.detectCards(data.clone(), PREVIEW_WIDTH, PREVIEW_HEIGHT)
                             if (detectedCards != null) {
                                 runOnUiThread {
                                     binding.cardOverlay.updateCards(detectedCards, PREVIEW_WIDTH, PREVIEW_HEIGHT)
@@ -359,7 +360,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                         } catch (e: Exception) {
                             Log.e(TAG, "Card detection error", e)
                         }
-                    }.start()
+                    }
                 }
                 
                 frame.clear()
@@ -467,6 +468,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             mUSBMonitor = null
         }
         streamingServer?.stop()
+        detectionExecutor.shutdown()
         super.onDestroy()
     }
 }

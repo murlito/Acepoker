@@ -65,7 +65,8 @@ class CardDetector {
                     val horizontalCard = abs(aspectRatio - (1 / CARD_ASPECT_RATIO)) < ASPECT_RATIO_TOLERANCE
                     
                     if (verticalCard || horizontalCard) {
-                        val confidence = 1.0f - (abs(aspectRatio - CARD_ASPECT_RATIO) / ASPECT_RATIO_TOLERANCE).toFloat()
+                        val targetRatio = if (verticalCard) CARD_ASPECT_RATIO else (1 / CARD_ASPECT_RATIO)
+                        val confidence = 1.0f - (abs(aspectRatio - targetRatio) / ASPECT_RATIO_TOLERANCE).toFloat()
                         
                         detectedCards.add(
                             DetectedCard(
