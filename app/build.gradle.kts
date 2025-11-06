@@ -66,6 +66,6 @@ dependencies {
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     
-    // OpenCV - disabled temporarily, will add manually
-    // implementation("com.quickbirdstudios:opencv-android:4.5.3.0")
+    // OpenCV AAR file (add opencv.aar to app/libs/ folder first!)
+    implementation(files("libs/opencv.aar"))
 }
