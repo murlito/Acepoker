@@ -19,24 +19,7 @@ import com.usbcamera.streamer.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     private lateinit var binding: ActivityMainBinding
-    private val mSync = Any()
-    
-    private var mUSBMonitor: USBMonitor? = null
-    private var mUVCCamera: UVCCamera? = null
-    private var mPreviewSurface: Surface? = null
-    
-    private var streamingServer: StreamingServer? = null
-    private var isStreaming = false
-    private val streamPort = 8080
-    
-    private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
-        if (throwable is SecurityException && throwable.message?.contains("getSerialNumber") == true) {
-            return@UncaughtExceptionHandler
-        }
-        Thread.getDefaultUncaughtExceptionHandler()?.uncaughtException(thread, throwable)
-    }
-    
-    override fun onCreate(savedInstanceState: Bundle?) {
+    private val mSync = An9ZSZBundle?) {
         super.onCreate(savedInstanceState)
         
         Thread.setDefaultUncaughtExceptionHandler(uncaughtExceptionHandler)
