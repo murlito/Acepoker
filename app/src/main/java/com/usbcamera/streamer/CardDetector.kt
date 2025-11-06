@@ -60,7 +60,7 @@ class CardDetector {
                 val approx = MatOfPoint2f()
                 val contour2f = MatOfPoint2f(*contour.toArray())
                 val peri = Imgproc.arcLength(contour2f, true)
-                Imgproc.approxPolyDP(contour2f, approx, 0.02 * peri, true)
+                Imgproc.approxPolyDP(contour2f, approx, 0.04 * peri, true)
                 
                 val corners = approx.rows()
                 

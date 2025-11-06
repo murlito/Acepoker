@@ -1,0 +1,344 @@
+2025-11-06 05:24:14.914 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 32 contours
+2025-11-06 05:24:14.914 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2947, corners=8
+2025-11-06 05:24:14.914 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=4761, corners=11
+2025-11-06 05:24:14.915 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2033, corners=7
+2025-11-06 05:24:14.915 17188-17242 CardDetector            com.usbcamera.streamer               D     📐 4-corner: area=3333, ratio=0.66, size=134x202, vertical=true, horizontal=false
+2025-11-06 05:24:14.915 17188-17242 CardDetector            com.usbcamera.streamer               D     ✅ CARD DETECTED! Confidence: 86%
+2025-11-06 05:24:14.916 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=4, 4-corners=1, cards=1
+2025-11-06 05:24:14.916 17188-17242 CardDetector            com.usbcamera.streamer               D  🎴 ✅ Detected 1 cards!
+2025-11-06 05:24:15.181 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 22 contours
+2025-11-06 05:24:15.181 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2442, corners=7
+2025-11-06 05:24:15.182 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=7311, corners=8
+2025-11-06 05:24:15.182 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1567, corners=7
+2025-11-06 05:24:15.182 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=6851, corners=6
+2025-11-06 05:24:15.183 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=4, 4-corners=0, cards=0
+2025-11-06 05:24:15.382 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 23 contours
+2025-11-06 05:24:15.382 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1913, corners=12
+2025-11-06 05:24:15.382 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2128, corners=10
+2025-11-06 05:24:15.383 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=19622, corners=13
+2025-11-06 05:24:15.383 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=3, 4-corners=0, cards=0
+2025-11-06 05:24:15.650 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 23 contours
+2025-11-06 05:24:15.651 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1948, corners=10
+2025-11-06 05:24:15.651 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1850, corners=11
+2025-11-06 05:24:15.652 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=8818, corners=10
+2025-11-06 05:24:15.652 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1693, corners=10
+2025-11-06 05:24:15.652 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=8293, corners=5
+2025-11-06 05:24:15.653 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=5, 4-corners=0, cards=0
+2025-11-06 05:24:15.852 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 20 contours
+2025-11-06 05:24:15.854 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=19601, corners=5
+2025-11-06 05:24:15.854 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:16.118 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 18 contours
+2025-11-06 05:24:16.120 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=34594, corners=10
+2025-11-06 05:24:16.120 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:16.320 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 17 contours
+2025-11-06 05:24:16.322 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=70987, corners=9
+2025-11-06 05:24:16.322 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:16.587 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 17 contours
+2025-11-06 05:24:16.587 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=10270, corners=11
+2025-11-06 05:24:16.589 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=23461, corners=10
+2025-11-06 05:24:16.589 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:16.788 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 16 contours
+2025-11-06 05:24:16.789 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=65950, corners=9
+2025-11-06 05:24:16.789 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:16.989 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 17 contours
+2025-11-06 05:24:16.990 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=60058, corners=10
+2025-11-06 05:24:16.990 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:17.191 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 39 contours
+2025-11-06 05:24:17.192 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=22101, corners=9
+2025-11-06 05:24:17.193 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:17.394 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 23 contours
+2025-11-06 05:24:17.395 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=33518, corners=12
+2025-11-06 05:24:17.396 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=25202, corners=7
+2025-11-06 05:24:17.397 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:17.659 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 14 contours
+2025-11-06 05:24:17.660 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=4209, corners=16
+2025-11-06 05:24:17.660 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1851, corners=13
+2025-11-06 05:24:17.661 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=112880, corners=9
+2025-11-06 05:24:17.661 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=3, 4-corners=0, cards=0
+2025-11-06 05:24:17.926 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 13 contours
+2025-11-06 05:24:17.927 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=133673, corners=7
+2025-11-06 05:24:17.927 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:18.194 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 14 contours
+2025-11-06 05:24:18.195 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=133262, corners=7
+2025-11-06 05:24:18.195 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:18.463 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 13 contours
+2025-11-06 05:24:18.463 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1816, corners=13
+2025-11-06 05:24:18.464 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=130483, corners=7
+2025-11-06 05:24:18.464 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:18.726 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 9 contours
+2025-11-06 05:24:18.726 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2832, corners=11
+2025-11-06 05:24:18.727 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=151500, corners=7
+2025-11-06 05:24:18.727 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:18.930 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 12 contours
+2025-11-06 05:24:18.931 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=133872, corners=9
+2025-11-06 05:24:18.931 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:19.132 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 11 contours
+2025-11-06 05:24:19.133 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=139734, corners=9
+2025-11-06 05:24:19.133 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:19.401 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 12 contours
+2025-11-06 05:24:19.402 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=3574, corners=13
+2025-11-06 05:24:19.403 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=131869, corners=10
+2025-11-06 05:24:19.403 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:19.665 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 21 contours
+2025-11-06 05:24:19.665 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=3006, corners=9
+2025-11-06 05:24:19.666 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=36865, corners=12
+2025-11-06 05:24:19.666 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=47370, corners=7
+2025-11-06 05:24:19.666 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=3, 4-corners=0, cards=0
+2025-11-06 05:24:19.931 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 16 contours
+2025-11-06 05:24:19.931 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1943, corners=8
+2025-11-06 05:24:19.932 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1674, corners=11
+2025-11-06 05:24:19.932 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=20801, corners=7
+2025-11-06 05:24:19.933 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=57010, corners=10
+2025-11-06 05:24:19.933 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=4, 4-corners=0, cards=0
+2025-11-06 05:24:20.197 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 17 contours
+2025-11-06 05:24:20.197 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1718, corners=14
+2025-11-06 05:24:20.198 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2153, corners=7
+2025-11-06 05:24:20.198 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=96343, corners=12
+2025-11-06 05:24:20.199 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=3, 4-corners=0, cards=0
+2025-11-06 05:24:20.401 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 9 contours
+2025-11-06 05:24:20.401 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=167713, corners=11
+2025-11-06 05:24:20.401 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:20.665 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 19 contours
+2025-11-06 05:24:20.665 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1854, corners=13
+2025-11-06 05:24:20.666 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1601, corners=9
+2025-11-06 05:24:20.666 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2843, corners=8
+2025-11-06 05:24:20.666 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=31363, corners=7
+2025-11-06 05:24:20.667 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=59111, corners=9
+2025-11-06 05:24:20.667 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=5, 4-corners=0, cards=0
+2025-11-06 05:24:20.870 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 25 contours
+2025-11-06 05:24:20.870 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=3510, corners=12
+2025-11-06 05:24:20.871 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=26691, corners=8
+2025-11-06 05:24:20.871 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=52283, corners=9
+2025-11-06 05:24:20.871 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=3, 4-corners=0, cards=0
+2025-11-06 05:24:21.140 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 12 contours
+2025-11-06 05:24:21.141 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=120810, corners=9
+2025-11-06 05:24:21.141 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:21.340 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 10 contours
+2025-11-06 05:24:21.340 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=3180, corners=9
+2025-11-06 05:24:21.341 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=96605, corners=11
+2025-11-06 05:24:21.341 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:21.603 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 16 contours
+2025-11-06 05:24:21.604 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=66277, corners=9
+2025-11-06 05:24:21.605 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:21.804 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 12 contours
+2025-11-06 05:24:21.805 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=98330, corners=8
+2025-11-06 05:24:21.805 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:22.072 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 19 contours
+2025-11-06 05:24:22.073 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=65640, corners=8
+2025-11-06 05:24:22.074 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:22.275 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 10 contours
+2025-11-06 05:24:22.276 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=109552, corners=10
+2025-11-06 05:24:22.276 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:22.474 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 10 contours
+2025-11-06 05:24:22.475 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=103981, corners=11
+2025-11-06 05:24:22.475 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:22.742 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 31 contours
+2025-11-06 05:24:22.742 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=7035, corners=7
+2025-11-06 05:24:22.742 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2744, corners=6
+2025-11-06 05:24:22.743 17188-17242 CardDetector            com.usbcamera.streamer               D     📐 4-corner: area=3457, ratio=0.21, size=57x268, vertical=false, horizontal=false
+2025-11-06 05:24:22.759 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=30098, corners=10
+2025-11-06 05:24:22.760 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=4, 4-corners=1, cards=0
+2025-11-06 05:24:23.008 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 18 contours
+2025-11-06 05:24:23.008 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1564, corners=11
+2025-11-06 05:24:23.009 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=33069, corners=10
+2025-11-06 05:24:23.010 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=53475, corners=11
+2025-11-06 05:24:23.010 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=3, 4-corners=0, cards=0
+2025-11-06 05:24:23.277 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 12 contours
+2025-11-06 05:24:23.278 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=121640, corners=8
+2025-11-06 05:24:23.278 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:23.481 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 14 contours
+2025-11-06 05:24:23.481 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1733, corners=13
+2025-11-06 05:24:23.482 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=121340, corners=9
+2025-11-06 05:24:23.482 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:23.743 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 13 contours
+2025-11-06 05:24:23.743 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1508, corners=12
+2025-11-06 05:24:23.744 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1618, corners=9
+2025-11-06 05:24:23.744 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=126806, corners=9
+2025-11-06 05:24:23.744 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=3, 4-corners=0, cards=0
+2025-11-06 05:24:24.016 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 8 contours
+2025-11-06 05:24:24.017 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1927, corners=11
+2025-11-06 05:24:24.017 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=146502, corners=11
+2025-11-06 05:24:24.017 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:24.278 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 14 contours
+2025-11-06 05:24:24.278 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1545, corners=13
+2025-11-06 05:24:24.279 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=121845, corners=9
+2025-11-06 05:24:24.279 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:24.482 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 15 contours
+2025-11-06 05:24:24.483 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=100068, corners=9
+2025-11-06 05:24:24.483 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:24.682 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 11 contours
+2025-11-06 05:24:24.682 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=3230, corners=12
+2025-11-06 05:24:24.683 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=127098, corners=13
+2025-11-06 05:24:24.683 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:24.884 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 9 contours
+2025-11-06 05:24:24.885 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=127249, corners=8
+2025-11-06 05:24:24.886 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:25.086 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 8 contours
+2025-11-06 05:24:25.087 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=153741, corners=10
+2025-11-06 05:24:25.087 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:25.349 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 18 contours
+2025-11-06 05:24:25.350 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2566, corners=9
+2025-11-06 05:24:25.351 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=92058, corners=11
+2025-11-06 05:24:25.351 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:25.552 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 9 contours
+2025-11-06 05:24:25.553 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=129007, corners=8
+2025-11-06 05:24:25.553 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:25.752 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 6 contours
+2025-11-06 05:24:25.753 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=155854, corners=10
+2025-11-06 05:24:25.753 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:26.021 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 17 contours
+2025-11-06 05:24:26.021 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1515, corners=14
+2025-11-06 05:24:26.022 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=35968, corners=8
+2025-11-06 05:24:26.022 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=58657, corners=10
+2025-11-06 05:24:26.023 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=3, 4-corners=0, cards=0
+2025-11-06 05:24:26.284 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 29 contours
+2025-11-06 05:24:26.285 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=22433, corners=10
+2025-11-06 05:24:26.285 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=56112, corners=11
+2025-11-06 05:24:26.286 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:26.488 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 32 contours
+2025-11-06 05:24:26.489 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1850, corners=12
+2025-11-06 05:24:26.489 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=27794, corners=10
+2025-11-06 05:24:26.490 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=67233, corners=8
+2025-11-06 05:24:26.490 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=3, 4-corners=0, cards=0
+2025-11-06 05:24:26.753 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 27 contours
+2025-11-06 05:24:26.753 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2423, corners=14
+2025-11-06 05:24:26.754 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2564, corners=14
+2025-11-06 05:24:26.754 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=31830, corners=10
+2025-11-06 05:24:26.755 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=46377, corners=9
+2025-11-06 05:24:26.755 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=4, 4-corners=0, cards=0
+2025-11-06 05:24:26.954 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 13 contours
+2025-11-06 05:24:26.954 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=65124, corners=17
+2025-11-06 05:24:26.955 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=63371, corners=10
+2025-11-06 05:24:26.955 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:27.223 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 42 contours
+2025-11-06 05:24:27.223 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1643, corners=9
+2025-11-06 05:24:27.223 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=3950, corners=8
+2025-11-06 05:24:27.223 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2164, corners=6
+2025-11-06 05:24:27.224 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2640, corners=7
+2025-11-06 05:24:27.224 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=4080, corners=7
+2025-11-06 05:24:27.225 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=42022, corners=10
+2025-11-06 05:24:27.225 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=6, 4-corners=0, cards=0
+2025-11-06 05:24:27.433 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 20 contours
+2025-11-06 05:24:27.433 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2606, corners=14
+2025-11-06 05:24:27.434 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=46353, corners=6
+2025-11-06 05:24:27.435 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=33706, corners=11
+2025-11-06 05:24:27.435 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=3, 4-corners=0, cards=0
+2025-11-06 05:24:27.689 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 14 contours
+2025-11-06 05:24:27.690 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=67156, corners=14
+2025-11-06 05:24:27.691 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=41016, corners=11
+2025-11-06 05:24:27.691 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:27.892 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 38 contours
+2025-11-06 05:24:27.893 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2010, corners=7
+2025-11-06 05:24:27.893 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=6645, corners=10
+2025-11-06 05:24:27.893 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2546, corners=14
+2025-11-06 05:24:27.894 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=19741, corners=12
+2025-11-06 05:24:27.895 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=18058, corners=9
+2025-11-06 05:24:27.895 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=5, 4-corners=0, cards=0
+2025-11-06 05:24:28.159 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 42 contours
+2025-11-06 05:24:28.159 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2611, corners=8
+2025-11-06 05:24:28.159 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1931, corners=11
+2025-11-06 05:24:28.160 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=11548, corners=10
+2025-11-06 05:24:28.160 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=41918, corners=9
+2025-11-06 05:24:28.160 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=4, 4-corners=0, cards=0
+2025-11-06 05:24:28.434 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 26 contours
+2025-11-06 05:24:28.434 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2128, corners=12
+2025-11-06 05:24:28.434 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1540, corners=10
+2025-11-06 05:24:28.435 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2434, corners=10
+2025-11-06 05:24:28.435 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2414, corners=14
+2025-11-06 05:24:28.436 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=75551, corners=8
+2025-11-06 05:24:28.436 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=5, 4-corners=0, cards=0
+2025-11-06 05:24:28.698 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 41 contours
+2025-11-06 05:24:28.698 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2235, corners=13
+2025-11-06 05:24:28.699 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=3122, corners=9
+2025-11-06 05:24:28.699 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1634, corners=7
+2025-11-06 05:24:28.700 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=7614, corners=7
+2025-11-06 05:24:28.701 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=22568, corners=8
+2025-11-06 05:24:28.701 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=5, 4-corners=0, cards=0
+2025-11-06 05:24:28.963 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 14 contours
+2025-11-06 05:24:28.964 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=115062, corners=7
+2025-11-06 05:24:28.965 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:29.230 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 15 contours
+2025-11-06 05:24:29.231 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=59376, corners=11
+2025-11-06 05:24:29.232 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=53862, corners=9
+2025-11-06 05:24:29.232 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:29.431 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 18 contours
+2025-11-06 05:24:29.432 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2909, corners=8
+2025-11-06 05:24:29.433 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=93318, corners=9
+2025-11-06 05:24:29.433 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:29.633 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 24 contours
+2025-11-06 05:24:29.633 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2139, corners=13
+2025-11-06 05:24:29.633 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2326, corners=11
+2025-11-06 05:24:29.634 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=26980, corners=8
+2025-11-06 05:24:29.634 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=51684, corners=11
+2025-11-06 05:24:29.634 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=4, 4-corners=0, cards=0
+2025-11-06 05:24:29.902 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 38 contours
+2025-11-06 05:24:29.903 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1730, corners=15
+2025-11-06 05:24:29.903 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1773, corners=14
+2025-11-06 05:24:29.903 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=13472, corners=9
+2025-11-06 05:24:29.904 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=65882, corners=10
+2025-11-06 05:24:29.904 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=4, 4-corners=0, cards=0
+2025-11-06 05:24:30.167 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 52 contours
+2025-11-06 05:24:30.167 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1976, corners=5
+2025-11-06 05:24:30.168 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=6327, corners=10
+2025-11-06 05:24:30.168 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2283, corners=7
+2025-11-06 05:24:30.169 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=6474, corners=8
+2025-11-06 05:24:30.169 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=3433, corners=6
+2025-11-06 05:24:30.169 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=21605, corners=9
+2025-11-06 05:24:30.170 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=6, 4-corners=0, cards=0
+2025-11-06 05:24:30.434 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 9 contours
+2025-11-06 05:24:30.435 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=152353, corners=7
+2025-11-06 05:24:30.435 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:30.700 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 13 contours
+2025-11-06 05:24:30.701 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1989, corners=13
+2025-11-06 05:24:30.702 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=114748, corners=7
+2025-11-06 05:24:30.702 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:30.905 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 29 contours
+2025-11-06 05:24:30.906 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=2578, corners=12
+2025-11-06 05:24:30.906 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=11849, corners=9
+2025-11-06 05:24:30.906 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1524, corners=11
+2025-11-06 05:24:30.907 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=65442, corners=8
+2025-11-06 05:24:30.908 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=4, 4-corners=0, cards=0
+2025-11-06 05:24:31.171 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 18 contours
+2025-11-06 05:24:31.172 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=117524, corners=5
+2025-11-06 05:24:31.173 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:31.436 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 12 contours
+2025-11-06 05:24:31.437 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=155425, corners=8
+2025-11-06 05:24:31.437 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:31.642 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 27 contours
+2025-11-06 05:24:31.643 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1922, corners=12
+2025-11-06 05:24:31.644 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=14134, corners=12
+2025-11-06 05:24:31.644 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:31.905 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 14 contours
+2025-11-06 05:24:31.905 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=104189, corners=11
+2025-11-06 05:24:31.906 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:32.106 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 15 contours
+2025-11-06 05:24:32.107 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=102599, corners=9
+2025-11-06 05:24:32.107 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:32.310 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 18 contours
+2025-11-06 05:24:32.311 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=70931, corners=9
+2025-11-06 05:24:32.311 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:32.576 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 18 contours
+2025-11-06 05:24:32.577 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=34486, corners=9
+2025-11-06 05:24:32.578 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:32.774 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 23 contours
+2025-11-06 05:24:32.775 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=31591, corners=10
+2025-11-06 05:24:32.776 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:32.974 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 24 contours
+2025-11-06 05:24:32.975 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=13346, corners=15
+2025-11-06 05:24:32.976 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=17377, corners=8
+2025-11-06 05:24:32.976 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:33.179 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 17 contours
+2025-11-06 05:24:33.192 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=34944, corners=6
+2025-11-06 05:24:33.193 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
+2025-11-06 05:24:33.443 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 24 contours
+2025-11-06 05:24:33.444 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=1721, corners=7
+2025-11-06 05:24:33.444 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=9763, corners=16
+2025-11-06 05:24:33.445 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=26676, corners=5
+2025-11-06 05:24:33.446 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=3, 4-corners=0, cards=0
+2025-11-06 05:24:33.647 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 21 contours
+2025-11-06 05:24:33.647 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=12818, corners=8
+2025-11-06 05:24:33.648 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=29385, corners=7
+2025-11-06 05:24:33.649 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=2, 4-corners=0, cards=0
+2025-11-06 05:24:33.908 17188-17242 CardDetector            com.usbcamera.streamer               D  🔍 Frame: 640x480, Found 23 contours
+2025-11-06 05:24:33.910 17188-17242 CardDetector            com.usbcamera.streamer               D     ❌ Skipped: area=41858, corners=6
+2025-11-06 05:24:33.910 17188-17242 CardDetector            com.usbcamera.streamer               D  📊 Summary: checked=1, 4-corners=0, cards=0
