@@ -60,20 +60,28 @@ class CardDetector {
                 val approx = MatOfPoint2f()
                 val contour2f = MatOfPoint2f(*contour.toArray())
                 val peri = Imgproc.arcLength(contour2f, true)
-                Imgproc.approxPolyDP(contour2f, approx, 0.04 * peri, true)
+                Imgproc.approxPolyDP(contour2f, approx, 0.03 * peri, true)
                 
                 val corners = approx.rows()
                 
-                if (corners == 4) {
+                if (corners >= 3 && corners <= 5) {
                     fourCornerShapes++
                     val boundRect = Imgproc.boundingRect(contour)
+                    
+                    val screenCoverage = (boundRect.width.toFloat() / width) * (boundRect.height.toFloat() / height)
+                    if (screenCoverage > 0.7) {
+                        Log.d(TAG, "   ⚠️ Skipped: too large (covers ${(screenCoverage * 100).toInt()}% of screen)")
+                        approx.release()
+                        contour2f.release()
+                        continue
+                    }
                     
                     val aspectRatio = boundRect.width.toFloat() / boundRect.height.toFloat()
                     
                     val verticalCard = abs(aspectRatio - CARD_ASPECT_RATIO) < ASPECT_RATIO_TOLERANCE
                     val horizontalCard = abs(aspectRatio - (1 / CARD_ASPECT_RATIO)) < ASPECT_RATIO_TOLERANCE
                     
-                    Log.d(TAG, "   📐 4-corner: area=${area.toInt()}, ratio=${"%.2f".format(aspectRatio)}, size=${boundRect.width}x${boundRect.height}, vertical=$verticalCard, horizontal=$horizontalCard")
+                    Log.d(TAG, "   📐 $corners-corner: area=${area.toInt()}, ratio=${"%.2f".format(aspectRatio)}, size=${boundRect.width}x${boundRect.height}, vertical=$verticalCard, horizontal=$horizontalCard")
                     
                     if (verticalCard || horizontalCard) {
                         val targetRatio = if (verticalCard) CARD_ASPECT_RATIO else (1 / CARD_ASPECT_RATIO)
@@ -109,7 +117,7 @@ class CardDetector {
             hierarchy.release()
             contours.forEach { it.release() }
             
-            Log.d(TAG, "📊 Summary: checked=$checkedContours, 4-corners=$fourCornerShapes, cards=${detectedCards.size}")
+            Log.d(TAG, "📊 Summary: checked=$checkedContours, 3-5corners=$fourCornerShapes, cards=${detectedCards.size}")
             
             if (detectedCards.isNotEmpty()) {
                 Log.d(TAG, "🎴 ✅ Detected ${detectedCards.size} cards!")
