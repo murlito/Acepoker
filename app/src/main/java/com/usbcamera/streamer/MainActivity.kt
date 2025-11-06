@@ -384,7 +384,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             streamingServer?.start()
             
             isStreaming = true
-            binding.streamButton.text = "Stop Streaming"
+            binding.streamButton.text = "Stop"
             binding.streamButton.backgroundTintList = getColorStateList(R.color.red)
             binding.ipAddressText.visibility = View.VISIBLE
             binding.infoText.visibility = View.VISIBLE
@@ -402,7 +402,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         streamingServer = null
         
         isStreaming = false
-        binding.streamButton.text = "Start Streaming"
+        binding.streamButton.text = "Start"
         binding.streamButton.backgroundTintList = getColorStateList(R.color.green)
         binding.ipAddressText.visibility = View.GONE
         binding.infoText.visibility = View.GONE
