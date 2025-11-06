@@ -11,9 +11,9 @@ class CardDetector {
     companion object {
         private const val TAG = "CardDetector"
         private const val CARD_ASPECT_RATIO = 0.71 // 63.5mm / 88.9mm for poker cards
-        private const val ASPECT_RATIO_TOLERANCE = 0.25
-        private const val MIN_CARD_AREA = 2000.0
-        private const val MAX_CARD_AREA = 300000.0
+        private const val ASPECT_RATIO_TOLERANCE = 0.35 // Увеличили допуск!
+        private const val MIN_CARD_AREA = 1500.0 // Снизили минимум!
+        private const val MAX_CARD_AREA = 400000.0 // Увеличили максимум!
     }
     
     data class DetectedCard(
@@ -42,9 +42,11 @@ class CardDetector {
             val hierarchy = Mat()
             Imgproc.findContours(edges, contours, hierarchy, Imgproc.RETR_EXTERNAL, Imgproc.CHAIN_APPROX_SIMPLE)
             
-            Log.d(TAG, "Found ${contours.size} contours")
+            Log.d(TAG, "🔍 Frame: ${width}x${height}, Found ${contours.size} contours")
             
             val detectedCards = mutableListOf<DetectedCard>()
+            var checkedContours = 0
+            var fourCornerShapes = 0
             
             for (contour in contours) {
                 val area = Imgproc.contourArea(contour)
@@ -53,24 +55,31 @@ class CardDetector {
                     continue
                 }
                 
+                checkedContours++
+                
                 val approx = MatOfPoint2f()
                 val contour2f = MatOfPoint2f(*contour.toArray())
                 val peri = Imgproc.arcLength(contour2f, true)
                 Imgproc.approxPolyDP(contour2f, approx, 0.02 * peri, true)
                 
-                if (approx.rows() == 4) {
+                val corners = approx.rows()
+                
+                if (corners == 4) {
+                    fourCornerShapes++
                     val boundRect = Imgproc.boundingRect(contour)
                     
                     val aspectRatio = boundRect.width.toFloat() / boundRect.height.toFloat()
                     
-                    Log.d(TAG, "4-corner shape: area=$area, aspectRatio=$aspectRatio, size=${boundRect.width}x${boundRect.height}")
-                    
                     val verticalCard = abs(aspectRatio - CARD_ASPECT_RATIO) < ASPECT_RATIO_TOLERANCE
                     val horizontalCard = abs(aspectRatio - (1 / CARD_ASPECT_RATIO)) < ASPECT_RATIO_TOLERANCE
+                    
+                    Log.d(TAG, "   📐 4-corner: area=${area.toInt()}, ratio=${"%.2f".format(aspectRatio)}, size=${boundRect.width}x${boundRect.height}, vertical=$verticalCard, horizontal=$horizontalCard")
                     
                     if (verticalCard || horizontalCard) {
                         val targetRatio = if (verticalCard) CARD_ASPECT_RATIO else (1 / CARD_ASPECT_RATIO)
                         val confidence = 1.0f - (abs(aspectRatio - targetRatio) / ASPECT_RATIO_TOLERANCE).toFloat()
+                        
+                        Log.d(TAG, "   ✅ CARD DETECTED! Confidence: ${(confidence * 100).toInt()}%")
                         
                         detectedCards.add(
                             DetectedCard(
@@ -84,6 +93,8 @@ class CardDetector {
                             )
                         )
                     }
+                } else if (checkedContours <= 10) {
+                    Log.d(TAG, "   ❌ Skipped: area=${area.toInt()}, corners=$corners")
                 }
                 
                 approx.release()
@@ -98,8 +109,10 @@ class CardDetector {
             hierarchy.release()
             contours.forEach { it.release() }
             
+            Log.d(TAG, "📊 Summary: checked=$checkedContours, 4-corners=$fourCornerShapes, cards=${detectedCards.size}")
+            
             if (detectedCards.isNotEmpty()) {
-                Log.d(TAG, "✅ Detected ${detectedCards.size} cards!")
+                Log.d(TAG, "🎴 ✅ Detected ${detectedCards.size} cards!")
             }
             return detectedCards
             
