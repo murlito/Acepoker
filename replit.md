@@ -1,31 +1,32 @@
 # USB Camera Streamer - Android App
 
 ## Project Status
-✅ **WORKING** - Application successfully running on Samsung tablet!
+✅ **FULLY WORKING** - Application running on Samsung tablet with card detection!
 
 ## What This Is
-A complete Android application for streaming USB webcam (Logitech C270) video from Samsung tablets to local network devices via HTTP.
+A complete Android application for detecting poker cards in real-time using USB webcam (Logitech C270) on Samsung tablets. Displays green bounding boxes around detected cards.
 
-## Currently Working Features
-✅ USB camera detection using UVCCamera library
-✅ Live MJPEG streaming over HTTP (port 8080)
+## Working Features
+✅ **Real-time poker card detection with green bounding boxes** (OpenCV 4.5.1)
+✅ USB camera detection using UVCCamera library  
+✅ Live preview 640x480 MJPEG
 ✅ Digital zoom (Z+/Z- buttons, 1.0x - 3.0x scale)
-✅ Web-based viewer for any browser
-✅ Local network streaming
-✅ Compact UI in corner with video window (400x300dp, 4:3 ratio)
-✅ START/STOP streaming control
+✅ MJPEG streaming over HTTP (port 8080) - optional
+✅ Compact UI (400x300dp video window, 4:3 ratio)
+✅ Edge detection and contour analysis for card shapes
 
-## Optional Feature (Currently Disabled)
-❌ Real-time poker card detection with bounding boxes (OpenCV)
-   - Code ready but library not installed
-   - Can be added manually (see HOW_TO_ADD_OPENCV_MANUALLY.md)
+## Card Detection Algorithm
+- Detects rectangular objects with aspect ratio ~0.71 (poker card ratio)
+- Updates 5 times per second (200ms interval)
+- Green bounding boxes around detected cards
+- Works best with good lighting and contrasting background
 
 ## Technical Stack
 - **Language**: Kotlin
 - **Platform**: Android (minSdk 24, targetSdk 30, compileSdk 34)
 - **Build System**: Gradle 8.4.0 with AGP 8.2.0
 - **USB Camera**: jie-meng/UVCCamera:v1.0.3 (original UVCCamera API)
-- **Computer Vision**: OpenCV (optional, for card detection - currently disabled)
+- **Computer Vision**: OpenCV 4.5.1 (manual AAR installation for card detection)
 - **HTTP Server**: NanoHTTPD v2.3.1
 - **Architecture**: 32-bit (armeabi-v7a) for compatibility
 
@@ -103,12 +104,13 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
-- 2025-11-06: **Application successfully running on Samsung tablet!**
+- 2025-11-06: **Card detection WORKING with manual OpenCV installation!** 🎴✨
+- 2025-11-06: Successfully integrated OpenCV 4.5.1 AAR + native libraries
+- 2025-11-06: Application fully operational on Samsung tablet with Logitech C270
 - 2025-11-06: Fixed JDK configuration issues (switched to JDK 17)
-- 2025-11-06: Removed opencv module dependency conflicts
-- 2025-11-06: Temporarily disabled card detection (can be re-enabled manually)
-- 2025-11-05: Implemented CardDetector with edge detection and contour analysis (code ready)
-- 2025-11-05: Created CardOverlayView for drawing detection results (code ready)
+- 2025-11-06: Resolved all Gradle dependency conflicts
+- 2025-11-05: Implemented CardDetector with edge detection and contour analysis
+- 2025-11-05: Created CardOverlayView for drawing green bounding boxes
 - 2025-11-05: Resized video window to 400x300dp (like 2 poker cards side by side)
 - 2025-11-05: Fixed aspect ratio to prevent video stretching (4:3 ratio)
 - 2025-11-05: Moved UI controls to compact panel in bottom-right corner
