@@ -23,4 +23,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "USBCameraStreamer"
 include(":app")
-// include(":opencv")  // Disabled - OpenCV module not imported yet
+include(":opencv")

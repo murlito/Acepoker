@@ -16,7 +16,7 @@ import com.serenegiant.usb.IFrameCallback
 import com.serenegiant.usb.USBMonitor
 import com.serenegiant.usb.UVCCamera
 import com.usbcamera.streamer.databinding.ActivityMainBinding
-// import org.opencv.android.OpenCVLoader  // Disabled - OpenCV not imported yet
+import org.opencv.android.OpenCVLoader
 
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
@@ -44,11 +44,10 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private val minZoom = 1.0f
     private val maxZoom = 3.0f
     
-    // Card detection disabled - OpenCV not imported yet
-    // private var cardDetector: CardDetector? = null
-    // private var lastDetectionTime = 0L
-    // private val detectionInterval = 200L
-    // private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
+    private var cardDetector: CardDetector? = null
+    private var lastDetectionTime = 0L
+    private val detectionInterval = 200L
+    private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
     
     private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
         if (throwable is SecurityException && throwable.message?.contains("getSerialNumber") == true) {
@@ -69,8 +68,6 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             
             Log.d(TAG, "MainActivity created")
             
-            // OpenCV initialization disabled - module not imported yet
-            /*
             if (OpenCVLoader.initDebug()) {
                 Log.d(TAG, "OpenCV loaded successfully")
                 cardDetector = CardDetector()
@@ -78,7 +75,6 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 Log.e(TAG, "OpenCV initialization failed")
                 Toast.makeText(this, "Card detection not available", Toast.LENGTH_SHORT).show()
             }
-            */
             
             setupUI()
             initCamera()
@@ -382,8 +378,6 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                     streamingServer?.updateFrame(data)
                 }
                 
-                // Card detection disabled - OpenCV not imported yet
-                /*
                 val currentTime = System.currentTimeMillis()
                 if (cardDetector != null && currentTime - lastDetectionTime > detectionInterval) {
                     lastDetectionTime = currentTime
@@ -401,7 +395,6 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                         }
                     }
                 }
-                */
                 
                 frame.clear()
             } catch (e: Exception) {
@@ -509,7 +502,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             mUSBMonitor = null
         }
         streamingServer?.stop()
-        // detectionExecutor.shutdown()  // Disabled - OpenCV not imported yet
+        detectionExecutor.shutdown()
         super.onDestroy()
     }
 }
