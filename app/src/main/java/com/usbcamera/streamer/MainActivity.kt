@@ -16,7 +16,7 @@ import com.serenegiant.usb.IFrameCallback
 import com.serenegiant.usb.USBMonitor
 import com.serenegiant.usb.UVCCamera
 import com.usbcamera.streamer.databinding.ActivityMainBinding
-import org.opencv.android.OpenCVLoader
+// import org.opencv.android.OpenCVLoader
 
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
@@ -44,7 +44,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private val minZoom = 1.0f
     private val maxZoom = 3.0f
     
-    private var cardDetector: CardDetector? = null
+    // private var cardDetector: CardDetector? = null
     private var lastDetectionTime = 0L
     private val detectionInterval = 200L
     private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -68,13 +68,14 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             
             Log.d(TAG, "MainActivity created")
             
-            if (OpenCVLoader.initDebug()) {
-                Log.d(TAG, "OpenCV loaded successfully")
-                cardDetector = CardDetector()
-            } else {
-                Log.e(TAG, "OpenCV initialization failed")
-                Toast.makeText(this, "Card detection not available", Toast.LENGTH_SHORT).show()
-            }
+            // OpenCV disabled - card detection not available
+            // if (OpenCVLoader.initDebug()) {
+            //     Log.d(TAG, "OpenCV loaded successfully")
+            //     cardDetector = CardDetector()
+            // } else {
+            //     Log.e(TAG, "OpenCV initialization failed")
+            //     Toast.makeText(this, "Card detection not available", Toast.LENGTH_SHORT).show()
+            // }
             
             setupUI()
             initCamera()
@@ -378,23 +379,24 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                     streamingServer?.updateFrame(data)
                 }
                 
-                val currentTime = System.currentTimeMillis()
-                if (cardDetector != null && currentTime - lastDetectionTime > detectionInterval) {
-                    lastDetectionTime = currentTime
-                    
-                    detectionExecutor.execute {
-                        try {
-                            val detectedCards = cardDetector?.detectCards(data.clone(), PREVIEW_WIDTH, PREVIEW_HEIGHT)
-                            if (detectedCards != null) {
-                                runOnUiThread {
-                                    binding.cardOverlay.updateCards(detectedCards, PREVIEW_WIDTH, PREVIEW_HEIGHT)
-                                }
-                            }
-                        } catch (e: Exception) {
-                            Log.e(TAG, "Card detection error", e)
-                        }
-                    }
-                }
+                // Card detection disabled
+                // val currentTime = System.currentTimeMillis()
+                // if (cardDetector != null && currentTime - lastDetectionTime > detectionInterval) {
+                //     lastDetectionTime = currentTime
+                //     
+                //     detectionExecutor.execute {
+                //         try {
+                //             val detectedCards = cardDetector?.detectCards(data.clone(), PREVIEW_WIDTH, PREVIEW_HEIGHT)
+                //             if (detectedCards != null) {
+                //                 runOnUiThread {
+                //                     binding.cardOverlay.updateCards(detectedCards, PREVIEW_WIDTH, PREVIEW_HEIGHT)
+                //                 }
+                //             }
+                //         } catch (e: Exception) {
+                //             Log.e(TAG, "Card detection error", e)
+                //         }
+                //     }
+                // }
                 
                 frame.clear()
             } catch (e: Exception) {
