@@ -66,5 +66,6 @@ dependencies {
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     
-    implementation("com.quickbirdstudios:opencv:4.5.3.0")
+    // OpenCV with native libraries included
+    implementation("org.openpnp:opencv-android:4.9.0-0")
 }
