@@ -1,0 +1,162 @@
+--------- beginning of main
+2025-11-07 00:33:03.067 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+--------- beginning of system
+2025-11-07 00:33:03.334 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:03.606 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:03.867 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:04.073 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:04.337 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:04.538 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:04.742 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:05.006 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:05.207 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:05.408 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:05.611 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:05.878 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:06.146 27320-27373 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+---------------------------- PROCESS STARTED (27436) for package com.usbcamera.streamer ----------------------------
+2025-11-07 00:33:08.373 27436-27436 CardDetectorYolo        com.usbcamera.streamer               D  🚀 Starting YOLOv8 initialization...
+2025-11-07 00:33:08.378 27436-27436 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Loaded 52 card labels from labels.txt
+2025-11-07 00:33:08.379 27436-27436 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Model file loaded: best.tflite (16224923 bytes)
+2025-11-07 00:33:08.493 27436-27436 CardDetectorYolo        com.usbcamera.streamer               E  ❌ Failed to create TensorFlow Lite interpreter (Ask Gemini)
+                                                                                                    java.lang.IllegalArgumentException: ByteBuffer is not a valid TensorFlow Lite model flatbuffer
+                                                                                                    	at org.tensorflow.lite.NativeInterpreterWrapper.createModelWithBuffer(Native Method)
+                                                                                                    	at org.tensorflow.lite.NativeInterpreterWrapper.<init>(NativeInterpreterWrapper.java:72)
+                                                                                                    	at org.tensorflow.lite.NativeInterpreterWrapperExperimental.<init>(NativeInterpreterWrapperExperimental.java:36)
+                                                                                                    	at org.tensorflow.lite.Interpreter.<init>(Interpreter.java:232)
+                                                                                                    	at com.usbcamera.streamer.CardDetectorYolo.<init>(CardDetectorYolo.kt:61)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.onCreate(MainActivity.kt:70)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9064)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9042)
+                                                                                                    	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+                                                                                                    	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4100)
+                                                                                                    	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4306)
+                                                                                                    	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+                                                                                                    	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2695)
+                                                                                                    	at android.os.Handler.dispatchMessage(Handler.java:107)
+                                                                                                    	at android.os.Looper.loopOnce(Looper.java:232)
+                                                                                                    	at android.os.Looper.loop(Looper.java:317)
+                                                                                                    	at android.app.ActivityThread.main(ActivityThread.java:8842)
+                                                                                                    	at java.lang.reflect.Method.invoke(Native Method)
+                                                                                                    	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:681)
+                                                                                                    	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:902)
+2025-11-07 00:33:08.496 27436-27436 CardDetectorYolo        com.usbcamera.streamer               E  ❌ FATAL: Error initializing YOLOv8 (Ask Gemini)
+                                                                                                    java.lang.IllegalArgumentException: ByteBuffer is not a valid TensorFlow Lite model flatbuffer
+                                                                                                    	at org.tensorflow.lite.NativeInterpreterWrapper.createModelWithBuffer(Native Method)
+                                                                                                    	at org.tensorflow.lite.NativeInterpreterWrapper.<init>(NativeInterpreterWrapper.java:72)
+                                                                                                    	at org.tensorflow.lite.NativeInterpreterWrapperExperimental.<init>(NativeInterpreterWrapperExperimental.java:36)
+                                                                                                    	at org.tensorflow.lite.Interpreter.<init>(Interpreter.java:232)
+                                                                                                    	at com.usbcamera.streamer.CardDetectorYolo.<init>(CardDetectorYolo.kt:61)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.onCreate(MainActivity.kt:70)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9064)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9042)
+                                                                                                    	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+                                                                                                    	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4100)
+                                                                                                    	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4306)
+                                                                                                    	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+                                                                                                    	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2695)
+                                                                                                    	at android.os.Handler.dispatchMessage(Handler.java:107)
+                                                                                                    	at android.os.Looper.loopOnce(Looper.java:232)
+                                                                                                    	at android.os.Looper.loop(Looper.java:317)
+                                                                                                    	at android.app.ActivityThread.main(ActivityThread.java:8842)
+                                                                                                    	at java.lang.reflect.Method.invoke(Native Method)
+                                                                                                    	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:681)
+                                                                                                    	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:902)
+2025-11-07 00:33:08.499 27436-27436 CardDetectorYolo        com.usbcamera.streamer               E  ❌ Stack trace: java.lang.IllegalArgumentException: ByteBuffer is not a valid TensorFlow Lite model flatbuffer (Ask Gemini)
+                                                                                                    	at org.tensorflow.lite.NativeInterpreterWrapper.createModelWithBuffer(Native Method)
+                                                                                                    	at org.tensorflow.lite.NativeInterpreterWrapper.<init>(NativeInterpreterWrapper.java:72)
+                                                                                                    	at org.tensorflow.lite.NativeInterpreterWrapperExperimental.<init>(NativeInterpreterWrapperExperimental.java:36)
+                                                                                                    	at org.tensorflow.lite.Interpreter.<init>(Interpreter.java:232)
+                                                                                                    	at com.usbcamera.streamer.CardDetectorYolo.<init>(CardDetectorYolo.kt:61)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.onCreate(MainActivity.kt:70)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9064)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9042)
+                                                                                                    	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+                                                                                                    	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4100)
+                                                                                                    	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4306)
+                                                                                                    	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+                                                                                                    	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2695)
+                                                                                                    	at android.os.Handler.dispatchMessage(Handler.java:107)
+                                                                                                    	at android.os.Looper.loopOnce(Looper.java:232)
+                                                                                                    	at android.os.Looper.loop(Looper.java:317)
+                                                                                                    	at android.app.ActivityThread.main(ActivityThread.java:8842)
+                                                                                                    	at java.lang.reflect.Method.invoke(Native Method)
+                                                                                                    	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:681)
+                                                                                                    	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:902)
+2025-11-07 00:33:11.224 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:11.487 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:11.692 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:11.957 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:12.225 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:12.426 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:12.630 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:12.893 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:13.099 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:13.362 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:13.630 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:13.832 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:14.097 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:14.301 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:14.565 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:14.775 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:15.037 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:15.304 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:15.565 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:15.774 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:16.037 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:16.238 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:16.511 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:16.775 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:17.044 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:17.314 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:17.577 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:17.779 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:17.980 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:18.250 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:18.513 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:18.717 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:18.983 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:19.253 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:19.516 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:19.720 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:19.983 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:20.252 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:20.516 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:20.724 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:20.990 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:21.255 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:21.458 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:21.722 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:21.923 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:22.126 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:22.331 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:22.597 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:22.860 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:23.128 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:23.331 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:23.531 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:23.798 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:23.998 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:24.266 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:24.466 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:24.734 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:25.001 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:25.269 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:25.469 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:25.737 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:25.942 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:26.206 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:26.407 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:26.675 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:26.938 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:27.141 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
+2025-11-07 00:33:27.346 27436-27486 CardDetectorYolo        com.usbcamera.streamer               W  ⚠️ Interpreter not initialized
