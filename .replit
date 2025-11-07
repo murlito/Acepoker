@@ -18,12 +18,12 @@ args = "project-info"
 name = "project-info"
 author = "agent"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Project"
+
 [workflows.workflow.metadata]
 outputType = "console"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "bash project_info.sh"
 
 [[ports]]
 localPort = 5000
