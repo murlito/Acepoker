@@ -109,10 +109,9 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - 2025-11-06: Added TensorFlow Lite 2.13.0 for YOLOv8 inference on Android
 - 2025-11-06: Created CardDetectorYolo.kt with NMS (Non-Maximum Suppression) algorithm
 - 2025-11-06: Model recognizes all 52 cards: 10C, 2D, AH, KS, etc. (format: rank+suit)
-- 2025-11-06: Successfully integrated OpenCV 4.5.1 AAR + native libraries (32-bit only)
+- 2025-11-06: Removed OpenCV dependency - now using pure YOLOv8 TensorFlow Lite
 - 2025-11-06: Application fully operational on Samsung 32-bit tablet with Logitech C270
 - 2025-11-06: Note: 64-bit tablets (arm64-v8a) not supported due to UVCCamera 32-bit limitation
-- 2025-11-05: Implemented CardDetector with edge detection and contour analysis
 - 2025-11-05: Created CardOverlayView for drawing green bounding boxes
 - 2025-11-05: Resized video window to 400x300dp (like 2 poker cards side by side)
 - 2025-11-05: Fixed aspect ratio to prevent video stretching (4:3 ratio)

@@ -12,22 +12,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "project-info"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
 args = "android-project-info"
-
-[[workflows.workflow]]
-name = "project-info"
-author = "agent"
-
-[[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "Project"
-
-[workflows.workflow.metadata]
-outputType = "console"
 
 [[workflows.workflow]]
 name = "android-project-info"

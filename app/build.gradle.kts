@@ -71,9 +71,6 @@ dependencies {
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     
-    // OpenCV AAR file (manually added to app/libs/)
-    implementation(files("libs/opencv.aar"))
-    
     // TensorFlow Lite for YOLOv8
     implementation("org.tensorflow:tensorflow-lite:2.13.0")
     implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
