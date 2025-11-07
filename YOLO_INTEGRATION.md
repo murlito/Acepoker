@@ -133,9 +133,25 @@ Run → Run 'app'
 ### **Problem:** Cards not detected
 
 **Solutions:**
-1. Check lighting - ensure cards are well-lit
-2. Adjust confidence threshold (currently 25%)
-3. Check logcat for error messages
+1. **Check Logcat first!** Look for these messages:
+   ```
+   CardDetectorYolo: 📊 Detection #10, Output shape: [1, 84, 8400]
+   CardDetectorYolo: ⚪ No cards detected (check #20)
+   ```
+   If you see these - detector is working, just needs better conditions
+
+2. **Improve lighting** - ensure cards are well-lit
+3. **Check distance** - cards should be 20-50 cm from camera
+4. **Try lowering threshold** - change CONFIDENCE_THRESHOLD from 0.25f to 0.15f
+5. **See DEBUGGING_GUIDE.md** for detailed troubleshooting
+
+### **Problem:** No logs appearing
+
+**Solution:** Model not loaded. Check:
+```
+app/src/main/assets/best.tflite (16 MB)
+app/src/main/assets/labels.txt (160 bytes)
+```
 
 ### **Problem:** Wrong card detected
 

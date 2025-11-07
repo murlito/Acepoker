@@ -63,11 +63,15 @@ class CardDetectorYolo(private val context: Context) {
         return fileChannel.map(FileChannel.MapMode.READ_ONLY, startOffset, declaredLength)
     }
     
+    private var detectionCount = 0
+    
     fun detectCards(frameData: ByteArray, width: Int, height: Int): List<DetectedCard> {
         if (interpreter == null) {
-            Log.w(TAG, "Interpreter not initialized")
+            Log.w(TAG, "⚠️ Interpreter not initialized")
             return emptyList()
         }
+        
+        detectionCount++
         
         try {
             val rgbFrame = yuvToRgbProper(frameData, width, height)
@@ -80,10 +84,13 @@ class CardDetectorYolo(private val context: Context) {
             }
             
             val outputShape = interpreter!!.getOutputTensor(0).shape()
-            Log.d(TAG, "Output shape: ${outputShape.contentToString()}")
+            if (detectionCount % 10 == 0) {
+                Log.d(TAG, "📊 Detection #$detectionCount, Output shape: ${outputShape.contentToString()}")
+            }
             
             val output = Array(1) { Array(outputShape[1]) { FloatArray(outputShape[2]) } }
             
+            inputBuffer?.rewind()
             interpreter!!.run(inputBuffer, output)
             
             val detections = processYolov8Output(output[0], width, height)
@@ -91,14 +98,16 @@ class CardDetectorYolo(private val context: Context) {
             if (detections.isNotEmpty()) {
                 Log.d(TAG, "🎴 YOLOv8 detected ${detections.size} cards!")
                 detections.forEach { card ->
-                    Log.d(TAG, "   📐 ${card.cardName}: ${(card.confidence * 100).toInt()}%")
+                    Log.d(TAG, "   📐 ${card.cardName}: ${(card.confidence * 100).toInt()}% at (${card.bounds.left},${card.bounds.top})")
                 }
+            } else if (detectionCount % 20 == 0) {
+                Log.d(TAG, "⚪ No cards detected (check #$detectionCount)")
             }
             
             return detections
             
         } catch (e: Exception) {
-            Log.e(TAG, "Error detecting cards", e)
+            Log.e(TAG, "❌ Error detecting cards", e)
             return emptyList()
         }
     }
