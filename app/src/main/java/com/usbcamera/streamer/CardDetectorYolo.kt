@@ -35,22 +35,56 @@ class CardDetectorYolo(private val context: Context) {
     
     init {
         try {
-            labels = context.assets.open(LABELS_FILE).bufferedReader().readLines()
-            Log.d(TAG, "Loaded ${labels.size} card labels")
+            Log.d(TAG, "🚀 Starting YOLOv8 initialization...")
             
-            val model = loadModelFile(MODEL_FILE)
-            interpreter = Interpreter(model, Interpreter.Options().apply {
-                setNumThreads(4)
-            })
+            // Load labels
+            try {
+                labels = context.assets.open(LABELS_FILE).bufferedReader().readLines()
+                Log.d(TAG, "✅ Loaded ${labels.size} card labels from $LABELS_FILE")
+            } catch (e: Exception) {
+                Log.e(TAG, "❌ Failed to load labels file: $LABELS_FILE", e)
+                throw e
+            }
             
+            // Load model
+            val model = try {
+                val m = loadModelFile(MODEL_FILE)
+                Log.d(TAG, "✅ Model file loaded: $MODEL_FILE (${m.capacity()} bytes)")
+                m
+            } catch (e: Exception) {
+                Log.e(TAG, "❌ Failed to load model file: $MODEL_FILE", e)
+                throw e
+            }
+            
+            // Initialize interpreter
+            try {
+                interpreter = Interpreter(model, Interpreter.Options().apply {
+                    setNumThreads(4)
+                })
+                Log.d(TAG, "✅ TensorFlow Lite interpreter created")
+                
+                val inputShape = interpreter!!.getInputTensor(0).shape()
+                val outputShape = interpreter!!.getOutputTensor(0).shape()
+                Log.d(TAG, "📊 Model input shape: ${inputShape.contentToString()}")
+                Log.d(TAG, "📊 Model output shape: ${outputShape.contentToString()}")
+                
+            } catch (e: Exception) {
+                Log.e(TAG, "❌ Failed to create TensorFlow Lite interpreter", e)
+                throw e
+            }
+            
+            // Allocate input buffer
             inputBuffer = ByteBuffer.allocateDirect(4 * INPUT_SIZE * INPUT_SIZE * 3).apply {
                 order(ByteOrder.nativeOrder())
             }
+            Log.d(TAG, "✅ Input buffer allocated (${4 * INPUT_SIZE * INPUT_SIZE * 3} bytes)")
             
-            Log.d(TAG, "YOLOv8 model initialized successfully")
+            Log.d(TAG, "🎉 YOLOv8 model initialized successfully!")
             
         } catch (e: Exception) {
-            Log.e(TAG, "Error initializing YOLOv8", e)
+            Log.e(TAG, "❌ FATAL: Error initializing YOLOv8", e)
+            Log.e(TAG, "❌ Stack trace: ${e.stackTraceToString()}")
+            interpreter = null
         }
     }
     
