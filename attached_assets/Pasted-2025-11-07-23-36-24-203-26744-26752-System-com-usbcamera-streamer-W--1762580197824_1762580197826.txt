@@ -1,0 +1,84 @@
+2025-11-07 23:36:24.203 26744-26752 System                  com.usbcamera.streamer               W  A resource failed to call close. 
+---------------------------- PROCESS STARTED (26859) for package com.usbcamera.streamer ----------------------------
+2025-11-07 23:36:28.692 26859-26859 nativeloader            com.usbcamera.streamer               D  Configuring clns-7 for other apk /data/app/~~r8ZOseJf3tax9hCC_epBcg==/com.usbcamera.streamer-cCdVbckoVqiaxxd8PZ-rtA==/base.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~r8ZOseJf3tax9hCC_epBcg==/com.usbcamera.streamer-cCdVbckoVqiaxxd8PZ-rtA==/lib/arm:/data/app/~~r8ZOseJf3tax9hCC_epBcg==/com.usbcamera.streamer-cCdVbckoVqiaxxd8PZ-rtA==/base.apk!/lib/armeabi-v7a, permitted_path=/data:/mnt/expand:/data/user/0/com.usbcamera.streamer
+2025-11-07 23:36:28.721 26859-26859 camera.streamer         com.usbcamera.streamer               E  hiddenapi: Accessing hidden method Lcom/android/internal/util/ArrayUtils;->removeInt([II)[I (runtime_flags=0, domain=platform, api=blocked) from Anonymous-DexFile@2789009554 (domain=app) using linking: denied
+2025-11-07 23:36:28.726 26859-26859 GraphicsEnvironment     com.usbcamera.streamer               V  Currently set values for:
+2025-11-07 23:36:28.726 26859-26859 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_pkgs=[]
+2025-11-07 23:36:28.726 26859-26859 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_values=[]
+2025-11-07 23:36:28.726 26859-26859 GraphicsEnvironment     com.usbcamera.streamer               V  Global.Settings values are invalid: number of packages: 0, number of values: 0
+2025-11-07 23:36:28.726 26859-26859 GraphicsEnvironment     com.usbcamera.streamer               V  Neither updatable production driver nor prerelease driver is supported.
+2025-11-07 23:36:28.758 26859-26859 nativeloader            com.usbcamera.streamer               D  Load libunipnp_jni.so using system ns (caller=/system_ext/framework/unipnp-framework.jar): ok
+2025-11-07 23:36:28.779 26859-26877 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~r8ZOseJf3tax9hCC_epBcg==/com.usbcamera.streamer-cCdVbckoVqiaxxd8PZ-rtA==/lib/arm'
+2025-11-07 23:36:28.779 26859-26877 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~r8ZOseJf3tax9hCC_epBcg==/com.usbcamera.streamer-cCdVbckoVqiaxxd8PZ-rtA==/base.apk!/lib/armeabi-v7a'
+2025-11-07 23:36:28.777 26859-26859 RenderThread            com.usbcamera.streamer               W  type=1400 audit(0.0:2895): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=52016 scontext=u:r:untrusted_app_30:s0:c240,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.usbcamera.streamer
+2025-11-07 23:36:28.828 26859-26859 AppCompatDelegate       com.usbcamera.streamer               D  Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2025-11-07 23:36:28.940 26859-26859 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-07 23:36:29.039 26859-26859 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-07 23:36:29.046 26859-26859 USBCameraStreamer       com.usbcamera.streamer               D  MainActivity created
+2025-11-07 23:36:29.048 26859-26859 CardDetectorYolo        com.usbcamera.streamer               D  🚀 Starting YOLOv8 initialization...
+2025-11-07 23:36:29.053 26859-26859 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Loaded 52 card labels from labels.txt
+2025-11-07 23:36:29.053 26859-26859 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Model file loaded: best.tflite (12320374 bytes)
+2025-11-07 23:36:29.058 26859-26859 nativeloader            com.usbcamera.streamer               D  Load /data/app/~~r8ZOseJf3tax9hCC_epBcg==/com.usbcamera.streamer-cCdVbckoVqiaxxd8PZ-rtA==/lib/arm/libtensorflowlite_jni.so using class loader ns clns-7 (caller=/data/app/~~r8ZOseJf3tax9hCC_epBcg==/com.usbcamera.streamer-cCdVbckoVqiaxxd8PZ-rtA==/base.apk): ok
+2025-11-07 23:36:29.059 26859-26859 InterpreterApi          com.usbcamera.streamer               I  Loaded native library: tensorflowlite_jni
+2025-11-07 23:36:29.155 26859-26859 nativeloader            com.usbcamera.streamer               D  Load libtensorflowlite_jni_gms_client.so using class loader ns clns-7 (caller=/data/app/~~r8ZOseJf3tax9hCC_epBcg==/com.usbcamera.streamer-cCdVbckoVqiaxxd8PZ-rtA==/base.apk): dlopen failed: library "libtensorflowlite_jni_gms_client.so" not found
+2025-11-07 23:36:29.156 26859-26859 InterpreterApi          com.usbcamera.streamer               I  Didn't load native library: tensorflowlite_jni_gms_client
+2025-11-07 23:36:29.157 26859-26859 tflite                  com.usbcamera.streamer               I  Initialized TensorFlow Lite runtime.
+2025-11-07 23:36:29.159 26859-26859 libc                    com.usbcamera.streamer               W  Access denied finding property "ro.hardware.chipname"
+2025-11-07 23:36:29.160 26859-26859 tflite                  com.usbcamera.streamer               I  Created TensorFlow Lite XNNPACK delegate for CPU.
+2025-11-07 23:36:29.160 26859-26859 tflite                  com.usbcamera.streamer               I  Replacing 250 out of 252 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for the whole graph.
+2025-11-07 23:36:29.189 26859-26859 CardDetectorYolo        com.usbcamera.streamer               D  ✅ TensorFlow Lite interpreter created
+2025-11-07 23:36:29.191 26859-26859 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model input shape: [1, 640, 640, 3]
+2025-11-07 23:36:29.191 26859-26859 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model output shape: [1, 56, 8400]
+2025-11-07 23:36:29.191 26859-26859 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Input buffer allocated (4915200 bytes)
+2025-11-07 23:36:29.192 26859-26859 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Output buffer allocated (1881600 bytes) - shape: [1, 56, 8400]
+2025-11-07 23:36:29.192 26859-26859 CardDetectorYolo        com.usbcamera.streamer               D  🎉 YOLOv8 model initialized successfully!
+2025-11-07 23:36:29.193 26859-26859 CompatChangeReporter    com.usbcamera.streamer               D  Compat change id reported: 147798919; UID 10240; state: ENABLED
+2025-11-07 23:36:29.204 26859-26859 USBCameraStreamer       com.usbcamera.streamer               D  Initializing camera
+2025-11-07 23:36:29.210 26859-26859 AndroidRuntime          com.usbcamera.streamer               D  Shutting down VM
+2025-11-07 23:36:29.215 26859-26859 AndroidRuntime          com.usbcamera.streamer               E  FATAL EXCEPTION: main (Ask Gemini)
+                                                                                                    Process: com.usbcamera.streamer, PID: 26859
+                                                                                                    java.lang.NoClassDefFoundError: Failed resolution of: Lcom/serenegiant/utils/HandlerThreadHandler;
+                                                                                                    	at com.serenegiant.usb.USBMonitor.<init>(USBMonitor.java:122)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.initCamera(MainActivity.kt:143)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.onCreate(MainActivity.kt:74)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9064)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9042)
+                                                                                                    	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+                                                                                                    	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4100)
+                                                                                                    	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4306)
+                                                                                                    	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+                                                                                                    	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2695)
+                                                                                                    	at android.os.Handler.dispatchMessage(Handler.java:107)
+                                                                                                    	at android.os.Looper.loopOnce(Looper.java:232)
+                                                                                                    	at android.os.Looper.loop(Looper.java:317)
+                                                                                                    	at android.app.ActivityThread.main(ActivityThread.java:8842)
+                                                                                                    	at java.lang.reflect.Method.invoke(Native Method)
+                                                                                                    	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:681)
+                                                                                                    	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:902)
+                                                                                                    Caused by: java.lang.ClassNotFoundException: Didn't find class "com.serenegiant.utils.HandlerThreadHandler" on path: DexPathList[[zip file "/data/app/~~r8ZOseJf3tax9hCC_epBcg==/com.usbcamera.streamer-cCdVbckoVqiaxxd8PZ-rtA==/base.apk"],nativeLibraryDirectories=[/data/app/~~r8ZOseJf3tax9hCC_epBcg==/com.usbcamera.streamer-cCdVbckoVqiaxxd8PZ-rtA==/lib/arm, /data/app/~~r8ZOseJf3tax9hCC_epBcg==/com.usbcamera.streamer-cCdVbckoVqiaxxd8PZ-rtA==/base.apk!/lib/armeabi-v7a, /system/lib, /system_ext/lib]]
+                                                                                                    	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+                                                                                                    	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+                                                                                                    	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+                                                                                                    	at com.serenegiant.usb.USBMonitor.<init>(USBMonitor.java:122) 
+                                                                                                    	at com.usbcamera.streamer.MainActivity.initCamera(MainActivity.kt:143) 
+                                                                                                    	at com.usbcamera.streamer.MainActivity.onCreate(MainActivity.kt:74) 
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9064) 
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9042) 
+                                                                                                    	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526) 
+                                                                                                    	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4100) 
+                                                                                                    	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4306) 
+                                                                                                    	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112) 
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174) 
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109) 
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81) 
+                                                                                                    	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2695) 
+                                                                                                    	at android.os.Handler.dispatchMessage(Handler.java:107) 
+                                                                                                    	at android.os.Looper.loopOnce(Looper.java:232) 
+                                                                                                    	at android.os.Looper.loop(Looper.java:317) 
+                                                                                                    	at android.app.ActivityThread.main(ActivityThread.java:8842) 
+                                                                                                    	at java.lang.reflect.Method.invoke(Native Method) 
+                                                                                                    	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:681) 
+                                                                                                    	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:902) 
