@@ -71,16 +71,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             binding = ActivityMainBinding.inflate(layoutInflater)
             setContentView(binding.root)
             
-            Log.d(TAG, "MainActivity created")
-            
-            try {
-                cardDetectorYolo = CardDetectorYolo(this)
-                Toast.makeText(this, "YOLOv8 Card Recognition ENABLED! 🎴✨", Toast.LENGTH_LONG).show()
-            } catch (e: Exception) {
-                Log.e(TAG, "⚠️ Failed to initialize YOLO detector - camera will work without card detection", e)
-                cardDetectorYolo = null
-                Toast.makeText(this, "⚠️ Card detection disabled (model error). Camera only mode.", Toast.LENGTH_LONG).show()
-            }
+            Log.d(TAG, "MainActivity created - Live Camera View Mode 📹")
+            Toast.makeText(this, "Live Camera View Mode 📹", Toast.LENGTH_SHORT).show()
             
             setupUI()
             initCamera()
@@ -429,27 +421,20 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 }
                 
                 val currentTime = System.currentTimeMillis()
-                if (cardDetectorYolo != null && currentTime - lastDetectionTime > detectionInterval) {
+                if (currentTime - lastDetectionTime > detectionInterval) {
                     lastDetectionTime = currentTime
                     
                     val dataCopy = data.copyOf()
                     
                     detectionExecutor.execute {
                         try {
-                            val detectedCards = cardDetectorYolo?.detectCards(dataCopy, PREVIEW_WIDTH, PREVIEW_HEIGHT)
-                            
                             if (!isDestroyed && !isFinishing) {
                                 runOnUiThread {
-                                    if (detectedCards != null && detectedCards.isNotEmpty()) {
-                                        Log.d(TAG, "🎯 UI Update: ${detectedCards.size} cards detected")
-                                        updateCardsDisplay(detectedCards, dataCopy, PREVIEW_WIDTH, PREVIEW_HEIGHT)
-                                    } else {
-                                        clearCardsDisplay()
-                                    }
+                                    updateLiveCameraView(dataCopy, PREVIEW_WIDTH, PREVIEW_HEIGHT)
                                 }
                             }
                         } catch (e: Exception) {
-                            Log.e(TAG, "❌ Card detection error", e)
+                            Log.e(TAG, "❌ Camera view update error", e)
                         }
                     }
                 }
@@ -514,54 +499,24 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         Toast.makeText(this, "Streaming stopped", Toast.LENGTH_SHORT).show()
     }
     
-    private fun updateCardsDisplay(cards: List<CardDetectorYolo.DetectedCard>, yuvData: ByteArray, width: Int, height: Int) {
+    private fun updateLiveCameraView(yuvData: ByteArray, width: Int, height: Int) {
         try {
-            Log.d(TAG, "📝 updateCardsDisplay START: ${cards.size} cards, YUV size=${yuvData.size}, dims=${width}x${height}")
+            val bitmap = yuvToBitmap(yuvData, width, height) ?: return
             
-            Log.d(TAG, "🔄 Converting YUV to Bitmap...")
-            val bitmap = yuvToBitmap(yuvData, width, height)
-            if (bitmap == null) {
-                Log.e(TAG, "❌ FAILED to convert YUV to Bitmap!")
-                clearCardsDisplay()
-                return
-            }
-            Log.d(TAG, "✅ Bitmap created: ${bitmap.width}x${bitmap.height}")
+            val halfWidth = bitmap.width / 2
             
-            val sortedCards = cards.sortedByDescending { it.confidence }
-            Log.d(TAG, "📊 Sorted ${sortedCards.size} cards by confidence")
+            val leftHalf = Bitmap.createBitmap(bitmap, 0, 0, halfWidth, bitmap.height)
+            binding.card1Image.setImageBitmap(leftHalf)
+            binding.card1Label.text = ""
             
-            if (sortedCards.isNotEmpty()) {
-                val card1 = sortedCards[0]
-                Log.d(TAG, "🎴 Card 1: ${card1.cardName} (${(card1.confidence * 100).toInt()}%) bounds=${card1.bounds}")
-                val croppedCard1 = cropCardFromBitmap(bitmap, card1.bounds)
-                Log.d(TAG, "✂️ Cropped Card 1: ${croppedCard1.width}x${croppedCard1.height}")
-                binding.card1Image.setImageBitmap(croppedCard1)
-                binding.card1Label.text = "${card1.cardName}\n${(card1.confidence * 100).toInt()}%"
-                Log.d(TAG, "✅ Card 1 UI updated!")
-            } else {
-                binding.card1Image.setImageBitmap(null)
-                binding.card1Label.text = "—"
-            }
-            
-            if (sortedCards.size >= 2) {
-                val card2 = sortedCards[1]
-                Log.d(TAG, "🎴 Card 2: ${card2.cardName} (${(card2.confidence * 100).toInt()}%) bounds=${card2.bounds}")
-                val croppedCard2 = cropCardFromBitmap(bitmap, card2.bounds)
-                Log.d(TAG, "✂️ Cropped Card 2: ${croppedCard2.width}x${croppedCard2.height}")
-                binding.card2Image.setImageBitmap(croppedCard2)
-                binding.card2Label.text = "${card2.cardName}\n${(card2.confidence * 100).toInt()}%"
-                Log.d(TAG, "✅ Card 2 UI updated!")
-            } else {
-                binding.card2Image.setImageBitmap(null)
-                binding.card2Label.text = "—"
-            }
+            val rightHalf = Bitmap.createBitmap(bitmap, halfWidth, 0, halfWidth, bitmap.height)
+            binding.card2Image.setImageBitmap(rightHalf)
+            binding.card2Label.text = ""
             
             bitmap.recycle()
-            Log.d(TAG, "✅✅✅ Cards display COMPLETE!")
             
         } catch (e: Exception) {
-            Log.e(TAG, "❌❌❌ Error updating cards list: ${e.javaClass.simpleName}: ${e.message}", e)
-            e.printStackTrace()
+            Log.e(TAG, "❌ Error updating live camera view", e)
         }
     }
     
