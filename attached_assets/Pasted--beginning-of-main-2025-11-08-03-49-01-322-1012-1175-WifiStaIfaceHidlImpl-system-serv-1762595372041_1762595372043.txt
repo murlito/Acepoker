@@ -1,0 +1,90 @@
+--------- beginning of main
+2025-11-08 03:49:01.322  1012-1175  WifiStaIfaceHidlImpl    system_server                        D  getCachedScanData is not implemented by HIDL
+2025-11-08 03:49:01.555   597-646   PowerHAL                ven...unisoc.hardware.power-service  D  PowerSessionManager::disableSystemTopAppBoost!!
+2025-11-08 03:49:01.763 11763-24892 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:01.763 11763-24892 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:01.787 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:01.937   597-646   PowerHAL                ven...unisoc.hardware.power-service  D  PowerSessionManager::enableSystemTopAppBoost!!
+2025-11-08 03:49:02.157  1012-1493  UniActivit...ServiceExt system_server                        D  mUatms.mHomeProcess = ProcessRecord{8569c8 1625:com.android.launcher3/u0a176}
+2025-11-08 03:49:02.532 24537-24553 d.process.acore         android.process.acore                W  ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~fubKbW4NQAYbZue0wLIKDg==/com.google.android.contacts-lBTKgljclC7xuL12FU9Cjw==/base.apk' with 1 weak references
+2025-11-08 03:49:02.533 24537-24553 d.process.acore         android.process.acore                W  ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~fubKbW4NQAYbZue0wLIKDg==/com.google.android.contacts-lBTKgljclC7xuL12FU9Cjw==/split_config.arm64_v8a.apk' with 1 weak references
+2025-11-08 03:49:02.533 24537-24553 d.process.acore         android.process.acore                W  ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~fubKbW4NQAYbZue0wLIKDg==/com.google.android.contacts-lBTKgljclC7xuL12FU9Cjw==/split_config.en.apk' with 1 weak references
+2025-11-08 03:49:02.533 24537-24553 d.process.acore         android.process.acore                W  ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~fubKbW4NQAYbZue0wLIKDg==/com.google.android.contacts-lBTKgljclC7xuL12FU9Cjw==/split_config.tvdpi.apk' with 1 weak references
+2025-11-08 03:49:02.791 11763-24895 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:02.792 11763-24895 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:02.843 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:03.848 11763-24899 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:03.848 11763-24899 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:03.875 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:04.333  1012-1175  WifiStaIfaceHidlImpl    system_server                        D  getCachedScanData is not implemented by HIDL
+--------- beginning of system
+2025-11-08 03:49:04.553  1012-1135  ActivityManager         system_server                        D  freezing 16289 com.google.android.gms
+2025-11-08 03:49:04.880 11763-24900 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:04.881 11763-24900 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:04.959 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:05.063  1012-1060  UnisocWatchdog          system_server                        E  UnisocWatchdogImpl sendMessage:0
+2025-11-08 03:49:05.064  1012-1115  UnisocWatchdog          system_server                        E  UNISOCWATCHDOG_MESSAGE_TIMER30 trigger
+2025-11-08 03:49:05.962 11763-24901 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:05.962 11763-24901 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:05.987 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:06.355  8908-8908  BoundBrokerSvc          com.google.android.gms.persistent    D  onUnbind: Intent { act=com.google.android.gms.libs.gmscorelogger.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+2025-11-08 03:49:06.991 11763-24902 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:06.992 11763-24902 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:07.027 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:07.348  1012-1175  WifiStaIfaceHidlImpl    system_server                        D  getCachedScanData is not implemented by HIDL
+2025-11-08 03:49:08.031 11763-24903 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:08.032 11763-24903 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:08.072 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:09.076 11763-24904 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:09.076 11763-24904 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:09.116 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:10.120 11763-24905 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:10.121 11763-24905 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:10.147 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:10.362  1012-1175  WifiStaIfaceHidlImpl    system_server                        D  getCachedScanData is not implemented by HIDL
+2025-11-08 03:49:10.370  1012-1189  ConnectivityService     system_server                        D  NetReassign [no changes] [c 1] [a 0] [i 2]
+2025-11-08 03:49:11.151 11763-24906 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:11.151 11763-24906 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:11.174 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:12.179 11763-24907 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:12.179 11763-24907 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:12.207 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:13.211 11763-24908 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:13.212 11763-24908 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:13.242 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:13.374  1012-1175  WifiStaIfaceHidlImpl    system_server                        D  getCachedScanData is not implemented by HIDL
+2025-11-08 03:49:14.247 11763-24909 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:14.248 11763-24909 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:14.287 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:15.291 11763-24910 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:15.292 11763-24910 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:15.319 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:16.324 11763-24911 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:16.325 11763-24911 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:16.343 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:16.386  1012-1175  WifiStaIfaceHidlImpl    system_server                        D  getCachedScanData is not implemented by HIDL
+2025-11-08 03:49:16.394  1012-1189  ConnectivityService     system_server                        D  NetReassign [no changes] [c 1] [a 0] [i 2]
+2025-11-08 03:49:17.347 11763-24912 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:17.347 11763-24912 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:17.406 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:18.410 11763-24913 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:18.411 11763-24913 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:18.426 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:19.405  1012-1175  WifiStaIfaceHidlImpl    system_server                        D  getCachedScanData is not implemented by HIDL
+2025-11-08 03:49:19.417  1012-1189  ConnectivityService     system_server                        D  NetReassign [no changes] [c 1] [a 0] [i 2]
+2025-11-08 03:49:19.430 11763-24914 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:19.430 11763-24914 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:19.479 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:20.483 11763-24917 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:20.483 11763-24917 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:20.519 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:21.524 11763-24918 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:21.524 11763-24918 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:21.578 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:22.430  1012-1175  WifiStaIfaceHidlImpl    system_server                        D  getCachedScanData is not implemented by HIDL
+2025-11-08 03:49:22.583 11763-24919 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:22.583 11763-24919 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:22.604 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-08 03:49:23.608 11763-24920 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-08 03:49:23.608 11763-24920 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-08 03:49:23.631 11763-11769 adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
