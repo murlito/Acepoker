@@ -214,8 +214,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             }
         }
         
-        override fun onDeviceOpen(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
-            Log.d(TAG, "USB device opened, permission granted")
+        override fun onConnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
+            Log.d(TAG, "USB device connected, permission granted")
             runOnUiThread {
                 binding.statusText.text = "Connecting camera..."
                 Toast.makeText(this@MainActivity, "Permission granted, opening camera...", Toast.LENGTH_SHORT).show()
@@ -237,8 +237,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             }
         }
         
-        override fun onDeviceClose(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?) {
-            Log.d(TAG, "USB device closed")
+        override fun onDisconnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?) {
+            Log.d(TAG, "USB device disconnected")
             runOnUiThread {
                 Toast.makeText(this@MainActivity, "USB Camera disconnected", Toast.LENGTH_SHORT).show()
                 binding.statusText.text = "No USB camera detected"
@@ -253,7 +253,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             }
         }
         
-        override fun onDetach(device: UsbDevice?) {
+        override fun onDettach(device: UsbDevice?) {
             Log.d(TAG, "USB device detached")
             runOnUiThread {
                 Toast.makeText(this@MainActivity, "USB Camera detached", Toast.LENGTH_SHORT).show()
@@ -318,7 +318,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                         camera.setPreviewSize(
                             UVCCamera.DEFAULT_PREVIEW_WIDTH, 
                             UVCCamera.DEFAULT_PREVIEW_HEIGHT, 
-                            0
+                            UVCCamera.DEFAULT_PREVIEW_MODE
                         )
                         Log.d(TAG, "✅ Preview size set: DEFAULT")
                         true
@@ -354,7 +354,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                         Log.d(TAG, "✅ Preview display set")
                         
                         Log.d(TAG, "📺 Setting frame callback...")
-                        camera.setFrameCallback(mIFrameCallback, 4)
+                        camera.setFrameCallback(mIFrameCallback, UVCCamera.PIXEL_FORMAT_YUV420SP)
                         Log.d(TAG, "✅ Frame callback set")
                         
                         try {

@@ -106,13 +106,13 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
-- 2025-11-08: **CRITICAL FIX:** Fixed all compilation errors for herohan:UVCAndroid:1.0.10
-- 2025-11-08: Fixed UVCCamera constructor - requires UVCParam() instead of Context
-- 2025-11-08: Removed exclude(group = "com.serenegiant") that was blocking required classes
-- 2025-11-08: Replaced onConnect/onDisconnect with onDeviceOpen/onDeviceClose (API change)
-- 2025-11-08: Fixed onDettach → onDetach, replaced constants with numeric values
-- 2025-11-08: Created API_FIX_NOV_08.md with complete fix documentation
-- 2025-11-08: Confirmed using herohan UVCAndroid v1.0.10 from Maven Central
+- 2025-11-08: **LIBRARY ROLLBACK:** Switched back to saki4510t:UVCCamera:2.5.7
+- 2025-11-08: Reverted all API changes to use original library methods
+- 2025-11-08: Restored onConnect/onDisconnect (removed onDeviceOpen/onDeviceClose)
+- 2025-11-08: Restored UVCCamera() constructor without parameters
+- 2025-11-08: Restored all constants (DEFAULT_PREVIEW_MODE, PIXEL_FORMAT_YUV420SP)
+- 2025-11-08: Created LIBRARY_ROLLBACK_NOV_08.md with explanation
+- 2025-11-08: Reason: herohan:UVCAndroid:1.0.10 has incompatible API changes
 - 2025-11-07: Replaced UVCCamera library (jie-meng v1.0.3 → herohan UVCAndroid v1.0.10)
 - 2025-11-07: Fixed "libjpeg-turbo1500.so not found" crash on app startup
 - 2025-11-07: Added support for 64-bit architectures (arm64-v8a) alongside 32-bit

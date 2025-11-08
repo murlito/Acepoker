@@ -6,25 +6,22 @@
 
 ## ✅ LATEST UPDATE (Nov 08, 2025)
 
-**CRITICAL FIX:** Fixed app startup crash `NoClassDefFoundError: HandlerThreadHandler`:
-- ❌ PROBLEM: `exclude(group = "com.serenegiant")` was removing required classes
-- ✅ SOLUTION: Removed exclusions, using `com.herohan:UVCAndroid:1.0.10` from Maven Central
+**LIBRARY ROLLBACK:** Switched back to original `saki4510t/UVCCamera` library:
+- ❌ PROBLEM: `herohan:UVCAndroid:1.0.10` has breaking API changes incompatible with our codebase
+- ✅ SOLUTION: Rolled back to `com.github.saki4510t:UVCCamera:2.5.7` from JitPack
 
-**Changes made:**
-1. Removed `exclude(group = "com.serenegiant")` from dependencies
-2. Adapted code to new library API:
-   - `onDettach` → `onDetach` (one "t")
-   - `onConnect` → `onDeviceOpen(device, ctrlBlock, createNew)`
-   - `onDisconnect` → `onDeviceClose(device, ctrlBlock)`
-   - `UVCCamera()` → `UVCCamera(UVCParam())` (requires UVCParam)
-   - `DEFAULT_PREVIEW_MODE` → `0`
-   - `PIXEL_FORMAT_YUV420SP` → `4`
+**Why rollback:**
+- ✅ Stable API - no breaking changes
+- ✅ Direct UVCCamera access - works with our low-level implementation
+- ✅ All constants available - `DEFAULT_PREVIEW_MODE`, `PIXEL_FORMAT_YUV420SP`
+- ✅ Original methods - `onConnect`, `onDisconnect`, `onDettach`
 
-**Previous fix (Nov 07):** Replaced UVCCamera library:
-- ❌ OLD: `jie-meng v1.0.3` (missing libjpeg-turbo1500.so)
-- ✅ NEW: `herohan UVCAndroid v1.0.10` (includes all native libraries)
+**Current library:**
+```kotlin
+implementation("com.github.saki4510t:UVCCamera:2.5.7")  // ✅ Works!
+```
 
-📖 **Full fix details:** See [API_FIX_NOV_08.md](API_FIX_NOV_08.md)
+📖 **Full details:** See [LIBRARY_ROLLBACK_NOV_08.md](LIBRARY_ROLLBACK_NOV_08.md)
 
 **Now supports:** Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) architectures!
 
