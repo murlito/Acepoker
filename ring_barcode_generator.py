@@ -113,10 +113,10 @@ def generate_ring_barcode(rank, suit, secret_key=SECRET_KEY):
     # Вычисляем доступное пространство для колец
     available_space = OUTER_RADIUS - CENTER_RADIUS - BORDER_WIDTH
     
-    # Рисуем кольца от КРАЯ к центру (чтобы белый фон был виден)
+    # Рисуем кольца от КРАЯ к центру
     current_radius = OUTER_RADIUS - BORDER_WIDTH
     
-    for i in range(len(bits) - 1, -1, -1):  # Рисуем в обратном порядке
+    for i in range(len(bits) - 1, -1, -1):  # От последнего к первому
         bit = bits[i]
         
         # Выбираем ширину кольца в зависимости от бита
@@ -126,37 +126,24 @@ def generate_ring_barcode(rank, suit, secret_key=SECRET_KEY):
         outer_r = current_radius
         inner_r = current_radius - ring_width
         
-        # Рисуем черное кольцо
+        # Рисуем черное кольцо (используем outline вместо fill!)
         draw.ellipse(
             [center_x - outer_r, center_y - outer_r,
              center_x + outer_r, center_y + outer_r],
-            fill='black'
-        )
-        
-        # Рисуем белый внутренний круг (чтобы получилось кольцо)
-        draw.ellipse(
-            [center_x - inner_r, center_y - inner_r,
-             center_x + inner_r, center_y + inner_r],
-            fill='white'
+            outline='black',
+            width=ring_width,
+            fill=None
         )
         
         # Переходим к следующему кольцу (ближе к центру)
         current_radius = inner_r
     
-    # Перерисовываем белый центр поверх всего
+    # Рисуем белый центр
     draw.ellipse(
         [center_x - CENTER_RADIUS, center_y - CENTER_RADIUS,
          center_x + CENTER_RADIUS, center_y + CENTER_RADIUS],
-        fill='white'
-    )
-    
-    # Перерисовываем черный контур снаружи (поверх всего)
-    draw.ellipse(
-        [center_x - OUTER_RADIUS, center_y - OUTER_RADIUS,
-         center_x + OUTER_RADIUS, center_y + OUTER_RADIUS],
-        outline='black',
-        width=BORDER_WIDTH,
-        fill=None
+        fill='white',
+        outline=None
     )
     
     return img
