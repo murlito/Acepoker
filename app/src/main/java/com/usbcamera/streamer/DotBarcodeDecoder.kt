@@ -154,8 +154,8 @@ class DotBarcodeDecoder {
      */
     private fun decodeCircle(gray: Mat, centerX: Int, centerY: Int, radius: Int): Pair<String, Int>? {
         try {
-            // Уменьшаем шаг до 5° для точного детектирования при любом повороте
-            for (rotationAngle in 0 until 360 step 5) {
+            // Шаг 2° для максимальной точности при любом повороте (±1° точность)
+            for (rotationAngle in 0 until 360 step 2) {
                 val bits = IntArray(12)
                 var allDotsFound = true
                 
