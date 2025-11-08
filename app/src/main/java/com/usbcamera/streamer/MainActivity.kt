@@ -174,15 +174,19 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     }
     
     override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
-        Log.d(TAG, "SurfaceTexture available: ${width}x${height}")
+        Log.d(TAG, "🟢🟢🟢 SurfaceTexture available: ${width}x${height}")
+        Log.d(TAG, "🟢 TextureView visibility: ${binding.cameraView.visibility}, alpha: ${binding.cameraView.alpha}")
         synchronized(mSync) {
             isSurfaceReady = true
             surface.setDefaultBufferSize(PREVIEW_WIDTH, PREVIEW_HEIGHT)
+            Log.d(TAG, "🟢 Buffer size set to: ${PREVIEW_WIDTH}x${PREVIEW_HEIGHT}")
             
             if (mPendingControlBlock != null) {
-                Log.d(TAG, "Surface ready, opening pending camera")
+                Log.d(TAG, "🟢 Surface ready, opening pending camera")
                 openCameraInternal(mPendingControlBlock!!)
                 mPendingControlBlock = null
+            } else {
+                Log.d(TAG, "🟢 No pending camera control block")
             }
         }
     }
@@ -221,7 +225,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         }
         
         override fun onConnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
-            Log.d(TAG, "USB device connected, permission granted")
+            Log.d(TAG, "🔵🔵🔵 USB device connected, permission granted")
             runOnUiThread {
                 binding.statusText.text = "Connecting camera..."
                 Toast.makeText(this@MainActivity, "Permission granted, opening camera...", Toast.LENGTH_SHORT).show()
@@ -230,11 +234,12 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             synchronized(mSync) {
                 releaseCamera()
                 
+                Log.d(TAG, "🔵 isSurfaceReady = $isSurfaceReady")
                 if (isSurfaceReady) {
-                    Log.d(TAG, "Surface ready, opening camera immediately")
+                    Log.d(TAG, "🔵 Surface ready, opening camera immediately")
                     openCameraInternal(ctrlBlock!!)
                 } else {
-                    Log.d(TAG, "Surface not ready, storing control block")
+                    Log.d(TAG, "🔵 Surface NOT ready, storing control block for later")
                     mPendingControlBlock = ctrlBlock
                     runOnUiThread {
                         Toast.makeText(this@MainActivity, "Waiting for display surface...", Toast.LENGTH_SHORT).show()
