@@ -62,8 +62,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     // Background thread для детекции круглых кодов
     private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
     
-    // Декодер круглых штрих-кодов
-    private var barcodeDecoder: CircularBarcodeDecoder? = null
+    // Декодер круглых штрих-кодов (новая система с кольцами!)
+    private var barcodeDecoder: RingBarcodeDecoder? = null
     
     private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
         if (throwable is SecurityException && throwable.message?.contains("getSerialNumber") == true) {
@@ -86,15 +86,15 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             if (OpenCVLoader.initDebug()) {
                 Log.d(TAG, "✅ OpenCV initialized successfully")
                 isOpenCVInitialized = true
-                barcodeDecoder = CircularBarcodeDecoder()
-                Log.d(TAG, "✅ Circular Barcode Decoder initialized")
+                barcodeDecoder = RingBarcodeDecoder()
+                Log.d(TAG, "✅ Ring Barcode Decoder initialized (концентрические кольца!)")
             } else {
                 Log.e(TAG, "❌ OpenCV initialization failed")
                 Toast.makeText(this, "OpenCV init failed", Toast.LENGTH_SHORT).show()
             }
             
-            Log.d(TAG, "MainActivity created - Circular Barcode Scanner 📹")
-            Toast.makeText(this, "Circular Barcode Scanner 🎴", Toast.LENGTH_SHORT).show()
+            Log.d(TAG, "MainActivity created - Ring Barcode Scanner 📹")
+            Toast.makeText(this, "Ring Barcode Scanner 🎴 (Кольца!)", Toast.LENGTH_SHORT).show()
             
             setupUI()
             initCamera()
