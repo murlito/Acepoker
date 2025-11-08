@@ -106,8 +106,10 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
-- 2025-11-08: **CRITICAL FIX:** Fixed NoClassDefFoundError (HandlerThreadHandler missing)
+- 2025-11-08: **CRITICAL FIX:** Fixed NoClassDefFoundError and all compilation errors
 - 2025-11-08: Removed exclude(group = "com.serenegiant") that was blocking required classes
+- 2025-11-08: Adapted code to new UVCAndroid API (onDetach, constructor, constants)
+- 2025-11-08: Created API_FIX_NOV_08.md with complete fix documentation
 - 2025-11-08: Confirmed using herohan UVCAndroid v1.0.10 from Maven Central
 - 2025-11-07: Replaced UVCCamera library (jie-meng v1.0.3 → herohan UVCAndroid v1.0.10)
 - 2025-11-07: Fixed "libjpeg-turbo1500.so not found" crash on app startup

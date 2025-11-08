@@ -253,7 +253,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             }
         }
         
-        override fun onDettach(device: UsbDevice?) {
+        override fun onDetach(device: UsbDevice?) {
             Log.d(TAG, "USB device detached")
             runOnUiThread {
                 Toast.makeText(this@MainActivity, "USB Camera detached", Toast.LENGTH_SHORT).show()
@@ -274,7 +274,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             var camera: UVCCamera? = null
             try {
                 Log.d(TAG, "📹 Opening UVCCamera...")
-                camera = UVCCamera()
+                camera = UVCCamera(this@MainActivity)
                 
                 Log.d(TAG, "📹 Created UVCCamera instance, calling open()...")
                 
@@ -318,7 +318,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                         camera.setPreviewSize(
                             UVCCamera.DEFAULT_PREVIEW_WIDTH, 
                             UVCCamera.DEFAULT_PREVIEW_HEIGHT, 
-                            UVCCamera.DEFAULT_PREVIEW_MODE
+                            0
                         )
                         Log.d(TAG, "✅ Preview size set: DEFAULT")
                         true
@@ -354,7 +354,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                         Log.d(TAG, "✅ Preview display set")
                         
                         Log.d(TAG, "📺 Setting frame callback...")
-                        camera.setFrameCallback(mIFrameCallback, UVCCamera.PIXEL_FORMAT_YUV420SP)
+                        camera.setFrameCallback(mIFrameCallback, 4)
                         Log.d(TAG, "✅ Frame callback set")
                         
                         try {

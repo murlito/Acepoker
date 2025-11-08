@@ -17,9 +17,19 @@ java.lang.NoClassDefFoundError: Failed resolution of: Lcom/serenegiant/utils/Han
 - ❌ **СТАРАЯ НАСТРОЙКА:** `exclude(group = "com.serenegiant")` удаляла нужные классы
 - ✅ **НОВАЯ НАСТРОЙКА:** `implementation("com.herohan:UVCAndroid:1.0.10")` из Maven Central
 
+### Внесённые изменения:
+1. Убрали `exclude(group = "com.serenegiant")` из зависимостей
+2. Адаптировали код под новый API библиотеки:
+   - `onDettach` → `onDetach` (одна "t")
+   - `UVCCamera()` → `UVCCamera(context)`
+   - `DEFAULT_PREVIEW_MODE` → `0`
+   - `PIXEL_FORMAT_YUV420SP` → `4`
+
 ### Предыдущее исправление (07.11.2025):
 - Заменили библиотеку UVCCamera: `jie-meng v1.0.3` → `herohan UVCAndroid v1.0.10`
 - Исправили ошибку "libjpeg-turbo1500.so not found"
+
+📖 **Полная информация об исправлениях:** См. [API_FIX_NOV_08.md](API_FIX_NOV_08.md)
 
 ---
 

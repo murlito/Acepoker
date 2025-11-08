@@ -10,9 +10,19 @@
 - ❌ PROBLEM: `exclude(group = "com.serenegiant")` was removing required classes
 - ✅ SOLUTION: Removed exclusions, using `com.herohan:UVCAndroid:1.0.10` from Maven Central
 
+**Changes made:**
+1. Removed `exclude(group = "com.serenegiant")` from dependencies
+2. Adapted code to new library API:
+   - `onDettach` → `onDetach` (one "t")
+   - `UVCCamera()` → `UVCCamera(context)`
+   - `DEFAULT_PREVIEW_MODE` → `0`
+   - `PIXEL_FORMAT_YUV420SP` → `4`
+
 **Previous fix (Nov 07):** Replaced UVCCamera library:
 - ❌ OLD: `jie-meng v1.0.3` (missing libjpeg-turbo1500.so)
 - ✅ NEW: `herohan UVCAndroid v1.0.10` (includes all native libraries)
+
+📖 **Full fix details:** See [API_FIX_NOV_08.md](API_FIX_NOV_08.md)
 
 **Now supports:** Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) architectures!
 
