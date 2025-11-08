@@ -8,7 +8,7 @@
 
 **CRITICAL FIX:** Replaced UVCCamera library to fix startup crash:
 - ❌ OLD: `jie-meng v1.0.3` (missing libjpeg-turbo1500.so)
-- ✅ NEW: `herohan v2.5.7` (includes all native libraries)
+- ✅ NEW: `herohan UVCAndroid v1.0.10` (includes all native libraries)
 
 **Now supports:** Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) architectures!
 
@@ -144,7 +144,7 @@ app/
 - **Kotlin** - Main language
 - **YOLOv8** - Card recognition model (640×640 input, 52 classes)
 - **TensorFlow Lite 2.13.0** - On-device inference
-- **UVCCamera 2.5.7** - USB camera support (herohan fork)
+- **UVCAndroid 1.0.10** - USB camera support (herohan fork from Maven Central)
 - **NanoHTTPD 2.3.1** - MJPEG streaming server
 
 ---

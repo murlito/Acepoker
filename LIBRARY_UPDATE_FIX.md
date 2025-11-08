@@ -19,7 +19,7 @@ at com.serenegiant.usb.UVCCamera.<clinit>(UVCCamera.java:119)
 
 ## ✅ **РЕШЕНИЕ:**
 
-Заменил старую библиотеку на **современную версию 2.5.7** от `herohan`:
+Заменил старую библиотеку на **современную версию 1.0.10** от `herohan` (UVCAndroid):
 
 ### **ДО:**
 ```gradle
@@ -29,8 +29,10 @@ implementation("com.github.jie-meng.UVCCamera:usbCameraCommon:v1.0.3")
 
 ### **ПОСЛЕ:**
 ```gradle
-implementation("com.github.herohan:UVCCamera:2.5.7")
+implementation("com.herohan:UVCAndroid:1.0.10")
 ```
+
+**Источник:** Maven Central (не JitPack)
 
 ---
 
@@ -39,8 +41,9 @@ implementation("com.github.herohan:UVCCamera:2.5.7")
 ✅ **Включает все нативные библиотеки** (libjpeg-turbo, libuvc, libusb)  
 ✅ **Современная поддержка Android 10+**  
 ✅ **Лучшая совместимость** с USB камерами  
-✅ **Активная поддержка** (последний релиз 2023)  
-✅ **Полная поддержка** armeabi-v7a и arm64-v8a
+✅ **Активная поддержка** (последний релиз 2024)  
+✅ **Полная поддержка** armeabi-v7a и arm64-v8a  
+✅ **API совместимо** с UVCCamera (не требует изменения кода)
 
 ---
 
@@ -124,7 +127,7 @@ USBCameraStreamer
 
 ## 🎉 **ПОЧЕМУ ЭТО ДОЛЖНО СРАБОТАТЬ:**
 
-**UVCCamera 2.5.7** от `herohan`:
+**UVCAndroid 1.0.10** от `herohan`:
 - ✅ Включает **все** нативные библиотеки в AAR
 - ✅ Протестирована на **Android 10, 11, 12, 13**
 - ✅ Поддерживает **UVC 1.0/1.1** камеры (включая Logitech C270)
