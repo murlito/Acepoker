@@ -63,7 +63,9 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     
-    implementation("com.herohan:UVCAndroid:1.0.10")
+    implementation("com.github.saki4510t:UVCCamera:v2.3.3") {
+        exclude(group = "com.android.support")
+    }
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     
