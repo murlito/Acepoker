@@ -274,7 +274,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             var camera: UVCCamera? = null
             try {
                 Log.d(TAG, "📹 Opening UVCCamera...")
-                camera = UVCCamera()
+                camera = UVCCamera(applicationContext)
                 
                 Log.d(TAG, "📹 Created UVCCamera instance, calling open()...")
                 

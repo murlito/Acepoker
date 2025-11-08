@@ -104,13 +104,15 @@ override fun onDeviceClose(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlB
 
 **Before:**
 ```kotlin
-camera = UVCCamera(this@MainActivity)  // ❌ Wrong - UVCParam expected
+camera = UVCCamera()  // ❌ Missing required parameter
 ```
 
 **After:**
 ```kotlin
-camera = UVCCamera()  // ✅ No parameters needed
+camera = UVCCamera(applicationContext)  // ✅ Requires Context parameter
 ```
+
+**Note:** The constructor signature varies between library versions. If you get "No value passed for parameter 'p0'", the constructor requires a Context parameter.
 
 ### 4. Fixed Constants
 
