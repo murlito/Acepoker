@@ -214,8 +214,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             }
         }
         
-        override fun onConnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
-            Log.d(TAG, "USB device connected, permission granted")
+        override fun onDeviceOpen(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
+            Log.d(TAG, "USB device opened, permission granted")
             runOnUiThread {
                 binding.statusText.text = "Connecting camera..."
                 Toast.makeText(this@MainActivity, "Permission granted, opening camera...", Toast.LENGTH_SHORT).show()
@@ -237,12 +237,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             }
         }
         
-        override fun onDeviceOpen(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
-            Log.d(TAG, "USB device opened successfully")
-        }
-        
-        override fun onDisconnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?) {
-            Log.d(TAG, "USB device disconnected")
+        override fun onDeviceClose(device: UsbDevice?) {
+            Log.d(TAG, "USB device closed")
             runOnUiThread {
                 Toast.makeText(this@MainActivity, "USB Camera disconnected", Toast.LENGTH_SHORT).show()
                 binding.statusText.text = "No USB camera detected"

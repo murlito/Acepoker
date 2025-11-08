@@ -37,7 +37,10 @@ The new library has slightly different API:
 | Old API | New API |
 |---------|---------|
 | `onDettach()` (2 t's) | `onDetach()` (1 t) |
+| `onConnect()` | **REMOVED** - use `onDeviceOpen()` |
+| `onDisconnect()` | **REMOVED** - use `onDeviceClose()` |
 | Missing `onDeviceOpen()` | `onDeviceOpen()` (required) |
+| Missing `onDeviceClose()` | `onDeviceClose()` (required) |
 | `UVCCamera()` | `UVCCamera(context)` |
 | `UVCCamera.DEFAULT_PREVIEW_MODE` | `0` (numeric) |
 | `UVCCamera.PIXEL_FORMAT_YUV420SP` | `4` (numeric) |
@@ -67,20 +70,33 @@ implementation("com.herohan:UVCAndroid:1.0.10")  // ✅ No exclusions!
 
 **Before:**
 ```kotlin
-override fun onDettach(device: UsbDevice?) {  // ❌ Wrong name
+override fun onDettach(device: UsbDevice?) {  // ❌ Wrong spelling
     // ...
 }
-// Missing onDeviceOpen method!
+
+override fun onConnect(...) {  // ❌ Method removed in new API
+    // Open camera logic here
+}
+
+override fun onDisconnect(...) {  // ❌ Method removed in new API
+    // Close camera logic here
+}
 ```
 
 **After:**
 ```kotlin
-override fun onDetach(device: UsbDevice?) {  // ✅ Correct (1 "t")
+override fun onDetach(device: UsbDevice?) {  // ✅ Fixed spelling
     // ...
 }
 
 override fun onDeviceOpen(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
-    Log.d(TAG, "USB device opened successfully")  // ✅ Added required method
+    // ✅ NEW: Replaces onConnect - called when device is opened and ready
+    openCameraInternal(ctrlBlock!!)
+}
+
+override fun onDeviceClose(device: UsbDevice?) {
+    // ✅ NEW: Replaces onDisconnect - called when device is closed
+    releaseCamera()
 }
 ```
 
