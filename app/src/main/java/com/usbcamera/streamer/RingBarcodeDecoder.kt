@@ -34,12 +34,10 @@ class RingBarcodeDecoder {
         // Константы декодирования
         private const val NUM_RINGS = 12            // Количество колец
         private const val SECRET_KEY = 45           // Секретный ключ
-        private const val CENTER_RADIUS_RATIO = 0.15 // Радиус центра (15% от общего)
+        private const val CENTER_RADIUS_RATIO = 0.22 // Радиус центра (22% от общего)
+        private const val BORDER_WIDTH_RATIO = 0.03  // Ширина контура (3% от общего)
         private const val SAMPLE_ANGLES = 8         // Сколько углов семплировать
-        
-        // Пороги для определения толщины кольца
-        private const val THICK_RING_MIN_WIDTH = 12  // Минимальная ширина толстого кольца
-        private const val THIN_RING_MAX_WIDTH = 10   // Максимальная ширина тонкого кольца
+        private const val SAMPLES_PER_RING = 3      // Сколько точек в каждом кольце
         
         // Названия карт
         private val RANKS = arrayOf("A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K")
@@ -197,6 +195,7 @@ class RingBarcodeDecoder {
     
     /**
      * Измеряет ширину колец под определенным углом
+     * Кольца идут от КРАЯ к ЦЕНТРУ (как нарисовано в генераторе)
      */
     private fun measureRingsAtAngle(
         gray: Mat,
@@ -206,14 +205,21 @@ class RingBarcodeDecoder {
         angle: Double
     ): List<Int>? {
         val bits = mutableListOf<Int>()
-        var currentRadius = centerRadius
         
-        for (ringIdx in 0 until NUM_RINGS) {
+        // Начинаем от края (радиус минус контур)
+        val outerRadius = centerRadius / CENTER_RADIUS_RATIO  // Восстанавливаем полный радиус
+        val borderWidth = outerRadius * BORDER_WIDTH_RATIO
+        var currentRadius = outerRadius - borderWidth
+        
+        // Читаем кольца от края к центру (в обратном порядке, как генератор рисует)
+        for (ringIdx in NUM_RINGS - 1 downTo 0) {
             // Семплируем несколько точек в этом кольце
             val samples = mutableListOf<Double>()
             
-            for (sampleIdx in 0..2) {
-                val r = currentRadius + (sampleIdx * avgRingWidth / 3)
+            for (sampleIdx in 0 until SAMPLES_PER_RING) {
+                // Читаем точки внутри кольца
+                val offset = -avgRingWidth / 2 + (sampleIdx * avgRingWidth / SAMPLES_PER_RING)
+                val r = currentRadius + offset
                 val x = (center.x + r * cos(angle)).toInt()
                 val y = (center.y + r * sin(angle)).toInt()
                 
@@ -226,19 +232,21 @@ class RingBarcodeDecoder {
                 samples.add(brightness)
             }
             
-            // Определяем ширину кольца по среднему значению темных пикселей
+            // Определяем толщину кольца по яркости
             val avgBrightness = samples.average()
             
-            // Оцениваем ширину: темнее = толще
-            // Толстое кольцо = больше черных пикселей = меньше яркость
-            val bit = if (avgBrightness < 100) 1 else 0  // Эвристический порог
+            // Толстое кольцо (14px) = больше черных пикселей = меньше яркость = 1
+            // Тонкое кольцо (8px) = меньше черных пикселей = больше яркость = 0
+            val bit = if (avgBrightness < 128) 1 else 0
             bits.add(bit)
             
-            // Переходим к следующему кольцу
-            currentRadius += avgRingWidth
+            // Переходим к следующему кольцу (ближе к центру)
+            currentRadius -= avgRingWidth
         }
         
-        return bits
+        // Биты получились в обратном порядке (от последнего к первому)
+        // Разворачиваем их обратно
+        return bits.reversed()
     }
     
     /**

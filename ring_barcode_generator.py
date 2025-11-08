@@ -24,12 +24,12 @@ import os
 
 # Константы
 CODE_SIZE = 400  # Размер изображения (400x400 пикселей)
-CENTER_RADIUS = 30  # Радиус белого центра
-OUTER_RADIUS = 180  # Внешний радиус кода
+OUTER_RADIUS = 180  # Внешний радиус БОЛЬШОГО круга
+CENTER_RADIUS = 40  # Центральный белый круг
 NUM_RINGS = 12  # Количество колец (бит)
 THICK_WIDTH = 14  # Ширина толстого кольца (бит 1)
 THIN_WIDTH = 8   # Ширина тонкого кольца (бит 0)
-BORDER_WIDTH = 4  # Ширина черного контура
+BORDER_WIDTH = 6  # Ширина черного контура
 SECRET_KEY = 45  # Секретный ключ для шифрования (0-63)
 
 # Карты
@@ -75,7 +75,13 @@ def encode_data(card_id, secret_key):
 
 def generate_ring_barcode(rank, suit, secret_key=SECRET_KEY):
     """
-    Генерирует круглый код с концентрическими кольцами
+    Генерирует БОЛЬШОЙ круглый код с концентрическими кольцами
+    
+    Дизайн:
+    - БОЛЬШОЙ белый круг (OUTER_RADIUS)
+    - Черный контур снаружи
+    - Внутри: концентрические черные кольца разной толщины
+    - Центр белый
     
     Параметры:
     - rank: ранг карты (A, 2-10, J, Q, K)
@@ -95,19 +101,30 @@ def generate_ring_barcode(rank, suit, secret_key=SECRET_KEY):
     center_x = CODE_SIZE // 2
     center_y = CODE_SIZE // 2
     
+    # Рисуем БОЛЬШОЙ белый круг (фон кода)
+    draw.ellipse(
+        [center_x - OUTER_RADIUS, center_y - OUTER_RADIUS,
+         center_x + OUTER_RADIUS, center_y + OUTER_RADIUS],
+        fill='white',
+        outline='black',
+        width=BORDER_WIDTH
+    )
+    
     # Вычисляем доступное пространство для колец
-    available_space = OUTER_RADIUS - CENTER_RADIUS
+    available_space = OUTER_RADIUS - CENTER_RADIUS - BORDER_WIDTH
     
-    # Рисуем кольца от центра к краю
-    current_radius = CENTER_RADIUS
+    # Рисуем кольца от КРАЯ к центру (чтобы белый фон был виден)
+    current_radius = OUTER_RADIUS - BORDER_WIDTH
     
-    for i, bit in enumerate(bits):
+    for i in range(len(bits) - 1, -1, -1):  # Рисуем в обратном порядке
+        bit = bits[i]
+        
         # Выбираем ширину кольца в зависимости от бита
         ring_width = THICK_WIDTH if bit == 1 else THIN_WIDTH
         
         # Внутренний и внешний радиусы кольца
-        inner_r = current_radius
-        outer_r = current_radius + ring_width
+        outer_r = current_radius
+        inner_r = current_radius - ring_width
         
         # Рисуем черное кольцо
         draw.ellipse(
@@ -117,30 +134,29 @@ def generate_ring_barcode(rank, suit, secret_key=SECRET_KEY):
         )
         
         # Рисуем белый внутренний круг (чтобы получилось кольцо)
-        if i < len(bits) - 1:  # Не для последнего кольца
-            draw.ellipse(
-                [center_x - inner_r, center_y - inner_r,
-                 center_x + inner_r, center_y + inner_r],
-                fill='white'
-            )
+        draw.ellipse(
+            [center_x - inner_r, center_y - inner_r,
+             center_x + inner_r, center_y + inner_r],
+            fill='white'
+        )
         
-        # Переходим к следующему кольцу
-        current_radius = outer_r
+        # Переходим к следующему кольцу (ближе к центру)
+        current_radius = inner_r
     
-    # Рисуем белый центр поверх всего
+    # Перерисовываем белый центр поверх всего
     draw.ellipse(
         [center_x - CENTER_RADIUS, center_y - CENTER_RADIUS,
          center_x + CENTER_RADIUS, center_y + CENTER_RADIUS],
         fill='white'
     )
     
-    # Рисуем черный контур снаружи
-    final_radius = current_radius + BORDER_WIDTH
+    # Перерисовываем черный контур снаружи (поверх всего)
     draw.ellipse(
-        [center_x - final_radius, center_y - final_radius,
-         center_x + final_radius, center_y + final_radius],
+        [center_x - OUTER_RADIUS, center_y - OUTER_RADIUS,
+         center_x + OUTER_RADIUS, center_y + OUTER_RADIUS],
         outline='black',
-        width=BORDER_WIDTH
+        width=BORDER_WIDTH,
+        fill=None
     )
     
     return img
