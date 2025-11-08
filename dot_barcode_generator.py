@@ -26,6 +26,9 @@ DOT_RADIUS = 18  # Радиус каждой точки (большие точк
 BORDER_WIDTH = 6  # Контур
 SECRET_KEY = 45  # Ключ шифрования
 
+# МЕТКА ОРИЕНТАЦИИ (черный квадрат вверху)
+ORIENTATION_MARKER_SIZE = 12  # Размер квадрата (маленький)
+
 # Расположение точек (3 кольца, 12 точек)
 # Позиции от КРАЯ к центру, по часовой стрелке
 DOT_POSITIONS = [
@@ -128,6 +131,18 @@ def generate_dot_barcode(rank, suit, secret_key=SECRET_KEY):
             outline='black',  # Контур у всех точек
             width=2
         )
+    
+    # МЕТКА ОРИЕНТАЦИИ: черный квадрат ВВЕРХУ круга (0° = вверх)
+    marker_x = center_x
+    marker_y = center_y - OUTER_RADIUS + BORDER_WIDTH + 5  # Чуть ниже контура
+    draw.rectangle(
+        [marker_x - ORIENTATION_MARKER_SIZE // 2, 
+         marker_y - ORIENTATION_MARKER_SIZE // 2,
+         marker_x + ORIENTATION_MARKER_SIZE // 2, 
+         marker_y + ORIENTATION_MARKER_SIZE // 2],
+        fill='black',
+        outline='black'
+    )
     
     return img
 
