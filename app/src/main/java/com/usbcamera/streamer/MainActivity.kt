@@ -237,6 +237,10 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             }
         }
         
+        override fun onDeviceOpen(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
+            Log.d(TAG, "USB device opened successfully")
+        }
+        
         override fun onDisconnect(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?) {
             Log.d(TAG, "USB device disconnected")
             runOnUiThread {

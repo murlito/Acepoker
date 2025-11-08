@@ -21,6 +21,7 @@ java.lang.NoClassDefFoundError: Failed resolution of: Lcom/serenegiant/utils/Han
 1. Убрали `exclude(group = "com.serenegiant")` из зависимостей
 2. Адаптировали код под новый API библиотеки:
    - `onDettach` → `onDetach` (одна "t")
+   - Добавили обязательный метод `onDeviceOpen`
    - `UVCCamera()` → `UVCCamera(context)`
    - `DEFAULT_PREVIEW_MODE` → `0`
    - `PIXEL_FORMAT_YUV420SP` → `4`

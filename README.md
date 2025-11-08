@@ -14,6 +14,7 @@
 1. Removed `exclude(group = "com.serenegiant")` from dependencies
 2. Adapted code to new library API:
    - `onDettach` → `onDetach` (one "t")
+   - Added required `onDeviceOpen` method
    - `UVCCamera()` → `UVCCamera(context)`
    - `DEFAULT_PREVIEW_MODE` → `0`
    - `PIXEL_FORMAT_YUV420SP` → `4`

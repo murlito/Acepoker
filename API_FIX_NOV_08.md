@@ -6,6 +6,7 @@ After updating to `herohan:UVCAndroid:1.0.10`, the app failed to compile with mu
 
 ```
 e: MainActivity.kt:201:44 Object is not abstract and does not implement abstract member onDetach
+e: MainActivity.kt:201:44 Object is not abstract and does not implement abstract member onDeviceOpen
 e: MainActivity.kt:217:9 'onConnect' overrides nothing
 e: MainActivity.kt:240:9 'onDisconnect' overrides nothing
 e: MainActivity.kt:256:9 'onDettach' overrides nothing
@@ -36,6 +37,7 @@ The new library has slightly different API:
 | Old API | New API |
 |---------|---------|
 | `onDettach()` (2 t's) | `onDetach()` (1 t) |
+| Missing `onDeviceOpen()` | `onDeviceOpen()` (required) |
 | `UVCCamera()` | `UVCCamera(context)` |
 | `UVCCamera.DEFAULT_PREVIEW_MODE` | `0` (numeric) |
 | `UVCCamera.PIXEL_FORMAT_YUV420SP` | `4` (numeric) |
@@ -68,12 +70,17 @@ implementation("com.herohan:UVCAndroid:1.0.10")  // ✅ No exclusions!
 override fun onDettach(device: UsbDevice?) {  // ❌ Wrong name
     // ...
 }
+// Missing onDeviceOpen method!
 ```
 
 **After:**
 ```kotlin
 override fun onDetach(device: UsbDevice?) {  // ✅ Correct (1 "t")
     // ...
+}
+
+override fun onDeviceOpen(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?, createNew: Boolean) {
+    Log.d(TAG, "USB device opened successfully")  // ✅ Added required method
 }
 ```
 
