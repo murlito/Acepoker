@@ -6,32 +6,28 @@
 
 ## ✅ **ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ (08.11.2025)**
 
-### 🔧 **ИСПРАВЛЕНА КРИТИЧЕСКАЯ ПРОБЛЕМА:**
+### 🔧 **ИСПОЛЬЗУЕМ ОРИГИНАЛЬНЫЙ MAVEN РЕПОЗИТОРИЙ:**
 
-**Проблема:** Приложение падало при запуске с ошибкой:
+**Проблема:** `saki4510t/UVCCamera` **не публикуется на JitPack**
+
+**Решение:** Подключили **оригинальный Maven репозиторий** автора:
+
+```kotlin
+// settings.gradle.kts
+maven { url = uri("https://raw.github.com/saki4510t/libcommon/master/repository/") }
+
+// app/build.gradle.kts
+implementation("com.serenegiant:common:8.6.3")        // ✅ Базовая библиотека
+implementation("com.serenegiant:libuvccamera:2.14.3") // ✅ UVCCamera
 ```
-java.lang.NoClassDefFoundError: Failed resolution of: Lcom/serenegiant/utils/HandlerThreadHandler;
-```
 
-**Решение:** Убрали исключение пакета `com.serenegiant`:
-- ❌ **СТАРАЯ НАСТРОЙКА:** `exclude(group = "com.serenegiant")` удаляла нужные классы
-- ✅ **НОВАЯ НАСТРОЙКА:** `implementation("com.herohan:UVCAndroid:1.0.10")` из Maven Central
+### ✅ **Преимущества:**
+- Оригинальная библиотека от автора (com.serenegiant)
+- Последняя версия 2.14.3 (вместо устаревших форков)
+- Все native библиотеки включены
+- Стабильный API без изменений
 
-### Внесённые изменения:
-1. Убрали `exclude(group = "com.serenegiant")` из зависимостей
-2. Адаптировали код под новый API библиотеки:
-   - `onDettach` → `onDetach` (одна "t")
-   - `onConnect` → `onDeviceOpen(device, ctrlBlock, createNew)`
-   - `onDisconnect` → `onDeviceClose(device, ctrlBlock)`
-   - `UVCCamera()` → `UVCCamera(UVCParam())` (требуется UVCParam)
-   - `DEFAULT_PREVIEW_MODE` → `0`
-   - `PIXEL_FORMAT_YUV420SP` → `4`
-
-### Предыдущее исправление (07.11.2025):
-- Заменили библиотеку UVCCamera: `jie-meng v1.0.3` → `herohan UVCAndroid v1.0.10`
-- Исправили ошибку "libjpeg-turbo1500.so not found"
-
-📖 **Полная информация об исправлениях:** См. [API_FIX_NOV_08.md](API_FIX_NOV_08.md)
+📖 **Инструкция:** См. [ИСПРАВЛЕНИЕ_MAVEN.md](ИСПРАВЛЕНИЕ_MAVEN.md)
 
 ---
 

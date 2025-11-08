@@ -6,22 +6,28 @@
 
 ## ✅ LATEST UPDATE (Nov 08, 2025)
 
-**LIBRARY ROLLBACK:** Switched back to original `saki4510t/UVCCamera` library:
-- ❌ PROBLEM: `herohan:UVCAndroid:1.0.10` has breaking API changes incompatible with our codebase
-- ✅ SOLUTION: Rolled back to `com.github.saki4510t:UVCCamera:2.5.7` from JitPack
+**USING ORIGINAL MAVEN REPOSITORY:**
 
-**Why rollback:**
-- ✅ Stable API - no breaking changes
-- ✅ Direct UVCCamera access - works with our low-level implementation
-- ✅ All constants available - `DEFAULT_PREVIEW_MODE`, `PIXEL_FORMAT_YUV420SP`
-- ✅ Original methods - `onConnect`, `onDisconnect`, `onDettach`
+**Problem:** `saki4510t/UVCCamera` is **not published on JitPack**
 
-**Current library:**
+**Solution:** Added **original author's Maven repository**:
+
 ```kotlin
-implementation("com.github.saki4510t:UVCCamera:2.5.7")  // ✅ Works!
+// settings.gradle.kts
+maven { url = uri("https://raw.github.com/saki4510t/libcommon/master/repository/") }
+
+// app/build.gradle.kts
+implementation("com.serenegiant:common:8.6.3")        // ✅ Base library
+implementation("com.serenegiant:libuvccamera:2.14.3") // ✅ UVCCamera
 ```
 
-📖 **Full details:** See [LIBRARY_ROLLBACK_NOV_08.md](LIBRARY_ROLLBACK_NOV_08.md)
+**Advantages:**
+- ✅ Original library from author (com.serenegiant package)
+- ✅ Latest version 2.14.3 (instead of outdated forks)
+- ✅ All native libraries included
+- ✅ Stable API - no breaking changes
+
+📖 **Instructions:** See [ИСПРАВЛЕНИЕ_MAVEN.md](ИСПРАВЛЕНИЕ_MAVEN.md) (in Russian)
 
 **Now supports:** Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) architectures!
 

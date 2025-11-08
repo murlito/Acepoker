@@ -21,7 +21,13 @@ implementation("com.herohan:UVCAndroid:1.0.10")  // ❌ Incompatible API
 **AFTER:**
 ```kotlin
 // build.gradle.kts
-implementation("com.github.saki4510t:UVCCamera:2.5.7")  // ✅ Original, stable API
+implementation("com.serenegiant:common:8.6.3")        // ✅ Base library
+implementation("com.serenegiant:libuvccamera:2.14.3") // ✅ UVCCamera library
+```
+
+**Repository added to settings.gradle.kts:**
+```kotlin
+maven { url = uri("https://raw.github.com/saki4510t/libcommon/master/repository/") }
 ```
 
 ## Why saki4510t/UVCCamera?
@@ -36,9 +42,10 @@ implementation("com.github.saki4510t:UVCCamera:2.5.7")  // ✅ Original, stable 
 
 ### 📦 **Library Information:**
 - **Source:** https://github.com/saki4510t/UVCCamera
-- **Version:** 2.5.7
-- **Repository:** JitPack (already configured in settings.gradle.kts)
+- **Version:** libuvccamera 2.14.3 + common 8.6.3
+- **Repository:** https://raw.github.com/saki4510t/libcommon/master/repository/
 - **License:** Apache 2.0
+- **Package name:** com.serenegiant (original author's package)
 - **Native libraries:** libjpeg-turbo, libuvc, libusb (all included)
 
 ## Code Changes

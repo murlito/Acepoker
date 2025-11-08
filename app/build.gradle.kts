@@ -67,7 +67,9 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     
-    implementation("com.github.saki4510t:UVCCamera:2.5.7")
+    // Original saki4510t UVCCamera from his Maven repository
+    implementation("com.serenegiant:common:8.6.3")
+    implementation("com.serenegiant:libuvccamera:2.14.3")
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     

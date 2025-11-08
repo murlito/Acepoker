@@ -106,13 +106,12 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
-- 2025-11-08: **LIBRARY ROLLBACK:** Switched back to saki4510t:UVCCamera:2.5.7
-- 2025-11-08: Reverted all API changes to use original library methods
-- 2025-11-08: Restored onConnect/onDisconnect (removed onDeviceOpen/onDeviceClose)
-- 2025-11-08: Restored UVCCamera() constructor without parameters
-- 2025-11-08: Restored all constants (DEFAULT_PREVIEW_MODE, PIXEL_FORMAT_YUV420SP)
-- 2025-11-08: Created LIBRARY_ROLLBACK_NOV_08.md with explanation
-- 2025-11-08: Reason: herohan:UVCAndroid:1.0.10 has incompatible API changes
+- 2025-11-08: **MAVEN FIX:** Using original saki4510t Maven repository instead of JitPack
+- 2025-11-08: Added maven { url = uri("https://raw.github.com/saki4510t/libcommon/master/repository/") }
+- 2025-11-08: Using com.serenegiant:common:8.6.3 + com.serenegiant:libuvccamera:2.14.3
+- 2025-11-08: Original library - stable API, all methods and constants preserved
+- 2025-11-08: Created ИСПРАВЛЕНИЕ_MAVEN.md with detailed instructions
+- 2025-11-08: Reason: saki4510t/UVCCamera is not published on JitPack
 - 2025-11-07: Replaced UVCCamera library (jie-meng v1.0.3 → herohan UVCAndroid v1.0.10)
 - 2025-11-07: Fixed "libjpeg-turbo1500.so not found" crash on app startup
 - 2025-11-07: Added support for 64-bit architectures (arm64-v8a) alongside 32-bit
