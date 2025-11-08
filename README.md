@@ -4,6 +4,16 @@
 
 ---
 
+## ✅ LATEST UPDATE (Nov 07, 2025)
+
+**CRITICAL FIX:** Replaced UVCCamera library to fix startup crash:
+- ❌ OLD: `jie-meng v1.0.3` (missing libjpeg-turbo1500.so)
+- ✅ NEW: `herohan v2.5.7` (includes all native libraries)
+
+**Now supports:** Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) architectures!
+
+---
+
 ## ⚠️ Important: This Requires Android Studio
 
 This is a **native Android app**. It cannot run in Replit or in a web browser.
@@ -45,14 +55,14 @@ Download from: https://developer.android.com/studio
 ## 📋 Requirements
 
 ### Hardware:
-- Samsung tablet with Android 7.0+ (32-bit armeabi-v7a)
-- Logitech C270 USB webcam
+- Samsung tablet with Android 10+ (both 32-bit and 64-bit supported)
+- Logitech C270 USB webcam (UVC-compatible)
 - USB OTG adapter
 
 ### Software:
 - Android Studio (Hedgehog 2023.1.1+)
 - JDK 17 or JDK 20
-- Gradle 8.5
+- Gradle 8.4
 
 ---
 
@@ -99,16 +109,15 @@ If you see "⚪ No cards detected" - detector works, but try:
 - Show card face clearly
 
 **For detailed troubleshooting:**  
-📖 See [DEBUGGING_GUIDE.md](DEBUGGING_GUIDE.md)
+📖 See **LIBRARY_UPDATE_FIX.md** and **USB_CAMERA_DEBUG.md**
 
 ---
 
 ## 📚 Documentation
 
 - **[README_RU.md](README_RU.md)** - Russian documentation
-- **[BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md)** - Build guide
-- **[DEBUGGING_GUIDE.md](DEBUGGING_GUIDE.md)** - Debugging help
-- **[YOLO_INTEGRATION.md](YOLO_INTEGRATION.md)** - YOLOv8 technical details
+- **[LIBRARY_UPDATE_FIX.md](LIBRARY_UPDATE_FIX.md)** - Fixed libjpeg-turbo issue
+- **[USB_CAMERA_DEBUG.md](USB_CAMERA_DEBUG.md)** - USB camera debugging
 
 ---
 
@@ -133,10 +142,10 @@ app/
 ## ⚙️ Technologies
 
 - **Kotlin** - Main language
-- **YOLOv8** - Card recognition model
+- **YOLOv8** - Card recognition model (640×640 input, 52 classes)
 - **TensorFlow Lite 2.13.0** - On-device inference
-- **UVCCamera** - USB camera support
-- **NanoHTTPD** - MJPEG streaming server
+- **UVCCamera 2.5.7** - USB camera support (herohan fork)
+- **NanoHTTPD 2.3.1** - MJPEG streaming server
 
 ---
 

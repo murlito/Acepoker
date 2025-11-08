@@ -1,0 +1,236 @@
+--------- beginning of system
+--------- beginning of crash
+2025-11-07 21:44:52.470 14851-14888 AndroidRuntime          com.usbcamera.streamer               E  FATAL EXCEPTION: Thread-3 (Ask Gemini)
+                                                                                                    Process: com.usbcamera.streamer, PID: 14851
+                                                                                                    java.lang.UnsatisfiedLinkError: dlopen failed: library "libjpeg-turbo1500.so" not found
+                                                                                                    	at java.lang.Runtime.loadLibrary0(Runtime.java:1090)
+                                                                                                    	at java.lang.Runtime.loadLibrary0(Runtime.java:1012)
+                                                                                                    	at java.lang.System.loadLibrary(System.java:1765)
+                                                                                                    	at com.serenegiant.usb.UVCCamera.<clinit>(UVCCamera.java:119)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.openCameraInternal$lambda$16(MainActivity.kt:277)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.$r8$lambda$-FmfHs9jbuMCFLYUWp2fJDB4Mtw(Unknown Source:0)
+                                                                                                    	at com.usbcamera.streamer.MainActivity$$ExternalSyntheticLambda0.run(Unknown Source:4)
+                                                                                                    	at java.lang.Thread.run(Thread.java:1119)
+--------- beginning of main
+2025-11-07 21:50:13.751 15296-15296 camera.streamer         com.usbcamera.streamer               I  Late-enabling -Xcheck:jni
+2025-11-07 21:50:13.853 15296-15296 camera.streamer         com.usbcamera.streamer               I  Using CollectorTypeCMC GC.
+2025-11-07 21:50:13.887 15296-15296 nativeloader            com.usbcamera.streamer               D  Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+2025-11-07 21:50:13.939 15296-15296 nativeloader            com.usbcamera.streamer               D  Load /data/user/0/com.usbcamera.streamer/code_cache/startup_agents/5b4f70e9-agent.so using system ns (caller=<unknown>): ok
+2025-11-07 21:50:13.932 15296-15296 re-initialized>         com.usbcamera.streamer               W  type=1400 audit(0.0:922): avc:  granted  { execute } for  path="/data/data/com.usbcamera.streamer/code_cache/startup_agents/5b4f70e9-agent.so" dev="dm-53" ino=28002 scontext=u:r:untrusted_app_30:s0:c168,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c168,c256,c512,c768 tclass=file app=com.usbcamera.streamer
+2025-11-07 21:50:13.960 15296-15296 camera.streamer         com.usbcamera.streamer               W  hiddenapi: DexFile /data/data/com.usbcamera.streamer/code_cache/.studio/instruments-25d868d4.jar is in boot class path but is not in a known location
+2025-11-07 21:50:14.432 15296-15296 camera.streamer         com.usbcamera.streamer               W  Redefining intrinsic method java.lang.Thread java.lang.Thread.currentThread(). This may cause the unexpected use of the original definition of java.lang.Thread java.lang.Thread.currentThread()in methods that have already been compiled.
+2025-11-07 21:50:14.432 15296-15296 camera.streamer         com.usbcamera.streamer               W  Redefining intrinsic method boolean java.lang.Thread.interrupted(). This may cause the unexpected use of the original definition of boolean java.lang.Thread.interrupted()in methods that have already been compiled.
+2025-11-07 21:50:14.864 15296-15296 nativeloader            com.usbcamera.streamer               D  Configuring clns-7 for other apk /data/app/~~s_ruZo7CHZATjNz9WN1aKA==/com.usbcamera.streamer-M-J9CSOIHCetmTZqDJiqKw==/base.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~s_ruZo7CHZATjNz9WN1aKA==/com.usbcamera.streamer-M-J9CSOIHCetmTZqDJiqKw==/lib/arm64:/data/app/~~s_ruZo7CHZATjNz9WN1aKA==/com.usbcamera.streamer-M-J9CSOIHCetmTZqDJiqKw==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.usbcamera.streamer
+2025-11-07 21:50:14.891 15296-15296 GraphicsEnvironment     com.usbcamera.streamer               V  Currently set values for:
+2025-11-07 21:50:14.891 15296-15296 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_pkgs=[]
+2025-11-07 21:50:14.892 15296-15296 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_values=[]
+2025-11-07 21:50:14.892 15296-15296 GraphicsEnvironment     com.usbcamera.streamer               V  Global.Settings values are invalid: number of packages: 0, number of values: 0
+2025-11-07 21:50:14.892 15296-15296 GraphicsEnvironment     com.usbcamera.streamer               V  Neither updatable production driver nor prerelease driver is supported.
+2025-11-07 21:50:14.978 15296-15312 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~s_ruZo7CHZATjNz9WN1aKA==/com.usbcamera.streamer-M-J9CSOIHCetmTZqDJiqKw==/lib/arm64'
+2025-11-07 21:50:14.978 15296-15312 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~s_ruZo7CHZATjNz9WN1aKA==/com.usbcamera.streamer-M-J9CSOIHCetmTZqDJiqKw==/base.apk!/lib/arm64-v8a'
+2025-11-07 21:50:14.983 15296-15312 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1376; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_ver of this mali_so is 'g19p1-01eac0', rk_so_ver is '6'.
+2025-11-07 21:50:14.983 15296-15312 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1392; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_vers are match. to set the full mali_ver 'g19p1-01eac0-6' as value of 'sys.gmali.version'.
+2025-11-07 21:50:14.984 15296-15312 libc                    com.usbcamera.streamer               W  Unable to set property "sys.gmali.version" to "g19p1-01eac0-6": connection failed: Permission denied
+2025-11-07 21:50:14.990 15296-15312 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1376; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_ver of this mali_so is 'g19p1-01eac0', rk_so_ver is '6'.
+2025-11-07 21:50:14.990 15296-15312 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1392; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_vers are match. to set the full mali_ver 'g19p1-01eac0-6' as value of 'sys.gmali.version'.
+2025-11-07 21:50:14.991 15296-15312 libc                    com.usbcamera.streamer               W  Unable to set property "sys.gmali.version" to "g19p1-01eac0-6": connection failed: Permission denied
+2025-11-07 21:50:15.083 15296-15296 AppCompatDelegate       com.usbcamera.streamer               D  Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2025-11-07 21:50:15.271 15296-15296 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-07 21:50:15.447 15296-15296 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-07 21:50:15.461 15296-15296 USBCameraStreamer       com.usbcamera.streamer               D  MainActivity created
+2025-11-07 21:50:15.464 15296-15296 CardDetectorYolo        com.usbcamera.streamer               D  🚀 Starting YOLOv8 initialization...
+2025-11-07 21:50:15.474 15296-15296 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Loaded 52 card labels from labels.txt
+2025-11-07 21:50:15.475 15296-15296 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Model file loaded: best.tflite (12320374 bytes)
+2025-11-07 21:50:15.483 15296-15296 nativeloader            com.usbcamera.streamer               D  Load /data/app/~~s_ruZo7CHZATjNz9WN1aKA==/com.usbcamera.streamer-M-J9CSOIHCetmTZqDJiqKw==/lib/arm64/libtensorflowlite_jni.so using class loader ns clns-7 (caller=/data/app/~~s_ruZo7CHZATjNz9WN1aKA==/com.usbcamera.streamer-M-J9CSOIHCetmTZqDJiqKw==/base.apk!classes4.dex): ok
+2025-11-07 21:50:15.484 15296-15296 InterpreterApi          com.usbcamera.streamer               I  Loaded native library: tensorflowlite_jni
+2025-11-07 21:50:15.673 15296-15296 nativeloader            com.usbcamera.streamer               D  Load libtensorflowlite_jni_gms_client.so using class loader ns clns-7 (caller=/data/app/~~s_ruZo7CHZATjNz9WN1aKA==/com.usbcamera.streamer-M-J9CSOIHCetmTZqDJiqKw==/base.apk!classes4.dex): dlopen failed: library "libtensorflowlite_jni_gms_client.so" not found
+2025-11-07 21:50:15.673 15296-15296 InterpreterApi          com.usbcamera.streamer               I  Didn't load native library: tensorflowlite_jni_gms_client
+2025-11-07 21:50:15.676 15296-15296 tflite                  com.usbcamera.streamer               I  Initialized TensorFlow Lite runtime.
+2025-11-07 21:50:15.680 15296-15296 libc                    com.usbcamera.streamer               W  Access denied finding property "ro.hardware.chipname"
+2025-11-07 21:50:15.680 15296-15296 tflite                  com.usbcamera.streamer               I  Created TensorFlow Lite XNNPACK delegate for CPU.
+2025-11-07 21:50:15.682 15296-15296 tflite                  com.usbcamera.streamer               I  Replacing 250 out of 252 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for the whole graph.
+2025-11-07 21:50:15.761 15296-15296 CardDetectorYolo        com.usbcamera.streamer               D  ✅ TensorFlow Lite interpreter created
+2025-11-07 21:50:15.764 15296-15296 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model input shape: [1, 640, 640, 3]
+2025-11-07 21:50:15.764 15296-15296 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model output shape: [1, 56, 8400]
+2025-11-07 21:50:15.764 15296-15296 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Input buffer allocated (4915200 bytes)
+2025-11-07 21:50:15.764 15296-15296 CardDetectorYolo        com.usbcamera.streamer               D  🎉 YOLOv8 model initialized successfully!
+2025-11-07 21:50:15.766 15296-15296 CompatChangeReporter    com.usbcamera.streamer               D  Compat change id reported: 147798919; UID 10168; state: ENABLED
+2025-11-07 21:50:15.781 15296-15296 USBCameraStreamer       com.usbcamera.streamer               D  Initializing camera
+2025-11-07 21:50:15.923 15296-15296 HWUI                    com.usbcamera.streamer               W  Unknown dataspace 0
+2025-11-07 21:50:15.945 15296-15296 Choreographer           com.usbcamera.streamer               I  Skipped 58 frames!  The application may be doing too much work on its main thread.
+2025-11-07 21:50:16.074 15296-15296 USBCameraStreamer       com.usbcamera.streamer               D  SurfaceTexture available: 465x349
+2025-11-07 21:50:16.211 15296-15300 camera.streamer         com.usbcamera.streamer               I  Compiler allocated 4134KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+2025-11-07 21:50:16.226 15296-15306 HWUI                    com.usbcamera.streamer               I  Davey! duration=1215ms; Flags=1, FrameTimelineVsyncId=157261, IntendedVsync=3329425379800, Vsync=3330392046428, InputEventId=0, HandleInputStart=3330402798628, AnimationStart=3330402829545, PerformTraversalsStart=3330403309628, DrawStart=3330524694295, FrameDeadline=3329442046466, FrameInterval=3330401840212, FrameStartTime=16666666, SyncQueued=3330559162004, SyncStart=3330559393587, IssueDrawCommandsStart=3330560793004, SwapBuffers=3330640335754, FrameCompleted=3330641559587, DequeueBufferDuration=44333, QueueBufferDuration=916125, GpuCompleted=3330641201129, SwapBuffersCompleted=3330641559587, DisplayPresentTime=0, CommandSubmissionCompleted=3330640335754, 
+2025-11-07 21:50:16.341 15296-15296 USBCameraStreamer       com.usbcamera.streamer               D  USB Monitor registered
+2025-11-07 21:50:17.349 15296-15323 USBCameraStreamer       com.usbcamera.streamer               D  USB device attached: /dev/bus/usb/001/002
+2025-11-07 21:50:17.880 15296-15300 camera.streamer         com.usbcamera.streamer               I  Compiler allocated 5127KB to compile void android.view.ViewRootImpl.performTraversals()
+2025-11-07 21:50:18.156 15296-15323 UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-07 21:50:18.168 15296-15323 USBMonitor              com.usbcamera.streamer               I  name=/dev/bus/usb/001/002,desc=141,busnum=1,devnum=2,rawDesc=[B@71c4d15
+2025-11-07 21:50:18.168 15296-15323 USBCameraStreamer       com.usbcamera.streamer               D  USB device connected, permission granted
+2025-11-07 21:50:18.168 15296-15323 USBCameraStreamer       com.usbcamera.streamer               D  Surface ready, opening camera immediately
+2025-11-07 21:50:18.170 15296-15337 USBCameraStreamer       com.usbcamera.streamer               D  📹 Opening UVCCamera...
+2025-11-07 21:50:18.176 15296-15337 nativeloader            com.usbcamera.streamer               D  Load libjpeg-turbo1500.so using class loader ns clns-7 (caller=/data/app/~~s_ruZo7CHZATjNz9WN1aKA==/com.usbcamera.streamer-M-J9CSOIHCetmTZqDJiqKw==/base.apk): dlopen failed: library "libjpeg-turbo1500.so" not found
+2025-11-07 21:50:18.183 15296-15337 AndroidRuntime          com.usbcamera.streamer               E  FATAL EXCEPTION: Thread-3 (Ask Gemini)
+                                                                                                    Process: com.usbcamera.streamer, PID: 15296
+                                                                                                    java.lang.UnsatisfiedLinkError: dlopen failed: library "libjpeg-turbo1500.so" not found
+                                                                                                    	at java.lang.Runtime.loadLibrary0(Runtime.java:1090)
+                                                                                                    	at java.lang.Runtime.loadLibrary0(Runtime.java:1012)
+                                                                                                    	at java.lang.System.loadLibrary(System.java:1765)
+                                                                                                    	at com.serenegiant.usb.UVCCamera.<clinit>(UVCCamera.java:119)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.openCameraInternal$lambda$16(MainActivity.kt:277)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.$r8$lambda$-FmfHs9jbuMCFLYUWp2fJDB4Mtw(Unknown Source:0)
+                                                                                                    	at com.usbcamera.streamer.MainActivity$$ExternalSyntheticLambda0.run(Unknown Source:4)
+                                                                                                    	at java.lang.Thread.run(Thread.java:1119)
+2025-11-07 21:50:21.113 15296-15342 ProfileInstaller        com.usbcamera.streamer               D  Installing profile for com.usbcamera.streamer
+2025-11-07 21:50:39.038 15296-15301 camera.streamer         com.usbcamera.streamer               I  Background concurrent mark compact GC freed 2531KB AllocSpace bytes, 4(152KB) LOS objects, 49% free, 8157KB/15MB, paused 239us,6.295ms total 65.836ms
+2025-11-07 21:50:39.043 15296-15303 System                  com.usbcamera.streamer               W  A resource failed to call close. 
+2025-11-07 21:51:36.890 15554-15554 camera.streamer         com.usbcamera.streamer               I  Late-enabling -Xcheck:jni
+2025-11-07 21:51:37.011 15554-15554 camera.streamer         com.usbcamera.streamer               I  Using CollectorTypeCMC GC.
+2025-11-07 21:51:37.063 15554-15554 nativeloader            com.usbcamera.streamer               D  Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+2025-11-07 21:51:37.735 15554-15554 nativeloader            com.usbcamera.streamer               D  Configuring clns-7 for other apk /data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/lib/arm64:/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.usbcamera.streamer
+2025-11-07 21:51:37.774 15554-15554 GraphicsEnvironment     com.usbcamera.streamer               V  Currently set values for:
+2025-11-07 21:51:37.774 15554-15554 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_pkgs=[]
+2025-11-07 21:51:37.775 15554-15554 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_values=[]
+2025-11-07 21:51:37.775 15554-15554 GraphicsEnvironment     com.usbcamera.streamer               V  Global.Settings values are invalid: number of packages: 0, number of values: 0
+2025-11-07 21:51:37.775 15554-15554 GraphicsEnvironment     com.usbcamera.streamer               V  Neither updatable production driver nor prerelease driver is supported.
+2025-11-07 21:51:37.896 15554-15634 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/lib/arm64'
+2025-11-07 21:51:37.897 15554-15634 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk!/lib/arm64-v8a'
+2025-11-07 21:51:37.940 15554-15634 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1376; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_ver of this mali_so is 'g19p1-01eac0', rk_so_ver is '6'.
+2025-11-07 21:51:37.941 15554-15634 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1392; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_vers are match. to set the full mali_ver 'g19p1-01eac0-6' as value of 'sys.gmali.version'.
+2025-11-07 21:51:37.941 15554-15634 libc                    com.usbcamera.streamer               W  Unable to set property "sys.gmali.version" to "g19p1-01eac0-6": connection failed: Permission denied
+2025-11-07 21:51:37.961 15554-15634 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1376; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_ver of this mali_so is 'g19p1-01eac0', rk_so_ver is '6'.
+2025-11-07 21:51:37.961 15554-15634 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1392; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_vers are match. to set the full mali_ver 'g19p1-01eac0-6' as value of 'sys.gmali.version'.
+2025-11-07 21:51:37.961 15554-15634 libc                    com.usbcamera.streamer               W  Unable to set property "sys.gmali.version" to "g19p1-01eac0-6": connection failed: Permission denied
+2025-11-07 21:51:37.993 15554-15554 AppCompatDelegate       com.usbcamera.streamer               D  Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2025-11-07 21:51:38.254 15554-15554 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-07 21:51:38.482 15554-15554 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-07 21:51:38.500 15554-15554 USBCameraStreamer       com.usbcamera.streamer               D  MainActivity created
+2025-11-07 21:51:38.504 15554-15554 CardDetectorYolo        com.usbcamera.streamer               D  🚀 Starting YOLOv8 initialization...
+2025-11-07 21:51:38.515 15554-15554 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Loaded 52 card labels from labels.txt
+2025-11-07 21:51:38.517 15554-15554 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Model file loaded: best.tflite (12320374 bytes)
+2025-11-07 21:51:38.527 15554-15554 nativeloader            com.usbcamera.streamer               D  Load /data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/lib/arm64/libtensorflowlite_jni.so using class loader ns clns-7 (caller=/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk!classes4.dex): ok
+2025-11-07 21:51:38.528 15554-15554 InterpreterApi          com.usbcamera.streamer               I  Loaded native library: tensorflowlite_jni
+2025-11-07 21:51:38.689 15554-15554 nativeloader            com.usbcamera.streamer               D  Load libtensorflowlite_jni_gms_client.so using class loader ns clns-7 (caller=/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk!classes4.dex): dlopen failed: library "libtensorflowlite_jni_gms_client.so" not found
+2025-11-07 21:51:38.690 15554-15554 InterpreterApi          com.usbcamera.streamer               I  Didn't load native library: tensorflowlite_jni_gms_client
+2025-11-07 21:51:38.693 15554-15554 tflite                  com.usbcamera.streamer               I  Initialized TensorFlow Lite runtime.
+2025-11-07 21:51:38.697 15554-15554 libc                    com.usbcamera.streamer               W  Access denied finding property "ro.hardware.chipname"
+2025-11-07 21:51:38.698 15554-15554 tflite                  com.usbcamera.streamer               I  Created TensorFlow Lite XNNPACK delegate for CPU.
+2025-11-07 21:51:38.699 15554-15554 tflite                  com.usbcamera.streamer               I  Replacing 250 out of 252 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for the whole graph.
+2025-11-07 21:51:38.786 15554-15554 CardDetectorYolo        com.usbcamera.streamer               D  ✅ TensorFlow Lite interpreter created
+2025-11-07 21:51:38.790 15554-15554 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model input shape: [1, 640, 640, 3]
+2025-11-07 21:51:38.790 15554-15554 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model output shape: [1, 56, 8400]
+2025-11-07 21:51:38.790 15554-15554 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Input buffer allocated (4915200 bytes)
+2025-11-07 21:51:38.790 15554-15554 CardDetectorYolo        com.usbcamera.streamer               D  🎉 YOLOv8 model initialized successfully!
+2025-11-07 21:51:38.793 15554-15554 CompatChangeReporter    com.usbcamera.streamer               D  Compat change id reported: 147798919; UID 10168; state: ENABLED
+2025-11-07 21:51:38.831 15554-15554 USBCameraStreamer       com.usbcamera.streamer               D  Initializing camera
+2025-11-07 21:51:38.981 15554-15554 HWUI                    com.usbcamera.streamer               W  Unknown dataspace 0
+2025-11-07 21:51:39.008 15554-15554 Choreographer           com.usbcamera.streamer               I  Skipped 38 frames!  The application may be doing too much work on its main thread.
+2025-11-07 21:51:39.140 15554-15554 USBCameraStreamer       com.usbcamera.streamer               D  SurfaceTexture available: 465x349
+2025-11-07 21:51:39.323 15554-15565 HWUI                    com.usbcamera.streamer               I  Davey! duration=917ms; Flags=1, FrameTimelineVsyncId=160127, IntendedVsync=3412829644477, Vsync=3413461978727, InputEventId=0, HandleInputStart=3413466492335, AnimationStart=3413466507210, PerformTraversalsStart=3413466690376, DrawStart=3413591847168, FrameDeadline=3412846311143, FrameInterval=3413465236126, FrameStartTime=16640375, SyncQueued=3413629181376, SyncStart=3413629291043, IssueDrawCommandsStart=3413636928918, SwapBuffers=3413744923168, FrameCompleted=3413746763585, DequeueBufferDuration=31500, QueueBufferDuration=1504125, GpuCompleted=3413746478043, SwapBuffersCompleted=3413746763585, DisplayPresentTime=0, CommandSubmissionCompleted=3413744923168, 
+2025-11-07 21:51:39.418 15554-15554 USBCameraStreamer       com.usbcamera.streamer               D  USB Monitor registered
+2025-11-07 21:51:40.436 15554-15683 USBCameraStreamer       com.usbcamera.streamer               D  USB device attached: /dev/bus/usb/001/002
+2025-11-07 21:51:41.277 15554-15683 UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-07 21:51:41.311 15554-15683 USBMonitor              com.usbcamera.streamer               I  name=/dev/bus/usb/001/002,desc=141,busnum=1,devnum=2,rawDesc=[B@ce828ff
+2025-11-07 21:51:41.311 15554-15683 USBCameraStreamer       com.usbcamera.streamer               D  USB device connected, permission granted
+2025-11-07 21:51:41.315 15554-15683 USBCameraStreamer       com.usbcamera.streamer               D  Surface ready, opening camera immediately
+2025-11-07 21:51:41.373 15554-15737 USBCameraStreamer       com.usbcamera.streamer               D  📹 Opening UVCCamera...
+2025-11-07 21:51:41.383 15554-15737 nativeloader            com.usbcamera.streamer               D  Load libjpeg-turbo1500.so using class loader ns clns-7 (caller=/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk): dlopen failed: library "libjpeg-turbo1500.so" not found
+2025-11-07 21:51:41.387 15554-15737 AndroidRuntime          com.usbcamera.streamer               E  FATAL EXCEPTION: Thread-3 (Ask Gemini)
+                                                                                                    Process: com.usbcamera.streamer, PID: 15554
+                                                                                                    java.lang.UnsatisfiedLinkError: dlopen failed: library "libjpeg-turbo1500.so" not found
+                                                                                                    	at java.lang.Runtime.loadLibrary0(Runtime.java:1090)
+                                                                                                    	at java.lang.Runtime.loadLibrary0(Runtime.java:1012)
+                                                                                                    	at java.lang.System.loadLibrary(System.java:1765)
+                                                                                                    	at com.serenegiant.usb.UVCCamera.<clinit>(UVCCamera.java:119)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.openCameraInternal$lambda$16(MainActivity.kt:277)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.$r8$lambda$Fb3YVrCsUhR0LHb1I2x06cgsdIs(Unknown Source:0)
+                                                                                                    	at com.usbcamera.streamer.MainActivity$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+                                                                                                    	at java.lang.Thread.run(Thread.java:1119)
+2025-11-07 21:51:43.436 15554-15774 ProfileInstaller        com.usbcamera.streamer               D  Installing profile for com.usbcamera.streamer
+2025-11-07 21:51:43.700 15554-15558 camera.streamer         com.usbcamera.streamer               I  Compiler allocated 4134KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+2025-11-07 21:51:44.764 15554-15558 camera.streamer         com.usbcamera.streamer               I  Compiler allocated 5127KB to compile void android.view.ViewRootImpl.performTraversals()
+2025-11-07 21:52:02.195 15554-15559 camera.streamer         com.usbcamera.streamer               I  Background concurrent mark compact GC freed 2507KB AllocSpace bytes, 4(152KB) LOS objects, 49% free, 8049KB/15MB, paused 209us,5.197ms total 64.828ms
+2025-11-07 21:52:02.199 15554-15561 System                  com.usbcamera.streamer               W  A resource failed to call close. 
+2025-11-07 21:52:15.326 15986-15986 camera.streamer         com.usbcamera.streamer               I  Late-enabling -Xcheck:jni
+2025-11-07 21:52:15.438 15986-15986 camera.streamer         com.usbcamera.streamer               I  Using CollectorTypeCMC GC.
+2025-11-07 21:52:15.473 15986-15986 nativeloader            com.usbcamera.streamer               D  Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+2025-11-07 21:52:15.556 15986-15986 nativeloader            com.usbcamera.streamer               D  Load /data/user/0/com.usbcamera.streamer/code_cache/startup_agents/5b4f70e9-agent.so using system ns (caller=<unknown>): ok
+2025-11-07 21:52:15.598 15986-15986 camera.streamer         com.usbcamera.streamer               W  hiddenapi: DexFile /data/data/com.usbcamera.streamer/code_cache/.studio/instruments-25d868d4.jar is in boot class path but is not in a known location
+2025-11-07 21:52:16.424 15986-15986 camera.streamer         com.usbcamera.streamer               W  Redefining intrinsic method java.lang.Thread java.lang.Thread.currentThread(). This may cause the unexpected use of the original definition of java.lang.Thread java.lang.Thread.currentThread()in methods that have already been compiled.
+2025-11-07 21:52:16.424 15986-15986 camera.streamer         com.usbcamera.streamer               W  Redefining intrinsic method boolean java.lang.Thread.interrupted(). This may cause the unexpected use of the original definition of boolean java.lang.Thread.interrupted()in methods that have already been compiled.
+2025-11-07 21:52:16.934 15986-15986 nativeloader            com.usbcamera.streamer               D  Configuring clns-7 for other apk /data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/lib/arm64:/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.usbcamera.streamer
+2025-11-07 21:52:16.963 15986-15986 GraphicsEnvironment     com.usbcamera.streamer               V  Currently set values for:
+2025-11-07 21:52:16.963 15986-15986 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_pkgs=[]
+2025-11-07 21:52:16.963 15986-15986 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_values=[]
+2025-11-07 21:52:16.963 15986-15986 GraphicsEnvironment     com.usbcamera.streamer               V  Global.Settings values are invalid: number of packages: 0, number of values: 0
+2025-11-07 21:52:16.963 15986-15986 GraphicsEnvironment     com.usbcamera.streamer               V  Neither updatable production driver nor prerelease driver is supported.
+2025-11-07 21:52:17.057 15986-16061 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/lib/arm64'
+2025-11-07 21:52:17.058 15986-16061 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk!/lib/arm64-v8a'
+2025-11-07 21:52:17.068 15986-16061 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1376; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_ver of this mali_so is 'g19p1-01eac0', rk_so_ver is '6'.
+2025-11-07 21:52:17.068 15986-16061 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1392; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_vers are match. to set the full mali_ver 'g19p1-01eac0-6' as value of 'sys.gmali.version'.
+2025-11-07 21:52:17.069 15986-16061 libc                    com.usbcamera.streamer               W  Unable to set property "sys.gmali.version" to "g19p1-01eac0-6": connection failed: Permission denied
+2025-11-07 21:52:17.083 15986-16061 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1376; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_ver of this mali_so is 'g19p1-01eac0', rk_so_ver is '6'.
+2025-11-07 21:52:17.083 15986-16061 mali_so                 com.usbcamera.streamer               I  [File] : hardware/arm/mali_so/driver/product/base/src/mali_base_kbase.c; [Line] : 1392; [Func] : base_context_deal_with_version_affairs_rk_ext;
+                                                                                                    arm_release_vers are match. to set the full mali_ver 'g19p1-01eac0-6' as value of 'sys.gmali.version'.
+2025-11-07 21:52:17.083 15986-16061 libc                    com.usbcamera.streamer               W  Unable to set property "sys.gmali.version" to "g19p1-01eac0-6": connection failed: Permission denied
+2025-11-07 21:52:17.166 15986-15986 AppCompatDelegate       com.usbcamera.streamer               D  Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2025-11-07 21:52:17.349 15986-15986 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-07 21:52:17.538 15986-15986 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-07 21:52:17.553 15986-15986 USBCameraStreamer       com.usbcamera.streamer               D  MainActivity created
+2025-11-07 21:52:17.556 15986-15986 CardDetectorYolo        com.usbcamera.streamer               D  🚀 Starting YOLOv8 initialization...
+2025-11-07 21:52:17.567 15986-15986 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Loaded 52 card labels from labels.txt
+2025-11-07 21:52:17.568 15986-15986 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Model file loaded: best.tflite (12320374 bytes)
+2025-11-07 21:52:17.576 15986-15986 nativeloader            com.usbcamera.streamer               D  Load /data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/lib/arm64/libtensorflowlite_jni.so using class loader ns clns-7 (caller=/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk!classes4.dex): ok
+2025-11-07 21:52:17.578 15986-15986 InterpreterApi          com.usbcamera.streamer               I  Loaded native library: tensorflowlite_jni
+2025-11-07 21:52:17.771 15986-15986 nativeloader            com.usbcamera.streamer               D  Load libtensorflowlite_jni_gms_client.so using class loader ns clns-7 (caller=/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk!classes4.dex): dlopen failed: library "libtensorflowlite_jni_gms_client.so" not found
+2025-11-07 21:52:17.772 15986-15986 InterpreterApi          com.usbcamera.streamer               I  Didn't load native library: tensorflowlite_jni_gms_client
+2025-11-07 21:52:17.774 15986-15986 tflite                  com.usbcamera.streamer               I  Initialized TensorFlow Lite runtime.
+2025-11-07 21:52:17.778 15986-15986 libc                    com.usbcamera.streamer               W  Access denied finding property "ro.hardware.chipname"
+2025-11-07 21:52:17.779 15986-15986 tflite                  com.usbcamera.streamer               I  Created TensorFlow Lite XNNPACK delegate for CPU.
+2025-11-07 21:52:17.780 15986-15986 tflite                  com.usbcamera.streamer               I  Replacing 250 out of 252 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for the whole graph.
+2025-11-07 21:52:17.861 15986-15986 CardDetectorYolo        com.usbcamera.streamer               D  ✅ TensorFlow Lite interpreter created
+2025-11-07 21:52:17.863 15986-15986 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model input shape: [1, 640, 640, 3]
+2025-11-07 21:52:17.864 15986-15986 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model output shape: [1, 56, 8400]
+2025-11-07 21:52:17.864 15986-15986 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Input buffer allocated (4915200 bytes)
+2025-11-07 21:52:17.864 15986-15986 CardDetectorYolo        com.usbcamera.streamer               D  🎉 YOLOv8 model initialized successfully!
+2025-11-07 21:52:17.866 15986-15986 CompatChangeReporter    com.usbcamera.streamer               D  Compat change id reported: 147798919; UID 10168; state: ENABLED
+2025-11-07 21:52:17.884 15986-15986 USBCameraStreamer       com.usbcamera.streamer               D  Initializing camera
+2025-11-07 21:52:18.029 15986-15986 HWUI                    com.usbcamera.streamer               W  Unknown dataspace 0
+2025-11-07 21:52:18.052 15986-15986 Choreographer           com.usbcamera.streamer               I  Skipped 36 frames!  The application may be doing too much work on its main thread.
+2025-11-07 21:52:18.198 15986-15986 USBCameraStreamer       com.usbcamera.streamer               D  SurfaceTexture available: 465x349
+2025-11-07 21:52:18.344 15986-15995 HWUI                    com.usbcamera.streamer               I  Davey! duration=873ms; Flags=1, FrameTimelineVsyncId=162945, IntendedVsync=3451895498001, Vsync=3452495423601, InputEventId=0, HandleInputStart=3452510279562, AnimationStart=3452510284812, PerformTraversalsStart=3452510420437, DrawStart=3452650252145, FrameDeadline=3451912164667, FrameInterval=3452509277978, FrameStartTime=16664600, SyncQueued=3452687145937, SyncStart=3452687314228, IssueDrawCommandsStart=3452688431312, SwapBuffers=3452767739562, FrameCompleted=3452769324478, DequeueBufferDuration=30917, QueueBufferDuration=1250667, GpuCompleted=3452769010937, SwapBuffersCompleted=3452769324478, DisplayPresentTime=0, CommandSubmissionCompleted=3452767739562, 
+2025-11-07 21:52:18.472 15986-15986 USBCameraStreamer       com.usbcamera.streamer               D  USB Monitor registered
+2025-11-07 21:52:18.677 15986-15990 camera.streamer         com.usbcamera.streamer               I  Compiler allocated 4134KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+2025-11-07 21:52:19.482 15986-16072 USBCameraStreamer       com.usbcamera.streamer               D  USB device attached: /dev/bus/usb/001/002
+2025-11-07 21:52:20.087 15986-15990 camera.streamer         com.usbcamera.streamer               I  Compiler allocated 5127KB to compile void android.view.ViewRootImpl.performTraversals()
+2025-11-07 21:52:20.318 15986-16072 UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-07 21:52:20.330 15986-16072 USBMonitor              com.usbcamera.streamer               I  name=/dev/bus/usb/001/002,desc=141,busnum=1,devnum=2,rawDesc=[B@71c4d15
+2025-11-07 21:52:20.330 15986-16072 USBCameraStreamer       com.usbcamera.streamer               D  USB device connected, permission granted
+2025-11-07 21:52:20.330 15986-16072 USBCameraStreamer       com.usbcamera.streamer               D  Surface ready, opening camera immediately
+2025-11-07 21:52:20.332 15986-16085 USBCameraStreamer       com.usbcamera.streamer               D  📹 Opening UVCCamera...
+2025-11-07 21:52:20.338 15986-16085 nativeloader            com.usbcamera.streamer               D  Load libjpeg-turbo1500.so using class loader ns clns-7 (caller=/data/app/~~mDsP4M820Aqxhb5mxGxxRA==/com.usbcamera.streamer-sq8tRz_LeudUb_qvjNbFUQ==/base.apk): dlopen failed: library "libjpeg-turbo1500.so" not found
+2025-11-07 21:52:20.342 15986-16085 AndroidRuntime          com.usbcamera.streamer               E  FATAL EXCEPTION: Thread-3 (Ask Gemini)
+                                                                                                    Process: com.usbcamera.streamer, PID: 15986
+                                                                                                    java.lang.UnsatisfiedLinkError: dlopen failed: library "libjpeg-turbo1500.so" not found
+                                                                                                    	at java.lang.Runtime.loadLibrary0(Runtime.java:1090)
+                                                                                                    	at java.lang.Runtime.loadLibrary0(Runtime.java:1012)
+                                                                                                    	at java.lang.System.loadLibrary(System.java:1765)
+                                                                                                    	at com.serenegiant.usb.UVCCamera.<clinit>(UVCCamera.java:119)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.openCameraInternal$lambda$16(MainActivity.kt:277)
+                                                                                                    	at com.usbcamera.streamer.MainActivity.$r8$lambda$Fb3YVrCsUhR0LHb1I2x06cgsdIs(Unknown Source:0)
+                                                                                                    	at com.usbcamera.streamer.MainActivity$$ExternalSyntheticLambda5.run(D8$$SyntheticClass:0)
+                                                                                                    	at java.lang.Thread.run(Thread.java:1119)
+2025-11-07 21:52:22.218 15986-16089 ProfileInstaller        com.usbcamera.streamer               D  Installing profile for com.usbcamera.streamer
+2025-11-07 21:52:40.620 15986-15991 camera.streamer         com.usbcamera.streamer               I  Background concurrent mark compact GC freed 2535KB AllocSpace bytes, 4(152KB) LOS objects, 49% free, 8153KB/15MB, paused 167us,6.271ms total 61.766ms
+2025-11-07 21:52:40.624 15986-15993 System                  com.usbcamera.streamer               W  A resource failed to call close. 

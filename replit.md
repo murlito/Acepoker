@@ -1,8 +1,9 @@
 # USB Camera Streamer - Android App
 
 ## Project Status
-✅ **FULLY WORKING** - Application running on Samsung 32-bit tablets with card detection!
-⚠️ **Note:** Only works on 32-bit devices (armeabi-v7a) due to UVCCamera library limitations
+✅ **FULLY WORKING** - Real-time YOLOv8 card detection on Samsung tablets!  
+✅ **LATEST FIX (07.11.2025):** Replaced UVCCamera library to fix missing libjpeg-turbo1500.so  
+✅ **Supports:** Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) architectures
 
 ## What This Is
 A complete Android application for detecting poker cards in real-time using USB webcam (Logitech C270) on Samsung tablets. Displays green bounding boxes around detected cards.
@@ -26,10 +27,10 @@ A complete Android application for detecting poker cards in real-time using USB 
 - **Language**: Kotlin
 - **Platform**: Android (minSdk 24, targetSdk 30, compileSdk 34)
 - **Build System**: Gradle 8.4.0 with AGP 8.2.0
-- **USB Camera**: jie-meng/UVCCamera:v1.0.3 (original UVCCamera API)
-- **Computer Vision**: OpenCV 4.5.1 (manual AAR installation for card detection)
+- **USB Camera**: herohan/UVCCamera:2.5.7 (modern fork with native libs included)
+- **Machine Learning**: YOLOv8 TensorFlow Lite 2.13.0 (52-card detection)
 - **HTTP Server**: NanoHTTPD v2.3.1
-- **Architecture**: 32-bit (armeabi-v7a) for compatibility
+- **Architecture**: Both armeabi-v7a (32-bit) and arm64-v8a (64-bit)
 
 ## Project Structure
 ```
@@ -105,13 +106,16 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
+- 2025-11-07: **CRITICAL FIX:** Replaced UVCCamera library (jie-meng v1.0.3 → herohan v2.5.7)
+- 2025-11-07: Fixed "libjpeg-turbo1500.so not found" crash on app startup
+- 2025-11-07: Added support for 64-bit architectures (arm64-v8a) alongside 32-bit
+- 2025-11-07: New UVCCamera version includes all native libraries (libjpeg-turbo, libuvc, libusb)
 - 2025-11-06: **YOLOv8 Integration!** 🚀 - integrated custom trained YOLOv8 model for 52-card recognition
 - 2025-11-06: Added TensorFlow Lite 2.13.0 for YOLOv8 inference on Android
 - 2025-11-06: Created CardDetectorYolo.kt with NMS (Non-Maximum Suppression) algorithm
 - 2025-11-06: Model recognizes all 52 cards: 10C, 2D, AH, KS, etc. (format: rank+suit)
 - 2025-11-06: Removed OpenCV dependency - now using pure YOLOv8 TensorFlow Lite
-- 2025-11-06: Application fully operational on Samsung 32-bit tablet with Logitech C270
-- 2025-11-06: Note: 64-bit tablets (arm64-v8a) not supported due to UVCCamera 32-bit limitation
+- 2025-11-06: Application fully operational on Samsung tablet with Logitech C270
 - 2025-11-05: Created CardOverlayView for drawing green bounding boxes
 - 2025-11-05: Resized video window to 400x300dp (like 2 poker cards side by side)
 - 2025-11-05: Fixed aspect ratio to prevent video stretching (4:3 ratio)

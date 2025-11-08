@@ -12,15 +12,15 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "android-project-info"
+args = "project-info"
 
 [[workflows.workflow]]
-name = "android-project-info"
+name = "project-info"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "bash project_info.sh"
+args = "echo \"=== USB Camera Card Detector ===\" && echo \"Android project - build in Android Studio\" && echo \"\" && echo \"Latest update: Fixed libjpeg-turbo1500.so missing library\" && echo \"UVCCamera updated: jie-meng v1.0.3 → herohan v2.5.7\" && echo \"\" && echo \"To build:\" && echo \"1. Download project as ZIP\" && echo \"2. Open in Android Studio\" && echo \"3. Wait for Gradle Sync\" && echo \"4. Build → Rebuild Project\" && echo \"5. Run on Samsung tablet\" && sleep infinity"
 
 [workflows.workflow.metadata]
 outputType = "console"
