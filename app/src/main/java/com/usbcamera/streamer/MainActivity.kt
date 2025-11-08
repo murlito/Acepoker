@@ -503,23 +503,13 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         try {
             val bitmap = yuvToBitmap(yuvData, width, height) ?: return
             
-            // Размеры для центральной области (50% от полного кадра = сильный zoom out)
-            val centerWidth = (bitmap.width * 0.5).toInt()
-            val centerHeight = (bitmap.height * 0.5).toInt()
-            val startX = (bitmap.width - centerWidth) / 2
-            val startY = (bitmap.height - centerHeight) / 2
+            // Обе ячейки показывают ВЕСЬ КАДР ЦЕЛИКОМ
+            // Это позволяет видеть карту полностью даже на расстоянии 5-8 см
+            binding.card1Image.setImageBitmap(bitmap)
             
-            // Обе ячейки показывают ОДИН И ТОТ ЖЕ центр (zoom out)
-            val centerCrop = Bitmap.createBitmap(bitmap, startX, startY, centerWidth, centerHeight)
-            
-            // Ячейка 1: центр кадра
-            binding.card1Image.setImageBitmap(centerCrop)
-            
-            // Ячейка 2: тот же центр кадра
-            val centerCrop2 = Bitmap.createBitmap(bitmap, startX, startY, centerWidth, centerHeight)
-            binding.card2Image.setImageBitmap(centerCrop2)
-            
-            bitmap.recycle()
+            // Создаём копию для второй ячейки
+            val bitmap2 = bitmap.copy(bitmap.config, false)
+            binding.card2Image.setImageBitmap(bitmap2)
             
         } catch (e: Exception) {
             Log.e(TAG, "❌ Error updating live camera view", e)
