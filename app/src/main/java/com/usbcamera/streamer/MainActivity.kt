@@ -21,6 +21,10 @@ import com.serenegiant.usb.IFrameCallback
 import com.serenegiant.usb.USBMonitor
 import com.serenegiant.usb.UVCCamera
 import com.usbcamera.streamer.databinding.ActivityMainBinding
+import org.opencv.android.OpenCVLoader
+import org.opencv.android.Utils
+import org.opencv.core.*
+import org.opencv.imgproc.Imgproc
 import java.io.ByteArrayOutputStream
 
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
@@ -54,6 +58,12 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private val detectionInterval = 100L
     private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
     
+    // Автозахват карт
+    private var lastCaptureTime1 = 0L  // Левая ячейка
+    private var lastCaptureTime2 = 0L  // Правая ячейка
+    private val captureDebounceMs = 2000L  // 2 секунды между захватами
+    private var isOpenCVInitialized = false
+    
     private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
         if (throwable is SecurityException && throwable.message?.contains("getSerialNumber") == true) {
             Log.w(TAG, "Ignoring SecurityException for getSerialNumber on Android 10+")
@@ -71,8 +81,17 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             binding = ActivityMainBinding.inflate(layoutInflater)
             setContentView(binding.root)
             
+            // Инициализация OpenCV
+            if (OpenCVLoader.initDebug()) {
+                Log.d(TAG, "✅ OpenCV initialized successfully")
+                isOpenCVInitialized = true
+            } else {
+                Log.e(TAG, "❌ OpenCV initialization failed")
+                Toast.makeText(this, "OpenCV init failed", Toast.LENGTH_SHORT).show()
+            }
+            
             Log.d(TAG, "MainActivity created - Live Camera View Mode 📹")
-            Toast.makeText(this, "Live Camera View Mode 📹", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Live Camera View Mode + Auto Capture 📹", Toast.LENGTH_SHORT).show()
             
             setupUI()
             initCamera()
@@ -514,10 +533,155 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             val rightHalf = Bitmap.createBitmap(bitmap, halfWidth, 0, halfWidth, bitmap.height)
             binding.card2Image.setImageBitmap(rightHalf)
             
+            // Автоматическая детекция и захват карт (в фоновом потоке!)
+            if (isOpenCVInitialized) {
+                // Создаём копии для фонового потока
+                val leftCopy = leftHalf.copy(leftHalf.config, false)
+                val rightCopy = rightHalf.copy(rightHalf.config, false)
+                
+                detectionExecutor.submit {
+                    try {
+                        detectAndCaptureCards(leftCopy, rightCopy)
+                    } finally {
+                        // Освобождаем копии после детекции
+                        leftCopy.recycle()
+                        rightCopy.recycle()
+                    }
+                }
+            }
+            
             bitmap.recycle()
             
         } catch (e: Exception) {
             Log.e(TAG, "❌ Error updating live camera view", e)
+        }
+    }
+    
+    private fun detectAndCaptureCards(leftHalf: Bitmap, rightHalf: Bitmap) {
+        try {
+            val currentTime = System.currentTimeMillis()
+            
+            // Проверяем левую половину
+            if (currentTime - lastCaptureTime1 >= captureDebounceMs) {
+                if (hasWhiteRectangle(leftHalf)) {
+                    // Создаём копию ДО recycling!
+                    val captureCopy = leftHalf.copy(leftHalf.config, false)
+                    captureCard(captureCopy, isLeftCard = true)
+                    lastCaptureTime1 = currentTime
+                    Log.d(TAG, "✅ Left card captured!")
+                }
+            }
+            
+            // Проверяем правую половину
+            if (currentTime - lastCaptureTime2 >= captureDebounceMs) {
+                if (hasWhiteRectangle(rightHalf)) {
+                    // Создаём копию ДО recycling!
+                    val captureCopy = rightHalf.copy(rightHalf.config, false)
+                    captureCard(captureCopy, isLeftCard = false)
+                    lastCaptureTime2 = currentTime
+                    Log.d(TAG, "✅ Right card captured!")
+                }
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error in detectAndCaptureCards", e)
+        }
+    }
+    
+    private fun hasWhiteRectangle(bitmap: Bitmap): Boolean {
+        val mat = Mat()
+        val gray = Mat()
+        val blurred = Mat()
+        val thresh = Mat()
+        val hierarchy = Mat()
+        
+        try {
+            // Конвертируем Bitmap в OpenCV Mat
+            Utils.bitmapToMat(bitmap, mat)
+            
+            // Конвертируем в оттенки серого
+            Imgproc.cvtColor(mat, gray, Imgproc.COLOR_BGR2GRAY)
+            
+            // Размытие для уменьшения шума
+            Imgproc.GaussianBlur(gray, blurred, Size(5.0, 5.0), 0.0)
+            
+            // Adaptive threshold для выделения белых областей
+            Imgproc.adaptiveThreshold(
+                blurred, thresh, 255.0,
+                Imgproc.ADAPTIVE_THRESH_GAUSSIAN_C,
+                Imgproc.THRESH_BINARY,
+                11, 2.0
+            )
+            
+            // Находим контуры
+            val contours = ArrayList<MatOfPoint>()
+            Imgproc.findContours(
+                thresh, contours, hierarchy,
+                Imgproc.RETR_EXTERNAL,
+                Imgproc.CHAIN_APPROX_SIMPLE
+            )
+            
+            // Ищем прямоугольник с соотношением сторон ~1.4 (игральная карта)
+            val minArea = bitmap.width * bitmap.height * 0.1  // Минимум 10% от кадра
+            val targetAspectRatio = 1.4
+            val aspectRatioTolerance = 0.3
+            
+            for (contour in contours) {
+                val area = Imgproc.contourArea(contour)
+                if (area < minArea) {
+                    contour.release()
+                    continue
+                }
+                
+                val rect = Imgproc.boundingRect(contour)
+                val aspectRatio = rect.height.toDouble() / rect.width.toDouble()
+                
+                // Проверяем соотношение сторон (карта вертикальная: ~1.4)
+                if (Math.abs(aspectRatio - targetAspectRatio) < aspectRatioTolerance) {
+                    // Проверяем яркость (белая рамка)
+                    val roi = gray.submat(rect)
+                    val mean = Core.mean(roi)
+                    roi.release()
+                    
+                    // Если средняя яркость > 180 (белая область)
+                    if (mean.`val`[0] > 180) {
+                        Log.d(TAG, "🎴 White rectangle detected! Area: $area, Aspect: $aspectRatio, Brightness: ${mean.`val`[0]}")
+                        contour.release()
+                        return true
+                    }
+                }
+                
+                contour.release()
+            }
+            
+            return false
+            
+        } catch (e: Exception) {
+            Log.e(TAG, "Error in hasWhiteRectangle", e)
+            return false
+        } finally {
+            // Всегда освобождаем ресурсы
+            mat.release()
+            gray.release()
+            blurred.release()
+            thresh.release()
+            hierarchy.release()
+        }
+    }
+    
+    private fun captureCard(bitmap: Bitmap, isLeftCard: Boolean) {
+        try {
+            runOnUiThread {
+                // Bitmap уже является копией, сделанной в detectAndCaptureCards
+                if (isLeftCard) {
+                    binding.capturedCard1Image.setImageBitmap(bitmap)
+                    binding.capturedCard1Label.text = "L"
+                } else {
+                    binding.capturedCard2Image.setImageBitmap(bitmap)
+                    binding.capturedCard2Label.text = "R"
+                }
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error capturing card", e)
         }
     }
     

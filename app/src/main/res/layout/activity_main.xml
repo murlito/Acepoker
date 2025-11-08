@@ -17,6 +17,78 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
+    <!-- МАЛЕНЬКАЯ Ячейка 1: Захваченная карта (левая) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/capturedCard1Container"
+        android:layout_width="80dp"
+        android:layout_height="112dp"
+        android:layout_margin="16dp"
+        android:elevation="20dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="20dp"
+        app:cardBackgroundColor="#2A2A2A"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:id="@+id/capturedCard1Image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="Captured Card 1" />
+
+        <TextView
+            android:id="@+id/capturedCard1Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_margin="4dp"
+            android:padding="2dp"
+            android:background="#DD000000"
+            android:textColor="#00FF00"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:text="—" />
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- МАЛЕНЬКАЯ Ячейка 2: Захваченная карта (правая) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/capturedCard2Container"
+        android:layout_width="80dp"
+        android:layout_height="112dp"
+        android:layout_margin="16dp"
+        android:elevation="20dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="20dp"
+        app:cardBackgroundColor="#2A2A2A"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/capturedCard2Image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="Captured Card 2" />
+
+        <TextView
+            android:id="@+id/capturedCard2Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_margin="4dp"
+            android:padding="2dp"
+            android:background="#DD000000"
+            android:textColor="#00FF00"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:text="—" />
+
+    </androidx.cardview.widget.CardView>
+
     <!-- Ячейка 1: Первая карта -->
     <androidx.cardview.widget.CardView
         android:id="@+id/card1Container"

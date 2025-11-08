@@ -75,4 +75,7 @@ dependencies {
     // TensorFlow Lite for YOLOv8 (updated to latest stable version)
     implementation("org.tensorflow:tensorflow-lite:2.14.0")
     implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
+    
+    // OpenCV for white rectangle detection
+    implementation("com.quickbirdstudios:opencv:4.5.3.0")
 }
