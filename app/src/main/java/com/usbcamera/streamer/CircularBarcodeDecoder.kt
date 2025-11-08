@@ -164,8 +164,11 @@ class CircularBarcodeDecoder {
         val mean = Core.mean(roi)
         roi.release()
         
-        // Центр должен быть темным (< 100)
-        return mean.`val`[0] < 100
+        val brightness = mean.`val`[0]
+        Log.d(TAG, "      Яркость центра: ${"%.1f".format(brightness)} (порог < 128)")
+        
+        // Центр должен быть темным (< 128, было 100)
+        return brightness < 128.0
     }
     
     /**
