@@ -228,6 +228,12 @@ class CircularBarcodeDecoder {
         if (bits.size < 12) return null
         
         Log.d(TAG, "📖 Прочитанные биты (${bits.size}): ${bits.joinToString("")}")
+        Log.d(TAG, "   По секторам:")
+        for (sector in 0 until NUM_SECTORS) {
+            val start = sector * NUM_RINGS
+            val end = start + NUM_RINGS
+            Log.d(TAG, "      Сектор $sector: ${bits.subList(start, end).joinToString("")}")
+        }
         
         // Пробуем все возможные ротации (поддержка любой ориентации карты!)
         for (rotation in 0 until NUM_SECTORS) {
@@ -239,7 +245,7 @@ class CircularBarcodeDecoder {
                 rotatedBits.add(bits[(i + sectorShift) % bits.size])
             }
             
-            Log.d(TAG, "   Ротация $rotation: ${rotatedBits.take(12).joinToString("")}")
+            Log.d(TAG, "   Ротация $rotation: ${rotatedBits.take(12).joinToString("")} (полные: ${rotatedBits.joinToString("")})")
             
             // Проверяем маркер начала (111)
             if (rotatedBits[0] != 1 || rotatedBits[1] != 1 || rotatedBits[2] != 1) {
