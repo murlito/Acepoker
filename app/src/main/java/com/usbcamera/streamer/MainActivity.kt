@@ -237,7 +237,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             }
         }
         
-        override fun onDeviceClose(device: UsbDevice?) {
+        override fun onDeviceClose(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?) {
             Log.d(TAG, "USB device closed")
             runOnUiThread {
                 Toast.makeText(this@MainActivity, "USB Camera disconnected", Toast.LENGTH_SHORT).show()

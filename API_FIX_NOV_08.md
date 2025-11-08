@@ -94,7 +94,7 @@ override fun onDeviceOpen(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBl
     openCameraInternal(ctrlBlock!!)
 }
 
-override fun onDeviceClose(device: UsbDevice?) {
+override fun onDeviceClose(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlBlock?) {
     // ✅ NEW: Replaces onDisconnect - called when device is closed
     releaseCamera()
 }
