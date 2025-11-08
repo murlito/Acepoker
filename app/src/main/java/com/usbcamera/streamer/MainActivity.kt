@@ -505,22 +505,28 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     private fun updateCardsDisplay(cards: List<CardDetectorYolo.DetectedCard>, yuvData: ByteArray, width: Int, height: Int) {
         try {
-            Log.d(TAG, "📝 updateCardsDisplay called with ${cards.size} cards")
+            Log.d(TAG, "📝 updateCardsDisplay START: ${cards.size} cards, YUV size=${yuvData.size}, dims=${width}x${height}")
             
+            Log.d(TAG, "🔄 Converting YUV to Bitmap...")
             val bitmap = yuvToBitmap(yuvData, width, height)
             if (bitmap == null) {
-                Log.e(TAG, "Failed to convert YUV to Bitmap")
+                Log.e(TAG, "❌ FAILED to convert YUV to Bitmap!")
                 clearCardsDisplay()
                 return
             }
+            Log.d(TAG, "✅ Bitmap created: ${bitmap.width}x${bitmap.height}")
             
             val sortedCards = cards.sortedByDescending { it.confidence }
+            Log.d(TAG, "📊 Sorted ${sortedCards.size} cards by confidence")
             
             if (sortedCards.isNotEmpty()) {
                 val card1 = sortedCards[0]
+                Log.d(TAG, "🎴 Card 1: ${card1.cardName} (${(card1.confidence * 100).toInt()}%) bounds=${card1.bounds}")
                 val croppedCard1 = cropCardFromBitmap(bitmap, card1.bounds)
+                Log.d(TAG, "✂️ Cropped Card 1: ${croppedCard1.width}x${croppedCard1.height}")
                 binding.card1Image.setImageBitmap(croppedCard1)
                 binding.card1Label.text = "${card1.cardName}\n${(card1.confidence * 100).toInt()}%"
+                Log.d(TAG, "✅ Card 1 UI updated!")
             } else {
                 binding.card1Image.setImageBitmap(null)
                 binding.card1Label.text = "—"
@@ -528,19 +534,23 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             
             if (sortedCards.size >= 2) {
                 val card2 = sortedCards[1]
+                Log.d(TAG, "🎴 Card 2: ${card2.cardName} (${(card2.confidence * 100).toInt()}%) bounds=${card2.bounds}")
                 val croppedCard2 = cropCardFromBitmap(bitmap, card2.bounds)
+                Log.d(TAG, "✂️ Cropped Card 2: ${croppedCard2.width}x${croppedCard2.height}")
                 binding.card2Image.setImageBitmap(croppedCard2)
                 binding.card2Label.text = "${card2.cardName}\n${(card2.confidence * 100).toInt()}%"
+                Log.d(TAG, "✅ Card 2 UI updated!")
             } else {
                 binding.card2Image.setImageBitmap(null)
                 binding.card2Label.text = "—"
             }
             
             bitmap.recycle()
-            Log.d(TAG, "✅ Cards display updated!")
+            Log.d(TAG, "✅✅✅ Cards display COMPLETE!")
             
         } catch (e: Exception) {
-            Log.e(TAG, "❌ Error updating cards list", e)
+            Log.e(TAG, "❌❌❌ Error updating cards list: ${e.javaClass.simpleName}: ${e.message}", e)
+            e.printStackTrace()
         }
     }
     
@@ -580,13 +590,32 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     private fun yuvToBitmap(yuvData: ByteArray, width: Int, height: Int): Bitmap? {
         return try {
+            Log.d(TAG, "  → yuvToBitmap: Creating YuvImage (format=NV21, size=${yuvData.size})")
             val yuvImage = YuvImage(yuvData, ImageFormat.NV21, width, height, null)
+            
+            Log.d(TAG, "  → yuvToBitmap: Compressing to JPEG...")
             val out = ByteArrayOutputStream()
-            yuvImage.compressToJpeg(Rect(0, 0, width, height), 90, out)
+            val compressed = yuvImage.compressToJpeg(Rect(0, 0, width, height), 90, out)
+            Log.d(TAG, "  → yuvToBitmap: Compress result=$compressed, JPEG size=${out.size()}")
+            
+            if (!compressed || out.size() == 0) {
+                Log.e(TAG, "  ❌ yuvToBitmap: Failed to compress YUV to JPEG!")
+                return null
+            }
+            
             val imageBytes = out.toByteArray()
-            BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
+            Log.d(TAG, "  → yuvToBitmap: Decoding JPEG bytes to Bitmap...")
+            val bitmap = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
+            
+            if (bitmap == null) {
+                Log.e(TAG, "  ❌ yuvToBitmap: BitmapFactory.decodeByteArray returned null!")
+            } else {
+                Log.d(TAG, "  ✅ yuvToBitmap: Success! Bitmap ${bitmap.width}x${bitmap.height}")
+            }
+            
+            bitmap
         } catch (e: Exception) {
-            Log.e(TAG, "Error converting YUV to Bitmap", e)
+            Log.e(TAG, "  ❌ yuvToBitmap Exception: ${e.javaClass.simpleName}: ${e.message}", e)
             null
         }
     }
