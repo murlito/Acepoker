@@ -184,14 +184,18 @@ class CircularBarcodeDecoder {
             // Читаем биты по СЕКТОРАМ, а не по кольцам!
             // Это позволяет простым сдвигом поддерживать ротацию
             for (sector in 0 until NUM_SECTORS) {
-                val angle = sector * (2 * Math.PI / NUM_SECTORS) + (Math.PI / NUM_SECTORS)
+                // Читаем из середины сектора (как генератор рисует)
+                val angleStart = sector * (2 * Math.PI / NUM_SECTORS)
+                val angleMid = angleStart + (Math.PI / NUM_SECTORS)
                 
                 for (ring in 0 until NUM_RINGS) {
+                    // Читаем из середины кольца
                     val currentRadius = centerRadius + ring * ringWidth + ringWidth / 2
                     
                     // Координаты точки в этом секторе этого кольца
-                    val x = (center.x + currentRadius * cos(angle)).toInt()
-                    val y = (center.y + currentRadius * sin(angle)).toInt()
+                    // ВАЖНО: Y идет вниз в изображении, поэтому sin с минусом НЕ нужен
+                    val x = (center.x + currentRadius * cos(angleMid)).toInt()
+                    val y = (center.y + currentRadius * sin(angleMid)).toInt()
                     
                     // Проверяем границы
                     if (x < 0 || y < 0 || x >= gray.width() || y >= gray.height()) {
