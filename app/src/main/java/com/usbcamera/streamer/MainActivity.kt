@@ -59,6 +59,9 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private val captureDebounceMs = 2000L  // 2 секунды между захватами
     private var isOpenCVInitialized = false
     
+    // Background thread для детекции круглых кодов
+    private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
+    
     // Декодер круглых штрих-кодов
     private var barcodeDecoder: CircularBarcodeDecoder? = null
     
@@ -439,22 +442,11 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                     streamingServer?.updateFrame(data)
                 }
                 
-                val currentTime = System.currentTimeMillis()
-                if (currentTime - lastDetectionTime > detectionInterval) {
-                    lastDetectionTime = currentTime
-                    
-                    val dataCopy = data.copyOf()
-                    
-                    detectionExecutor.execute {
-                        try {
-                            if (!isDestroyed && !isFinishing) {
-                                runOnUiThread {
-                                    updateLiveCameraView(dataCopy, PREVIEW_WIDTH, PREVIEW_HEIGHT)
-                                }
-                            }
-                        } catch (e: Exception) {
-                            Log.e(TAG, "❌ Camera view update error", e)
-                        }
+                // Обновляем превью камеры и автозахват
+                val dataCopy = data.copyOf()
+                if (!isDestroyed && !isFinishing) {
+                    runOnUiThread {
+                        updateLiveCameraView(dataCopy, PREVIEW_WIDTH, PREVIEW_HEIGHT)
                     }
                 }
                 
@@ -774,7 +766,6 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         }
         streamingServer?.stop()
         detectionExecutor.shutdown()
-        cardDetectorYolo?.release()
         super.onDestroy()
     }
 }
