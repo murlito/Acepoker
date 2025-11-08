@@ -73,8 +73,14 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             
             Log.d(TAG, "MainActivity created")
             
-            cardDetectorYolo = CardDetectorYolo(this)
-            Toast.makeText(this, "YOLOv8 Card Recognition ENABLED! 🎴✨", Toast.LENGTH_LONG).show()
+            try {
+                cardDetectorYolo = CardDetectorYolo(this)
+                Toast.makeText(this, "YOLOv8 Card Recognition ENABLED! 🎴✨", Toast.LENGTH_LONG).show()
+            } catch (e: Exception) {
+                Log.e(TAG, "⚠️ Failed to initialize YOLO detector - camera will work without card detection", e)
+                cardDetectorYolo = null
+                Toast.makeText(this, "⚠️ Card detection disabled (model error). Camera only mode.", Toast.LENGTH_LONG).show()
+            }
             
             setupUI()
             initCamera()

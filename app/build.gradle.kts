@@ -72,7 +72,7 @@ dependencies {
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     
-    // TensorFlow Lite for YOLOv8
-    implementation("org.tensorflow:tensorflow-lite:2.13.0")
+    // TensorFlow Lite for YOLOv8 (updated to latest stable version)
+    implementation("org.tensorflow:tensorflow-lite:2.14.0")
     implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
 }

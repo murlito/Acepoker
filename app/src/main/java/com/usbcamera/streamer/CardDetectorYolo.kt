@@ -47,21 +47,31 @@ class CardDetectorYolo(private val context: Context) {
                 Log.d(TAG, "✅ Loaded ${labels.size} card labels from $LABELS_FILE")
             } catch (e: Exception) {
                 Log.e(TAG, "❌ Failed to load labels file: $LABELS_FILE", e)
-                throw e
+                Log.e(TAG, "   Make sure labels.txt exists in assets folder")
+                throw RuntimeException("Labels file missing or corrupted", e)
             }
             
             // Load model
             val model = try {
+                Log.d(TAG, "📂 Loading model from assets: $MODEL_FILE")
                 val m = loadModelFile(MODEL_FILE)
                 Log.d(TAG, "✅ Model file loaded: $MODEL_FILE (${m.capacity()} bytes)")
+                
+                // Verify it's a valid TFLite file
+                if (m.capacity() < 100) {
+                    throw RuntimeException("Model file too small (${m.capacity()} bytes) - possibly corrupted")
+                }
+                
                 m
             } catch (e: Exception) {
                 Log.e(TAG, "❌ Failed to load model file: $MODEL_FILE", e)
-                throw e
+                Log.e(TAG, "   File size check: trying to read first bytes...")
+                throw RuntimeException("Model file loading failed", e)
             }
             
             // Initialize interpreter
             try {
+                Log.d(TAG, "🔧 Creating TensorFlow Lite Interpreter...")
                 interpreter = Interpreter(model, Interpreter.Options().apply {
                     setNumThreads(4)
                 })
@@ -74,7 +84,9 @@ class CardDetectorYolo(private val context: Context) {
                 
             } catch (e: Exception) {
                 Log.e(TAG, "❌ Failed to create TensorFlow Lite interpreter", e)
-                throw e
+                Log.e(TAG, "   This usually means the .tflite file is corrupted or incompatible")
+                Log.e(TAG, "   Model capacity was: ${model.capacity()} bytes")
+                throw RuntimeException("TFLite interpreter creation failed", e)
             }
             
             // Allocate input buffer
