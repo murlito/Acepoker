@@ -418,9 +418,13 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                     detectionExecutor.execute {
                         try {
                             val detectedCards = cardDetectorYolo?.detectCards(data.clone(), PREVIEW_WIDTH, PREVIEW_HEIGHT)
-                            if (detectedCards != null) {
+                            if (detectedCards != null && detectedCards.isNotEmpty()) {
                                 runOnUiThread {
-                                    binding.cardOverlay.updateCards(detectedCards, PREVIEW_WIDTH, PREVIEW_HEIGHT)
+                                    updateCardsList(detectedCards)
+                                }
+                            } else {
+                                runOnUiThread {
+                                    binding.cardsListText.text = "No cards detected"
                                 }
                             }
                         } catch (e: Exception) {
@@ -487,6 +491,33 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         
         Log.d(TAG, "Streaming stopped")
         Toast.makeText(this, "Streaming stopped", Toast.LENGTH_SHORT).show()
+    }
+    
+    private fun updateCardsList(cards: List<CardDetectorYolo.DetectedCard>) {
+        val cardsList = StringBuilder()
+        
+        val uniqueCards = mutableMapOf<String, Int>()
+        for (card in cards) {
+            val count = uniqueCards.getOrDefault(card.label, 0)
+            uniqueCards[card.label] = count + 1
+        }
+        
+        val sortedCards = uniqueCards.entries.sortedByDescending { it.value }
+        
+        for ((label, count) in sortedCards) {
+            val cardInfo = if (count > 1) {
+                "$label x$count\n"
+            } else {
+                "$label\n"
+            }
+            cardsList.append(cardInfo)
+        }
+        
+        binding.cardsListText.text = if (cardsList.isNotEmpty()) {
+            cardsList.toString().trim()
+        } else {
+            "No cards detected"
+        }
     }
     
     @Suppress("DEPRECATION")

@@ -18,7 +18,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toStartOf="@id/cardsListCard">
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -29,12 +29,55 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 
-            <com.usbcamera.streamer.CardOverlayView
-                android:id="@+id/cardOverlay"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent" />
-
         </FrameLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardsListCard"
+        android:layout_width="200dp"
+        android:layout_height="300dp"
+        android:layout_marginStart="16dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="#CC000000"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/videoCard"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🎴 Detected Cards:"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:paddingBottom="12dp" />
+
+                <TextView
+                    android:id="@+id/cardsListText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="No cards detected"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:lineSpacingMultiplier="1.5"
+                    android:fontFamily="monospace" />
+
+            </LinearLayout>
+
+        </ScrollView>
 
     </androidx.cardview.widget.CardView>
 
