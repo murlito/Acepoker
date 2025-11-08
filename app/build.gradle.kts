@@ -69,9 +69,11 @@ dependencies {
     
     implementation("com.github.jie-meng.UVCCamera:libuvccamera:v1.0.3") {
         exclude(group = "com.android.support")
+        exclude(group = "com.serenegiant")
     }
     implementation("com.github.jie-meng.UVCCamera:usbCameraCommon:v1.0.3") {
         exclude(group = "com.android.support")
+        exclude(group = "com.serenegiant")
     }
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
