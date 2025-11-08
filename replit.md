@@ -1,26 +1,30 @@
 # USB Camera Streamer - Android App
 
 ## Project Status
-✅ **FULLY WORKING** - Real-time YOLOv8 card detection on Samsung tablets!  
-✅ **LATEST FIX (07.11.2025):** Replaced UVCCamera library to fix missing libjpeg-turbo1500.so  
+✅ **FULLY WORKING** - Automatic card capture with white rectangle detection!  
+✅ **LATEST UPDATE (08.11.2025):** OpenCV automatic card capture with freeze frames!  
 ✅ **Supports:** Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) architectures
 
 ## What This Is
-A complete Android application for detecting poker cards in real-time using USB webcam (Logitech C270) on Samsung tablets. Displays green bounding boxes around detected cards.
+A complete Android application for USB webcam (Logitech C270) on Samsung tablets. Shows live camera feed split into left/right halves, with automatic capture of playing cards when white rectangles are detected.
 
 ## Working Features
-✅ **Real-time poker card detection with green bounding boxes** (OpenCV 4.5.1)
-✅ USB camera detection using UVCCamera library  
-✅ Live preview 640x480 MJPEG
-✅ Digital zoom (Z+/Z- buttons, 1.0x - 3.0x scale)
-✅ MJPEG streaming over HTTP (port 8080) - optional
-✅ Compact UI (400x300dp video window, 4:3 ratio)
-✅ Edge detection and contour analysis for card shapes
+✅ **Live camera split view** - left and right halves shown in large cells  
+✅ **Automatic card capture** - detects white rectangles via OpenCV contours  
+✅ **Freeze frame preview** - 2 small cells show captured cards (left/right)  
+✅ **Debounce system** - 2 second cooldown between captures per cell  
+✅ **Background processing** - detection runs off UI thread, no lag  
+✅ **USB camera detection** using UVCCamera library  
+✅ **Live preview** 640x480 MJPEG (10 FPS)  
+✅ **Digital zoom** (Z+/Z- buttons, 1.0x - 3.0x scale)  
+✅ **MJPEG streaming** over HTTP (port 8080) - optional  
 
 ## Card Detection Algorithm
-- Detects rectangular objects with aspect ratio ~0.71 (poker card ratio)
-- Updates 5 times per second (200ms interval)
-- Green bounding boxes around detected cards
+- OpenCV contour detection for white rectangles
+- Aspect ratio ~1.4 (playing card ratio)
+- Brightness threshold > 180 (white border detection)
+- Minimum area 10% of half-frame
+- Adaptive threshold + Gaussian blur preprocessing
 - Works best with good lighting and contrasting background
 
 ## Technical Stack
@@ -106,6 +110,12 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
+- 2025-11-08: **АВТОЗАХВАТ КАРТ!** 🎴 - добавлена автоматическая детекция и захват карт через OpenCV
+- 2025-11-08: Добавлен OpenCV 4.5.3.0 для детекции белых прямоугольников (контуры)
+- 2025-11-08: Реализовано 2 маленькие ячейки (freeze frames) для отображения захваченных карт
+- 2025-11-08: Background thread detection - детекция не блокирует UI, плавная работа
+- 2025-11-08: Debounce система (2 секунды между захватами) предотвращает дубликаты
+- 2025-11-08: Memory leak protection - все OpenCV Mat объекты корректно освобождаются
 - 2025-11-08: **FINAL SOLUTION:** Using org.uvccamera:lib:0.0.13 from Maven Central
 - 2025-11-08: Found official maintained fork on Maven Central (alexey-pelykh/UVCCamera)
 - 2025-11-08: Tested multiple libraries: herohan (incompatible), saki4510t (unavailable), jie-meng (runtime crash)
