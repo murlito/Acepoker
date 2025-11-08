@@ -8,12 +8,12 @@
     android:background="#000000"
     tools:context=".MainActivity">
 
-    <!-- Скрытая TextureView для камеры (работает в фоне) -->
+    <!-- TextureView для камеры (скрыт, но работает) -->
     <TextureView
         android:id="@+id/cameraView"
-        android:layout_width="1dp"
-        android:layout_height="1dp"
-        android:visibility="invisible"
+        android:layout_width="640dp"
+        android:layout_height="480dp"
+        android:visibility="gone"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
