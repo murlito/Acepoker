@@ -16,7 +16,7 @@
    - `onDettach` → `onDetach` (one "t")
    - `onConnect` → `onDeviceOpen(device, ctrlBlock, createNew)`
    - `onDisconnect` → `onDeviceClose(device, ctrlBlock)`
-   - `UVCCamera(context)` → `UVCCamera()` (no parameters)
+   - `UVCCamera()` → `UVCCamera(UVCParam())` (requires UVCParam)
    - `DEFAULT_PREVIEW_MODE` → `0`
    - `PIXEL_FORMAT_YUV420SP` → `4`
 

@@ -23,7 +23,7 @@ java.lang.NoClassDefFoundError: Failed resolution of: Lcom/serenegiant/utils/Han
    - `onDettach` → `onDetach` (одна "t")
    - `onConnect` → `onDeviceOpen(device, ctrlBlock, createNew)`
    - `onDisconnect` → `onDeviceClose(device, ctrlBlock)`
-   - `UVCCamera(context)` → `UVCCamera()` (без параметров)
+   - `UVCCamera()` → `UVCCamera(UVCParam())` (требуется UVCParam)
    - `DEFAULT_PREVIEW_MODE` → `0`
    - `PIXEL_FORMAT_YUV420SP` → `4`
 

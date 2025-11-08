@@ -41,7 +41,7 @@ The new library has slightly different API:
 | `onDisconnect()` | **REMOVED** - use `onDeviceClose(device, ctrlBlock)` |
 | Missing `onDeviceOpen()` | `onDeviceOpen(device, ctrlBlock, createNew)` (required) |
 | Missing `onDeviceClose()` | `onDeviceClose(device, ctrlBlock)` (required) |
-| `UVCCamera(context)` | `UVCCamera()` (no parameters) |
+| `UVCCamera()` or `UVCCamera(context)` | `UVCCamera(UVCParam())` (requires UVCParam) |
 | `UVCCamera.DEFAULT_PREVIEW_MODE` | `0` (numeric) |
 | `UVCCamera.PIXEL_FORMAT_YUV420SP` | `4` (numeric) |
 
@@ -104,15 +104,19 @@ override fun onDeviceClose(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlB
 
 **Before:**
 ```kotlin
-camera = UVCCamera()  // ❌ Missing required parameter
+camera = UVCCamera()  // ❌ Missing required UVCParam parameter
+camera = UVCCamera(context)  // ❌ Wrong type - expects UVCParam, not Context
 ```
 
 **After:**
 ```kotlin
-camera = UVCCamera(applicationContext)  // ✅ Requires Context parameter
+import com.herohan.uvcapp.UVCParam
+
+val param = UVCParam()
+camera = UVCCamera(param)  // ✅ Correct - requires UVCParam object
 ```
 
-**Note:** The constructor signature varies between library versions. If you get "No value passed for parameter 'p0'", the constructor requires a Context parameter.
+**Note:** The `herohan:UVCAndroid:1.0.10` library changed the constructor signature. It now requires a `UVCParam` object instead of Context.
 
 ### 4. Fixed Constants
 
