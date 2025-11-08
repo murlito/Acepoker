@@ -31,7 +31,7 @@ externalPort = 80
 
 [nix]
 channel = "stable-25_05"
-packages = ["abseil-cpp", "gtest"]
+packages = ["abseil-cpp", "freetype", "gtest", "lcms2", "libimagequant", "libjpeg", "libtiff", "libwebp", "libxcrypt", "openjpeg", "tcl", "tk", "zlib"]
 
 [objectStorage]
 defaultBucketID = "replit-objstore-317c80b4-2851-42f5-afdd-25b216408cac"

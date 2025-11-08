@@ -64,6 +64,9 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private val captureDebounceMs = 2000L  // 2 секунды между захватами
     private var isOpenCVInitialized = false
     
+    // Декодер круглых штрих-кодов
+    private var barcodeDecoder: CircularBarcodeDecoder? = null
+    
     private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
         if (throwable is SecurityException && throwable.message?.contains("getSerialNumber") == true) {
             Log.w(TAG, "Ignoring SecurityException for getSerialNumber on Android 10+")
@@ -85,13 +88,15 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             if (OpenCVLoader.initDebug()) {
                 Log.d(TAG, "✅ OpenCV initialized successfully")
                 isOpenCVInitialized = true
+                barcodeDecoder = CircularBarcodeDecoder()
+                Log.d(TAG, "✅ Circular Barcode Decoder initialized")
             } else {
                 Log.e(TAG, "❌ OpenCV initialization failed")
                 Toast.makeText(this, "OpenCV init failed", Toast.LENGTH_SHORT).show()
             }
             
-            Log.d(TAG, "MainActivity created - Live Camera View Mode 📹")
-            Toast.makeText(this, "Live Camera View Mode + Auto Capture 📹", Toast.LENGTH_SHORT).show()
+            Log.d(TAG, "MainActivity created - Circular Barcode Scanner 📹")
+            Toast.makeText(this, "Circular Barcode Scanner 🎴", Toast.LENGTH_SHORT).show()
             
             setupUI()
             initCamera()
@@ -560,26 +565,29 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private fun detectAndCaptureCards(leftHalf: Bitmap, rightHalf: Bitmap) {
         try {
             val currentTime = System.currentTimeMillis()
+            val decoder = barcodeDecoder ?: return
             
-            // Проверяем левую половину
+            // Проверяем левую половину на круглые штрих-коды
             if (currentTime - lastCaptureTime1 >= captureDebounceMs) {
-                if (hasWhiteRectangle(leftHalf)) {
-                    // Создаём копию ДО recycling!
+                val leftBarcodes = decoder.detectAndDecode(leftHalf)
+                if (leftBarcodes.isNotEmpty()) {
+                    val cardName = leftBarcodes[0].cardName
                     val captureCopy = leftHalf.copy(leftHalf.config, false)
-                    captureCard(captureCopy, isLeftCard = true)
+                    captureCard(captureCopy, cardName = cardName, isLeftCard = true)
                     lastCaptureTime1 = currentTime
-                    Log.d(TAG, "✅ Left card captured!")
+                    Log.d(TAG, "🎴 Left card captured: $cardName")
                 }
             }
             
-            // Проверяем правую половину
+            // Проверяем правую половину на круглые штрих-коды
             if (currentTime - lastCaptureTime2 >= captureDebounceMs) {
-                if (hasWhiteRectangle(rightHalf)) {
-                    // Создаём копию ДО recycling!
+                val rightBarcodes = decoder.detectAndDecode(rightHalf)
+                if (rightBarcodes.isNotEmpty()) {
+                    val cardName = rightBarcodes[0].cardName
                     val captureCopy = rightHalf.copy(rightHalf.config, false)
-                    captureCard(captureCopy, isLeftCard = false)
+                    captureCard(captureCopy, cardName = cardName, isLeftCard = false)
                     lastCaptureTime2 = currentTime
-                    Log.d(TAG, "✅ Right card captured!")
+                    Log.d(TAG, "🎴 Right card captured: $cardName")
                 }
             }
         } catch (e: Exception) {
@@ -668,16 +676,16 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         }
     }
     
-    private fun captureCard(bitmap: Bitmap, isLeftCard: Boolean) {
+    private fun captureCard(bitmap: Bitmap, cardName: String, isLeftCard: Boolean) {
         try {
             runOnUiThread {
                 // Bitmap уже является копией, сделанной в detectAndCaptureCards
                 if (isLeftCard) {
                     binding.capturedCard1Image.setImageBitmap(bitmap)
-                    binding.capturedCard1Label.text = "L"
+                    binding.capturedCard1Label.text = cardName
                 } else {
                     binding.capturedCard2Image.setImageBitmap(bitmap)
-                    binding.capturedCard2Label.text = "R"
+                    binding.capturedCard2Label.text = cardName
                 }
             }
         } catch (e: Exception) {
