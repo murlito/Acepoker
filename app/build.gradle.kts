@@ -15,7 +15,7 @@ android {
         versionName = "1.0"
         
         ndk {
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
+            abiFilters.add("armeabi-v7a")
         }
     }
 
@@ -49,6 +49,10 @@ android {
         }
         jniLibs {
             useLegacyPackaging = true
+            pickFirsts.add("lib/armeabi-v7a/libjpeg-turbo1500.so")
+            pickFirsts.add("lib/armeabi-v7a/libuvc.so")
+            pickFirsts.add("lib/armeabi-v7a/libusb100.so")
+            pickFirsts.add("lib/armeabi-v7a/libUVCCamera.so")
         }
     }
     
@@ -63,7 +67,10 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     
-    implementation("com.github.jiangdongguo.AndroidUSBCamera:libausbc:3.3.3") {
+    implementation("com.github.jie-meng.UVCCamera:libuvccamera:v1.0.3") {
+        exclude(group = "com.android.support")
+    }
+    implementation("com.github.jie-meng.UVCCamera:usbCameraCommon:v1.0.3") {
         exclude(group = "com.android.support")
     }
     
