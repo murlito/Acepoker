@@ -273,31 +273,34 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private fun openCameraInternal(ctrlBlock: USBMonitor.UsbControlBlock) {
         Thread {
             try {
-                Log.d(TAG, "Opening UVCCamera...")
+                Log.d(TAG, "📹 Opening UVCCamera...")
                 val camera = UVCCamera()
-                camera.open(ctrlBlock)
                 
-                Log.d(TAG, "Camera opened, setting preview size...")
+                Log.d(TAG, "📹 Created UVCCamera instance, calling open()...")
+                camera.open(ctrlBlock)
+                Log.d(TAG, "✅ Camera.open() completed successfully!")
+                
+                Log.d(TAG, "📹 Setting preview size...")
                 
                 val previewStarted: Boolean = try {
-                    Log.d(TAG, "Trying ${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG")
+                    Log.d(TAG, "📹 Trying ${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG")
                     camera.setPreviewSize(PREVIEW_WIDTH, PREVIEW_HEIGHT, UVCCamera.FRAME_FORMAT_MJPEG)
-                    Log.d(TAG, "Preview size set: ${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG")
+                    Log.d(TAG, "✅ Preview size set: ${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG")
                     true
                 } catch (e: IllegalArgumentException) {
-                    Log.w(TAG, "${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG not supported: ${e.message}")
+                    Log.w(TAG, "⚠️ ${PREVIEW_WIDTH}x${PREVIEW_HEIGHT} MJPEG not supported: ${e.message}")
                     
                     try {
-                        Log.d(TAG, "Trying default preview mode")
+                        Log.d(TAG, "📹 Trying default preview mode (${UVCCamera.DEFAULT_PREVIEW_WIDTH}x${UVCCamera.DEFAULT_PREVIEW_HEIGHT})")
                         camera.setPreviewSize(
                             UVCCamera.DEFAULT_PREVIEW_WIDTH, 
                             UVCCamera.DEFAULT_PREVIEW_HEIGHT, 
                             UVCCamera.DEFAULT_PREVIEW_MODE
                         )
-                        Log.d(TAG, "Preview size set: DEFAULT")
+                        Log.d(TAG, "✅ Preview size set: DEFAULT")
                         true
                     } catch (e2: IllegalArgumentException) {
-                        Log.e(TAG, "Failed to set any preview size", e2)
+                        Log.e(TAG, "❌ Failed to set any preview size", e2)
                         camera.destroy()
                         runOnUiThread {
                             binding.statusText.text = "Camera format not supported"
@@ -315,18 +318,26 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 runOnUiThread {
                     val st = binding.cameraView.surfaceTexture
                     if (st != null) {
-                        Log.d(TAG, "SurfaceTexture available, starting preview")
+                        Log.d(TAG, "📺 SurfaceTexture available, starting preview")
                         
+                        Log.d(TAG, "📺 Setting buffer size: ${PREVIEW_WIDTH}x${PREVIEW_HEIGHT}")
                         st.setDefaultBufferSize(PREVIEW_WIDTH, PREVIEW_HEIGHT)
                         
+                        Log.d(TAG, "📺 Creating Surface...")
                         mPreviewSurface = Surface(st)
-                        camera.setPreviewDisplay(mPreviewSurface)
                         
+                        Log.d(TAG, "📺 Setting preview display...")
+                        camera.setPreviewDisplay(mPreviewSurface)
+                        Log.d(TAG, "✅ Preview display set")
+                        
+                        Log.d(TAG, "📺 Setting frame callback...")
                         camera.setFrameCallback(mIFrameCallback, UVCCamera.PIXEL_FORMAT_YUV420SP)
+                        Log.d(TAG, "✅ Frame callback set")
                         
                         try {
+                            Log.d(TAG, "📺 Calling camera.startPreview()...")
                             camera.startPreview()
-                            Log.d(TAG, "Preview started successfully!")
+                            Log.d(TAG, "🎉 Preview started successfully!")
                             
                             synchronized(mSync) {
                                 mUVCCamera = camera
@@ -338,22 +349,26 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                             
                             binding.statusText.text = "USB camera connected"
                             binding.streamButton.isEnabled = true
-                            Toast.makeText(this@MainActivity, "Camera connected successfully!", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this@MainActivity, "Camera connected successfully! 📹✨", Toast.LENGTH_SHORT).show()
                         } catch (e: Exception) {
-                            Log.e(TAG, "Failed to start preview", e)
+                            Log.e(TAG, "❌ Failed to start preview: ${e.javaClass.simpleName}")
+                            Log.e(TAG, "❌ Error message: ${e.message}")
+                            Log.e(TAG, "❌ Stack trace: ${e.stackTraceToString()}")
                             camera.destroy()
                             binding.statusText.text = "Preview failed: ${e.message}"
                             Toast.makeText(this@MainActivity, "Failed to start preview: ${e.message}", Toast.LENGTH_LONG).show()
                         }
                     } else {
-                        Log.e(TAG, "SurfaceTexture is null!")
+                        Log.e(TAG, "❌ SurfaceTexture is null!")
                         camera.destroy()
                         binding.statusText.text = "SurfaceTexture not ready"
                         Toast.makeText(this@MainActivity, "Display surface not ready", Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (e: Exception) {
-                Log.e(TAG, "Camera error", e)
+                Log.e(TAG, "❌ Camera error: ${e.javaClass.simpleName}", e)
+                Log.e(TAG, "❌ Error message: ${e.message}")
+                Log.e(TAG, "❌ Full stack trace:", e)
                 runOnUiThread {
                     val errorMsg = "Camera error: ${e.message}"
                     binding.statusText.text = errorMsg
