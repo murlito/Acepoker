@@ -165,10 +165,10 @@ class CircularBarcodeDecoder {
         roi.release()
         
         val brightness = mean.`val`[0]
-        Log.d(TAG, "      Яркость центра: ${"%.1f".format(brightness)} (порог < 128)")
+        Log.d(TAG, "      Яркость центра: ${"%.1f".format(brightness)} (порог < 165)")
         
-        // Центр должен быть темным (< 128, было 100)
-        return brightness < 128.0
+        // Центр должен быть темным (< 165 для слабой печати)
+        return brightness < 165.0
     }
     
     /**
