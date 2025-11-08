@@ -67,10 +67,8 @@ dependencies {
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     
-    // UVCCamera fork from JitPack (working version)
-    implementation("com.github.jie-meng:UVCCamera:v1.0.3") {
-        exclude(group = "com.serenegiant", module = "common")
-    }
+    // UVCCamera fork from JitPack - try without exclusions
+    implementation("com.github.jie-meng:UVCCamera:v1.0.3")
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     
