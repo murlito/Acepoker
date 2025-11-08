@@ -8,13 +8,13 @@
     android:background="#000000"
     tools:context=".MainActivity">
 
-    <!-- TextureView для камеры (невидим, но работает) -->
+    <!-- TextureView для камеры (сдвинут за границу экрана, но работает) -->
     <TextureView
         android:id="@+id/cameraView"
         android:layout_width="640dp"
         android:layout_height="480dp"
-        android:visibility="invisible"
-        android:alpha="0"
+        android:translationX="-1000dp"
+        android:translationY="-1000dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 

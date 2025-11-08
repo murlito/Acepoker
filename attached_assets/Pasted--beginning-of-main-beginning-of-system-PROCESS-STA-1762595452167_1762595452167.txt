@@ -1,0 +1,58 @@
+--------- beginning of main
+--------- beginning of system
+---------------------------- PROCESS STARTED (25046) for package com.usbcamera.streamer ----------------------------
+2025-11-08 03:50:15.088 25046-25046 nativeloader            com.usbcamera.streamer               D  Configuring clns-7 for other apk /data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/base.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/lib/arm:/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/base.apk!/lib/armeabi-v7a, permitted_path=/data:/mnt/expand:/data/user/0/com.usbcamera.streamer
+2025-11-08 03:50:15.133 25046-25046 camera.streamer         com.usbcamera.streamer               E  hiddenapi: Accessing hidden method Lcom/android/internal/util/ArrayUtils;->removeInt([II)[I (runtime_flags=0, domain=platform, api=blocked) from Anonymous-DexFile@2789009554 (domain=app) using linking: denied
+2025-11-08 03:50:15.138 25046-25046 GraphicsEnvironment     com.usbcamera.streamer               V  Currently set values for:
+2025-11-08 03:50:15.138 25046-25046 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_pkgs=[]
+2025-11-08 03:50:15.138 25046-25046 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_values=[]
+2025-11-08 03:50:15.138 25046-25046 GraphicsEnvironment     com.usbcamera.streamer               V  Global.Settings values are invalid: number of packages: 0, number of values: 0
+2025-11-08 03:50:15.138 25046-25046 GraphicsEnvironment     com.usbcamera.streamer               V  Neither updatable production driver nor prerelease driver is supported.
+2025-11-08 03:50:15.160 25046-25046 nativeloader            com.usbcamera.streamer               D  Load libunipnp_jni.so using system ns (caller=/system_ext/framework/unipnp-framework.jar): ok
+2025-11-08 03:50:15.195 25046-25064 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/lib/arm'
+2025-11-08 03:50:15.195 25046-25064 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/base.apk!/lib/armeabi-v7a'
+2025-11-08 03:50:15.195 25046-25046 RenderThread            com.usbcamera.streamer               W  type=1400 audit(0.0:2383): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=52014 scontext=u:r:untrusted_app_30:s0:c225,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.usbcamera.streamer
+2025-11-08 03:50:15.247 25046-25046 AppCompatDelegate       com.usbcamera.streamer               D  Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2025-11-08 03:50:15.358 25046-25046 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-08 03:50:15.458 25046-25046 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-08 03:50:15.465 25046-25046 USBCameraStreamer       com.usbcamera.streamer               D  MainActivity created
+2025-11-08 03:50:15.466 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  🚀 Starting YOLOv8 initialization...
+2025-11-08 03:50:15.471 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Loaded 52 card labels from labels.txt
+2025-11-08 03:50:15.471 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  📂 Loading model from assets: best.tflite
+2025-11-08 03:50:15.472 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Model file loaded: best.tflite (12320694 bytes)
+2025-11-08 03:50:15.472 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  🔧 Creating TensorFlow Lite Interpreter...
+2025-11-08 03:50:15.477 25046-25046 nativeloader            com.usbcamera.streamer               D  Load /data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/lib/arm/libtensorflowlite_jni.so using class loader ns clns-7 (caller=/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/base.apk): ok
+2025-11-08 03:50:15.477 25046-25046 InterpreterApi          com.usbcamera.streamer               I  Loaded native library: tensorflowlite_jni
+2025-11-08 03:50:15.576 25046-25046 nativeloader            com.usbcamera.streamer               D  Load libtensorflowlite_jni_gms_client.so using class loader ns clns-7 (caller=/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/base.apk): dlopen failed: library "libtensorflowlite_jni_gms_client.so" not found
+2025-11-08 03:50:15.576 25046-25046 InterpreterApi          com.usbcamera.streamer               I  Didn't load native library: tensorflowlite_jni_gms_client
+2025-11-08 03:50:15.578 25046-25046 tflite                  com.usbcamera.streamer               I  Initialized TensorFlow Lite runtime.
+2025-11-08 03:50:15.580 25046-25046 libc                    com.usbcamera.streamer               W  Access denied finding property "ro.hardware.chipname"
+2025-11-08 03:50:15.582 25046-25046 tflite                  com.usbcamera.streamer               I  Created TensorFlow Lite XNNPACK delegate for CPU.
+2025-11-08 03:50:15.583 25046-25046 tflite                  com.usbcamera.streamer               I  Replacing 250 out of 252 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for the whole graph.
+2025-11-08 03:50:15.610 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  ✅ TensorFlow Lite interpreter created
+2025-11-08 03:50:15.612 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model input shape: [1, 640, 640, 3]
+2025-11-08 03:50:15.612 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model output shape: [1, 56, 8400]
+2025-11-08 03:50:15.612 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Input buffer allocated (4915200 bytes)
+2025-11-08 03:50:15.613 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Output buffer allocated (1881600 bytes) - shape: [1, 56, 8400]
+2025-11-08 03:50:15.613 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  🎉 YOLOv8 model initialized successfully!
+2025-11-08 03:50:15.614 25046-25046 CompatChangeReporter    com.usbcamera.streamer               D  Compat change id reported: 147798919; UID 10225; state: ENABLED
+2025-11-08 03:50:15.625 25046-25046 USBCameraStreamer       com.usbcamera.streamer               D  Initializing camera
+2025-11-08 03:50:15.685 25046-25046 HWUI                    com.usbcamera.streamer               W  Unknown dataspace 0
+2025-11-08 03:50:15.771 25046-25046 camera.streamer         com.usbcamera.streamer               I  hook_module_init libgui_unisoc_utils.so over, map size:3, library handle:0x6eaeff3b
+2025-11-08 03:50:15.771 25046-25046 UnisocBufferQueueHelper com.usbcamera.streamer               I  Unisoc-Graphics: UnisocBufferQueueHelper create, this:0x9edbba10, size:28
+2025-11-08 03:50:15.771 25046-25046 camera.streamer         com.usbcamera.streamer               I  createUnisocBufferQueueHelperFactory success, get instance 0x9edbba10
+2025-11-08 03:50:15.771 25046-25046 camera.streamer         com.usbcamera.streamer               I  Unisoc-Graphics: UnisocFrameRecord create, this:0xf3354c90, size:96, enable:0
+2025-11-08 03:50:15.771 25046-25046 camera.streamer         com.usbcamera.streamer               I  createUnisocFrameRecordFactory success, get instance 0xf3354c90
+2025-11-08 03:50:15.787 25046-25084 mali_gralloc            com.usbcamera.streamer               D  register: id=23e000004e8, handle=0xecdc2c20, importpid=25046
+2025-11-08 03:50:15.789 25046-25084 mali_gralloc            com.usbcamera.streamer               D  register: id=23e000004e9, handle=0xecdc1f00, importpid=25046
+2025-11-08 03:50:15.791 25046-25084 mali_gralloc            com.usbcamera.streamer               D  register: id=23e000004ea, handle=0xecdc1c30, importpid=25046
+2025-11-08 03:50:15.873 25046-25046 Choreographer           com.usbcamera.streamer               W  Already have a pending vsync event.  There should only be one at a time.
+2025-11-08 03:50:16.137 25046-25046 USBCameraStreamer       com.usbcamera.streamer               D  USB Monitor registered
+2025-11-08 03:50:17.145 25046-25079 USBCameraStreamer       com.usbcamera.streamer               D  USB device attached: /dev/bus/usb/001/002
+2025-11-08 03:50:17.890 25046-25079 UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-08 03:50:17.895 25046-25079 USBMonitor              com.usbcamera.streamer               I  name=/dev/bus/usb/001/002,desc=184,busnum=1,devnum=2,rawDesc=[B@63f89b0
+2025-11-08 03:50:17.896 25046-25079 USBCameraStreamer       com.usbcamera.streamer               D  🔵🔵🔵 USB device connected, permission granted
+2025-11-08 03:50:17.896 25046-25079 USBCameraStreamer       com.usbcamera.streamer               D  🔵 isSurfaceReady = false
+2025-11-08 03:50:17.896 25046-25079 USBCameraStreamer       com.usbcamera.streamer               D  🔵 Surface NOT ready, storing control block for later
+2025-11-08 03:50:21.174 25046-25099 ProfileInstaller        com.usbcamera.streamer               D  Installing profile for com.usbcamera.streamer
+2025-11-08 03:50:27.222 25046-25055 System                  com.usbcamera.streamer               W  A resource failed to call close. 
