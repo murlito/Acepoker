@@ -280,7 +280,9 @@ class DotBarcodeDecoder {
                 val (radiusRatio, angleDeg) = DOT_POSITIONS[i]
                 
                 // Вычисляем координаты точки С УЧЕТОМ ПОВОРОТА КОДА
-                val totalAngle = angleDeg + rotationAngle
+                // ВАЖНО: DOT_POSITIONS использует 0°=вверх, но cos/sin работают с 0°=вправо
+                // Поэтому нужно вычесть 90° перед конвертацией в радианы
+                val totalAngle = angleDeg + rotationAngle - 90.0
                 val angleRad = Math.toRadians(totalAngle)
                 val dotRadius = radius * radiusRatio
                 val x = (centerX + dotRadius * cos(angleRad)).toInt()
