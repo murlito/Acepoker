@@ -53,11 +53,6 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     private val minZoom = 1.0f
     private val maxZoom = 3.0f
     
-    private var cardDetectorYolo: CardDetectorYolo? = null
-    private var lastDetectionTime = 0L
-    private val detectionInterval = 100L
-    private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
-    
     // Автозахват карт
     private var lastCaptureTime1 = 0L  // Левая ячейка
     private var lastCaptureTime2 = 0L  // Правая ячейка
