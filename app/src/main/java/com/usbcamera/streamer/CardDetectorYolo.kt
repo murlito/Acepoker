@@ -29,6 +29,7 @@ class CardDetectorYolo(private val context: Context) {
     
     private var rgbBuffer: IntArray? = null
     private var resizedBuffer: FloatArray? = null
+    private var outputBuffer: Array<Array<FloatArray>>? = null
     
     data class DetectedCard(
         val bounds: Rect,
@@ -82,6 +83,12 @@ class CardDetectorYolo(private val context: Context) {
             }
             Log.d(TAG, "✅ Input buffer allocated (${4 * INPUT_SIZE * INPUT_SIZE * 3} bytes)")
             
+            // Allocate output buffer (REUSABLE!)
+            val outputShape = interpreter!!.getOutputTensor(0).shape()
+            outputBuffer = Array(1) { Array(outputShape[1]) { FloatArray(outputShape[2]) } }
+            val outputSize = 1 * outputShape[1] * outputShape[2] * 4
+            Log.d(TAG, "✅ Output buffer allocated (${outputSize} bytes) - shape: ${outputShape.contentToString()}")
+            
             Log.d(TAG, "🎉 YOLOv8 model initialized successfully!")
             
         } catch (e: Exception) {
@@ -120,17 +127,14 @@ class CardDetectorYolo(private val context: Context) {
                 inputBuffer?.putFloat(pixel)
             }
             
-            val outputShape = interpreter!!.getOutputTensor(0).shape()
             if (detectionCount % 10 == 0) {
-                Log.d(TAG, "📊 Detection #$detectionCount, Output shape: ${outputShape.contentToString()}")
+                Log.d(TAG, "📊 Detection #$detectionCount")
             }
             
-            val output = Array(1) { Array(outputShape[1]) { FloatArray(outputShape[2]) } }
-            
             inputBuffer?.rewind()
-            interpreter!!.run(inputBuffer, output)
+            interpreter!!.run(inputBuffer, outputBuffer)
             
-            val detections = processYolov8Output(output[0], width, height)
+            val detections = processYolov8Output(outputBuffer!![0], width, height)
             
             if (detections.isNotEmpty()) {
                 Log.d(TAG, "🎴 YOLOv8 detected ${detections.size} cards!")
@@ -313,6 +317,7 @@ class CardDetectorYolo(private val context: Context) {
         inputBuffer = null
         rgbBuffer = null
         resizedBuffer = null
+        outputBuffer = null
         Log.d(TAG, "🧹 YOLOv8 detector released, all buffers cleared")
     }
 }

@@ -45,7 +45,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     private var cardDetectorYolo: CardDetectorYolo? = null
     private var lastDetectionTime = 0L
-    private val detectionInterval = 200L
+    private val detectionInterval = 500L
     private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
     
     private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
