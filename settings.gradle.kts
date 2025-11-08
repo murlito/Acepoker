@@ -12,10 +12,6 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven { url = uri("https://jitpack.io") }
-        maven {
-            url = uri("http://raw.github.com/saki4510t/libcommon/master/repository/")
-            isAllowInsecureProtocol = true
-        }
     }
 }
 
