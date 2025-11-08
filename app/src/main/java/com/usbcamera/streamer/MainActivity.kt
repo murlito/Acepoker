@@ -498,17 +498,17 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         
         val uniqueCards = mutableMapOf<String, Int>()
         for (card in cards) {
-            val count = uniqueCards.getOrDefault(card.label, 0)
-            uniqueCards[card.label] = count + 1
+            val count = uniqueCards.getOrDefault(card.cardName, 0)
+            uniqueCards[card.cardName] = count + 1
         }
         
         val sortedCards = uniqueCards.entries.sortedByDescending { it.value }
         
-        for ((label, count) in sortedCards) {
+        for ((cardName, count) in sortedCards) {
             val cardInfo = if (count > 1) {
-                "$label x$count\n"
+                "$cardName x$count\n"
             } else {
-                "$label\n"
+                "$cardName\n"
             }
             cardsList.append(cardInfo)
         }
