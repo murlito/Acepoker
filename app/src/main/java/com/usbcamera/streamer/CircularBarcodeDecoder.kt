@@ -220,6 +220,8 @@ class CircularBarcodeDecoder {
     private fun decodeBits(bits: List<Int>): Int? {
         if (bits.size < 12) return null
         
+        Log.d(TAG, "📖 Прочитанные биты (${bits.size}): ${bits.joinToString("")}")
+        
         // Пробуем все возможные ротации (поддержка любой ориентации карты!)
         for (rotation in 0 until NUM_SECTORS) {
             // Сдвигаем биты на rotation секторов
@@ -229,6 +231,8 @@ class CircularBarcodeDecoder {
                 val sectorShift = rotation * NUM_RINGS
                 rotatedBits.add(bits[(i + sectorShift) % bits.size])
             }
+            
+            Log.d(TAG, "   Ротация $rotation: ${rotatedBits.take(12).joinToString("")}")
             
             // Проверяем маркер начала (111)
             if (rotatedBits[0] != 1 || rotatedBits[1] != 1 || rotatedBits[2] != 1) {
