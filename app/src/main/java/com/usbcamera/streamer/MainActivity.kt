@@ -27,8 +27,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     companion object {
         private const val TAG = "USBCameraStreamer"
-        private const val PREVIEW_WIDTH = 640
-        private const val PREVIEW_HEIGHT = 480
+        private const val PREVIEW_WIDTH = 1280
+        private const val PREVIEW_HEIGHT = 720
     }
     
     private lateinit var binding: ActivityMainBinding
@@ -559,7 +559,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         return try {
             val yuvImage = YuvImage(yuvData, ImageFormat.NV21, width, height, null)
             val out = ByteArrayOutputStream()
-            yuvImage.compressToJpeg(Rect(0, 0, width, height), 75, out)
+            // Увеличено качество JPEG: 75% → 95% для лучшей четкости
+            yuvImage.compressToJpeg(Rect(0, 0, width, height), 95, out)
             val imageBytes = out.toByteArray()
             BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
         } catch (e: Exception) {
