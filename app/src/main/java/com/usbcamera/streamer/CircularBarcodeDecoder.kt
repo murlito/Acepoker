@@ -79,8 +79,15 @@ class CircularBarcodeDecoder {
                 }
                 
                 // Проверяем круглость
-                val (center, radius) = Imgproc.minEnclosingCircle(contour)
-                val circleArea = Math.PI * radius * radius
+                val contour2f = MatOfPoint2f()
+                contour.convertTo(contour2f, org.opencv.core.CvType.CV_32F)
+                
+                val center = Point()
+                val radius = FloatArray(1)
+                Imgproc.minEnclosingCircle(contour2f, center, radius)
+                contour2f.release()
+                
+                val circleArea = Math.PI * radius[0] * radius[0]
                 val circularity = area / circleArea
                 
                 if (circularity < 0.7) {
@@ -89,16 +96,16 @@ class CircularBarcodeDecoder {
                 }
                 
                 // Проверяем, есть ли черный центр (маркер)
-                if (!hasBlackCenter(gray, center, radius)) {
+                if (!hasBlackCenter(gray, center, radius[0].toDouble())) {
                     contour.release()
                     continue
                 }
                 
                 // Пытаемся декодировать
-                val cardId = decodeBarcode(gray, center, radius)
+                val cardId = decodeBarcode(gray, center, radius[0].toDouble())
                 if (cardId != null && cardId in 0..51) {
                     val cardName = idToCard(cardId)
-                    results.add(DetectedBarcode(center, radius, cardName, cardId))
+                    results.add(DetectedBarcode(center, radius[0].toDouble(), cardName, cardId))
                     Log.d(TAG, "🎴 Декодирован круглый код: $cardName (ID: $cardId)")
                 }
                 
