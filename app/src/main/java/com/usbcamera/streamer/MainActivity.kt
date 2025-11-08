@@ -503,13 +503,18 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         try {
             val bitmap = yuvToBitmap(yuvData, width, height) ?: return
             
-            // Обе ячейки показывают ВЕСЬ КАДР ЦЕЛИКОМ
-            // Это позволяет видеть карту полностью даже на расстоянии 5-8 см
-            binding.card1Image.setImageBitmap(bitmap)
+            // Разделяем кадр на две половины
+            val halfWidth = bitmap.width / 2
             
-            // Создаём копию для второй ячейки
-            val bitmap2 = bitmap.copy(bitmap.config, false)
-            binding.card2Image.setImageBitmap(bitmap2)
+            // Левая ячейка = левая половина кадра
+            val leftHalf = Bitmap.createBitmap(bitmap, 0, 0, halfWidth, bitmap.height)
+            binding.card1Image.setImageBitmap(leftHalf)
+            
+            // Правая ячейка = правая половина кадра
+            val rightHalf = Bitmap.createBitmap(bitmap, halfWidth, 0, halfWidth, bitmap.height)
+            binding.card2Image.setImageBitmap(rightHalf)
+            
+            bitmap.recycle()
             
         } catch (e: Exception) {
             Log.e(TAG, "❌ Error updating live camera view", e)
