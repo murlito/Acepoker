@@ -16,7 +16,6 @@ import com.serenegiant.usb.IFrameCallback
 import com.serenegiant.usb.USBMonitor
 import com.serenegiant.usb.UVCCamera
 import com.usbcamera.streamer.databinding.ActivityMainBinding
-import org.opencv.android.OpenCVLoader
 
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
