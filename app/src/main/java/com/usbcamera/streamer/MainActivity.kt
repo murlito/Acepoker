@@ -271,12 +271,36 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
     private fun openCameraInternal(ctrlBlock: USBMonitor.UsbControlBlock) {
         Thread {
+            var camera: UVCCamera? = null
             try {
                 Log.d(TAG, "📹 Opening UVCCamera...")
-                val camera = UVCCamera()
+                camera = UVCCamera()
                 
                 Log.d(TAG, "📹 Created UVCCamera instance, calling open()...")
-                camera.open(ctrlBlock)
+                
+                // Открываем камеру с таймаутом
+                val openThread = Thread {
+                    try {
+                        camera.open(ctrlBlock)
+                    } catch (e: Exception) {
+                        Log.e(TAG, "❌ Exception in camera.open(): ${e.message}", e)
+                    }
+                }
+                
+                openThread.start()
+                openThread.join(5000) // Ждём максимум 5 секунд
+                
+                if (openThread.isAlive) {
+                    Log.e(TAG, "❌ camera.open() TIMEOUT after 5 seconds!")
+                    openThread.interrupt()
+                    camera?.destroy()
+                    runOnUiThread {
+                        binding.statusText.text = "Camera open timeout (5s)"
+                        Toast.makeText(this@MainActivity, "Camera failed to open (timeout). Try different camera or restart device.", Toast.LENGTH_LONG).show()
+                    }
+                    return@Thread
+                }
+                
                 Log.d(TAG, "✅ Camera.open() completed successfully!")
                 
                 Log.d(TAG, "📹 Setting preview size...")
