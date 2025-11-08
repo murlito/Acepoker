@@ -5,79 +5,93 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/black"
+    android:background="#000000"
     tools:context=".MainActivity">
 
+    <!-- Скрытая TextureView для камеры (работает в фоне) -->
+    <TextureView
+        android:id="@+id/cameraView"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="invisible"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Ячейка 1: Первая карта -->
     <androidx.cardview.widget.CardView
-        android:id="@+id/videoCard"
-        android:layout_width="400dp"
-        android:layout_height="300dp"
-        app:cardCornerRadius="8dp"
+        android:id="@+id/card1Container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:cardCornerRadius="12dp"
         app:cardElevation="8dp"
-        app:cardBackgroundColor="@color/black"
+        app:cardBackgroundColor="#1A1A1A"
+        app:layout_constraintWidth_percent="0.35"
+        app:layout_constraintDimensionRatio="1:1.4"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/cardsListCard">
+        app:layout_constraintEnd_toStartOf="@id/card2Container"
+        app:layout_constraintHorizontal_chainStyle="packed">
 
-        <FrameLayout
+        <ImageView
+            android:id="@+id/card1Image"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="Card 1" />
 
-            <TextureView
-                android:id="@+id/cameraView"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent" />
-
-        </FrameLayout>
+        <TextView
+            android:id="@+id/card1Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_margin="8dp"
+            android:padding="6dp"
+            android:background="#DD000000"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:text="—" />
 
     </androidx.cardview.widget.CardView>
 
+    <!-- Ячейка 2: Вторая карта -->
     <androidx.cardview.widget.CardView
-        android:id="@+id/cardsListCard"
-        android:layout_width="200dp"
-        android:layout_height="300dp"
-        android:layout_marginStart="16dp"
-        app:cardCornerRadius="8dp"
+        android:id="@+id/card2Container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="24dp"
+        app:cardCornerRadius="12dp"
         app:cardElevation="8dp"
-        app:cardBackgroundColor="#CC000000"
+        app:cardBackgroundColor="#1A1A1A"
+        app:layout_constraintWidth_percent="0.35"
+        app:layout_constraintDimensionRatio="1:1.4"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@id/videoCard"
+        app:layout_constraintStart_toEndOf="@id/card1Container"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <ScrollView
+        <ImageView
+            android:id="@+id/card2Image"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="12dp">
+            android:scaleType="centerCrop"
+            android:contentDescription="Card 2" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="🎴 Detected Cards:"
-                    android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:paddingBottom="12dp" />
-
-                <TextView
-                    android:id="@+id/cardsListText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="No cards detected"
-                    android:textColor="@color/white"
-                    android:textSize="18sp"
-                    android:lineSpacingMultiplier="1.5"
-                    android:fontFamily="monospace" />
-
-            </LinearLayout>
-
-        </ScrollView>
+        <TextView
+            android:id="@+id/card2Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_margin="8dp"
+            android:padding="6dp"
+            android:background="#DD000000"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:text="—" />
 
     </androidx.cardview.widget.CardView>
 

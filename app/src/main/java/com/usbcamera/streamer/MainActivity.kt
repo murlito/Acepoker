@@ -1,7 +1,12 @@
 package com.usbcamera.streamer
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.ImageFormat
+import android.graphics.Rect
 import android.graphics.SurfaceTexture
+import android.graphics.YuvImage
 import android.hardware.usb.UsbDevice
 import android.net.wifi.WifiManager
 import android.os.Bundle
@@ -16,6 +21,7 @@ import com.serenegiant.usb.IFrameCallback
 import com.serenegiant.usb.USBMonitor
 import com.serenegiant.usb.UVCCamera
 import com.usbcamera.streamer.databinding.ActivityMainBinding
+import java.io.ByteArrayOutputStream
 
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     
@@ -424,10 +430,10 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                             if (!isDestroyed && !isFinishing) {
                                 runOnUiThread {
                                     if (detectedCards != null && detectedCards.isNotEmpty()) {
-                                        Log.d(TAG, "🎯 UI Update: ${detectedCards.size} cards → updating list")
-                                        updateCardsList(detectedCards)
+                                        Log.d(TAG, "🎯 UI Update: ${detectedCards.size} cards detected")
+                                        updateCardsDisplay(detectedCards, dataCopy, PREVIEW_WIDTH, PREVIEW_HEIGHT)
                                     } else {
-                                        binding.cardsListText.text = "No cards detected"
+                                        clearCardsDisplay()
                                     }
                                 }
                             }
@@ -497,35 +503,41 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         Toast.makeText(this, "Streaming stopped", Toast.LENGTH_SHORT).show()
     }
     
-    private fun updateCardsList(cards: List<CardDetectorYolo.DetectedCard>) {
+    private fun updateCardsDisplay(cards: List<CardDetectorYolo.DetectedCard>, yuvData: ByteArray, width: Int, height: Int) {
         try {
-            Log.d(TAG, "📝 updateCardsList called with ${cards.size} cards")
+            Log.d(TAG, "📝 updateCardsDisplay called with ${cards.size} cards")
             
-            val uniqueCards = mutableMapOf<String, Int>()
-            for (card in cards) {
-                val count = uniqueCards.getOrDefault(card.cardName, 0)
-                uniqueCards[card.cardName] = count + 1
+            val bitmap = yuvToBitmap(yuvData, width, height)
+            if (bitmap == null) {
+                Log.e(TAG, "Failed to convert YUV to Bitmap")
+                clearCardsDisplay()
+                return
             }
             
-            val sortedCards = uniqueCards.entries.sortedByDescending { it.value }
+            val sortedCards = cards.sortedByDescending { it.confidence }
             
-            val cardsList = StringBuilder()
-            for ((cardName, count) in sortedCards) {
-                if (count > 1) {
-                    cardsList.append("$cardName x$count\n")
-                } else {
-                    cardsList.append("$cardName\n")
-                }
-            }
-            
-            val finalText = if (cardsList.isNotEmpty()) {
-                cardsList.toString().trim()
+            if (sortedCards.isNotEmpty()) {
+                val card1 = sortedCards[0]
+                val croppedCard1 = cropCardFromBitmap(bitmap, card1.bounds)
+                binding.card1Image.setImageBitmap(croppedCard1)
+                binding.card1Label.text = "${card1.cardName}\n${(card1.confidence * 100).toInt()}%"
             } else {
-                "No cards detected"
+                binding.card1Image.setImageBitmap(null)
+                binding.card1Label.text = "—"
             }
             
-            binding.cardsListText.text = finalText
-            Log.d(TAG, "✅ UI Updated! Text: ${finalText.take(50)}")
+            if (sortedCards.size >= 2) {
+                val card2 = sortedCards[1]
+                val croppedCard2 = cropCardFromBitmap(bitmap, card2.bounds)
+                binding.card2Image.setImageBitmap(croppedCard2)
+                binding.card2Label.text = "${card2.cardName}\n${(card2.confidence * 100).toInt()}%"
+            } else {
+                binding.card2Image.setImageBitmap(null)
+                binding.card2Label.text = "—"
+            }
+            
+            bitmap.recycle()
+            Log.d(TAG, "✅ Cards display updated!")
             
         } catch (e: Exception) {
             Log.e(TAG, "❌ Error updating cards list", e)
@@ -564,6 +576,46 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             }
         }
         super.onStop()
+    }
+    
+    private fun yuvToBitmap(yuvData: ByteArray, width: Int, height: Int): Bitmap? {
+        return try {
+            val yuvImage = YuvImage(yuvData, ImageFormat.NV21, width, height, null)
+            val out = ByteArrayOutputStream()
+            yuvImage.compressToJpeg(Rect(0, 0, width, height), 90, out)
+            val imageBytes = out.toByteArray()
+            BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error converting YUV to Bitmap", e)
+            null
+        }
+    }
+    
+    private fun cropCardFromBitmap(bitmap: Bitmap, bounds: Rect): Bitmap {
+        return try {
+            val left = Math.max(0, bounds.left)
+            val top = Math.max(0, bounds.top)
+            val right = Math.min(bitmap.width, bounds.right)
+            val bottom = Math.min(bitmap.height, bounds.bottom)
+            val width = right - left
+            val height = bottom - top
+            
+            if (width > 0 && height > 0) {
+                Bitmap.createBitmap(bitmap, left, top, width, height)
+            } else {
+                bitmap
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error cropping card from bitmap", e)
+            bitmap
+        }
+    }
+    
+    private fun clearCardsDisplay() {
+        binding.card1Image.setImageBitmap(null)
+        binding.card1Label.text = "—"
+        binding.card2Image.setImageBitmap(null)
+        binding.card2Label.text = "—"
     }
     
     override fun onDestroy() {
