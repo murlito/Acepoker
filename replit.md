@@ -106,12 +106,12 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
-- 2025-11-08: **FINAL SOLUTION:** Using com.github.jie-meng:UVCCamera:v1.0.3
-- 2025-11-08: Tested multiple libraries - only jie-meng fork works reliably
-- 2025-11-08: Tried: herohan (incompatible API), saki4510t via JitPack (not published), saki4510t via Maven (unavailable)
-- 2025-11-08: Returned to proven working version from JitPack
-- 2025-11-08: Created ОКОНЧАТЕЛЬНОЕ_РЕШЕНИЕ.md with complete history
-- 2025-11-08: All code remains unchanged - compatible API preserved
+- 2025-11-08: **FINAL SOLUTION:** Using org.uvccamera:lib:0.0.13 from Maven Central
+- 2025-11-08: Found official maintained fork on Maven Central (alexey-pelykh/UVCCamera)
+- 2025-11-08: Tested multiple libraries: herohan (incompatible), saki4510t (unavailable), jie-meng (runtime crash)
+- 2025-11-08: Maven Central version is most reliable - no custom repos needed
+- 2025-11-08: Created ФИНАЛЬНОЕ_РЕШЕНИЕ_Maven_Central.md with full documentation
+- 2025-11-08: All code unchanged - compatible API with original saki4510t
 - 2025-11-07: Replaced UVCCamera library (jie-meng v1.0.3 → herohan UVCAndroid v1.0.10)
 - 2025-11-07: Fixed "libjpeg-turbo1500.so not found" crash on app startup
 - 2025-11-07: Added support for 64-bit architectures (arm64-v8a) alongside 32-bit
