@@ -1,0 +1,63 @@
+2025-11-07 22:34:43.839 18916-18972 CardDetectorYolo        com.usbcamera.streamer               D  📊 Detection #20, Output shape: [1, 56, 8400]
+2025-11-07 22:34:44.876 18916-18972 CardDetectorYolo        com.usbcamera.streamer               D  ⚪ No cards detected (check #20)
+---------------------------- PROCESS ENDED (18916) for package com.usbcamera.streamer ----------------------------
+---------------------------- PROCESS STARTED (19073) for package com.usbcamera.streamer ----------------------------
+2025-11-07 22:34:48.256 19073-19073 CardDetectorYolo        com.usbcamera.streamer               D  🚀 Starting YOLOv8 initialization...
+2025-11-07 22:34:48.261 19073-19073 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Loaded 52 card labels from labels.txt
+2025-11-07 22:34:48.261 19073-19073 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Model file loaded: best.tflite (12320374 bytes)
+2025-11-07 22:34:48.405 19073-19073 CardDetectorYolo        com.usbcamera.streamer               D  ✅ TensorFlow Lite interpreter created
+2025-11-07 22:34:48.407 19073-19073 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model input shape: [1, 640, 640, 3]
+2025-11-07 22:34:48.407 19073-19073 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model output shape: [1, 56, 8400]
+2025-11-07 22:34:48.407 19073-19073 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Input buffer allocated (4915200 bytes)
+2025-11-07 22:34:48.407 19073-19073 CardDetectorYolo        com.usbcamera.streamer               D  🎉 YOLOv8 model initialized successfully!
+2025-11-07 22:34:58.321 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  🎴 YOLOv8 detected 2 cards!
+2025-11-07 22:34:58.322 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 46% at (0,0)
+2025-11-07 22:34:58.322 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 35% at (0,0)
+2025-11-07 22:34:59.634 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  🎴 YOLOv8 detected 3 cards!
+2025-11-07 22:34:59.634 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 64% at (0,0)
+2025-11-07 22:34:59.634 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 45% at (0,0)
+2025-11-07 22:34:59.634 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 28% at (0,0)
+2025-11-07 22:35:02.259 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  🎴 YOLOv8 detected 3 cards!
+2025-11-07 22:35:02.259 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 49% at (0,0)
+2025-11-07 22:35:02.259 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 33% at (0,0)
+2025-11-07 22:35:02.259 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 31% at (0,0)
+2025-11-07 22:35:03.572 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  🎴 YOLOv8 detected 4 cards!
+2025-11-07 22:35:03.572 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KD: 47% at (0,0)
+2025-11-07 22:35:03.572 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KD: 43% at (0,0)
+2025-11-07 22:35:03.572 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KD: 31% at (0,0)
+2025-11-07 22:35:03.572 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KD: 30% at (0,0)
+2025-11-07 22:35:03.796 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  📊 Detection #10, Output shape: [1, 56, 8400]
+2025-11-07 22:35:04.893 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  🎴 YOLOv8 detected 4 cards!
+2025-11-07 22:35:04.893 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 68% at (0,0)
+2025-11-07 22:35:04.893 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 64% at (0,0)
+2025-11-07 22:35:04.893 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 40% at (0,0)
+2025-11-07 22:35:04.893 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 26% at (0,0)
+2025-11-07 22:35:06.208 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  🎴 YOLOv8 detected 1 cards!
+2025-11-07 22:35:06.208 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 31% at (0,0)
+2025-11-07 22:35:07.525 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  🎴 YOLOv8 detected 6 cards!
+2025-11-07 22:35:07.525 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 42% at (0,0)
+2025-11-07 22:35:07.525 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 41% at (0,0)
+2025-11-07 22:35:07.525 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 39% at (0,0)
+2025-11-07 22:35:07.525 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 37% at (0,0)
+2025-11-07 22:35:07.525 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 36% at (0,0)
+2025-11-07 22:35:07.525 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 26% at (0,0)
+2025-11-07 22:35:08.841 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  🎴 YOLOv8 detected 6 cards!
+2025-11-07 22:35:08.841 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 41% at (0,0)
+2025-11-07 22:35:08.841 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KC: 40% at (0,0)
+2025-11-07 22:35:08.841 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 39% at (0,0)
+2025-11-07 22:35:08.841 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KC: 31% at (0,0)
+2025-11-07 22:35:08.841 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 28% at (0,0)
+2025-11-07 22:35:08.841 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KC: 27% at (0,0)
+2025-11-07 22:35:10.149 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  🎴 YOLOv8 detected 2 cards!
+2025-11-07 22:35:10.149 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KC: 37% at (0,0)
+2025-11-07 22:35:10.149 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 KH: 34% at (0,0)
+2025-11-07 22:35:11.463 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  🎴 YOLOv8 detected 3 cards!
+2025-11-07 22:35:11.463 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 37% at (0,0)
+2025-11-07 22:35:11.463 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 29% at (0,0)
+2025-11-07 22:35:11.463 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 28% at (0,0)
+2025-11-07 22:35:12.784 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D  🎴 YOLOv8 detected 5 cards!
+2025-11-07 22:35:12.784 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 QS: 40% at (0,0)
+2025-11-07 22:35:12.784 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 QS: 34% at (0,0)
+2025-11-07 22:35:12.784 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10H: 30% at (0,0)
+2025-11-07 22:35:12.784 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 QS: 28% at (0,0)
+2025-11-07 22:35:12.784 19073-19125 CardDetectorYolo        com.usbcamera.streamer               D     📐 10S: 25% at (0,0)
