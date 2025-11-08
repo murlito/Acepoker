@@ -1,17 +1,19 @@
 # USB Camera Streamer - Android App
 
 ## Project Status
-✅ **FULLY WORKING** - Automatic card capture with white rectangle detection!  
-✅ **LATEST UPDATE (08.11.2025):** OpenCV automatic card capture with freeze frames!  
+✅ **FULLY WORKING** - Automatic card capture with circular barcode recognition!  
+✅ **LATEST UPDATE (08.11.2025):** КРУГЛЫЕ ШТРИХ-КОДЫ! 🎴 Unique encrypted barcodes for all 52 cards!  
 ✅ **Supports:** Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) architectures
 
 ## What This Is
-A complete Android application for USB webcam (Logitech C270) on Samsung tablets. Shows live camera feed split into left/right halves, with automatic capture of playing cards when white rectangles are detected.
+A complete Android application for USB webcam (Logitech C270) on Samsung tablets. Shows live camera feed split into left/right halves, with **automatic recognition of playing cards using unique circular barcodes** - each of 52 cards has an encrypted circular code that the camera automatically detects and identifies.
 
 ## Working Features
 ✅ **Live camera split view** - left and right halves shown in large cells  
-✅ **Automatic card capture** - detects white rectangles via OpenCV contours  
-✅ **Freeze frame preview** - 2 small cells show captured cards (left/right)  
+✅ **CIRCULAR BARCODE RECOGNITION** - detects and decodes unique encrypted codes via OpenCV! 🔐  
+✅ **Card identification** - shows exact card name (e.g., "A♠", "K♥") when barcode detected  
+✅ **Rotation support** - recognizes barcodes at any angle (0°-360°)  
+✅ **Freeze frame preview** - 2 small cells show captured cards with card names  
 ✅ **Debounce system** - 2 second cooldown between captures per cell  
 ✅ **Background processing** - detection runs off UI thread, no lag  
 ✅ **USB camera detection** using UVCCamera library  
@@ -19,34 +21,58 @@ A complete Android application for USB webcam (Logitech C270) on Samsung tablets
 ✅ **Digital zoom** (Z+/Z- buttons, 1.0x - 3.0x scale)  
 ✅ **MJPEG streaming** over HTTP (port 8080) - optional  
 
-## Card Detection Algorithm
-- OpenCV contour detection for white rectangles
-- Aspect ratio ~1.4 (playing card ratio)
-- Brightness threshold > 180 (white border detection)
-- Minimum area 10% of half-frame
-- Adaptive threshold + Gaussian blur preprocessing
-- Works best with good lighting and contrasting background
+## Circular Barcode System 🎴
+**NEW FEATURE!** Each of the 52 playing cards has a unique encrypted circular barcode:
+
+### How It Works:
+1. **Python Generator** (`circular_barcode_generator.py`) creates 52 unique PNG codes
+2. Print codes and stick them on center of each card (2-3cm diameter)
+3. **Android Decoder** (`CircularBarcodeDecoder.kt`) automatically recognizes codes
+4. Shows card name in real-time (e.g., "A♠", "K♥", "10♦")
+
+### Barcode Structure:
+- **6 rings** × **8 sectors** = 48 bits total
+- **Encryption:** XOR with SECRET_KEY (45) - only those who know the key can read!
+- **Data format:** Marker (111) + Encrypted ID (6 bits) + Checksum (3 bits)
+- **Rotation-proof:** Works at any angle (decoder tries all 8 orientations)
+- **Fast generation:** NumPy vectorization - all 52 codes in ~10 seconds
+
+### Files:
+- `circular_barcodes/` - 52 PNG barcode images (AS.png, KH.png, 10D.png, etc.)
+- `SECRET_KEY.txt` - Secret encryption key (45)
+- `КРУГЛЫЕ_ШТРИХ_КОДЫ.md` - Full documentation (Russian)
+
+**See `КРУГЛЫЕ_ШТРИХ_КОДЫ.md` for complete usage instructions!**
 
 ## Technical Stack
-- **Language**: Kotlin
+- **Language**: Kotlin + Python (generator)
 - **Platform**: Android (minSdk 24, targetSdk 30, compileSdk 34)
 - **Build System**: Gradle 8.4.0 with AGP 8.2.0
 - **USB Camera**: herohan/UVCAndroid:1.0.10 (modern fork with native libs included)
-- **Machine Learning**: YOLOv8 TensorFlow Lite 2.13.0 (52-card detection)
-- **HTTP Server**: NanoHTTPD v2.3.1
+- **Computer Vision**: OpenCV 4.9.0 (circular barcode detection + decoding)
+- **Barcode Generator**: Python + NumPy + Pillow (fast vectorized rendering)
+- **Encryption**: XOR cipher with secret key
+- **HTTP Server**: NanoHTTPD v2.3.1 (optional streaming)
 - **Architecture**: Both armeabi-v7a (32-bit) and arm64-v8a (64-bit)
 
 ## Project Structure
 ```
 app/src/main/
 ├── java/com/usbcamera/streamer/
-│   ├── MainActivity.kt          # Main activity with USB camera handling
-│   └── StreamingServer.kt       # MJPEG HTTP streaming server
+│   ├── MainActivity.kt             # Main activity with USB camera + barcode detection
+│   ├── CircularBarcodeDecoder.kt   # Circular barcode recognition engine
+│   └── StreamingServer.kt          # MJPEG HTTP streaming server
 ├── res/
-│   ├── layout/activity_main.xml # UI layout
-│   ├── values/                  # Strings, colors
-│   └── xml/device_filter.xml    # USB device permissions
-└── AndroidManifest.xml          # App configuration
+│   ├── layout/activity_main.xml    # UI layout (2 large + 2 small cells)
+│   ├── values/                     # Strings, colors
+│   └── xml/device_filter.xml       # USB device permissions
+└── AndroidManifest.xml             # App configuration
+
+Root files:
+├── circular_barcode_generator.py   # Python generator for 52 barcodes
+├── circular_barcodes/              # 52 PNG barcode images
+├── SECRET_KEY.txt                  # Encryption key (45)
+└── КРУГЛЫЕ_ШТРИХ_КОДЫ.md          # Full documentation
 ```
 
 ## How to Build
@@ -110,6 +136,16 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
+- 2025-11-08: **🎴 КРУГЛЫЕ ШТРИХ-КОДЫ ГОТОВЫ!** - полная система уникальных зашифрованных кодов для 52 карт
+- 2025-11-08: Создан CircularBarcodeDecoder.kt с поддержкой ротации (детектирует коды под любым углом)
+- 2025-11-08: Генератор circular_barcode_generator.py с NumPy векторизацией (быстрая генерация)
+- 2025-11-08: Шифрование XOR с SECRET_KEY=45 - только те, кто знает ключ, могут читать коды
+- 2025-11-08: Синхронизирован порядок битов между генератором и декодером (сектор-за-сектором)
+- 2025-11-08: Все 52 PNG кода сгенерированы и готовы к печати (circular_barcodes/)
+- 2025-11-08: Создана полная документация КРУГЛЫЕ_ШТРИХ_КОДЫ.md
+- 2025-11-08: MainActivity интегрирована с CircularBarcodeDecoder - показывает название карты при детекции
+
+## Recent Changes (Previous)
 - 2025-11-08: **АВТОЗАХВАТ КАРТ!** 🎴 - добавлена автоматическая детекция и захват карт через OpenCV
 - 2025-11-08: Добавлен OpenCV 4.5.3.0 для детекции белых прямоугольников (контуры)
 - 2025-11-08: Реализовано 2 маленькие ячейки (freeze frames) для отображения захваченных карт
