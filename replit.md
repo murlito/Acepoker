@@ -16,11 +16,12 @@ Key technical implementations include:
 - **MJPEG Streaming**: Optional HTTP streaming server on port 8080.
 - **Barcode System**:
     - **Design**: Circular "QR-code" style with 12 large dots in 3 concentric circles (6 outer, 4 middle, 2 inner).
+    - **Orientation Marker**: Black square (24×24px) at the TOP of each code - helps detector instantly identify rotation (180x faster than angle sweep!).
     - **Encoding**: Black dot = bit 1, White dot = bit 0.
     - **Encryption**: XOR with a `SECRET_KEY` (currently 45) for secure identification.
     - **Data Format**: Marker (111) + Encrypted ID (6 bits) + Checksum (3 bits).
-    - **Generation**: Python script (`dot_barcode_generator.py`) creates 52 unique PNG barcode images.
-    - **Decoding**: `DotBarcodeDecoder.kt` handles real-time recognition and decryption.
+    - **Generation**: Python script (`dot_barcode_generator.py`) creates 52 unique PNG barcode images with orientation markers.
+    - **Decoding**: `DotBarcodeDecoder.kt` handles real-time recognition, rotation detection, and decryption.
 
 The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) and supports both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) architectures. The UI layout (`activity_main.xml`) is structured with two large and two small cells for camera feed and captured card previews.
 

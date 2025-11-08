@@ -32,10 +32,10 @@ class DotBarcodeDecoder {
         private val SUIT_SYMBOLS = mapOf("S" to "♠", "H" to "♥", "D" to "♦", "C" to "♣")
         
         // Позиции точек (радиус в %, угол в градусах)
-        // Нормализованы к радиусу круга = 100%
+        // 0° = ВВЕРХ (где квадрат), углы по часовой стрелке
         private val DOT_POSITIONS = arrayOf(
             // Внешнее кольцо (радиус 78% от общего)
-            Pair(0.78, 0.0),    // Бит 0
+            Pair(0.78, 0.0),    // Бит 0 - вверху (где квадрат)
             Pair(0.78, 60.0),   // Бит 1
             Pair(0.78, 120.0),  // Бит 2
             Pair(0.78, 180.0),  // Бит 3
@@ -57,7 +57,11 @@ class DotBarcodeDecoder {
         private const val MIN_CIRCLE_SIZE = 0.005  // Минимум 0.5% площади
         private const val MAX_CIRCLE_SIZE = 0.25   // Максимум 25% площади
         private const val CIRCULARITY_THRESHOLD = 0.6  // Круглость
-        private const val DOT_SEARCH_RADIUS = 0.12  // Радиус поиска точки (12% от радиуса круга)
+        
+        // Параметры метки ориентации (черный квадрат вверху)
+        private const val MARKER_MIN_SIZE = 15  // Минимальный размер квадрата
+        private const val MARKER_MAX_SIZE = 35  // Максимальный размер квадрата
+        private const val MARKER_SQUARENESS = 0.7  // Насколько похож на квадрат (0-1)
     }
     
     /**
@@ -149,95 +153,206 @@ class DotBarcodeDecoder {
     }
     
     /**
-     * Декодирует круглый код по центру и радиусу
+     * Находит черный квадрат (метку ориентации) внутри круга
+     * @return угол в градусах (0° = вверх) или null
+     */
+    private fun findOrientationMarker(gray: Mat, centerX: Int, centerY: Int, radius: Int): Double? {
+        try {
+            // Создаем ROI вокруг круга
+            val roiSize = (radius * 2.2).toInt()
+            val roiX = (centerX - roiSize / 2).coerceAtLeast(0)
+            val roiY = (centerY - roiSize / 2).coerceAtLeast(0)
+            val roiWidth = roiSize.coerceAtMost(gray.cols() - roiX)
+            val roiHeight = roiSize.coerceAtMost(gray.rows() - roiY)
+            
+            if (roiWidth <= 0 || roiHeight <= 0) return null
+            
+            val roi = gray.submat(roiY, roiY + roiHeight, roiX, roiX + roiWidth)
+            val roiCenterX = centerX - roiX
+            val roiCenterY = centerY - roiY
+            
+            // Бинаризация
+            val binary = Mat()
+            Imgproc.threshold(roi, binary, 100.0, 255.0, Imgproc.THRESH_BINARY_INV)
+            
+            // Находим контуры
+            val contours = ArrayList<MatOfPoint>()
+            val hierarchy = Mat()
+            Imgproc.findContours(binary, contours, hierarchy, Imgproc.RETR_EXTERNAL, Imgproc.CHAIN_APPROX_SIMPLE)
+            
+            // Ищем квадрат
+            var bestMarker: Point? = null
+            var bestDistance = Double.MAX_VALUE
+            
+            for (contour in contours) {
+                val area = Imgproc.contourArea(contour)
+                val rect = Imgproc.boundingRect(contour)
+                
+                // Фильтр по размеру
+                if (rect.width < MARKER_MIN_SIZE || rect.width > MARKER_MAX_SIZE) continue
+                if (rect.height < MARKER_MIN_SIZE || rect.height > MARKER_MAX_SIZE) continue
+                
+                // Проверка на квадратность
+                val aspectRatio = rect.width.toDouble() / rect.height.toDouble()
+                if (aspectRatio < MARKER_SQUARENESS || aspectRatio > 1.0 / MARKER_SQUARENESS) continue
+                
+                // Центр квадрата
+                val markerCenterX = rect.x + rect.width / 2.0
+                val markerCenterY = rect.y + rect.height / 2.0
+                
+                // Расстояние от центра круга
+                val dx = markerCenterX - roiCenterX
+                val dy = markerCenterY - roiCenterY
+                val distFromCenter = sqrt(dx * dx + dy * dy)
+                
+                // Квадрат должен быть близко к краю круга (около 85-95% радиуса)
+                if (distFromCenter < radius * 0.75 || distFromCenter > radius * 1.05) continue
+                
+                // Выбираем ближайший к ожидаемой позиции
+                if (distFromCenter < bestDistance) {
+                    bestDistance = distFromCenter
+                    bestMarker = Point(markerCenterX, markerCenterY)
+                }
+            }
+            
+            roi.release()
+            binary.release()
+            hierarchy.release()
+            
+            if (bestMarker != null) {
+                // Вычисляем угол от центра к квадрату
+                val dx = bestMarker.x - roiCenterX
+                val dy = bestMarker.y - roiCenterY
+                var angle = Math.toDegrees(atan2(dy, dx))
+                
+                // Корректируем: atan2 дает 0° = вправо, нам нужно 0° = вверх
+                angle = (angle + 90) % 360
+                if (angle < 0) angle += 360
+                
+                Log.d(TAG, "✅ Найден квадрат ориентации: угол=$angle°")
+                return angle
+            }
+            
+        } catch (e: Exception) {
+            Log.e(TAG, "Ошибка поиска квадрата: ${e.message}")
+        }
+        
+        return null
+    }
+    
+    /**
+     * Декодирует круглый код по центру, радиусу и углу ориентации
      * @return Pair(cardName, cardId) или null
      */
     private fun decodeCircle(gray: Mat, centerX: Int, centerY: Int, radius: Int): Pair<String, Int>? {
         try {
-            // Шаг 2° для максимальной точности при любом повороте (±1° точность)
-            for (rotationAngle in 0 until 360 step 2) {
-                val bits = IntArray(12)
-                var allDotsFound = true
-                
-                for (i in 0 until 12) {
-                    val (radiusRatio, angleDeg) = DOT_POSITIONS[i]
-                    
-                    // Вычисляем координаты точки С УЧЕТОМ ПОВОРОТА КОДА
-                    val totalAngle = angleDeg + rotationAngle
-                    val angleRad = Math.toRadians(totalAngle)
-                    val dotRadius = radius * radiusRatio
-                    val x = (centerX + dotRadius * cos(angleRad)).toInt()
-                    val y = (centerY + dotRadius * sin(angleRad)).toInt()
-                    
-                    // Проверяем границы
-                    if (x < 0 || x >= gray.cols() || y < 0 || y >= gray.rows()) {
-                        allDotsFound = false
-                        break
-                    }
-                    
-                    // Читаем яркость в точке (усредняем 5x5 область для робастности)
-                    var totalBrightness = 0
-                    var pixelCount = 0
-                    for (dx in -2..2) {
-                        for (dy in -2..2) {
-                            val sx = x + dx
-                            val sy = y + dy
-                            if (sx >= 0 && sx < gray.cols() && sy >= 0 && sy < gray.rows()) {
-                                totalBrightness += gray.get(sy, sx)[0].toInt()
-                                pixelCount++
-                            }
-                        }
-                    }
-                    
-                    val avgBrightness = if (pixelCount > 0) totalBrightness / pixelCount else 128
-                    
-                    // Черная точка (темная) = 1, Белая точка (светлая) = 0
-                    bits[i] = if (avgBrightness > 128) 0 else 1
+            // Находим квадрат ориентации
+            val orientationAngle = findOrientationMarker(gray, centerX, centerY, radius)
+            
+            if (orientationAngle == null) {
+                Log.d(TAG, "⚠️ Квадрат ориентации не найден, пробуем без него")
+                // Fallback: пробуем несколько углов
+                for (testAngle in 0 until 360 step 30) {
+                    val result = decodeWithAngle(gray, centerX, centerY, radius, testAngle.toDouble())
+                    if (result != null) return result
                 }
-                
-                if (!allDotsFound) continue
-                
-                // Проверяем прочитанные биты (маркер 111)
-                if (bits[0] == 1 && bits[1] == 1 && bits[2] == 1) {
-                    // Извлекаем зашифрованный ID (биты 3-8)
-                    var encryptedId = 0
-                    for (i in 3..8) {
-                        encryptedId = (encryptedId shl 1) or bits[i]
-                    }
-                    
-                    // Извлекаем контрольную сумму (биты 9-11)
-                    var checksum = 0
-                    for (i in 9..11) {
-                        checksum = (checksum shl 1) or bits[i]
-                    }
-                    
-                    // Проверяем контрольную сумму
-                    val expectedChecksum = Integer.bitCount(encryptedId) % 8
-                    if (checksum != expectedChecksum) {
-                        continue
-                    }
-                    
-                    // Расшифровываем ID
-                    val cardId = encryptedId xor SECRET_KEY
-                    
-                    // Проверяем диапазон (0-51)
-                    if (cardId < 0 || cardId > 51) {
-                        continue
-                    }
-                    
-                    // Конвертируем в название карты
-                    val suitIdx = cardId / 13
-                    val rankIdx = cardId % 13
-                    val rank = RANKS[rankIdx]
-                    val suit = SUITS[suitIdx]
-                    val symbol = SUIT_SYMBOLS[suit] ?: suit
-                    
-                    return Pair("$rank$symbol", cardId)
-                }
+                return null
             }
+            
+            // Декодируем с известным углом (в 180 раз быстрее!)
+            return decodeWithAngle(gray, centerX, centerY, radius, orientationAngle)
             
         } catch (e: Exception) {
             Log.e(TAG, "Ошибка декодирования: ${e.message}")
+        }
+        
+        return null
+    }
+    
+    /**
+     * Декодирует код с заданным углом ориентации
+     */
+    private fun decodeWithAngle(gray: Mat, centerX: Int, centerY: Int, radius: Int, rotationAngle: Double): Pair<String, Int>? {
+        try {
+            val bits = IntArray(12)
+            
+            for (i in 0 until 12) {
+                val (radiusRatio, angleDeg) = DOT_POSITIONS[i]
+                
+                // Вычисляем координаты точки С УЧЕТОМ ПОВОРОТА КОДА
+                val totalAngle = angleDeg + rotationAngle
+                val angleRad = Math.toRadians(totalAngle)
+                val dotRadius = radius * radiusRatio
+                val x = (centerX + dotRadius * cos(angleRad)).toInt()
+                val y = (centerY + dotRadius * sin(angleRad)).toInt()
+                
+                // Проверяем границы
+                if (x < 0 || x >= gray.cols() || y < 0 || y >= gray.rows()) {
+                    return null
+                }
+                
+                // Читаем яркость в точке (усредняем 5x5 область)
+                var totalBrightness = 0
+                var pixelCount = 0
+                for (dx in -2..2) {
+                    for (dy in -2..2) {
+                        val sx = x + dx
+                        val sy = y + dy
+                        if (sx >= 0 && sx < gray.cols() && sy >= 0 && sy < gray.rows()) {
+                            totalBrightness += gray.get(sy, sx)[0].toInt()
+                            pixelCount++
+                        }
+                    }
+                }
+                
+                val avgBrightness = if (pixelCount > 0) totalBrightness / pixelCount else 128
+                
+                // Черная точка (темная) = 1, Белая точка (светлая) = 0
+                bits[i] = if (avgBrightness > 128) 0 else 1
+            }
+            
+            // Проверяем маркер (первые 3 бита = 111)
+            if (bits[0] != 1 || bits[1] != 1 || bits[2] != 1) {
+                return null
+            }
+            
+            // Извлекаем зашифрованный ID (биты 3-8)
+            var encryptedId = 0
+            for (i in 3..8) {
+                encryptedId = (encryptedId shl 1) or bits[i]
+            }
+            
+            // Извлекаем контрольную сумму (биты 9-11)
+            var checksum = 0
+            for (i in 9..11) {
+                checksum = (checksum shl 1) or bits[i]
+            }
+            
+            // Проверяем контрольную сумму
+            val expectedChecksum = Integer.bitCount(encryptedId) % 8
+            if (checksum != expectedChecksum) {
+                return null
+            }
+            
+            // Расшифровываем ID
+            val cardId = encryptedId xor SECRET_KEY
+            
+            // Проверяем диапазон (0-51)
+            if (cardId < 0 || cardId > 51) {
+                return null
+            }
+            
+            // Конвертируем в название карты
+            val suitIdx = cardId / 13
+            val rankIdx = cardId % 13
+            val rank = RANKS[rankIdx]
+            val suit = SUITS[suitIdx]
+            val symbol = SUIT_SYMBOLS[suit] ?: suit
+            
+            return Pair("$rank$symbol", cardId)
+            
+        } catch (e: Exception) {
+            Log.e(TAG, "Ошибка декодирования с углом: ${e.message}")
         }
         
         return null
