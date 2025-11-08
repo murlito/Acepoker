@@ -4,18 +4,22 @@
 
 ---
 
-## ✅ **ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ (07.11.2025)**
+## ✅ **ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ (08.11.2025)**
 
 ### 🔧 **ИСПРАВЛЕНА КРИТИЧЕСКАЯ ПРОБЛЕМА:**
 
-**Проблема:** Приложение падало с ошибкой:
+**Проблема:** Приложение падало при запуске с ошибкой:
 ```
-java.lang.UnsatisfiedLinkError: library "libjpeg-turbo1500.so" not found
+java.lang.NoClassDefFoundError: Failed resolution of: Lcom/serenegiant/utils/HandlerThreadHandler;
 ```
 
-**Решение:** Обновлена библиотека UVCCamera:
-- ❌ **СТАРАЯ:** `jie-meng v1.0.3` (отсутствовали нативные библиотеки)
-- ✅ **НОВАЯ:** `herohan v2.5.7` (включены все нативные библиотеки)
+**Решение:** Убрали исключение пакета `com.serenegiant`:
+- ❌ **СТАРАЯ НАСТРОЙКА:** `exclude(group = "com.serenegiant")` удаляла нужные классы
+- ✅ **НОВАЯ НАСТРОЙКА:** `implementation("com.herohan:UVCAndroid:1.0.10")` из Maven Central
+
+### Предыдущее исправление (07.11.2025):
+- Заменили библиотеку UVCCamera: `jie-meng v1.0.3` → `herohan UVCAndroid v1.0.10`
+- Исправили ошибку "libjpeg-turbo1500.so not found"
 
 ---
 

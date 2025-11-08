@@ -4,9 +4,13 @@
 
 ---
 
-## ✅ LATEST UPDATE (Nov 07, 2025)
+## ✅ LATEST UPDATE (Nov 08, 2025)
 
-**CRITICAL FIX:** Replaced UVCCamera library to fix startup crash:
+**CRITICAL FIX:** Fixed app startup crash `NoClassDefFoundError: HandlerThreadHandler`:
+- ❌ PROBLEM: `exclude(group = "com.serenegiant")` was removing required classes
+- ✅ SOLUTION: Removed exclusions, using `com.herohan:UVCAndroid:1.0.10` from Maven Central
+
+**Previous fix (Nov 07):** Replaced UVCCamera library:
 - ❌ OLD: `jie-meng v1.0.3` (missing libjpeg-turbo1500.so)
 - ✅ NEW: `herohan UVCAndroid v1.0.10` (includes all native libraries)
 
