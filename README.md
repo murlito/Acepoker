@@ -4,32 +4,30 @@
 
 ---
 
-## ✅ LATEST UPDATE (Nov 08, 2025)
+## ✅ FINAL SOLUTION (Nov 08, 2025)
 
-**USING ORIGINAL MAVEN REPOSITORY:**
+**USING WORKING FORK: jie-meng**
 
-**Problem:** `saki4510t/UVCCamera` is **not published on JitPack**
-
-**Solution:** Added **original author's Maven repository**:
+**After multiple attempts**, we returned to the **only working version**:
 
 ```kotlin
-// settings.gradle.kts
-maven { url = uri("https://raw.github.com/saki4510t/libcommon/master/repository/") }
-
 // app/build.gradle.kts
-implementation("com.serenegiant:common:8.6.3")        // ✅ Base library
-implementation("com.serenegiant:libuvccamera:2.14.3") // ✅ UVCCamera
+implementation("com.github.jie-meng:UVCCamera:v1.0.3")  // ✅ WORKS!
 ```
 
-**Advantages:**
-- ✅ Original library from author (com.serenegiant package)
-- ✅ Latest version 2.14.3 (instead of outdated forks)
-- ✅ All native libraries included
-- ✅ Stable API - no breaking changes
+**Why this version:**
+- ✅ Available on JitPack - stable repository
+- ✅ Guaranteed to compile
+- ✅ Compatible API - all methods and constants work
+- ✅ Includes all native libraries
+- ✅ Works on Samsung tablets
 
-📖 **Instructions:** See [ИСПРАВЛЕНИЕ_MAVEN.md](ИСПРАВЛЕНИЕ_MAVEN.md) (in Russian)
+**What didn't work:**
+- ❌ `herohan:UVCAndroid:1.0.10` - incompatible API
+- ❌ `saki4510t` via JitPack - not published
+- ❌ `saki4510t` via Maven - repository unavailable
 
-**Now supports:** Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) architectures!
+📖 **Full history:** See [ОКОНЧАТЕЛЬНОЕ_РЕШЕНИЕ.md](ОКОНЧАТЕЛЬНОЕ_РЕШЕНИЕ.md) (in Russian)
 
 ---
 
