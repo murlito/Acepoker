@@ -1,0 +1,255 @@
+package com.usbcamera.streamer
+
+import android.graphics.Bitmap
+import android.util.Log
+import org.opencv.android.Utils
+import org.opencv.core.*
+import org.opencv.imgproc.Imgproc
+import kotlin.math.*
+
+/**
+ * Детектор КРУГЛЫХ "QR-кодов" с ТОЧКАМИ
+ * 
+ * Распознает круглые коды с 12 точками:
+ * - Внешнее кольцо: 6 точек
+ * - Среднее кольцо: 4 точки
+ * - Внутреннее: 2 точки
+ * 
+ * Черная точка = 1, Белая точка = 0
+ * Работает при любом повороте!
+ */
+class DotBarcodeDecoder {
+    
+    companion object {
+        private const val TAG = "DotBarcodeDecoder"
+        
+        // Секретный ключ шифрования
+        private const val SECRET_KEY = 45
+        
+        // Карты
+        private val RANKS = arrayOf("A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K")
+        private val SUITS = arrayOf("S", "H", "D", "C")
+        private val SUIT_SYMBOLS = mapOf("S" to "♠", "H" to "♥", "D" to "♦", "C" to "♣")
+        
+        // Позиции точек (радиус в %, угол в градусах)
+        // Нормализованы к радиусу круга = 100%
+        private val DOT_POSITIONS = arrayOf(
+            // Внешнее кольцо (радиус 78% от общего)
+            Pair(0.78, 0.0),    // Бит 0
+            Pair(0.78, 60.0),   // Бит 1
+            Pair(0.78, 120.0),  // Бит 2
+            Pair(0.78, 180.0),  // Бит 3
+            Pair(0.78, 240.0),  // Бит 4
+            Pair(0.78, 300.0),  // Бит 5
+            
+            // Среднее кольцо (радиус 50%)
+            Pair(0.50, 45.0),   // Бит 6
+            Pair(0.50, 135.0),  // Бит 7
+            Pair(0.50, 225.0),  // Бит 8
+            Pair(0.50, 315.0),  // Бит 9
+            
+            // Внутреннее кольцо (радиус 25%)
+            Pair(0.25, 90.0),   // Бит 10
+            Pair(0.25, 270.0)   // Бит 11
+        )
+        
+        // Параметры детекции
+        private const val MIN_CIRCLE_SIZE = 0.005  // Минимум 0.5% площади
+        private const val MAX_CIRCLE_SIZE = 0.25   // Максимум 25% площади
+        private const val CIRCULARITY_THRESHOLD = 0.6  // Круглость
+        private const val DOT_SEARCH_RADIUS = 0.12  // Радиус поиска точки (12% от радиуса круга)
+    }
+    
+    /**
+     * Детектирует и декодирует круглые коды на изображении
+     */
+    fun detectAndDecode(bitmap: Bitmap): List<DetectedBarcode> {
+        val mat = Mat()
+        Utils.bitmapToMat(bitmap, mat)
+        
+        val results = mutableListOf<DetectedBarcode>()
+        
+        try {
+            // Конвертируем в grayscale
+            val gray = Mat()
+            Imgproc.cvtColor(mat, gray, Imgproc.COLOR_RGB2GRAY)
+            
+            // Применяем Gaussian blur
+            Imgproc.GaussianBlur(gray, gray, Size(5.0, 5.0), 0.0)
+            
+            // Бинаризация (адаптивный порог)
+            val binary = Mat()
+            Imgproc.adaptiveThreshold(
+                gray, binary, 255.0,
+                Imgproc.ADAPTIVE_THRESH_GAUSSIAN_C,
+                Imgproc.THRESH_BINARY_INV,
+                11, 2.0
+            )
+            
+            // Находим контуры
+            val contours = ArrayList<MatOfPoint>()
+            val hierarchy = Mat()
+            Imgproc.findContours(
+                binary,
+                contours,
+                hierarchy,
+                Imgproc.RETR_EXTERNAL,
+                Imgproc.CHAIN_APPROX_SIMPLE
+            )
+            
+            val imageArea = mat.rows() * mat.cols()
+            
+            // Фильтруем круглые контуры
+            for (contour in contours) {
+                val area = Imgproc.contourArea(contour)
+                
+                // Фильтр по размеру
+                if (area < imageArea * MIN_CIRCLE_SIZE || area > imageArea * MAX_CIRCLE_SIZE) {
+                    continue
+                }
+                
+                // Проверка круглости
+                val perimeter = Imgproc.arcLength(MatOfPoint2f(*contour.toArray()), true)
+                val circularity = 4 * PI * area / (perimeter * perimeter)
+                
+                if (circularity < CIRCULARITY_THRESHOLD) {
+                    continue
+                }
+                
+                // Находим центр и радиус
+                val moments = Imgproc.moments(contour)
+                val centerX = (moments.m10 / moments.m00).toInt()
+                val centerY = (moments.m01 / moments.m00).toInt()
+                val radius = sqrt(area / PI).toInt()
+                
+                // Пытаемся декодировать
+                val decodeResult = decodeCircle(gray, centerX, centerY, radius)
+                
+                if (decodeResult != null) {
+                    val (cardName, cardId) = decodeResult
+                    results.add(DetectedBarcode(
+                        center = Point(centerX.toDouble(), centerY.toDouble()),
+                        radius = radius.toDouble(),
+                        cardName = cardName,
+                        cardId = cardId
+                    ))
+                    Log.d(TAG, "✅ Найден код: $cardName в ($centerX, $centerY), R=$radius")
+                }
+            }
+            
+            gray.release()
+            binary.release()
+            hierarchy.release()
+            
+        } finally {
+            mat.release()
+        }
+        
+        return results
+    }
+    
+    /**
+     * Декодирует круглый код по центру и радиусу
+     * @return Pair(cardName, cardId) или null
+     */
+    private fun decodeCircle(gray: Mat, centerX: Int, centerY: Int, radius: Int): Pair<String, Int>? {
+        try {
+            // Уменьшаем шаг до 5° для точного детектирования при любом повороте
+            for (rotationAngle in 0 until 360 step 5) {
+                val bits = IntArray(12)
+                var allDotsFound = true
+                
+                for (i in 0 until 12) {
+                    val (radiusRatio, angleDeg) = DOT_POSITIONS[i]
+                    
+                    // Вычисляем координаты точки С УЧЕТОМ ПОВОРОТА КОДА
+                    val totalAngle = angleDeg + rotationAngle
+                    val angleRad = Math.toRadians(totalAngle)
+                    val dotRadius = radius * radiusRatio
+                    val x = (centerX + dotRadius * cos(angleRad)).toInt()
+                    val y = (centerY + dotRadius * sin(angleRad)).toInt()
+                    
+                    // Проверяем границы
+                    if (x < 0 || x >= gray.cols() || y < 0 || y >= gray.rows()) {
+                        allDotsFound = false
+                        break
+                    }
+                    
+                    // Читаем яркость в точке (усредняем 5x5 область для робастности)
+                    var totalBrightness = 0
+                    var pixelCount = 0
+                    for (dx in -2..2) {
+                        for (dy in -2..2) {
+                            val sx = x + dx
+                            val sy = y + dy
+                            if (sx >= 0 && sx < gray.cols() && sy >= 0 && sy < gray.rows()) {
+                                totalBrightness += gray.get(sy, sx)[0].toInt()
+                                pixelCount++
+                            }
+                        }
+                    }
+                    
+                    val avgBrightness = if (pixelCount > 0) totalBrightness / pixelCount else 128
+                    
+                    // Черная точка (темная) = 1, Белая точка (светлая) = 0
+                    bits[i] = if (avgBrightness > 128) 0 else 1
+                }
+                
+                if (!allDotsFound) continue
+                
+                // Проверяем прочитанные биты (маркер 111)
+                if (bits[0] == 1 && bits[1] == 1 && bits[2] == 1) {
+                    // Извлекаем зашифрованный ID (биты 3-8)
+                    var encryptedId = 0
+                    for (i in 3..8) {
+                        encryptedId = (encryptedId shl 1) or bits[i]
+                    }
+                    
+                    // Извлекаем контрольную сумму (биты 9-11)
+                    var checksum = 0
+                    for (i in 9..11) {
+                        checksum = (checksum shl 1) or bits[i]
+                    }
+                    
+                    // Проверяем контрольную сумму
+                    val expectedChecksum = Integer.bitCount(encryptedId) % 8
+                    if (checksum != expectedChecksum) {
+                        continue
+                    }
+                    
+                    // Расшифровываем ID
+                    val cardId = encryptedId xor SECRET_KEY
+                    
+                    // Проверяем диапазон (0-51)
+                    if (cardId < 0 || cardId > 51) {
+                        continue
+                    }
+                    
+                    // Конвертируем в название карты
+                    val suitIdx = cardId / 13
+                    val rankIdx = cardId % 13
+                    val rank = RANKS[rankIdx]
+                    val suit = SUITS[suitIdx]
+                    val symbol = SUIT_SYMBOLS[suit] ?: suit
+                    
+                    return Pair("$rank$symbol", cardId)
+                }
+            }
+            
+        } catch (e: Exception) {
+            Log.e(TAG, "Ошибка декодирования: ${e.message}")
+        }
+        
+        return null
+    }
+    
+    /**
+     * Результат детекции (совместимость с RingBarcodeDecoder)
+     */
+    data class DetectedBarcode(
+        val center: Point,
+        val radius: Double,
+        val cardName: String,
+        val cardId: Int
+    )
+}

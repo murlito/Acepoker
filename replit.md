@@ -1,16 +1,16 @@
 # USB Camera Streamer - Android App
 
 ## Project Status
-✅ **FULLY WORKING** - Automatic card capture with RING barcode recognition!  
-✅ **LATEST UPDATE (08.11.2025):** КОЛЬЦЕВЫЕ КОДЫ! 💍 New concentric ring system - simpler & more reliable!  
+✅ **FULLY WORKING** - Automatic card capture with DOT barcode recognition!  
+✅ **LATEST UPDATE (08.11.2025):** КРУГЛЫЕ КОДЫ С ТОЧКАМИ! ⚫⚪ Circular QR-style codes - camera-friendly & reliable!  
 ✅ **Supports:** Both 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) architectures
 
 ## What This Is
-A complete Android application for USB webcam (Logitech C270) on Samsung tablets. Shows live camera feed split into left/right halves, with **automatic recognition of playing cards using concentric ring barcodes** - each of 52 cards has a unique encrypted code with thick/thin rings that the camera automatically detects and identifies.
+A complete Android application for USB webcam (Logitech C270) on Samsung tablets. Shows live camera feed split into left/right halves, with **automatic recognition of playing cards using circular dot barcodes** - each of 52 cards has a unique encrypted code with 12 large black/white dots arranged in 3 concentric circles that the camera automatically detects and identifies.
 
 ## Working Features
 ✅ **Live camera split view** - left and right halves shown in large cells  
-✅ **RING BARCODE RECOGNITION** - detects and decodes concentric ring codes via OpenCV! 💍  
+✅ **DOT BARCODE RECOGNITION** - detects and decodes circular dot codes via OpenCV! ⚫⚪  
 ✅ **Card identification** - shows exact card name (e.g., "A♠", "K♥") when barcode detected  
 ✅ **Rotation-independent** - works at any angle, no rotation needed!  
 ✅ **Freeze frame preview** - 2 small cells show captured cards with card names  
@@ -21,37 +21,40 @@ A complete Android application for USB webcam (Logitech C270) on Samsung tablets
 ✅ **Digital zoom** (Z+/Z- buttons, 1.0x - 3.0x scale)  
 ✅ **MJPEG streaming** over HTTP (port 8080) - optional  
 
-## Ring Barcode System 💍
-**NEW IMPROVED SYSTEM!** Each of the 52 playing cards has a unique encrypted code with concentric rings:
+## Dot Barcode System ⚫⚪
+**CIRCULAR "QR-CODE" DESIGN!** Each of the 52 playing cards has a unique encrypted circular code with dots:
 
 ### How It Works:
-1. **Python Generator** (`ring_barcode_generator.py`) creates 52 unique PNG codes
+1. **Python Generator** (`dot_barcode_generator.py`) creates 52 unique PNG codes
 2. Print codes and stick them on center of each card (2-3cm diameter)
-3. **Android Decoder** (`RingBarcodeDecoder.kt`) automatically recognizes codes
+3. **Android Decoder** (`DotBarcodeDecoder.kt`) automatically recognizes codes
 4. Shows card name in real-time (e.g., "A♠", "K♥", "10♦")
 
 ### Barcode Structure:
-- **12 concentric rings** = 12 bits total
-- **Thick ring** (14px) = bit `1`, **Thin ring** (8px) = bit `0`
+- **12 large dots** arranged in **3 concentric circles**
+  - Outer circle: 6 dots (at 0°, 60°, 120°, 180°, 240°, 300°)
+  - Middle circle: 4 dots (at 45°, 135°, 225°, 315°)
+  - Inner circle: 2 dots (at 90°, 270°)
+- **Black dot ⚫** = bit `1`, **White dot ⚪** = bit `0`
 - **Encryption:** XOR with SECRET_KEY (45) - only those who know the key can read!
 - **Data format:** Marker (111) + Encrypted ID (6 bits) + Checksum (3 bits)
 - **Rotation-proof:** Works at any angle automatically!
-- **Simpler & faster:** Easier detection than sector-based system
+- **Camera-friendly:** Large visible dots, high contrast black/white
 
 ### Files:
-- `ring_barcodes/` - 52 PNG barcode images (AS.png, KH.png, 10D.png, etc.)
+- `dot_barcodes/` - 52 PNG barcode images (AS.png, KH.png, 10D.png, etc.)
 - `SECRET_KEY.txt` - Secret encryption key (45)
-- `КОЛЬЦЕВЫЕ_ШТРИХ_КОДЫ.md` - Full documentation (Russian)
+- `ТОЧЕЧНЫЕ_ШТРИХ_КОДЫ.md` - Full documentation (Russian) [TODO]
 
-**See `КОЛЬЦЕВЫЕ_ШТРИХ_КОДЫ.md` for complete usage instructions!**
+**Easy to detect and decode - like circular QR codes!**
 
 ## Technical Stack
 - **Language**: Kotlin + Python (generator)
 - **Platform**: Android (minSdk 24, targetSdk 30, compileSdk 34)
 - **Build System**: Gradle 8.4.0 with AGP 8.2.0
 - **USB Camera**: herohan/UVCAndroid:1.0.10 (modern fork with native libs included)
-- **Computer Vision**: OpenCV 4.9.0 (ring barcode detection + decoding)
-- **Barcode Generator**: Python + Pillow (concentric ring rendering)
+- **Computer Vision**: OpenCV 4.9.0 (circular dot barcode detection + decoding)
+- **Barcode Generator**: Python + Pillow (circular dot pattern rendering)
 - **Encryption**: XOR cipher with secret key
 - **HTTP Server**: NanoHTTPD v2.3.1 (optional streaming)
 - **Architecture**: Both armeabi-v7a (32-bit) and arm64-v8a (64-bit)
@@ -61,7 +64,8 @@ A complete Android application for USB webcam (Logitech C270) on Samsung tablets
 app/src/main/
 ├── java/com/usbcamera/streamer/
 │   ├── MainActivity.kt             # Main activity with USB camera + barcode detection
-│   ├── RingBarcodeDecoder.kt       # Ring barcode recognition engine (NEW!)
+│   ├── DotBarcodeDecoder.kt        # Circular dot barcode recognition engine (CURRENT!)
+│   ├── RingBarcodeDecoder.kt       # Ring barcode decoder (deprecated)
 │   ├── CircularBarcodeDecoder.kt   # Old circular barcode (deprecated)
 │   └── StreamingServer.kt          # MJPEG HTTP streaming server
 ├── res/
@@ -71,10 +75,12 @@ app/src/main/
 └── AndroidManifest.xml             # App configuration
 
 Root files:
-├── ring_barcode_generator.py       # Python generator for 52 ring barcodes (NEW!)
-├── ring_barcodes/                  # 52 PNG ring barcode images (NEW!)
+├── dot_barcode_generator.py        # Python generator for 52 circular dot barcodes (CURRENT!)
+├── dot_barcodes/                   # 52 PNG circular dot barcode images (CURRENT!)
+├── ring_barcode_generator.py       # Old ring generator (deprecated)
+├── ring_barcodes/                  # Old ring barcodes (deprecated)
 ├── SECRET_KEY.txt                  # Encryption key (45)
-└── КОЛЬЦЕВЫЕ_ШТРИХ_КОДЫ.md        # Full documentation (NEW!)
+└── attached_assets/                # Example barcodes for preview
 ```
 
 ## How to Build
@@ -138,7 +144,12 @@ APK location: `app/build/outputs/apk/debug/app-debug.apk`
 - Multipart HTTP streaming protocol
 
 ## Recent Changes
-- 2025-11-08: **💍 НОВАЯ СИСТЕМА - КОЛЬЦЕВЫЕ КОДЫ!** - концентрические кольца вместо секторов, проще и надежнее!
+- 2025-11-08: **⚫⚪ ФИНАЛЬНАЯ СИСТЕМА - ТОЧЕЧНЫЕ КОДЫ!** - круглый "QR-код" с 12 большими точками, идеально для камеры!
+- 2025-11-08: Создан DotBarcodeDecoder.kt - детектор круглых кодов с точками (3 кольца: 6+4+2 точки)
+- 2025-11-08: Создан dot_barcode_generator.py - генератор 52 кодов с точками (черная=1, белая=0)
+- 2025-11-08: Сгенерированы все 52 кода в dot_barcodes/ (400x400px PNG)
+- 2025-11-08: MainActivity интегрирована с DotBarcodeDecoder - распознавание по точкам!
+- 2025-11-08: **💍 НОВАЯ СИСТЕМА - КОЛЬЦЕВЫЕ КОДЫ!** - концентрические кольца вместо секторов, проще и надежнее! (deprecated)
 - 2025-11-08: Создан RingBarcodeDecoder.kt - детектор концентрических колец (толстое=1, тонкое=0)
 - 2025-11-08: Создан ring_barcode_generator.py - генератор 52 кодов с кольцами
 - 2025-11-08: Сгенерированы все 52 кода в ring_barcodes/ (400x400px PNG)
