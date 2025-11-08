@@ -65,15 +65,23 @@ class CircularBarcodeDecoder {
             
             val results = mutableListOf<DetectedBarcode>()
             
+            Log.d(TAG, "🔍 Найдено контуров: ${contours.size}, Размер кадра: ${bitmap.width}x${bitmap.height}")
+            
             // Ищем круглые контуры
+            var filteredBySize = 0
+            var filteredByCircularity = 0
+            var filteredByCenter = 0
+            var decoded = 0
+            
             for (i in contours.indices) {
                 val contour = contours[i]
                 val area = Imgproc.contourArea(contour)
                 
-                // Фильтруем по размеру (более широкий диапазон)
-                val minArea = (bitmap.width * bitmap.height * 0.01).toDouble()  // Минимум 1% от кадра
-                val maxArea = (bitmap.width * bitmap.height * 0.8).toDouble()   // Максимум 80% от кадра
+                // Фильтруем по размеру (уменьшаем минимум до 0.5%)
+                val minArea = (bitmap.width * bitmap.height * 0.005).toDouble()  // Минимум 0.5% от кадра
+                val maxArea = (bitmap.width * bitmap.height * 0.8).toDouble()    // Максимум 80% от кадра
                 if (area < minArea || area > maxArea) {
+                    filteredBySize++
                     contour.release()
                     continue
                 }
@@ -90,27 +98,39 @@ class CircularBarcodeDecoder {
                 val circleArea = Math.PI * radius[0] * radius[0]
                 val circularity = area / circleArea
                 
-                if (circularity < 0.7) {
+                Log.d(TAG, "   Контур #$i: area=${"%.0f".format(area)}, radius=${"%.1f".format(radius[0])}, circularity=${"%.2f".format(circularity)}")
+                
+                if (circularity < 0.6) {  // Снижаем порог с 0.7 до 0.6
+                    filteredByCircularity++
                     contour.release()
                     continue
                 }
                 
                 // Проверяем, есть ли черный центр (маркер)
-                if (!hasBlackCenter(gray, center, radius[0].toDouble())) {
+                val hasCenter = hasBlackCenter(gray, center, radius[0].toDouble())
+                Log.d(TAG, "   Контур #$i: hasBlackCenter=$hasCenter")
+                
+                if (!hasCenter) {
+                    filteredByCenter++
                     contour.release()
                     continue
                 }
                 
                 // Пытаемся декодировать
                 val cardId = decodeBarcode(gray, center, radius[0].toDouble())
+                Log.d(TAG, "   Контур #$i: decoded cardId=$cardId")
+                
                 if (cardId != null && cardId in 0..51) {
                     val cardName = idToCard(cardId)
                     results.add(DetectedBarcode(center, radius[0].toDouble(), cardName, cardId))
-                    Log.d(TAG, "🎴 Декодирован круглый код: $cardName (ID: $cardId)")
+                    Log.d(TAG, "🎴✅ Декодирован круглый код: $cardName (ID: $cardId)")
+                    decoded++
                 }
                 
                 contour.release()
             }
+            
+            Log.d(TAG, "📊 Статистика: отфильтровано по размеру=$filteredBySize, по круглости=$filteredByCircularity, по центру=$filteredByCenter, декодировано=$decoded")
             
             hierarchy.release()
             return results
