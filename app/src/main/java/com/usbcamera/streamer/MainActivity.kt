@@ -503,13 +503,21 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         try {
             val bitmap = yuvToBitmap(yuvData, width, height) ?: return
             
-            val halfWidth = bitmap.width / 2
+            // Размеры для центральной области (50% от полного кадра = сильный zoom out)
+            val centerWidth = (bitmap.width * 0.5).toInt()
+            val centerHeight = (bitmap.height * 0.5).toInt()
+            val startX = (bitmap.width - centerWidth) / 2
+            val startY = (bitmap.height - centerHeight) / 2
             
-            val leftHalf = Bitmap.createBitmap(bitmap, 0, 0, halfWidth, bitmap.height)
-            binding.card1Image.setImageBitmap(leftHalf)
+            // Обе ячейки показывают ОДИН И ТОТ ЖЕ центр (zoom out)
+            val centerCrop = Bitmap.createBitmap(bitmap, startX, startY, centerWidth, centerHeight)
             
-            val rightHalf = Bitmap.createBitmap(bitmap, halfWidth, 0, halfWidth, bitmap.height)
-            binding.card2Image.setImageBitmap(rightHalf)
+            // Ячейка 1: центр кадра
+            binding.card1Image.setImageBitmap(centerCrop)
+            
+            // Ячейка 2: тот же центр кадра
+            val centerCrop2 = Bitmap.createBitmap(bitmap, startX, startY, centerWidth, centerHeight)
+            binding.card2Image.setImageBitmap(centerCrop2)
             
             bitmap.recycle()
             
