@@ -1,0 +1,277 @@
+--------- beginning of main
+--------- beginning of system
+---------------------------- PROCESS STARTED (25046) for package com.usbcamera.streamer ----------------------------
+2025-11-08 03:50:15.088 25046-25046 nativeloader            com.usbcamera.streamer               D  Configuring clns-7 for other apk /data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/base.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/lib/arm:/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/base.apk!/lib/armeabi-v7a, permitted_path=/data:/mnt/expand:/data/user/0/com.usbcamera.streamer
+2025-11-08 03:50:15.133 25046-25046 camera.streamer         com.usbcamera.streamer               E  hiddenapi: Accessing hidden method Lcom/android/internal/util/ArrayUtils;->removeInt([II)[I (runtime_flags=0, domain=platform, api=blocked) from Anonymous-DexFile@2789009554 (domain=app) using linking: denied
+2025-11-08 03:50:15.138 25046-25046 GraphicsEnvironment     com.usbcamera.streamer               V  Currently set values for:
+2025-11-08 03:50:15.138 25046-25046 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_pkgs=[]
+2025-11-08 03:50:15.138 25046-25046 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_values=[]
+2025-11-08 03:50:15.138 25046-25046 GraphicsEnvironment     com.usbcamera.streamer               V  Global.Settings values are invalid: number of packages: 0, number of values: 0
+2025-11-08 03:50:15.138 25046-25046 GraphicsEnvironment     com.usbcamera.streamer               V  Neither updatable production driver nor prerelease driver is supported.
+2025-11-08 03:50:15.160 25046-25046 nativeloader            com.usbcamera.streamer               D  Load libunipnp_jni.so using system ns (caller=/system_ext/framework/unipnp-framework.jar): ok
+2025-11-08 03:50:15.195 25046-25064 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/lib/arm'
+2025-11-08 03:50:15.195 25046-25064 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/base.apk!/lib/armeabi-v7a'
+2025-11-08 03:50:15.195 25046-25046 RenderThread            com.usbcamera.streamer               W  type=1400 audit(0.0:2383): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=52014 scontext=u:r:untrusted_app_30:s0:c225,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.usbcamera.streamer
+2025-11-08 03:50:15.247 25046-25046 AppCompatDelegate       com.usbcamera.streamer               D  Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2025-11-08 03:50:15.358 25046-25046 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-08 03:50:15.458 25046-25046 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-08 03:50:15.465 25046-25046 USBCameraStreamer       com.usbcamera.streamer               D  MainActivity created
+2025-11-08 03:50:15.466 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  🚀 Starting YOLOv8 initialization...
+2025-11-08 03:50:15.471 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Loaded 52 card labels from labels.txt
+2025-11-08 03:50:15.471 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  📂 Loading model from assets: best.tflite
+2025-11-08 03:50:15.472 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Model file loaded: best.tflite (12320694 bytes)
+2025-11-08 03:50:15.472 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  🔧 Creating TensorFlow Lite Interpreter...
+2025-11-08 03:50:15.477 25046-25046 nativeloader            com.usbcamera.streamer               D  Load /data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/lib/arm/libtensorflowlite_jni.so using class loader ns clns-7 (caller=/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/base.apk): ok
+2025-11-08 03:50:15.477 25046-25046 InterpreterApi          com.usbcamera.streamer               I  Loaded native library: tensorflowlite_jni
+2025-11-08 03:50:15.576 25046-25046 nativeloader            com.usbcamera.streamer               D  Load libtensorflowlite_jni_gms_client.so using class loader ns clns-7 (caller=/data/app/~~frVyqSPpowep5gqI7gYJfQ==/com.usbcamera.streamer-ApIL5FnEo8XuJxbYNVlmng==/base.apk): dlopen failed: library "libtensorflowlite_jni_gms_client.so" not found
+2025-11-08 03:50:15.576 25046-25046 InterpreterApi          com.usbcamera.streamer               I  Didn't load native library: tensorflowlite_jni_gms_client
+2025-11-08 03:50:15.578 25046-25046 tflite                  com.usbcamera.streamer               I  Initialized TensorFlow Lite runtime.
+2025-11-08 03:50:15.580 25046-25046 libc                    com.usbcamera.streamer               W  Access denied finding property "ro.hardware.chipname"
+2025-11-08 03:50:15.582 25046-25046 tflite                  com.usbcamera.streamer               I  Created TensorFlow Lite XNNPACK delegate for CPU.
+2025-11-08 03:50:15.583 25046-25046 tflite                  com.usbcamera.streamer               I  Replacing 250 out of 252 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for the whole graph.
+2025-11-08 03:50:15.610 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  ✅ TensorFlow Lite interpreter created
+2025-11-08 03:50:15.612 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model input shape: [1, 640, 640, 3]
+2025-11-08 03:50:15.612 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model output shape: [1, 56, 8400]
+2025-11-08 03:50:15.612 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Input buffer allocated (4915200 bytes)
+2025-11-08 03:50:15.613 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Output buffer allocated (1881600 bytes) - shape: [1, 56, 8400]
+2025-11-08 03:50:15.613 25046-25046 CardDetectorYolo        com.usbcamera.streamer               D  🎉 YOLOv8 model initialized successfully!
+2025-11-08 03:50:15.614 25046-25046 CompatChangeReporter    com.usbcamera.streamer               D  Compat change id reported: 147798919; UID 10225; state: ENABLED
+2025-11-08 03:50:15.625 25046-25046 USBCameraStreamer       com.usbcamera.streamer               D  Initializing camera
+2025-11-08 03:50:15.685 25046-25046 HWUI                    com.usbcamera.streamer               W  Unknown dataspace 0
+2025-11-08 03:50:15.771 25046-25046 camera.streamer         com.usbcamera.streamer               I  hook_module_init libgui_unisoc_utils.so over, map size:3, library handle:0x6eaeff3b
+2025-11-08 03:50:15.771 25046-25046 UnisocBufferQueueHelper com.usbcamera.streamer               I  Unisoc-Graphics: UnisocBufferQueueHelper create, this:0x9edbba10, size:28
+2025-11-08 03:50:15.771 25046-25046 camera.streamer         com.usbcamera.streamer               I  createUnisocBufferQueueHelperFactory success, get instance 0x9edbba10
+2025-11-08 03:50:15.771 25046-25046 camera.streamer         com.usbcamera.streamer               I  Unisoc-Graphics: UnisocFrameRecord create, this:0xf3354c90, size:96, enable:0
+2025-11-08 03:50:15.771 25046-25046 camera.streamer         com.usbcamera.streamer               I  createUnisocFrameRecordFactory success, get instance 0xf3354c90
+2025-11-08 03:50:15.787 25046-25084 mali_gralloc            com.usbcamera.streamer               D  register: id=23e000004e8, handle=0xecdc2c20, importpid=25046
+2025-11-08 03:50:15.789 25046-25084 mali_gralloc            com.usbcamera.streamer               D  register: id=23e000004e9, handle=0xecdc1f00, importpid=25046
+2025-11-08 03:50:15.791 25046-25084 mali_gralloc            com.usbcamera.streamer               D  register: id=23e000004ea, handle=0xecdc1c30, importpid=25046
+2025-11-08 03:50:15.873 25046-25046 Choreographer           com.usbcamera.streamer               W  Already have a pending vsync event.  There should only be one at a time.
+2025-11-08 03:50:16.137 25046-25046 USBCameraStreamer       com.usbcamera.streamer               D  USB Monitor registered
+2025-11-08 03:50:17.145 25046-25079 USBCameraStreamer       com.usbcamera.streamer               D  USB device attached: /dev/bus/usb/001/002
+2025-11-08 03:50:17.890 25046-25079 UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-08 03:50:17.895 25046-25079 USBMonitor              com.usbcamera.streamer               I  name=/dev/bus/usb/001/002,desc=184,busnum=1,devnum=2,rawDesc=[B@63f89b0
+2025-11-08 03:50:17.896 25046-25079 USBCameraStreamer       com.usbcamera.streamer               D  🔵🔵🔵 USB device connected, permission granted
+2025-11-08 03:50:17.896 25046-25079 USBCameraStreamer       com.usbcamera.streamer               D  🔵 isSurfaceReady = false
+2025-11-08 03:50:17.896 25046-25079 USBCameraStreamer       com.usbcamera.streamer               D  🔵 Surface NOT ready, storing control block for later
+2025-11-08 03:50:21.174 25046-25099 ProfileInstaller        com.usbcamera.streamer               D  Installing profile for com.usbcamera.streamer
+2025-11-08 03:50:27.222 25046-25055 System                  com.usbcamera.streamer               W  A resource failed to call close. 
+---------------------------- PROCESS ENDED (25046) for package com.usbcamera.streamer ----------------------------
+---------------------------- PROCESS STARTED (25437) for package com.usbcamera.streamer ----------------------------
+2025-11-08 03:53:12.085 25437-25437 nativeloader            com.usbcamera.streamer               D  Configuring clns-7 for other apk /data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/base.apk. target_sdk_version=30, uses_libraries=, library_path=/data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/lib/arm:/data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/base.apk!/lib/armeabi-v7a, permitted_path=/data:/mnt/expand:/data/user/0/com.usbcamera.streamer
+2025-11-08 03:53:12.129 25437-25437 camera.streamer         com.usbcamera.streamer               E  hiddenapi: Accessing hidden method Lcom/android/internal/util/ArrayUtils;->removeInt([II)[I (runtime_flags=0, domain=platform, api=blocked) from Anonymous-DexFile@2789009554 (domain=app) using linking: denied
+2025-11-08 03:53:12.135 25437-25437 GraphicsEnvironment     com.usbcamera.streamer               V  Currently set values for:
+2025-11-08 03:53:12.135 25437-25437 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_pkgs=[]
+2025-11-08 03:53:12.136 25437-25437 GraphicsEnvironment     com.usbcamera.streamer               V    angle_gl_driver_selection_values=[]
+2025-11-08 03:53:12.136 25437-25437 GraphicsEnvironment     com.usbcamera.streamer               V  Global.Settings values are invalid: number of packages: 0, number of values: 0
+2025-11-08 03:53:12.136 25437-25437 GraphicsEnvironment     com.usbcamera.streamer               V  Neither updatable production driver nor prerelease driver is supported.
+2025-11-08 03:53:12.189 25437-25437 nativeloader            com.usbcamera.streamer               D  Load libunipnp_jni.so using system ns (caller=/system_ext/framework/unipnp-framework.jar): ok
+2025-11-08 03:53:12.220 25437-25493 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/lib/arm'
+2025-11-08 03:53:12.220 25437-25493 vulkan                  com.usbcamera.streamer               D  searching for layers in '/data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/base.apk!/lib/armeabi-v7a'
+2025-11-08 03:53:12.219 25437-25437 RenderThread            com.usbcamera.streamer               W  type=1400 audit(0.0:2455): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=52014 scontext=u:r:untrusted_app_30:s0:c225,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.usbcamera.streamer
+2025-11-08 03:53:12.274 25437-25437 AppCompatDelegate       com.usbcamera.streamer               D  Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2025-11-08 03:53:12.394 25437-25437 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-08 03:53:12.500 25437-25437 camera.streamer         com.usbcamera.streamer               I  hiddenapi: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-08 03:53:12.508 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  MainActivity created
+2025-11-08 03:53:12.510 25437-25437 CardDetectorYolo        com.usbcamera.streamer               D  🚀 Starting YOLOv8 initialization...
+2025-11-08 03:53:12.514 25437-25437 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Loaded 52 card labels from labels.txt
+2025-11-08 03:53:12.514 25437-25437 CardDetectorYolo        com.usbcamera.streamer               D  📂 Loading model from assets: best.tflite
+2025-11-08 03:53:12.515 25437-25437 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Model file loaded: best.tflite (12320694 bytes)
+2025-11-08 03:53:12.515 25437-25437 CardDetectorYolo        com.usbcamera.streamer               D  🔧 Creating TensorFlow Lite Interpreter...
+2025-11-08 03:53:12.520 25437-25437 nativeloader            com.usbcamera.streamer               D  Load /data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/lib/arm/libtensorflowlite_jni.so using class loader ns clns-7 (caller=/data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/base.apk): ok
+2025-11-08 03:53:12.520 25437-25437 InterpreterApi          com.usbcamera.streamer               I  Loaded native library: tensorflowlite_jni
+2025-11-08 03:53:12.588 25437-25437 nativeloader            com.usbcamera.streamer               D  Load libtensorflowlite_jni_gms_client.so using class loader ns clns-7 (caller=/data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/base.apk): dlopen failed: library "libtensorflowlite_jni_gms_client.so" not found
+2025-11-08 03:53:12.588 25437-25437 InterpreterApi          com.usbcamera.streamer               I  Didn't load native library: tensorflowlite_jni_gms_client
+2025-11-08 03:53:12.590 25437-25437 tflite                  com.usbcamera.streamer               I  Initialized TensorFlow Lite runtime.
+2025-11-08 03:53:12.592 25437-25437 libc                    com.usbcamera.streamer               W  Access denied finding property "ro.hardware.chipname"
+2025-11-08 03:53:12.593 25437-25437 tflite                  com.usbcamera.streamer               I  Created TensorFlow Lite XNNPACK delegate for CPU.
+2025-11-08 03:53:12.593 25437-25437 tflite                  com.usbcamera.streamer               I  Replacing 250 out of 252 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for the whole graph.
+2025-11-08 03:53:12.622 25437-25437 CardDetectorYolo        com.usbcamera.streamer               D  ✅ TensorFlow Lite interpreter created
+2025-11-08 03:53:12.624 25437-25437 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model input shape: [1, 640, 640, 3]
+2025-11-08 03:53:12.624 25437-25437 CardDetectorYolo        com.usbcamera.streamer               D  📊 Model output shape: [1, 56, 8400]
+2025-11-08 03:53:12.624 25437-25437 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Input buffer allocated (4915200 bytes)
+2025-11-08 03:53:12.625 25437-25437 CardDetectorYolo        com.usbcamera.streamer               D  ✅ Output buffer allocated (1881600 bytes) - shape: [1, 56, 8400]
+2025-11-08 03:53:12.625 25437-25437 CardDetectorYolo        com.usbcamera.streamer               D  🎉 YOLOv8 model initialized successfully!
+2025-11-08 03:53:12.627 25437-25437 CompatChangeReporter    com.usbcamera.streamer               D  Compat change id reported: 147798919; UID 10225; state: ENABLED
+2025-11-08 03:53:12.638 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  Initializing camera
+2025-11-08 03:53:12.694 25437-25437 HWUI                    com.usbcamera.streamer               W  Unknown dataspace 0
+2025-11-08 03:53:12.770 25437-25437 camera.streamer         com.usbcamera.streamer               I  hook_module_init libgui_unisoc_utils.so over, map size:3, library handle:0xbfce80bd
+2025-11-08 03:53:12.770 25437-25437 UnisocBufferQueueHelper com.usbcamera.streamer               I  Unisoc-Graphics: UnisocBufferQueueHelper create, this:0xe7c7a870, size:28
+2025-11-08 03:53:12.770 25437-25437 camera.streamer         com.usbcamera.streamer               I  createUnisocBufferQueueHelperFactory success, get instance 0xe7c7a870
+2025-11-08 03:53:12.770 25437-25437 camera.streamer         com.usbcamera.streamer               I  Unisoc-Graphics: UnisocFrameRecord create, this:0xf33556a0, size:96, enable:0
+2025-11-08 03:53:12.771 25437-25437 camera.streamer         com.usbcamera.streamer               I  createUnisocFrameRecordFactory success, get instance 0xf33556a0
+2025-11-08 03:53:12.788 25437-25522 mali_gralloc            com.usbcamera.streamer               D  register: id=23e00000504, handle=0xecdc0e20, importpid=25437
+2025-11-08 03:53:12.790 25437-25522 mali_gralloc            com.usbcamera.streamer               D  register: id=23e00000505, handle=0xecdc0880, importpid=25437
+2025-11-08 03:53:12.791 25437-25522 mali_gralloc            com.usbcamera.streamer               D  register: id=23e00000506, handle=0xecdc01f0, importpid=25437
+2025-11-08 03:53:12.797 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  🟢🟢🟢 SurfaceTexture available: 852x639
+2025-11-08 03:53:12.797 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  🟢 TextureView visibility: 0, alpha: 1.0
+2025-11-08 03:53:12.797 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  🟢 Buffer size set to: 640x480
+2025-11-08 03:53:12.797 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  🟢 No pending camera control block
+2025-11-08 03:53:12.839 25437-25437 Choreographer           com.usbcamera.streamer               W  Already have a pending vsync event.  There should only be one at a time.
+2025-11-08 03:53:13.151 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  USB Monitor registered
+2025-11-08 03:53:14.161 25437-25516 USBCameraStreamer       com.usbcamera.streamer               D  USB device attached: /dev/bus/usb/001/002
+2025-11-08 03:53:14.888 25437-25516 UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-08 03:53:14.893 25437-25516 USBMonitor              com.usbcamera.streamer               I  name=/dev/bus/usb/001/002,desc=183,busnum=1,devnum=2,rawDesc=[B@f741e2d
+2025-11-08 03:53:14.893 25437-25516 USBCameraStreamer       com.usbcamera.streamer               D  🔵🔵🔵 USB device connected, permission granted
+2025-11-08 03:53:14.893 25437-25516 USBCameraStreamer       com.usbcamera.streamer               D  🔵 isSurfaceReady = true
+2025-11-08 03:53:14.893 25437-25516 USBCameraStreamer       com.usbcamera.streamer               D  🔵 Surface ready, opening camera immediately
+2025-11-08 03:53:14.894 25437-25534 USBCameraStreamer       com.usbcamera.streamer               D  📹 Opening UVCCamera...
+2025-11-08 03:53:14.897 25437-25534 nativeloader            com.usbcamera.streamer               D  Load /data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/lib/arm/libjpeg-turbo1500.so using class loader ns clns-7 (caller=/data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/base.apk): ok
+2025-11-08 03:53:14.899 25437-25534 nativeloader            com.usbcamera.streamer               D  Load /data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/lib/arm/libusb100.so using class loader ns clns-7 (caller=/data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/base.apk): ok
+2025-11-08 03:53:14.900 25437-25534 nativeloader            com.usbcamera.streamer               D  Load /data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/lib/arm/libuvc.so using class loader ns clns-7 (caller=/data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/base.apk): ok
+2025-11-08 03:53:14.902 25437-25534 nativeloader            com.usbcamera.streamer               D  Load /data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/lib/arm/libUVCCamera.so using class loader ns clns-7 (caller=/data/app/~~O9wumBOHT61w6vDmEvzF8A==/com.usbcamera.streamer-ZmLCyLx5iydRaIFz_6J9pg==/base.apk): ok
+2025-11-08 03:53:14.903 25437-25534 USBCameraStreamer       com.usbcamera.streamer               D  📹 Created UVCCamera instance, calling open()...
+2025-11-08 03:53:14.915 25437-25535 UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-08 03:53:14.916 25437-25535 libusb/core             com.usbcamera.streamer               I  [25535*core.c:2085:libusb_init2]:libusb v1.0.19.10903
+2025-11-08 03:53:14.916 25437-25535 libusb/usbfs            com.usbcamera.streamer               I  [25535*android_usbfs.c:504:op_init2]:start up hotplug event handler
+2025-11-08 03:53:14.916 25437-25535 libusb/usbfs            com.usbcamera.streamer               I  [25535*android_usbfs.c:512:op_init2]:call android_scan_devices
+2025-11-08 03:53:14.921 25437-25534 USBCameraStreamer       com.usbcamera.streamer               D  ✅ Camera.open() completed successfully!
+2025-11-08 03:53:14.921 25437-25534 USBCameraStreamer       com.usbcamera.streamer               D  📹 Setting preview size...
+2025-11-08 03:53:14.921 25437-25534 USBCameraStreamer       com.usbcamera.streamer               D  📹 Trying 640x480 MJPEG
+2025-11-08 03:53:14.954 25437-25534 USBCameraStreamer       com.usbcamera.streamer               D  ✅ Preview size set: 640x480 MJPEG
+2025-11-08 03:53:14.955 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 SurfaceTexture available, starting preview
+2025-11-08 03:53:14.955 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 Setting buffer size: 640x480
+2025-11-08 03:53:14.955 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 Creating Surface...
+2025-11-08 03:53:14.955 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 Setting preview display...
+2025-11-08 03:53:14.955 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  ✅ Preview display set
+2025-11-08 03:53:14.955 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 Setting frame callback...
+2025-11-08 03:53:14.956 25437-25437 libUVCCamera            com.usbcamera.streamer               I  [25437*UVCPreview.cpp:276:callbackPixelFormatChanged]:PIXEL_FORMAT_YUV20SP:
+2025-11-08 03:53:14.956 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  ✅ Frame callback set
+2025-11-08 03:53:14.956 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 Calling camera.startPreview()...
+2025-11-08 03:53:14.956 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  🎉 Preview started successfully!
+2025-11-08 03:53:14.988 25437-25537 libUVCCamera            com.usbcamera.streamer               I  [25537*UVCPreview.cpp:492:prepare_preview]:frameSize=(640,480)@MJPEG
+2025-11-08 03:53:14.994 25437-25539 libUVCCamera            com.usbcamera.streamer               I  [25539*UVCPreview.cpp:276:callbackPixelFormatChanged]:PIXEL_FORMAT_YUV20SP:
+2025-11-08 03:53:15.253 25437-25538 libUVCCamera            com.usbcamera.streamer               W  [25538*UVCPreview.cpp:119:get_frame]:allocate new frame
+2025-11-08 03:53:15.254 25437-25537 libUVCCamera            com.usbcamera.streamer               W  [25537*UVCPreview.cpp:119:get_frame]:allocate new frame
+2025-11-08 03:53:15.264 25437-25537 mali_gralloc            com.usbcamera.streamer               D  register: id=23e00000507, handle=0xecdc1f00, importpid=25437
+2025-11-08 03:53:15.264 25437-25537 DMABUFHEAPS             com.usbcamera.streamer               I  Using DMA-BUF heap named: protected
+2025-11-08 03:53:15.270 25437-25541 CardDetectorYolo        com.usbcamera.streamer               D  🔄 Allocated RGB buffer: 1228800 bytes
+2025-11-08 03:53:15.290 25437-25537 mali_gralloc            com.usbcamera.streamer               D  register: id=23e00000508, handle=0xecdc4750, importpid=25437
+2025-11-08 03:53:15.497 25437-25541 CardDetectorYolo        com.usbcamera.streamer               D  🔄 Allocated resize buffer: 4915200 bytes
+2025-11-08 03:53:16.913 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:16.917 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:18.076 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:18.078 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:18.647 25437-25550 ProfileInstaller        com.usbcamera.streamer               D  Installing profile for com.usbcamera.streamer
+2025-11-08 03:53:18.818 25437-25453 camera.streamer         com.usbcamera.streamer               I  Background concurrent mark compact GC freed 3187KB AllocSpace bytes, 63(26MB) LOS objects, 66% free, 18MB/54MB, paused 260us,5.357ms total 49.121ms
+2025-11-08 03:53:18.822 25437-25456 System                  com.usbcamera.streamer               W  A resource failed to call close. 
+2025-11-08 03:53:19.259 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:19.262 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:20.444 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:20.445 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:21.620 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:21.622 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:22.809 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:22.811 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:23.700 25437-25453 camera.streamer         com.usbcamera.streamer               I  Background young concurrent mark compact GC freed 344KB AllocSpace bytes, 72(31MB) LOS objects, 58% free, 22MB/54MB, paused 244us,5.086ms total 44.841ms
+2025-11-08 03:53:23.994 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:23.996 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:25.179 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:25.182 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:26.359 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:26.360 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:26.557 25437-25541 CardDetectorYolo        com.usbcamera.streamer               D  📊 Detection #10
+2025-11-08 03:53:27.545 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:27.547 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:27.979 25437-25453 camera.streamer         com.usbcamera.streamer               I  Background concurrent mark compact GC freed 256KB AllocSpace bytes, 73(32MB) LOS objects, 66% free, 22MB/66MB, paused 253us,5.789ms total 45.088ms
+2025-11-08 03:53:28.715 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:28.717 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:29.895 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:29.897 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:31.071 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:31.074 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:32.253 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:32.255 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:33.431 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:33.433 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:33.918 25437-25453 camera.streamer         com.usbcamera.streamer               I  Background young concurrent mark compact GC freed 316KB AllocSpace bytes, 88(38MB) LOS objects, 58% free, 27MB/66MB, paused 150us,5.125ms total 31.893ms
+2025-11-08 03:53:34.611 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:34.613 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:35.607 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  Retry button clicked
+2025-11-08 03:53:35.613 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  Releasing camera
+2025-11-08 03:53:35.656 25437-25437 UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-08 03:53:35.657 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  USB device disconnected
+2025-11-08 03:53:35.666 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  Releasing camera
+2025-11-08 03:53:35.668 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  Initializing camera
+2025-11-08 03:53:35.789 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:35.790 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:36.175 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  USB Monitor registered
+2025-11-08 03:53:36.969 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:36.971 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:37.183 25437-25582 USBCameraStreamer       com.usbcamera.streamer               D  USB device attached: /dev/bus/usb/001/002
+2025-11-08 03:53:37.197 25437-25582 UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-08 03:53:37.198 25437-25582 USBMonitor              com.usbcamera.streamer               I  name=/dev/bus/usb/001/002,desc=167,busnum=1,devnum=2,rawDesc=[B@816e46a
+2025-11-08 03:53:37.198 25437-25582 USBCameraStreamer       com.usbcamera.streamer               D  🔵🔵🔵 USB device connected, permission granted
+2025-11-08 03:53:37.198 25437-25582 USBCameraStreamer       com.usbcamera.streamer               D  🔵 isSurfaceReady = true
+2025-11-08 03:53:37.198 25437-25582 USBCameraStreamer       com.usbcamera.streamer               D  🔵 Surface ready, opening camera immediately
+2025-11-08 03:53:37.199 25437-25586 USBCameraStreamer       com.usbcamera.streamer               D  📹 Opening UVCCamera...
+2025-11-08 03:53:37.200 25437-25586 USBCameraStreamer       com.usbcamera.streamer               D  📹 Created UVCCamera instance, calling open()...
+2025-11-08 03:53:37.209 25437-25587 UsbDeviceConnectionJNI  com.usbcamera.streamer               D  close
+2025-11-08 03:53:37.210 25437-25587 libusb/core             com.usbcamera.streamer               I  [25587*core.c:2085:libusb_init2]:libusb v1.0.19.10903
+2025-11-08 03:53:37.210 25437-25587 libusb/usbfs            com.usbcamera.streamer               I  [25587*android_usbfs.c:504:op_init2]:start up hotplug event handler
+2025-11-08 03:53:37.210 25437-25587 libusb/usbfs            com.usbcamera.streamer               I  [25587*android_usbfs.c:512:op_init2]:call android_scan_devices
+2025-11-08 03:53:37.214 25437-25586 USBCameraStreamer       com.usbcamera.streamer               D  ✅ Camera.open() completed successfully!
+2025-11-08 03:53:37.214 25437-25586 USBCameraStreamer       com.usbcamera.streamer               D  📹 Setting preview size...
+2025-11-08 03:53:37.214 25437-25586 USBCameraStreamer       com.usbcamera.streamer               D  📹 Trying 640x480 MJPEG
+2025-11-08 03:53:37.246 25437-25586 USBCameraStreamer       com.usbcamera.streamer               D  ✅ Preview size set: 640x480 MJPEG
+2025-11-08 03:53:37.246 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 SurfaceTexture available, starting preview
+2025-11-08 03:53:37.246 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 Setting buffer size: 640x480
+2025-11-08 03:53:37.246 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 Creating Surface...
+2025-11-08 03:53:37.246 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 Setting preview display...
+2025-11-08 03:53:37.246 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  ✅ Preview display set
+2025-11-08 03:53:37.246 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 Setting frame callback...
+2025-11-08 03:53:37.247 25437-25437 libUVCCamera            com.usbcamera.streamer               I  [25437*UVCPreview.cpp:276:callbackPixelFormatChanged]:PIXEL_FORMAT_YUV20SP:
+2025-11-08 03:53:37.247 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  ✅ Frame callback set
+2025-11-08 03:53:37.247 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  📺 Calling camera.startPreview()...
+2025-11-08 03:53:37.247 25437-25437 USBCameraStreamer       com.usbcamera.streamer               D  🎉 Preview started successfully!
+2025-11-08 03:53:37.279 25437-25589 libUVCCamera            com.usbcamera.streamer               I  [25589*UVCPreview.cpp:492:prepare_preview]:frameSize=(640,480)@MJPEG
+2025-11-08 03:53:37.285 25437-25591 libUVCCamera            com.usbcamera.streamer               I  [25591*UVCPreview.cpp:276:callbackPixelFormatChanged]:PIXEL_FORMAT_YUV20SP:
+2025-11-08 03:53:37.608 25437-25590 libUVCCamera            com.usbcamera.streamer               W  [25590*UVCPreview.cpp:119:get_frame]:allocate new frame
+2025-11-08 03:53:37.608 25437-25589 libUVCCamera            com.usbcamera.streamer               W  [25589*UVCPreview.cpp:119:get_frame]:allocate new frame
+2025-11-08 03:53:37.615 25437-25589 mali_gralloc            com.usbcamera.streamer               D  register: id=23e00000518, handle=0xecdc1b40, importpid=25437
+2025-11-08 03:53:37.629 25437-25493 mali_gralloc            com.usbcamera.streamer               D  unregister: id=23e00000507, handle=0xecdc1f00, base=0xdfb0c000, importpid=25437, clone_count=0
+2025-11-08 03:53:37.681 25437-25589 mali_gralloc            com.usbcamera.streamer               D  register: id=23e00000519, handle=0xecdc05b0, importpid=25437
+2025-11-08 03:53:37.702 25437-25493 mali_gralloc            com.usbcamera.streamer               D  unregister: id=23e00000508, handle=0xecdc4750, base=0xdf655000, importpid=25437, clone_count=0
+2025-11-08 03:53:38.157 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:38.159 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:38.354 25437-25541 CardDetectorYolo        com.usbcamera.streamer               D  📊 Detection #20
+2025-11-08 03:53:39.335 25437-25541 CardDetectorYolo        com.usbcamera.streamer               D  ⚪ No cards detected (check #20)
+2025-11-08 03:53:39.335 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:39.338 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:40.514 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:40.515 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:41.078 25437-25453 camera.streamer         com.usbcamera.streamer               I  Background concurrent mark compact GC freed 652KB AllocSpace bytes, 89(39MB) LOS objects, 64% free, 26MB/74MB, paused 427us,5.939ms total 47.814ms
+2025-11-08 03:53:41.079 25437-25456 System                  com.usbcamera.streamer               W  A resource failed to call UsbDeviceConnection.close. 
+2025-11-08 03:53:41.709 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:41.711 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:42.884 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:42.887 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:44.067 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:44.069 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:45.259 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:45.262 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:46.424 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:46.427 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:47.486 25437-25453 camera.streamer         com.usbcamera.streamer               I  Background young concurrent mark compact GC freed 288KB AllocSpace bytes, 95(41MB) LOS objects, 56% free, 32MB/74MB, paused 215us,5.417ms total 34.791ms
+2025-11-08 03:53:47.606 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:47.608 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:48.783 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:48.785 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:49.963 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:49.966 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:50.161 25437-25541 CardDetectorYolo        com.usbcamera.streamer               D  📊 Detection #30
+2025-11-08 03:53:51.143 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:51.145 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:52.323 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:52.325 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:53.183 25437-25453 camera.streamer         com.usbcamera.streamer               I  Background concurrent mark compact GC freed 256KB AllocSpace bytes, 96(42MB) LOS objects, 59% free, 32MB/80MB, paused 256us,5.669ms total 47.635ms
+2025-11-08 03:53:53.508 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:53.511 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:54.688 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:54.690 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:55.866 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:55.869 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:57.046 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:57.049 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:58.239 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
+2025-11-08 03:53:58.241 25437-25437 BitmapDrawable          com.usbcamera.streamer               W  BitmapDrawable created with null Bitmap
