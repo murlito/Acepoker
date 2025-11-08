@@ -15,7 +15,6 @@ import androidx.appcompat.app.AppCompatActivity
 import com.serenegiant.usb.IFrameCallback
 import com.serenegiant.usb.USBMonitor
 import com.serenegiant.usb.UVCCamera
-import com.herohan.uvcapp.UVCParam
 import com.usbcamera.streamer.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
@@ -275,8 +274,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             var camera: UVCCamera? = null
             try {
                 Log.d(TAG, "📹 Opening UVCCamera...")
-                val param = UVCParam()
-                camera = UVCCamera(param)
+                camera = UVCCamera()
                 
                 Log.d(TAG, "📹 Created UVCCamera instance, calling open()...")
                 
