@@ -415,20 +415,24 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                 if (cardDetectorYolo != null && currentTime - lastDetectionTime > detectionInterval) {
                     lastDetectionTime = currentTime
                     
+                    val dataCopy = data.copyOf()
+                    
                     detectionExecutor.execute {
                         try {
-                            val detectedCards = cardDetectorYolo?.detectCards(data.clone(), PREVIEW_WIDTH, PREVIEW_HEIGHT)
-                            if (detectedCards != null && detectedCards.isNotEmpty()) {
+                            val detectedCards = cardDetectorYolo?.detectCards(dataCopy, PREVIEW_WIDTH, PREVIEW_HEIGHT)
+                            
+                            if (!isDestroyed && !isFinishing) {
                                 runOnUiThread {
-                                    updateCardsList(detectedCards)
-                                }
-                            } else {
-                                runOnUiThread {
-                                    binding.cardsListText.text = "No cards detected"
+                                    if (detectedCards != null && detectedCards.isNotEmpty()) {
+                                        Log.d(TAG, "🎯 UI Update: ${detectedCards.size} cards → updating list")
+                                        updateCardsList(detectedCards)
+                                    } else {
+                                        binding.cardsListText.text = "No cards detected"
+                                    }
                                 }
                             }
                         } catch (e: Exception) {
-                            Log.e(TAG, "Card detection error", e)
+                            Log.e(TAG, "❌ Card detection error", e)
                         }
                     }
                 }
@@ -494,29 +498,37 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     }
     
     private fun updateCardsList(cards: List<CardDetectorYolo.DetectedCard>) {
-        val cardsList = StringBuilder()
-        
-        val uniqueCards = mutableMapOf<String, Int>()
-        for (card in cards) {
-            val count = uniqueCards.getOrDefault(card.cardName, 0)
-            uniqueCards[card.cardName] = count + 1
-        }
-        
-        val sortedCards = uniqueCards.entries.sortedByDescending { it.value }
-        
-        for ((cardName, count) in sortedCards) {
-            val cardInfo = if (count > 1) {
-                "$cardName x$count\n"
-            } else {
-                "$cardName\n"
+        try {
+            Log.d(TAG, "📝 updateCardsList called with ${cards.size} cards")
+            
+            val uniqueCards = mutableMapOf<String, Int>()
+            for (card in cards) {
+                val count = uniqueCards.getOrDefault(card.cardName, 0)
+                uniqueCards[card.cardName] = count + 1
             }
-            cardsList.append(cardInfo)
-        }
-        
-        binding.cardsListText.text = if (cardsList.isNotEmpty()) {
-            cardsList.toString().trim()
-        } else {
-            "No cards detected"
+            
+            val sortedCards = uniqueCards.entries.sortedByDescending { it.value }
+            
+            val cardsList = StringBuilder()
+            for ((cardName, count) in sortedCards) {
+                if (count > 1) {
+                    cardsList.append("$cardName x$count\n")
+                } else {
+                    cardsList.append("$cardName\n")
+                }
+            }
+            
+            val finalText = if (cardsList.isNotEmpty()) {
+                cardsList.toString().trim()
+            } else {
+                "No cards detected"
+            }
+            
+            binding.cardsListText.text = finalText
+            Log.d(TAG, "✅ UI Updated! Text: ${finalText.take(50)}")
+            
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ Error updating cards list", e)
         }
     }
     

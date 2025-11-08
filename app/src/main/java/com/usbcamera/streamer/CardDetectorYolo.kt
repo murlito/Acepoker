@@ -27,6 +27,9 @@ class CardDetectorYolo(private val context: Context) {
     private var labels: List<String> = emptyList()
     private var inputBuffer: ByteBuffer? = null
     
+    private var rgbBuffer: IntArray? = null
+    private var resizedBuffer: FloatArray? = null
+    
     data class DetectedCard(
         val bounds: Rect,
         val confidence: Float,
@@ -147,7 +150,13 @@ class CardDetectorYolo(private val context: Context) {
     }
     
     private fun yuvToRgbProper(yuvData: ByteArray, width: Int, height: Int): IntArray {
-        val rgbData = IntArray(width * height)
+        val size = width * height
+        if (rgbBuffer == null || rgbBuffer!!.size != size) {
+            rgbBuffer = IntArray(size)
+            Log.d(TAG, "🔄 Allocated RGB buffer: ${size * 4} bytes")
+        }
+        
+        val rgbData = rgbBuffer!!
         val frameSize = width * height
         val uvOffset = frameSize
         
@@ -180,8 +189,13 @@ class CardDetectorYolo(private val context: Context) {
     }
     
     private fun resizeFrame(frame: IntArray, width: Int, height: Int): FloatArray {
-        val resized = FloatArray(INPUT_SIZE * INPUT_SIZE * 3)
+        val size = INPUT_SIZE * INPUT_SIZE * 3
+        if (resizedBuffer == null || resizedBuffer!!.size != size) {
+            resizedBuffer = FloatArray(size)
+            Log.d(TAG, "🔄 Allocated resize buffer: ${size * 4} bytes")
+        }
         
+        val resized = resizedBuffer!!
         val scaleX = width.toFloat() / INPUT_SIZE
         val scaleY = height.toFloat() / INPUT_SIZE
         
@@ -297,6 +311,8 @@ class CardDetectorYolo(private val context: Context) {
         interpreter?.close()
         interpreter = null
         inputBuffer = null
-        Log.d(TAG, "YOLOv8 detector released")
+        rgbBuffer = null
+        resizedBuffer = null
+        Log.d(TAG, "🧹 YOLOv8 detector released, all buffers cleared")
     }
 }
