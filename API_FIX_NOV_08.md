@@ -38,10 +38,10 @@ The new library has slightly different API:
 |---------|---------|
 | `onDettach()` (2 t's) | `onDetach()` (1 t) |
 | `onConnect()` | **REMOVED** - use `onDeviceOpen()` |
-| `onDisconnect()` | **REMOVED** - use `onDeviceClose()` |
-| Missing `onDeviceOpen()` | `onDeviceOpen()` (required) |
-| Missing `onDeviceClose()` | `onDeviceClose()` (required) |
-| `UVCCamera()` | `UVCCamera(context)` |
+| `onDisconnect()` | **REMOVED** - use `onDeviceClose(device, ctrlBlock)` |
+| Missing `onDeviceOpen()` | `onDeviceOpen(device, ctrlBlock, createNew)` (required) |
+| Missing `onDeviceClose()` | `onDeviceClose(device, ctrlBlock)` (required) |
+| `UVCCamera(context)` | `UVCCamera()` (no parameters) |
 | `UVCCamera.DEFAULT_PREVIEW_MODE` | `0` (numeric) |
 | `UVCCamera.PIXEL_FORMAT_YUV420SP` | `4` (numeric) |
 
@@ -104,12 +104,12 @@ override fun onDeviceClose(device: UsbDevice?, ctrlBlock: USBMonitor.UsbControlB
 
 **Before:**
 ```kotlin
-camera = UVCCamera()  // ❌ Missing context parameter
+camera = UVCCamera(this@MainActivity)  // ❌ Wrong - UVCParam expected
 ```
 
 **After:**
 ```kotlin
-camera = UVCCamera(this@MainActivity)  // ✅ Added context
+camera = UVCCamera()  // ✅ No parameters needed
 ```
 
 ### 4. Fixed Constants

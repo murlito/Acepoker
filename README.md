@@ -14,9 +14,9 @@
 1. Removed `exclude(group = "com.serenegiant")` from dependencies
 2. Adapted code to new library API:
    - `onDettach` → `onDetach` (one "t")
-   - `onConnect` → `onDeviceOpen` (renamed method)
-   - `onDisconnect` → `onDeviceClose` (renamed method)
-   - `UVCCamera()` → `UVCCamera(context)`
+   - `onConnect` → `onDeviceOpen(device, ctrlBlock, createNew)`
+   - `onDisconnect` → `onDeviceClose(device, ctrlBlock)`
+   - `UVCCamera(context)` → `UVCCamera()` (no parameters)
    - `DEFAULT_PREVIEW_MODE` → `0`
    - `PIXEL_FORMAT_YUV420SP` → `4`
 
