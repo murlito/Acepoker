@@ -59,9 +59,9 @@ class DotBarcodeDecoder {
         private const val CIRCULARITY_THRESHOLD = 0.6  // Круглость
         
         // Параметры метки ориентации (черный квадрат вверху)
-        private const val MARKER_MIN_SIZE = 15  // Минимальный размер квадрата
-        private const val MARKER_MAX_SIZE = 35  // Максимальный размер квадрата
-        private const val MARKER_SQUARENESS = 0.7  // Насколько похож на квадрат (0-1)
+        private const val MARKER_MIN_SIZE = 8   // Минимальный размер квадрата (уменьшен для маленьких кодов)
+        private const val MARKER_MAX_SIZE = 50  // Максимальный размер квадрата (увеличен)
+        private const val MARKER_SQUARENESS = 0.5  // Насколько похож на квадрат (0-1, ослаблен)
     }
     
     /**
@@ -205,8 +205,8 @@ class DotBarcodeDecoder {
                 val dy = markerCenterY - roiCenterY
                 val distFromCenter = sqrt(dx * dx + dy * dy)
                 
-                // Квадрат должен быть близко к краю круга (около 85-95% радиуса)
-                if (distFromCenter < radius * 0.75 || distFromCenter > radius * 1.05) continue
+                // Квадрат должен быть близко к краю круга (ослаблено для лучшей детекции)
+                if (distFromCenter < radius * 0.60 || distFromCenter > radius * 1.15) continue
                 
                 // Выбираем ближайший к ожидаемой позиции
                 if (distFromCenter < bestDistance) {
