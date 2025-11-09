@@ -59,9 +59,10 @@ class DotBarcodeDecoder {
         private const val CIRCULARITY_THRESHOLD = 0.6  // Круглость
         
         // Параметры метки ориентации (черный квадрат вверху)
-        private const val MARKER_MIN_SIZE = 8   // Минимальный размер квадрата (уменьшен для маленьких кодов)
-        private const val MARKER_MAX_SIZE = 50  // Максимальный размер квадрата (увеличен)
-        private const val MARKER_SQUARENESS = 0.5  // Насколько похож на квадрат (0-1, ослаблен)
+        // Квадрат теперь 40×40px (было 24×24px) - лучшая видимость!
+        private const val MARKER_MIN_SIZE = 10  // Минимальный размер квадрата
+        private const val MARKER_MAX_SIZE = 70  // Максимальный размер квадрата
+        private const val MARKER_SQUARENESS = 0.5  // Насколько похож на квадрат (0-1)
     }
     
     /**
