@@ -388,6 +388,31 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                         camera.setFrameCallback(mIFrameCallback, UVCCamera.PIXEL_FORMAT_YUV420SP)
                         Log.d(TAG, "✅ Frame callback set")
                         
+                        // 🎯 АВТОФОКУС - включаем для четкого изображения!
+                        try {
+                            Log.d(TAG, "🎯 Enabling autofocus...")
+                            camera.setAutoFocus(true)
+                            Log.d(TAG, "✅ Autofocus enabled!")
+                        } catch (e: Exception) {
+                            Log.w(TAG, "⚠️ Autofocus not supported by this camera: ${e.message}")
+                        }
+                        
+                        // 🔧 Дополнительные настройки для лучшего качества
+                        try {
+                            Log.d(TAG, "🔧 Setting camera parameters...")
+                            
+                            // Увеличиваем резкость для четких границ
+                            camera.setSharpness(100)
+                            Log.d(TAG, "✅ Sharpness set to 100")
+                            
+                            // Устанавливаем контраст для лучшего выделения черного/белого
+                            camera.setContrast(80)
+                            Log.d(TAG, "✅ Contrast set to 80")
+                            
+                        } catch (e: Exception) {
+                            Log.w(TAG, "⚠️ Some camera parameters not supported: ${e.message}")
+                        }
+                        
                         try {
                             Log.d(TAG, "📺 Calling camera.startPreview()...")
                             camera.startPreview()
