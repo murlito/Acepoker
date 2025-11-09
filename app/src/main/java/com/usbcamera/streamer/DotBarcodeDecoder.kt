@@ -252,14 +252,11 @@ class DotBarcodeDecoder {
             val orientationAngle = findOrientationMarker(gray, centerX, centerY, radius)
             
             if (orientationAngle == null) {
-                // ❌ СТРОГИЙ РЕЖИМ: без квадрата - не распознаем!
-                // Это предотвращает ложные распознавания
-                Log.d(TAG, "❌ Квадрат ориентации не найден - код пропущен")
+                // СТРОГИЙ РЕЖИМ: без квадрата - не распознаем!
                 return null
             }
             
-            // ✅ Квадрат найден - декодируем с точным углом!
-            Log.d(TAG, "✅ Квадрат найден, декодирование с углом $orientationAngle°")
+            // Квадрат найден - декодируем с точным углом!
             return decodeWithAngle(gray, centerX, centerY, radius, orientationAngle)
             
         } catch (e: Exception) {
@@ -293,15 +290,14 @@ class DotBarcodeDecoder {
                 
                 // Проверяем границы
                 if (x < 0 || x >= gray.cols() || y < 0 || y >= gray.rows()) {
-                    Log.d(TAG, "❌ Точка $i вне границ изображения")
-                    return null
+                    return null  // Без логирования - быстрее!
                 }
                 
-                // Читаем яркость в точке (усредняем 7x7 область для надежности)
+                // Читаем яркость в точке (усредняем 5x5 область - быстрее чем 7x7)
                 var totalBrightness = 0
                 var pixelCount = 0
-                for (dx in -3..3) {
-                    for (dy in -3..3) {
+                for (dx in -2..2) {
+                    for (dy in -2..2) {
                         val sx = x + dx
                         val sy = y + dy
                         if (sx >= 0 && sx < gray.cols() && sy >= 0 && sy < gray.rows()) {
@@ -311,30 +307,24 @@ class DotBarcodeDecoder {
                     }
                 }
                 
-                if (pixelCount < 20) {
-                    // Недостаточно пикселей для анализа
-                    Log.d(TAG, "❌ Точка $i: недостаточно пикселей ($pixelCount)")
-                    return null
+                if (pixelCount < 15) {
+                    return null  // Без логирования - быстрее!
                 }
                 
                 val avgBrightness = totalBrightness / pixelCount
                 
                 // Вычисляем "уверенность" - насколько четко точка черная или белая
-                // 0-50: очень черная, 205-255: очень белая, 100-150: серая (плохо!)
                 val confidence = if (avgBrightness < 128) {
-                    // Черная точка - чем темнее, тем лучше
                     (128 - avgBrightness) / 128.0
                 } else {
-                    // Белая точка - чем светлее, тем лучше
                     (avgBrightness - 128) / 127.0
                 }
                 
                 dotConfidence.add(confidence)
                 
-                // СТРОГАЯ ПРОВЕРКА: точка должна быть четко черной или белой (confidence > 0.3)
-                if (confidence < 0.3) {
-                    Log.d(TAG, "❌ Точка $i размыта: яркость=$avgBrightness, уверенность=${"%.2f".format(confidence)}")
-                    return null
+                // ПРОВЕРКА: точка должна быть достаточно четкой (confidence > 0.2, было 0.3)
+                if (confidence < 0.2) {
+                    return null  // Без логирования - быстрее!
                 }
                 
                 // Черная точка (темная) = 1, Белая точка (светлая) = 0
@@ -342,15 +332,10 @@ class DotBarcodeDecoder {
                 dotsFound++
             }
             
-            // ВАЛИДАЦИЯ: все 12 точек должны быть найдены четко
+            // ВАЛИДАЦИЯ: все 12 точек должны быть найдены
             if (dotsFound != 12) {
-                Log.d(TAG, "❌ Найдено только $dotsFound/12 точек")
-                return null
+                return null  // Без логирования - быстрее!
             }
-            
-            // Средняя уверенность
-            val avgConfidence = dotConfidence.average()
-            Log.d(TAG, "✅ Все 12 точек найдены! Средняя уверенность: ${"%.2f".format(avgConfidence)}")
             
             // Проверяем маркер (первые 3 бита = 111)
             if (bits[0] != 1 || bits[1] != 1 || bits[2] != 1) {

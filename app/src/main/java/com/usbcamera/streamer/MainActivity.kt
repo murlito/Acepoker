@@ -457,6 +457,9 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         }.start()
     }
     
+    // ⚡ ОПТИМИЗАЦИЯ: счетчик кадров для пропуска
+    private var frameCounter = 0
+    
     private val mIFrameCallback = IFrameCallback { frame ->
         if (frame != null) {
             try {
@@ -467,11 +470,15 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
                     streamingServer?.updateFrame(data)
                 }
                 
-                // Обновляем превью камеры и автозахват
-                val dataCopy = data.copyOf()
-                if (!isDestroyed && !isFinishing) {
-                    runOnUiThread {
-                        updateLiveCameraView(dataCopy, PREVIEW_WIDTH, PREVIEW_HEIGHT)
+                // ⚡ УСКОРЕНИЕ: обрабатываем только каждый 2-й кадр (в 2 раза быстрее!)
+                frameCounter++
+                if (frameCounter % 2 == 0) {
+                    // Обновляем превью камеры и автозахват
+                    val dataCopy = data.copyOf()
+                    if (!isDestroyed && !isFinishing) {
+                        runOnUiThread {
+                            updateLiveCameraView(dataCopy, PREVIEW_WIDTH, PREVIEW_HEIGHT)
+                        }
                     }
                 }
                 
