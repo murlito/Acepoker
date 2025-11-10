@@ -1154,4 +1154,5 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             Log.d(DEBUG_TAG, "Camera permission callback (not used for USB cameras)")
         }
     }
+}
 
