@@ -401,55 +401,64 @@ class ColorBarcodeDecoder {
     /**
      * Определяет цвет точки по HSV
      * Возвращает: 0=Черный, 1=Красный, 2=Синий, 3=Зеленый, -1=Неизвестно
+     * 
+     * ВАЖНО: Hue циклический (0° = 180° = красный), поэтому считаем пиксели в диапазонах!
      */
     private fun detectColorHSV(hsv: Mat, x: Int, y: Int): Int {
         try {
-            var totalH = 0.0
-            var totalS = 0.0
-            var totalV = 0.0
-            var count = 0
+            var blackCount = 0
+            var redCount = 0
+            var blueCount = 0
+            var greenCount = 0
+            var totalCount = 0
             
-            // Анализируем область 7x7
+            // Анализируем область 7x7, считаем пиксели каждого цвета
             for (dx in -3..3) {
                 for (dy in -3..3) {
                     val sx = x + dx
                     val sy = y + dy
                     if (sx >= 0 && sx < hsv.cols() && sy >= 0 && sy < hsv.rows()) {
                         val pixel = hsv.get(sy, sx)
-                        totalH += pixel[0]
-                        totalS += pixel[1]
-                        totalV += pixel[2]
-                        count++
+                        val h = pixel[0]
+                        val s = pixel[1]
+                        val v = pixel[2]
+                        
+                        totalCount++
+                        
+                        // Черный: V очень низкое
+                        if (v < BLACK_V_MAX) {
+                            blackCount++
+                        }
+                        // Красный: H близко к 0 или 180 (два диапазона!)
+                        else if (((h >= RED_H_LOW1 && h <= RED_H_HIGH1) || 
+                                 (h >= RED_H_LOW2 && h <= RED_H_HIGH2)) && 
+                                 s >= RED_S_MIN && v >= RED_V_MIN) {
+                            redCount++
+                        }
+                        // Синий: H ~110-130
+                        else if (h >= BLUE_H_LOW && h <= BLUE_H_HIGH && 
+                                 s >= BLUE_S_MIN && v >= BLUE_V_MIN) {
+                            blueCount++
+                        }
+                        // Зеленый: H ~40-80
+                        else if (h >= GREEN_H_LOW && h <= GREEN_H_HIGH && 
+                                 s >= GREEN_S_MIN && v >= GREEN_V_MIN) {
+                            greenCount++
+                        }
                     }
                 }
             }
             
-            if (count < 20) return -1
+            if (totalCount < 20) return -1
             
-            val avgH = totalH / count
-            val avgS = totalS / count
-            val avgV = totalV / count
+            // Находим доминирующий цвет (минимум 40% пикселей)
+            val threshold = totalCount * 0.4
             
-            // 0 = Черный
-            if (avgV < BLACK_V_MAX) {
-                return 0
-            }
-            
-            // 3 = Зеленый
-            if (avgH >= GREEN_H_LOW && avgH <= GREEN_H_HIGH && avgS >= GREEN_S_MIN && avgV >= GREEN_V_MIN) {
-                return 3
-            }
-            
-            // 2 = Синий
-            if (avgH >= BLUE_H_LOW && avgH <= BLUE_H_HIGH && avgS >= BLUE_S_MIN && avgV >= BLUE_V_MIN) {
-                return 2
-            }
-            
-            // 1 = Красный (два диапазона H)
-            if (((avgH >= RED_H_LOW1 && avgH <= RED_H_HIGH1) || (avgH >= RED_H_LOW2 && avgH <= RED_H_HIGH2)) 
-                && avgS >= RED_S_MIN && avgV >= RED_V_MIN) {
-                return 1
-            }
+            // Проверяем в порядке приоритета
+            if (blackCount >= threshold) return 0
+            if (greenCount >= threshold) return 3
+            if (blueCount >= threshold) return 2
+            if (redCount >= threshold) return 1
             
             return -1
             
