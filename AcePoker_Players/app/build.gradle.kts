@@ -43,10 +43,6 @@ android {
         jvmTarget = "17"
     }
 
-    // важно для моделей .tflite
-    androidResources {
-        noCompress += listOf("tflite", "lite")
-    }
 
     packaging {
         // На всякий случай, чтобы не конфликтовали лицензии и т.п.
@@ -79,8 +75,6 @@ dependencies {
     // Coroutines (если используешь)
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
-    // ===== TensorFlow Lite (ключевое) =====
-    implementation("org.tensorflow:tensorflow-lite:2.14.0")
-    implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
-    implementation("org.tensorflow:tensorflow-lite-task-vision:0.4.4")
+    // ML Kit Barcode Scanning for QR codes
+    implementation("com.google.mlkit:barcode-scanning:17.2.0")
 }

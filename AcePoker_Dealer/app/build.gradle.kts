@@ -44,4 +44,13 @@ dependencies {
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("com.google.code.gson:gson:2.10.1")
+
+    // USB Camera for card scanning
+    implementation("com.herohan:UVCAndroid:1.0.10")
+    
+    // ML Kit Barcode Scanning for QR codes
+    implementation("com.google.mlkit:barcode-scanning:17.2.0")
+    
+    // NanoHTTPD for optional MJPEG streaming
+    implementation("org.nanohttpd:nanohttpd:2.3.1")
 }
