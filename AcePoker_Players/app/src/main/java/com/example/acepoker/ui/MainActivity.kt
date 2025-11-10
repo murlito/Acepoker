@@ -1,6 +1,8 @@
 package com.example.acepoker.ui
 
 import android.animation.Animator
+import android.Manifest
+import android.content.pm.PackageManager
 import android.animation.AnimatorListenerAdapter
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -25,6 +27,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout // <-- Убедитесь, что R.id.root - это ConstraintLayout
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.core.view.setPadding
 import com.example.acepoker.R
@@ -42,6 +46,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private val DEBUG_TAG = "POKER_DEBUG"
     private val LEFT_SIDE_SEATS = listOf(0, 5, 6)
     private val ACTION_DISPLAY_DURATION = 2000L // 2 секунды для показа действия
+
+    // Camera permission constants
+    private val CAMERA_PERMISSION = Manifest.permission.CAMERA
+    private val CAMERA_REQUEST_CODE = 100
 
     // --- КОНСТАНТЫ ДЛЯ ФИШЕК ---
     private val chipDrawables = mapOf(
@@ -1047,7 +1055,6 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
     }
 
-} // Конец MainActivity
     private fun updatePocketImages() {
         if (detectedPocket.size >= 2) {
             val cardA = detectedPocket[0]
