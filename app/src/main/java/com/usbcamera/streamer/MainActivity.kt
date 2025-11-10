@@ -576,25 +576,23 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             val currentTime = System.currentTimeMillis()
             val decoder = barcodeDecoder ?: return
             
-            // Проверяем левую половину на круглые штрих-коды
+            // Проверяем левую половину на QR-коды
             if (currentTime - lastCaptureTime1 >= captureDebounceMs) {
                 val leftBarcodes = decoder.detectAndDecode(leftHalf)
                 if (leftBarcodes.isNotEmpty()) {
                     val cardName = leftBarcodes[0].cardName
-                    val captureCopy = leftHalf.copy(leftHalf.config, false)
-                    captureCard(captureCopy, cardName = cardName, isLeftCard = true)
+                    captureCard(cardName = cardName, isLeftCard = true)
                     lastCaptureTime1 = currentTime
                     Log.d(TAG, "🎴 Left card captured: $cardName")
                 }
             }
             
-            // Проверяем правую половину на круглые штрих-коды
+            // Проверяем правую половину на QR-коды
             if (currentTime - lastCaptureTime2 >= captureDebounceMs) {
                 val rightBarcodes = decoder.detectAndDecode(rightHalf)
                 if (rightBarcodes.isNotEmpty()) {
                     val cardName = rightBarcodes[0].cardName
-                    val captureCopy = rightHalf.copy(rightHalf.config, false)
-                    captureCard(captureCopy, cardName = cardName, isLeftCard = false)
+                    captureCard(cardName = cardName, isLeftCard = false)
                     lastCaptureTime2 = currentTime
                     Log.d(TAG, "🎴 Right card captured: $cardName")
                 }
@@ -604,15 +602,21 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         }
     }
     
-    private fun captureCard(bitmap: Bitmap, cardName: String, isLeftCard: Boolean) {
+    private fun captureCard(cardName: String, isLeftCard: Boolean) {
         try {
+            // Загружаем красивое изображение карты из assets
+            val cardImage = CardImageMapper.loadCardImage(this, cardName)
+            
             runOnUiThread {
-                // Bitmap уже является копией, сделанной в detectAndCaptureCards
                 if (isLeftCard) {
-                    binding.capturedCard1Image.setImageBitmap(bitmap)
+                    if (cardImage != null) {
+                        binding.capturedCard1Image.setImageBitmap(cardImage)
+                    }
                     binding.capturedCard1Label.text = cardName
                 } else {
-                    binding.capturedCard2Image.setImageBitmap(bitmap)
+                    if (cardImage != null) {
+                        binding.capturedCard2Image.setImageBitmap(cardImage)
+                    }
                     binding.capturedCard2Label.text = cardName
                 }
             }
