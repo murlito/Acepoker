@@ -180,29 +180,22 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             detectedPocket.add(card)
                         }
                         
-                        // Показываем промежуточный результат
+                        // БЕЗОПАСНОСТЬ: Показываем РУБАШКИ, не открытые карты!
                         if (totalScanned == 1) {
-                            val drawable = CardRenderer.getCardDrawable(this@MainActivity, card.short())
-                            Log.d(DEBUG_TAG, "📷 Отсканирована 1-я карта: ${card.short()}, drawable=$drawable")
+                            Log.d(DEBUG_TAG, "📷 Отсканирована 1-я карта: ${card.short()} (показываем рубашку)")
                             
-                            ivPocketA_image.setImageResource(drawable)
+                            ivPocketA_image.setImageResource(R.drawable.card_back)  // РУБАШКА!
                             ivPocketA_image.visibility = View.VISIBLE
                             pocketContainer.visibility = View.VISIBLE
-                            pocketShown = true
-                            
-                            Log.d(DEBUG_TAG, "   ivPocketA_image visibility=${ivPocketA_image.visibility}, drawable=${ivPocketA_image.drawable}")
-                            Log.d(DEBUG_TAG, "   pocketContainer visibility=${pocketContainer.visibility}")
+                            pocketShown = false  // Карты закрыты
                             
                             Toast.makeText(this@MainActivity, "✓ Отсканирована 1-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
                         } else if (totalScanned == 2) {
-                            val drawable = CardRenderer.getCardDrawable(this@MainActivity, card.short())
-                            Log.d(DEBUG_TAG, "📷 Отсканирована 2-я карта: ${card.short()}, drawable=$drawable")
+                            Log.d(DEBUG_TAG, "📷 Отсканирована 2-я карта: ${card.short()} (показываем рубашку)")
                             
-                            ivPocketB_image.setImageResource(drawable)
+                            ivPocketB_image.setImageResource(R.drawable.card_back)  // РУБАШКА!
                             ivPocketB_image.visibility = View.VISIBLE
-                            pocketShown = true
-                            
-                            Log.d(DEBUG_TAG, "   ivPocketB_image visibility=${ivPocketB_image.visibility}, drawable=${ivPocketB_image.drawable}")
+                            pocketShown = false  // Карты закрыты
                             
                             Toast.makeText(this@MainActivity, "✓ Отсканирована 2-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
                         }
