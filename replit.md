@@ -62,7 +62,11 @@ To diagnose detection issues:
    - `❌ Неверный маркер` → first dot not green (encoding error)
    - `❌ Контрольная сумма` → data corruption (print quality issue)
 
-**Latest Fix (Nov 10, 21:48 → 21:55):**
+**Latest Fix (Nov 10, 21:48 → 23:10):**
 - Lowered CIRCULARITY_THRESHOLD: 0.7 → 0.55 → **0.40** (observed values 0.12-0.62 in logs)
 - Softened hasBlackOutline(): requires 3/8 black points (was 5/8), brightness < 120 (was 100)
 - Added version logging to verify APK updates
+- **CRITICAL FIX**: Increased threshold for orientation marker detection: 100 → 130
+  - Problem: Black square not visible at threshold=100 (too dark)
+  - Logs showed: distance=0.0 (detecting center dot instead of square marker)
+  - Solution: Higher threshold makes printed black squares visible

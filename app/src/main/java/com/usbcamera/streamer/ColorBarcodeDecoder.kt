@@ -275,7 +275,8 @@ class ColorBarcodeDecoder {
             val roiCenterY = centerY - roiY
             
             val binary = Mat()
-            Imgproc.threshold(roi, binary, 100.0, 255.0, Imgproc.THRESH_BINARY_INV)
+            // Threshold повышен до 130 для лучшей детекции при слабом контрасте
+            Imgproc.threshold(roi, binary, 130.0, 255.0, Imgproc.THRESH_BINARY_INV)
             
             val contours = ArrayList<MatOfPoint>()
             val hierarchy = Mat()
