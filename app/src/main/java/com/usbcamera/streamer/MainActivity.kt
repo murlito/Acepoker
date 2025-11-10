@@ -788,6 +788,7 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
         }
         streamingServer?.stop()
         detectionExecutor.shutdown()
+        barcodeDecoder?.release()
         super.onDestroy()
     }
 }
