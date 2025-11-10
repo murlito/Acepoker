@@ -72,14 +72,24 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
 - Implemented `QRBarcodeDecoder.kt` using Google ML Kit
 - Removed OpenCV dependencies
 
-### Phase 2: AcePoker Integration (Current)
+### Phase 2: AcePoker Players Integration (✅ COMPLETED)
 - **Downloaded AcePoker Applications**: Dealer (270MB) and Players (212MB)
 - **Removed TensorFlow Lite**: Deleted YOLOv8 model and dependencies from Players app
 - **Integrated QR Scanner**: 
   - Replaced `CardDetectorHelper` (TensorFlow) with QR-based version
-  - Updated `CardScannerActivity` to use ML Kit instead of YOLO
   - Created `CardConverter` to convert QR codes ("AS", "KH") to GCard objects
   - Added ML Kit Barcode Scanning dependency to both apps
+- **Embedded Camera Scanner** (Nov 10, 2025):
+  - Removed standalone `CardScannerActivity` and "SCAN MY CARDS" button
+  - Created `ScannerController` class for lifecycle-aware camera management
+  - Integrated embedded camera into `MainActivity` with automatic card detection
+  - Implemented state machine in `safeUiUpdate()` for scan mode control
+  - Added CAMERA permission handling with request/grant flow
+  - Fixed callback state synchronization (shouldScan flag, pocketContainer visibility)
+  - Touch-to-reveal behavior preserved through existing pocketContainer listener
+  - **Result**: Camera automatically shows when hand starts, displays scanned cards in pocket area, hides after 2 QR codes detected
+
+### Phase 3: AcePoker Dealer Integration (Next)
 - **Added USB Camera Support**: Added UVCAndroid library to Dealer app for Logitech C270
 - **Next Steps**: Complete Dealer app integration with USB camera scanning
 

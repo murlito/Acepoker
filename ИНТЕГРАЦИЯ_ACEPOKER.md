@@ -1,21 +1,30 @@
-# 🎴 Интеграция QR-сканера в AcePoker - ГОТОВО!
+# 🎴 Интеграция QR-сканера в AcePoker
 
 ## ✅ Что сделано
 
-### 1. AcePoker_Players - ЗАВЕРШЕНО ✅
+### 1. AcePoker_Players - ЗАВЕРШЕНО ✅ (Nov 10, 2025)
 
 #### Удалены старые компоненты:
 - ❌ TensorFlow Lite зависимости (2.14.0)
 - ❌ Модель YOLOv8 `best_float32.tflite` (12 МБ)
 - ❌ Файл меток `labels.txt`
 - ❌ Старый `CardDetectorHelper` (на базе ObjectDetector)
+- ❌ Standalone `CardScannerActivity` (заменен на встроенный сканер)
+- ❌ Кнопка "SCAN MY CARDS" (сканирование теперь автоматическое)
 
 #### Добавлены новые компоненты:
 - ✅ ML Kit Barcode Scanning 17.2.0
 - ✅ `QRBarcodeDecoder.kt` - сканер QR-кодов
 - ✅ `CardConverter.kt` - конвертер QR → GCard
 - ✅ Новый `CardDetectorHelper` - использует QR вместо TF
-- ✅ Обновленный `CardScannerActivity` - без TensorFlow
+- ✅ `ScannerController.kt` - lifecycle-aware управление камерой
+- ✅ Встроенный сканер в `MainActivity`:
+  - Автоматический запуск камеры когда начинается рука
+  - Автоматическое отображение карт в pocket area после сканирования
+  - State machine с контролем shouldScan флага
+  - CAMERA permission handling
+  - Touch-to-reveal сохранен через pocketContainer listener
+  - Полная синхронизация callback state (shouldScan + pocketContainer.visibility)
 
 ### 2. AcePoker_Dealer - В ПРОЦЕССЕ 🚧
 
