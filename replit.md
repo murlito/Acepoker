@@ -115,13 +115,15 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
 - CameraHelper: Correct initialization with no-arg constructor
 
 ## Scanner Behavior (Nov 10, 2025)
-✅ **Automatic camera activation on each Start Hand**
-- Camera activates immediately when dealer starts new hand
-- Shows real-time feedback after scanning each card:
-  - 1st card scanned → Shows card in pocket area (bottom right) + Toast notification
-  - 2nd card scanned → Shows second card next to first + Toast notification
-  - Both cards stable (5 frames) → Camera hides, cards remain visible
-- Camera automatically stops after successful 2-card scan
+✅ **QR-ONLY Card System - Server does NOT send cards**
+- **Before scanning**: NO cards visible (pocketContainer hidden)
+- **Start Hand**: Camera activates immediately, pocketContainer stays GONE
+- **During scanning**:
+  - 1st QR scanned → Shows card in pocket area (bottom right) + Toast
+  - 2nd QR scanned → Shows second card next to first + Toast
+  - Both cards stable (5 frames) → Camera hides, cards REMAIN visible
+- **After scanning**: Cards visible until hand ends
+- **Server behavior**: Does NOT send card data (all players scan QR codes themselves)
 - Repeats on every new hand (dealer presses Start Hand)
 
 ### Critical Fixes (Nov 10, 2025)
@@ -131,10 +133,14 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
 - **Solution**: Changed to LinearLayout with orientation="horizontal"
 - **Result**: Two cards now display side-by-side (bottom right corner) with 8dp spacing
 
-**Visibility Logic Fix:**
-- **Problem**: safeUiUpdate's final else-branch hid pocketContainer even during active scanning
-- **Solution**: Added guard `if (shouldScan || detectedPocket.isNotEmpty())` to prevent hiding cards
-- **Result**: Cards remain visible after scanning until hand truly ends
+**Visibility Logic Fix (REWRITTEN Nov 10, 2025 23:45):**
+- **Problem**: Cards shown from server data (me.cards) instead of QR scanning, complex visibility logic
+- **Solution**: 
+  - Removed ALL checks for `me.cards` in QR scanner logic
+  - Cards ONLY appear from `detectedPocket` (QR scanning results)
+  - Simplified state machine: GONE → CAMERA → CARDS VISIBLE → GONE
+  - Server does NOT send card data (all players use USB cameras)
+- **Result**: Cards appear ONLY after successful QR scanning, not before
 
 ## Debugging QR System
 To diagnose detection issues:
