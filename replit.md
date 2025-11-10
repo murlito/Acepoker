@@ -62,6 +62,7 @@ To diagnose detection issues:
    - `❌ Неверный маркер` → first dot not green (encoding error)
    - `❌ Контрольная сумма` → data corruption (print quality issue)
 
-**Latest Fix (Nov 10, 21:48):**
-- Lowered CIRCULARITY_THRESHOLD: 0.7 → 0.55 (real-world circles are 0.55-0.65)
+**Latest Fix (Nov 10, 21:48 → 21:55):**
+- Lowered CIRCULARITY_THRESHOLD: 0.7 → 0.55 → **0.40** (observed values 0.12-0.62 in logs)
 - Softened hasBlackOutline(): requires 3/8 black points (was 5/8), brightness < 120 (was 100)
+- Added version logging to verify APK updates

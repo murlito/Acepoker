@@ -44,7 +44,7 @@ class ColorBarcodeDecoder {
         
         private const val MIN_CIRCLE_SIZE = 0.005
         private const val MAX_CIRCLE_SIZE = 0.25
-        private const val CIRCULARITY_THRESHOLD = 0.55  // Понижен с 0.7 до 0.55
+        private const val CIRCULARITY_THRESHOLD = 0.40  // Понижен до 0.40 (было 0.7→0.55→0.40)
         
         private const val MARKER_MIN_SIZE = 10
         private const val MARKER_MAX_SIZE = 70
@@ -91,7 +91,7 @@ class ColorBarcodeDecoder {
         val results = mutableListOf<DetectedBarcode>()
         
         try {
-            Log.d(TAG, "🎬 detectAndDecode ВЫЗВАН! Bitmap: ${bitmap.width}x${bitmap.height}")
+            Log.d(TAG, "🎬 detectAndDecode ВЫЗВАН! Bitmap: ${bitmap.width}x${bitmap.height}, CIRCULARITY_THRESHOLD=$CIRCULARITY_THRESHOLD")
             
             val gray = Mat()
             Imgproc.cvtColor(mat, gray, Imgproc.COLOR_RGB2GRAY)
