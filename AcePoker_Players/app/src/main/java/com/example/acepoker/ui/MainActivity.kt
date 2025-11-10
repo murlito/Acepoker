@@ -227,6 +227,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     }
                 }
                 
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Log.d(DEBUG_TAG, "✅ Камера РЕАЛЬНО включена!")
+                        Toast.makeText(this@MainActivity, "📷 Камера активна - сканируйте QR коды!", Toast.LENGTH_LONG).show()
+                    }
+                }
+                
                 override fun onError(error: String) {
                     runOnUiThread {
                         Toast.makeText(this@MainActivity, error, Toast.LENGTH_SHORT).show()
@@ -374,8 +381,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     cameraContainer.visibility = View.VISIBLE
                     usbScannerController?.start()
                     
-                    Log.d(DEBUG_TAG, "   ▶️ USB камера запущена заново")
-                    Toast.makeText(this, "📷 Камера активна - сканируйте QR коды!", Toast.LENGTH_LONG).show()
+                    Log.d(DEBUG_TAG, "   ▶️ USB камера запускается (ждём onCameraReady)...")
+                    // Toast покажется ПОЗЖЕ в onCameraReady() когда камера реально включится!
                 } else {
                     // ❌ USB камеры НЕТ
                     Log.d(DEBUG_TAG, "⚠️ USB камера не подключена")
