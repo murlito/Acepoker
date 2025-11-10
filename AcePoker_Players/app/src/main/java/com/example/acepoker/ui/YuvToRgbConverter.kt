@@ -101,3 +101,30 @@ class YuvToRgbConverter(context: Context) {
         script.setInput(yuvAllocation)
     }
 }
+    /**
+     * Преобразует ByteBuffer (NV21) в Bitmap (ARGB_8888).
+     * Используется для UVC камер. Более эффективно чем JPEG compression.
+     */
+    @Synchronized
+    fun toBitmap(nv21Data: ByteBuffer, width: Int, height: Int): Bitmap {
+        // 1. Подготовка буферов и Allocations (если нужно)
+        prepareBuffers(width, height)
+        
+        // 2. Копирование NV21 данных в yuvAllocation
+        nv21Data.rewind()
+        val dataArray = ByteArray(nv21Data.remaining())
+        nv21Data.get(dataArray)
+        nv21Data.rewind()
+        
+        yuvAllocation!!.copyFrom(dataArray)
+        
+        // 3. Выполнение скрипта конвертации
+        script.setInput(yuvAllocation)
+        script.forEach(rgbaAllocation)
+        
+        // 4. Создание Bitmap и копирование в него данных из rgbaAllocation
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        rgbaAllocation!!.copyTo(bitmap)
+        
+        return bitmap
+    }

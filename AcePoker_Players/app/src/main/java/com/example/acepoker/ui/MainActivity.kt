@@ -308,14 +308,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 cameraContainer.visibility = View.VISIBLE
                 pocketContainer.visibility = View.GONE
                 
-                Log.d(DEBUG_TAG, "🎬 Новая рука началась - запускаем камеру для сканирования")
+                Log.d(DEBUG_TAG, "🎬 Новая рука началась - запускаем USB камеру для сканирования")
                 
-                if (ContextCompat.checkSelfPermission(this, CAMERA_PERMISSION) == PackageManager.PERMISSION_GRANTED) {
-                    usbScannerController?.reset()
-                    usbScannerController?.start()
-                } else {
-                    ActivityCompat.requestPermissions(this, arrayOf(CAMERA_PERMISSION), CAMERA_REQUEST_CODE)
-                }
+                // Start USB scanner (no CAMERA permission needed for USB cameras)
+                usbScannerController?.reset()
+                usbScannerController?.start()
             } else {
                 // ❌ USB камеры НЕТ - НЕ показываем камеру, НЕ запрашиваем permission
                 shouldScan = false
@@ -352,12 +349,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     cameraContainer.visibility = View.VISIBLE
                     pocketContainer.visibility = View.GONE
                     
-                    if (ContextCompat.checkSelfPermission(this, CAMERA_PERMISSION) == PackageManager.PERMISSION_GRANTED) {
-                        usbScannerController?.reset()
-                        usbScannerController?.start()
-                    } else {
-                        ActivityCompat.requestPermissions(this, arrayOf(CAMERA_PERMISSION), CAMERA_REQUEST_CODE)
-                    }
+                    // Start USB scanner
+                    usbScannerController?.reset()
+                    usbScannerController?.start()
                 } else {
                     Log.d(DEBUG_TAG, "⚠️ USB камера не подключена")
                 }
@@ -408,8 +402,14 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
     override fun onResume() {
         super.onResume()
-        if (shouldScan && ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+        // Only start scanner if USB camera is connected and shouldScan is true
+        if (shouldScan && usbCameraService?.hasUSBCamera() == true) {
             usbScannerController?.start()
+        } else if (shouldScan && usbCameraService?.hasUSBCamera() == false) {
+            // USB camera disconnected - reset scan state
+            shouldScan = false
+            cameraContainer.visibility = View.GONE
+            Toast.makeText(this, "⚠️ USB камера отключена", Toast.LENGTH_SHORT).show()
         }
     }
     
@@ -1098,14 +1098,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == CAMERA_REQUEST_CODE) {
-            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                Log.d(DEBUG_TAG, "✅ Camera permission granted")
-                usbScannerController?.reset()
-                usbScannerController?.start()
-            } else {
-                Log.e(DEBUG_TAG, "❌ Camera permission denied")
-                Toast.makeText(this, "Разрешение камеры необходимо для сканирования карт", Toast.LENGTH_LONG).show()
-            }
+            // NOTE: USB cameras don't need CAMERA permission, this is legacy code
+            // We rely on USB permission from UVCCamera library instead
+            Log.d(DEBUG_TAG, "Camera permission callback (not used for USB cameras)")
         }
     }
 

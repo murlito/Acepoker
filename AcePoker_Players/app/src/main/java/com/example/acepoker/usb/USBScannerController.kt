@@ -2,9 +2,6 @@ package com.example.acepoker.usb
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.ImageFormat
-import android.graphics.Rect
-import android.graphics.YuvImage
 import android.hardware.usb.UsbDevice
 import android.util.Log
 import android.view.Surface
@@ -14,10 +11,10 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import com.example.acepoker.engine.CardDetectorHelper
 import com.example.acepoker.game.GCard
+import com.example.acepoker.ui.YuvToRgbConverter
 import com.herohan.uvcapp.CameraHelper
 import com.herohan.uvcapp.ICameraHelper
 import com.serenegiant.usb.IFrameCallback
-import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
 
 /**
@@ -39,6 +36,7 @@ class USBScannerController(
     
     private var cameraHelper: ICameraHelper? = null
     private var cardDetectorHelper: CardDetectorHelper? = null
+    private var yuvToRgbConverter: YuvToRgbConverter? = null
     
     private var stableFrameCounter = 0
     private var lastDetectedCards: List<String>? = null
@@ -49,6 +47,7 @@ class USBScannerController(
     private var currentDevice: UsbDevice? = null
     private var currentWidth = 640
     private var currentHeight = 480
+    private var currentSurface: Surface? = null
     
     // Frame callback for QR scanning
     private val frameCallback = IFrameCallback { frame ->
@@ -65,12 +64,15 @@ class USBScannerController(
         try {
             isProcessing = true
             
-            // Convert NV21 ByteBuffer to Bitmap
-            val bitmap = frame?.let { convertNV21ToBitmap(it, currentWidth, currentHeight) }
+            // Convert NV21 ByteBuffer to Bitmap using RenderScript (efficient)
+            val bitmap = frame?.let { 
+                yuvToRgbConverter?.toBitmap(it, currentWidth, currentHeight)
+            }
             
             if (bitmap != null) {
                 // Process with QR scanner
                 cardDetectorHelper?.detect(bitmap, 0)
+                bitmap.recycle() // Free bitmap memory
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error processing frame", e)
@@ -113,9 +115,11 @@ class USBScannerController(
                 }
             }
             
-            // Add TextureView surface for rendering
-            val surface = textureView.surfaceTexture?.let { Surface(it) }
-            surface?.let { cameraHelper?.addSurface(it, false) }
+            // Create and store surface reference (fix surface leak)
+            if (currentSurface == null) {
+                currentSurface = textureView.surfaceTexture?.let { Surface(it) }
+            }
+            currentSurface?.let { cameraHelper?.addSurface(it, false) }
             
             // Set frame callback for QR scanning (using NV21 format for Android compatibility)
             cameraHelper?.setFrameCallback(frameCallback, com.serenegiant.usb.UVCCamera.PIXEL_FORMAT_NV21)
@@ -127,14 +131,15 @@ class USBScannerController(
             Log.d(TAG, "📷 USB Camera closed")
             
             // Remove surface
-            val surface = textureView.surfaceTexture?.let { Surface(it) }
-            surface?.let { cameraHelper?.removeSurface(it) }
+            currentSurface?.let { cameraHelper?.removeSurface(it) }
         }
         
         override fun onDetach(device: UsbDevice) {
             Log.d(TAG, "📷 USB Camera detached")
             currentDevice = null
-            listener.onError("USB камера отключена")
+            
+            // Surface error to user
+            listener.onError("USB камера отключена. Подключите камеру и начните новую раздачу.")
         }
         
         override fun onCancel(device: UsbDevice) {
@@ -188,13 +193,19 @@ class USBScannerController(
         // TextureView surface listener
         textureView.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
             override fun onSurfaceTextureAvailable(surface: android.graphics.SurfaceTexture, width: Int, height: Int) {
-                cameraHelper?.addSurface(Surface(surface), false)
+                // Create surface only once
+                if (currentSurface == null) {
+                    currentSurface = Surface(surface)
+                }
+                currentSurface?.let { cameraHelper?.addSurface(it, false) }
             }
             
             override fun onSurfaceTextureSizeChanged(surface: android.graphics.SurfaceTexture, width: Int, height: Int) {}
             
             override fun onSurfaceTextureDestroyed(surface: android.graphics.SurfaceTexture): Boolean {
-                cameraHelper?.removeSurface(Surface(surface))
+                currentSurface?.let { cameraHelper?.removeSurface(it) }
+                currentSurface?.release()
+                currentSurface = null
                 return true
             }
             
@@ -210,6 +221,10 @@ class USBScannerController(
         
         if (cardDetectorHelper == null) {
             cardDetectorHelper = CardDetectorHelper(context, detectorListener)
+        }
+        
+        if (yuvToRgbConverter == null) {
+            yuvToRgbConverter = YuvToRgbConverter(context)
         }
         
         registerUSB()
@@ -232,10 +247,20 @@ class USBScannerController(
     
     fun shutdown() {
         unregisterUSB()
+        
+        // Release surface
+        currentSurface?.let { cameraHelper?.removeSurface(it) }
+        currentSurface?.release()
+        currentSurface = null
+        
         cameraHelper?.release()
         cameraHelper = null
+        
         cardDetectorHelper?.clear()
         cardDetectorHelper = null
+        
+        yuvToRgbConverter = null
+        
         Log.d(TAG, "🛑 USB Scanner выключен")
     }
     
@@ -247,30 +272,6 @@ class USBScannerController(
     private fun unregisterUSB() {
         cameraHelper?.unregisterUSB()
         Log.d(TAG, "🔌 USB регистрация деактивирована")
-    }
-    
-    /**
-     * Convert UVC frame (NV21 format) to Bitmap for ML Kit
-     * NV21 = Y plane + interleaved VU plane
-     */
-    private fun convertNV21ToBitmap(frame: ByteBuffer, width: Int, height: Int): Bitmap? {
-        return try {
-            // Copy ByteBuffer to byte array
-            val data = ByteArray(frame.remaining())
-            frame.get(data)
-            frame.rewind()
-            
-            // Convert NV21 to Bitmap using YuvImage
-            val yuvImage = YuvImage(data, ImageFormat.NV21, width, height, null)
-            val out = ByteArrayOutputStream()
-            yuvImage.compressToJpeg(Rect(0, 0, width, height), 80, out)
-            val imageBytes = out.toByteArray()
-            
-            android.graphics.BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.size)
-        } catch (e: Exception) {
-            Log.e(TAG, "Error converting NV21 to Bitmap", e)
-            null
-        }
     }
     
     companion object {
