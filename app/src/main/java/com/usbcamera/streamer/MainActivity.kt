@@ -62,8 +62,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     // Background thread для детекции круглых кодов
     private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
     
-    // Декодер круглых штрих-кодов (новая система с ТОЧКАМИ!)
-    private var barcodeDecoder: DotBarcodeDecoder? = null
+    // Декодер круглых штрих-кодов (ЦВЕТНАЯ система с 4 цветами!)
+    private var barcodeDecoder: ColorBarcodeDecoder? = null
     
     private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
         if (throwable is SecurityException && throwable.message?.contains("getSerialNumber") == true) {
@@ -86,15 +86,15 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             if (OpenCVLoader.initDebug()) {
                 Log.d(TAG, "✅ OpenCV initialized successfully")
                 isOpenCVInitialized = true
-                barcodeDecoder = DotBarcodeDecoder()
-                Log.d(TAG, "✅ Dot Barcode Decoder initialized (круглые коды с точками!)")
+                barcodeDecoder = ColorBarcodeDecoder()
+                Log.d(TAG, "✅ Color Barcode Decoder initialized (4 цвета: черный, красный, синий, зеленый!)")
             } else {
                 Log.e(TAG, "❌ OpenCV initialization failed")
                 Toast.makeText(this, "OpenCV init failed", Toast.LENGTH_SHORT).show()
             }
             
-            Log.d(TAG, "MainActivity created - Dot Barcode Scanner 📹")
-            Toast.makeText(this, "Dot Barcode Scanner 🎴 (Точки!)", Toast.LENGTH_SHORT).show()
+            Log.d(TAG, "MainActivity created - Color Barcode Scanner 📹")
+            Toast.makeText(this, "Color Barcode Scanner 🎨 (4 цвета!)", Toast.LENGTH_SHORT).show()
             
             setupUI()
             initCamera()
