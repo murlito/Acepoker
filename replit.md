@@ -88,6 +88,13 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
   - Fixed callback state synchronization (shouldScan flag, pocketContainer visibility)
   - Touch-to-reveal behavior preserved through existing pocketContainer listener
   - **Result**: Camera automatically shows when hand starts, displays scanned cards in pocket area, hides after 2 QR codes detected
+- **USB Camera Integration** (Nov 10, 2025 - Latest):
+  - Added `herohan:UVCAndroid:1.0.10` dependency for USB camera support
+  - Created `USBCameraService` class using Android UsbManager to detect USB cameras (UVC devices)
+  - Modified `MainActivity` to check USB camera BEFORE starting scanner
+  - Logic: If USB camera NOT connected → show Toast warning, do NOT start scanner
+  - **IMPORTANT NOTE**: Current implementation still uses CameraX which may NOT access USB cameras on Samsung tablets (Camera2 API limitation)
+  - **Next Step**: Test with actual USB camera; may need to create USBScannerController with UVCCamera frames if CameraX fails to access USB camera
 
 ### Phase 3: AcePoker Dealer Integration (Next)
 - **Added USB Camera Support**: Added UVCAndroid library to Dealer app for Logitech C270
