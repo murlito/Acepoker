@@ -183,11 +183,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                         // Показываем промежуточный результат
                         if (totalScanned == 1) {
                             Log.d(DEBUG_TAG, "📷 Отсканирована 1-я карта: ${card.short()}")
-                            ivPocketA_image.setImageResource(com.example.acepoker.CardRenderer.getCardDrawable(this@MainActivity, card.short()))
+                            ivPocketA_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, card.short()))
                             Toast.makeText(this@MainActivity, "✓ Отсканирована 1-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
                         } else if (totalScanned == 2) {
                             Log.d(DEBUG_TAG, "📷 Отсканирована 2-я карта: ${card.short()}")
-                            ivPocketB_image.setImageResource(com.example.acepoker.CardRenderer.getCardDrawable(this@MainActivity, card.short()))
+                            ivPocketB_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, card.short()))
                             Toast.makeText(this@MainActivity, "✓ Отсканирована 2-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
                         }
                     }
