@@ -181,10 +181,19 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
   - Added explicit stopPreview() → reset() → start() sequence on new hand
 - **Result**: Camera now reliably restarts on EVERY hand! ✅
 
-**Security & UI Final Fix (Nov 11, 2025 01:45):**
-- **Problem**: onCardScanned showed actual cards (10♦, K♠) instead of card backs
-- **Solution**: Changed onCardScanned to always show R.drawable.card_back (рубашки)
-- **Result**: Cards display as overlapping card backs, touch-to-reveal shows actual cards ✅
+**Security & UI Final Fix (Nov 11, 2025 01:45-02:00):**
+- **Problem 1**: onCardScanned AND onCardsDetected showed actual cards (10♦, K♠) instead of card backs
+- **Problem 2**: pocketShown set to `true` when showing card backs (should be `false`)
+- **Problem 3**: Camera restart failed because stopPreview() called on already-stopped camera
+- **Solution**: 
+  - Changed onCardScanned AND onCardsDetected to always show R.drawable.card_back (рубашки)
+  - Fixed pocketShown logic: `false` = card backs, `true` = revealed cards
+  - Added conditional stopPreview() - only stop if camera was active (shouldScan = true)
+  - Added detailed logs for camera restart debugging
+- **Result**: 
+  - Cards display as overlapping card backs after scanning ✅
+  - Touch-to-reveal shows actual cards ✅
+  - Camera should restart reliably on every new hand ✅
 
 ## Debugging QR System
 To diagnose detection issues:

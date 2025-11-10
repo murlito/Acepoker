@@ -210,17 +210,18 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             detectedPocket.addAll(cards.take(2))
                             shouldScan = false
                             
-                            // Update UI - КРИТИЧЕСКИ ВАЖНО устанавливать visibility для ImageView!
-                            ivPocketA_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, cards[0].short()))
+                            // БЕЗОПАСНОСТЬ: Показываем РУБАШКИ, НЕ открытые карты!
+                            ivPocketA_image.setImageResource(R.drawable.card_back)
                             ivPocketA_image.visibility = View.VISIBLE
-                            ivPocketB_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, cards[1].short()))
+                            ivPocketB_image.setImageResource(R.drawable.card_back)
                             ivPocketB_image.visibility = View.VISIBLE
                             
                             cameraContainer.visibility = View.GONE
                             pocketContainer.visibility = View.VISIBLE
+                            pocketShown = false  // Карты закрыты (рубашки)
                             usbScannerController?.stopPreview()
                             
-                            Log.d(DEBUG_TAG, "✅ Сканирование завершено: ${cards[0].short()}, ${cards[1].short()}")
+                            Log.d(DEBUG_TAG, "✅ Сканирование завершено (рубашки): ${cards[0].short()}, ${cards[1].short()}")
                             Toast.makeText(this@MainActivity, "✅ Обе карты отсканированы!", Toast.LENGTH_SHORT).show()
                         }
                     }
@@ -351,15 +352,24 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             
             if (hasUSBCamera) {
                 // ✅ Запускаем камеру для сканирования
+                Log.d(DEBUG_TAG, "📷 Запуск USB камеры (shouldScan был: $shouldScan)")
+                
+                // КРИТИЧНО: Полный перезапуск камеры!
+                // Если камера была активна - останавливаем её
+                if (shouldScan) {
+                    usbScannerController?.stopPreview()
+                    Log.d(DEBUG_TAG, "   ⏹️ Камера была активна - остановлена")
+                }
+                
+                // Сброс состояния детектора
+                usbScannerController?.reset()
+                
+                // Запуск камеры
                 shouldScan = true
                 cameraContainer.visibility = View.VISIBLE
-                
-                // КРИТИЧНО: Сначала останавливаем, потом перезапускаем!
-                usbScannerController?.stopPreview()
-                usbScannerController?.reset()
                 usbScannerController?.start()
                 
-                Log.d(DEBUG_TAG, "📷 USB камера активирована для сканирования (перезапуск)")
+                Log.d(DEBUG_TAG, "   ▶️ USB камера запущена заново")
             } else {
                 // ❌ USB камеры НЕТ
                 Log.d(DEBUG_TAG, "⚠️ USB камера не подключена - сканирование недоступно")
@@ -370,21 +380,21 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             // Рука в процессе - управляем видимостью на основе detectedPocket
             
             if (detectedPocket.size >= 2) {
-                // ✅ ОБЕ КАРТЫ ОТСКАНИРОВАНЫ - показываем их и скрываем камеру
+                // ✅ ОБЕ КАРТЫ ОТСКАНИРОВАНЫ - показываем РУБАШКИ и скрываем камеру
                 shouldScan = false
                 cameraContainer.visibility = View.GONE
                 pocketContainer.visibility = View.VISIBLE
-                pocketShown = true
+                pocketShown = false  // false = РУБАШКИ (не открытые карты!)
                 updatePocketImages()
-                Log.d(DEBUG_TAG, "✅ Обе карты отсканированы - показываем карты, скрываем камеру")
+                Log.d(DEBUG_TAG, "✅ Обе карты отсканированы - показываем РУБАШКИ, скрываем камеру")
                 
             } else if (detectedPocket.size == 1) {
-                // ✅ ОДНА КАРТА - показываем её и оставляем камеру
+                // ✅ ОДНА КАРТА - показываем РУБАШКУ и оставляем камеру
                 shouldScan = true
                 cameraContainer.visibility = View.VISIBLE
                 pocketContainer.visibility = View.VISIBLE
-                pocketShown = true
-                Log.d(DEBUG_TAG, "📷 Одна карта отсканирована - камера остается активной")
+                pocketShown = false  // false = РУБАШКА (не открытая карта!)
+                Log.d(DEBUG_TAG, "📷 Одна карта отсканирована - показываем РУБАШКУ, камера активна")
                 
             } else {
                 // ⏳ НЕТ ОТСКАНИРОВАННЫХ КАРТ - оставляем камеру активной
