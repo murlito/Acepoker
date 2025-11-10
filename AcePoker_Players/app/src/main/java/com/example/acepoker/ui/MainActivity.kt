@@ -752,11 +752,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         pocketShown = true
     }
     private fun hidePocketFan() {
-        // ... (код без изменений) ...
+        // Закрываем карты (показываем рубашки), НЕ прячем pocketContainer!
         if (!pocketShown) return
         flipCard(ivPocketA_image, R.drawable.card_back)
         flipCard(ivPocketB_image, R.drawable.card_back)
         pocketShown = false
+        Log.d(DEBUG_TAG, "🙈 Карты закрыты (рубашки)")
     }
 
 
@@ -1132,16 +1133,14 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             val cardA = detectedPocket[0]
             val cardB = detectedPocket[1]
             
-            val drawableA = CardRenderer.getCardDrawable(this, cardA.short())
-            val drawableB = CardRenderer.getCardDrawable(this, cardB.short())
+            // БЕЗОПАСНОСТЬ: Показываем РУБАШКИ, не открытые карты!
+            ivPocketA_image.setImageResource(R.drawable.card_back)
+            ivPocketA_image.visibility = View.VISIBLE
+            ivPocketB_image.setImageResource(R.drawable.card_back)
+            ivPocketB_image.visibility = View.VISIBLE
             
-            ivPocketA_image.setImageResource(drawableA)
-            ivPocketA_image.visibility = View.VISIBLE  // ✅ КРИТИЧЕСКИ ВАЖНО!
-            ivPocketB_image.setImageResource(drawableB)
-            ivPocketB_image.visibility = View.VISIBLE  // ✅ КРИТИЧЕСКИ ВАЖНО!
-            
-            pocketShown = true
-            Log.d(DEBUG_TAG, "✅ Карты обновлены: ${cardA.short()}, ${cardB.short()}")
+            pocketShown = false  // Карты закрыты (рубашки)
+            Log.d(DEBUG_TAG, "✅ Карты отсканированы (рубашки): ${cardA.short()}, ${cardB.short()}")
         }
     }
 
