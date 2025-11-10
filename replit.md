@@ -118,11 +118,16 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
 ✅ **Automatic camera activation on each Start Hand**
 - Camera activates immediately when dealer starts new hand
 - Shows real-time feedback after scanning each card:
-  - 1st card scanned → Shows card in pocket area + Toast notification
-  - 2nd card scanned → Shows second card + Toast notification
-  - Both cards stable (5 frames) → Switches to table view
+  - 1st card scanned → Shows card in pocket area (bottom right) + Toast notification
+  - 2nd card scanned → Shows second card next to first + Toast notification
+  - Both cards stable (5 frames) → Camera hides, cards remain visible
 - Camera automatically stops after successful 2-card scan
 - Repeats on every new hand (dealer presses Start Hand)
+
+### Critical Layout Fix (Nov 10, 2025)
+- **Problem**: pocketContainer used FrameLayout causing cards to overlay each other
+- **Solution**: Changed to LinearLayout with orientation="horizontal"
+- **Result**: Two cards now display side-by-side (bottom right corner) with 8dp spacing
 
 ## Debugging QR System
 To diagnose detection issues:
