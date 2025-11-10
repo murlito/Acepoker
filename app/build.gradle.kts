@@ -69,6 +69,6 @@ dependencies {
     
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     
-    // OpenCV for circular barcode detection and decoding
-    implementation("com.quickbirdstudios:opencv:4.5.3.0")
+    // ML Kit Barcode Scanning for QR code detection
+    implementation("com.google.mlkit:barcode-scanning:17.2.0")
 }
