@@ -142,6 +142,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private var scannerController: ScannerController? = null
     private val detectedPocket = mutableListOf<com.example.acepoker.game.GCard>()
     private var shouldScan = false
+    
+    // USB Camera Service
+    private var usbCameraService: com.example.acepoker.usb.USBCameraService? = null
     // ---------------------------------------------
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -161,6 +164,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         setupListeners()
         storeInitialCardPositions()
         setupActionBlock() // <-- Вызываем настройку анимации
+        
+        // Initialize USB Camera Service
+        usbCameraService = com.example.acepoker.usb.USBCameraService(this)
         
         // Initialize QR scanner
         cameraContainer.visibility = View.GONE
