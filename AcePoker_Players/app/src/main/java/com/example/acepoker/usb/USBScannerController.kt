@@ -49,6 +49,7 @@ class USBScannerController(
     private var currentWidth = 640
     private var currentHeight = 480
     private var currentSurface: Surface? = null
+    private var frameCounter = 0
     
     // Frame callback for QR scanning
     private val frameCallback = IFrameCallback { frame ->
@@ -60,6 +61,11 @@ class USBScannerController(
         
         if (isProcessing || isResultSent) {
             return@IFrameCallback
+        }
+        
+        frameCounter++
+        if (frameCounter % 30 == 0) {  // Every ~3 seconds
+            Log.d(TAG, "📹 Кадры приходят ($frameCounter frames)")
         }
         
         try {
@@ -74,9 +80,13 @@ class USBScannerController(
                 // Process with QR scanner
                 cardDetectorHelper?.detect(bitmap, 0)
                 bitmap.recycle() // Free bitmap memory
+            } else {
+                if (frameCounter == 5) {  // Log once
+                    Log.e(TAG, "❌ Bitmap конвертация не удалась!")
+                }
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Error processing frame", e)
+            Log.e(TAG, "❌ Error processing frame", e)
         } finally {
             isProcessing = false
         }
@@ -244,14 +254,16 @@ class USBScannerController(
             yuvToRgbConverter = YuvToRgbConverter(context)
         }
         
-        // КРИТИЧНО: Переоткрываем камеру если она была закрыта
-        cameraHelper?.openCamera()
-        Log.d(TAG, "🎬 USB Camera запуск (переоткрытие)")
+        // КРИТИЧНО: Регистрируем CameraHelper чтобы начать USB процесс!
+        // Это запустит onAttach → onDeviceOpen → onCameraOpen → камера включится
+        cameraHelper?.register()
+        Log.d(TAG, "🎬 USB Camera запуск (регистрация)")
     }
     
     fun stopPreview() {
         cameraHelper?.stopPreview()
         cameraHelper?.closeCamera()
+        cameraHelper?.unregister()  // Отключаем USB listener
         Log.d(TAG, "📷 USB Camera preview остановлен")
     }
     

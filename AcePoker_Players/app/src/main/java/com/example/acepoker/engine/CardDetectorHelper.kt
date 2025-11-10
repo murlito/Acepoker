@@ -12,10 +12,20 @@ class CardDetectorHelper(
     private var listener: DetectorListener? = null
 ) {
     private val qrDecoder = QRBarcodeDecoder()
+    private var detectCounter = 0
     
     fun detect(image: Bitmap, imageRotation: Int) {
         try {
+            detectCounter++
+            if (detectCounter % 10 == 1) {  // Every 10 frames
+                Log.d(TAG, "🔍 ML Kit вызван ($detectCounter раз)")
+            }
+            
             val detectedBarcodes = qrDecoder.detectAndDecode(image)
+            
+            if (detectCounter % 10 == 1 && detectedBarcodes.isEmpty()) {
+                Log.d(TAG, "   ⚠️ QR коды не найдены")
+            }
             
             val cards = mutableListOf<GCard>()
             
@@ -31,7 +41,7 @@ class CardDetectorHelper(
             listener?.onResults(cards, image.width, image.height)
             
         } catch (e: Exception) {
-            Log.e(TAG, "Ошибка во время детекции: ${e.message}", e)
+            Log.e(TAG, "❌ Ошибка во время детекции: ${e.message}", e)
             listener?.onError("Ошибка во время детекции: ${e.message}")
         }
     }

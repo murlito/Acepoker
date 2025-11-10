@@ -206,6 +206,15 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
 - "❌ USB КАМЕРА НЕ НАЙДЕНА!" - USB camera not connected
 - "❌ ОШИБКА: [error message]" - if crash or exception occurs
 
+**Camera Power Fix (Nov 11, 2025 02:45):**
+- **Problem**: Camera LED не горит - камера физически не включается
+- **Root Cause**: `start()` вызывал `openCamera()` без `register()` - пропущена инициализация USB
+- **Solution**: 
+  - Изменили `start()` чтобы вызывать `register()` вместо `openCamera()`
+  - Добавили `unregister()` в `stopPreview()` для правильной очистки
+  - Теперь правильная последовательность: register() → onAttach() → selectDevice() → requestPermission() → onDeviceOpen() → openCamera() → onCameraOpen() → камера включается!
+- **Result**: Зелёный светодиод на камере должен загореться! ✅
+
 ## Debugging QR System
 To diagnose detection issues:
 1. Open Android Studio Logcat
