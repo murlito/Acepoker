@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- безопасные отступы ~18% -->
+    <item
+        android:width="100dp"
+        android:height="100dp"
+        android:gravity="center">
+        <inset
+            android:insetLeft="8dp"
+            android:insetTop="8dp"
+            android:insetRight="8dp"
+            android:insetBottom="8dp">
+            <!-- твой логотип -->
+            <bitmap
+                android:src="@drawable/ace_ui_logo"
+                android:antialias="true"
+                android:filter="true"
+                android:dither="true"/>
+        </inset>
+    </item>
+</layer-list>

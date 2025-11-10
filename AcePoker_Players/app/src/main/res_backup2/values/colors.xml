@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material palette -->
+    <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+    <color name="teal_200">#03DAC5</color>
+    <color name="teal_700">#018786</color>
+
+    <!-- Общие цвета UI стола (на будущее) -->
+    <color name="poker_green">#0E6B3B</color>
+    <color name="poker_green_dark">#094128</color>
+    <color name="ivory">#FFFFF0</color>
+    <color name="panel_gray">#1E1E1E</color>
+    <color name="gold">#FFD700</color>
+    <color name="gold_deep">#C49A00</color>
+
+    <!-- Кнопки -->
+    <color name="btn_red">#D32F2F</color>
+    <color name="btn_green">#2E7D32</color>
+    <color name="btn_blue">#1E88E5</color>
+</resources>

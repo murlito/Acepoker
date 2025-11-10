@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:cardElevation="16dp"
+    app:cardCornerRadius="12dp"
+    app:cardBackgroundColor="@android:color/transparent">
+
+    <FrameLayout
+        android:id="@+id/badgeRoot"
+        android:layout_width="@dimen/badge_w"
+        android:layout_height="@dimen/badge_h"
+        android:clipToPadding="false">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/badge_right"
+            android:scaleType="fitXY"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/badge_text_pad"
+            android:paddingEnd="@dimen/badge_icon_area_width">
+
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="PLAYER"
+                android:textAlignment="viewEnd"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/badge_name_size"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStack"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="1000"
+                android:textAlignment="viewEnd"
+                android:textColor="#FFB9F6FF"
+                android:textSize="@dimen/badge_info_size" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="4dp"
+            android:textColor="#FFFF00"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:text="15"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </FrameLayout>
+</androidx.cardview.widget.CardView>

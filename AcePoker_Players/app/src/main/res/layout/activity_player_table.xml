@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#103A2B">
+
+    <!-- Контейнер сидений; к нему обращается код через R.id.seatsLayer -->
+    <FrameLayout
+        android:id="@+id/seatsLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible">
+
+        <!-- 7 мест. По умолчанию скрыты; код включает нужное по индексу -->
+        <TextView
+            android:id="@+id/seat1"
+            android:layout_width="120dp"
+            android:layout_height="40dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="24dp"
+            android:background="#88000000"
+            android:gravity="center"
+            android:text="PLAYER 1"
+            android:textColor="#FFFFFF"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/seat2"
+            android:layout_width="120dp"
+            android:layout_height="40dp"
+            android:layout_gravity="top|end"
+            android:layout_marginEnd="24dp"
+            android:layout_marginTop="24dp"
+            android:background="#88000000"
+            android:gravity="center"
+            android:text="PLAYER 2"
+            android:textColor="#FFFFFF"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/seat3"
+            android:layout_width="120dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="80dp"
+            android:background="#88000000"
+            android:gravity="center"
+            android:text="PLAYER 3"
+            android:textColor="#FFFFFF"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/seat4"
+            android:layout_width="120dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:background="#88000000"
+            android:gravity="center"
+            android:text="PLAYER 4"
+            android:textColor="#FFFFFF"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/seat5"
+            android:layout_width="120dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center_horizontal|bottom"
+            android:layout_marginBottom="80dp"
+            android:background="#88000000"
+            android:gravity="center"
+            android:text="PLAYER 5"
+            android:textColor="#FFFFFF"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/seat6"
+            android:layout_width="120dp"
+            android:layout_height="40dp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="24dp"
+            android:layout_marginBottom="24dp"
+            android:background="#88000000"
+            android:gravity="center"
+            android:text="PLAYER 6"
+            android:textColor="#FFFFFF"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/seat7"
+            android:layout_width="120dp"
+            android:layout_height="40dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="24dp"
+            android:background="#88000000"
+            android:gravity="center"
+            android:text="PLAYER 7"
+            android:textColor="#FFFFFF"
+            android:visibility="invisible" />
+
+    </FrameLayout>
+
+</FrameLayout>

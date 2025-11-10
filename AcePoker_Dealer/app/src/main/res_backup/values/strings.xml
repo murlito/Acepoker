@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">Poker Dealer</string>
+
+    <!-- SignUp -->
+    <string name="dealer_sign_in">Dealer sign in</string>
+    <string name="dealer_name">Your name</string>
+    <string name="password">Password</string>
+    <string name="continue_label">Continue</string>
+
+    <!-- Общие -->
+    <string name="table_code">Table code</string>
+    <string name="copy">Copy</string>
+    <string name="table_image">Poker table</string>
+
+    <!-- Экран заявок (MainActivity / item_request.xml) -->
+    <string name="create_table">Create Table</string>
+    <string name="pending_requests">Pending join requests</string>
+    <string name="no_requests">No pending requests</string>
+    <string name="approve">Approve</string>
+    <string name="reject">Reject</string>
+    <string name="play">Play</string>
+
+    <!-- НОВОЕ: пустая строка для contentDescription -->
+    <string name="empty"></string>
+</resources>

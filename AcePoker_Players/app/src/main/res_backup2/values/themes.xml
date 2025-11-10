@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Тема приложения -->
+    <style name="Theme.AcePoker" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- ваш базовый фон приложения -->
+        <item name="android:windowBackground">@color/panel_gray</item>
+
+        <!-- SPLASH (Android 12+ покажет, ниже — игнорируется, но ок) -->
+        <item name="android:windowSplashScreenBackground">@color/panel_gray</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_poker_logo</item>
+        <!-- опционально: фон под иконкой (если нужна круглая подложка) -->
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/poker_green</item>
+        <!-- длительность анимации (мс) -->
+        <item name="android:windowSplashScreenAnimationDuration">350</item>
+
+        <!-- Приложение в альбомной -->
+        <item name="android:screenOrientation">landscape</item>
+    </style>
+
+</resources>

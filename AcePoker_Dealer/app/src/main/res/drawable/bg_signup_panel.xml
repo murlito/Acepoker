@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Тёмно-прозрачный фон панели -->
+    <solid android:color="#B3000000"/> <!-- ~70% чёрного -->
+    <corners android:radius="22dp"/>
+    <!-- Лёгкая светлая окантовка для читаемости на любых фонах -->
+    <stroke android:width="1dp" android:color="#26FFFFFF"/>
+    <padding android:left="8dp" android:top="8dp"
+        android:right="8dp" android:bottom="8dp"/>
+</shape>

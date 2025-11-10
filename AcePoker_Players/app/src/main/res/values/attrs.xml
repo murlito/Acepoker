@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="FitSystemLayout">
+        <!-- Базовая (дизайн) ширина/высота сцены, в пикселях -->
+        <attr name="designWidth" format="integer"/>
+        <attr name="designHeight" format="integer"/>
+    </declare-styleable>
+</resources>

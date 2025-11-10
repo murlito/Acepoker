@@ -1,0 +1,44 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.PokerDealer" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/gold</item>
+        <item name="colorPrimaryDark">@color/pokerGreenDark</item>
+        <item name="colorAccent">@color/gold</item>
+
+        <item name="android:statusBarColor">@color/pokerGreenDark</item>
+        <item name="android:navigationBarColor">@color/pokerGreenDark</item>
+        <item name="android:windowBackground">@color/pokerGreenDark</item>
+    </style>
+
+    <style name="Seat">
+        <item name="android:layout_width">100dp</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:background">@drawable/bg_seat</item>
+        <item name="android:padding">6dp</item>
+        <item name="android:textColor">@color/ivory</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_gravity">center</item>
+    </style>
+
+    <style name="My3DButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingBottom">8dp</item> </style>
+
+    <style name="My3DButton.Approve">
+        <item name="android:background">@drawable/button_3d_approve</item>
+    </style>
+
+    <style name="My3DButton.Decline">
+        <item name="android:background">@drawable/button_3d_decline</item>
+    </style>
+
+    <style name="RoundedDialogTheme" parent="Theme.MaterialComponents.DayNight.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_background_rounded</item>
+
+        <item name="buttonBarPositiveButtonStyle">@style/My3DButton.Approve</item>
+        <item name="buttonBarNegativeButtonStyle">@style/My3DButton.Decline</item>
+    </style>
+
+</resources>

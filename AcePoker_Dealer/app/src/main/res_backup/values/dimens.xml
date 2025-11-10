@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="elev_badge">6dp</dimen>
+    <dimen name="badge_padding">8dp</dimen>
+    <dimen name="badge_w">124dp</dimen>
+    <dimen name="badge_h">47dp</dimen>
+    <dimen name="badge_text_pad">6dp</dimen>
+    <dimen name="badge_icon_pad">6dp</dimen>
+    <dimen name="badge_name_size">14sp</dimen>
+    <dimen name="badge_info_size">12sp</dimen>
+
+    <dimen name="toggle_width">160dp</dimen>
+    <dimen name="toggle_height">110dp</dimen>
+
+    <dimen name="time_bar_height_1">8dp</dimen>
+    <dimen name="time_bar_height_2">8dp</dimen>
+    <dimen name="time_bar_height_3">8dp</dimen>
+    <dimen name="time_bar_height_4">8dp</dimen>
+    <dimen name="time_bar_height_5">8dp</dimen>
+    <dimen name="time_bar_height_6">8dp</dimen>
+    <dimen name="time_bar_height_7">8dp</dimen>
+
+    <dimen name="time_bar_side_inset_1">24dp</dimen>
+    <dimen name="time_bar_side_inset_2">24dp</dimen>
+    <dimen name="time_bar_side_inset_3">24dp</dimen>
+    <dimen name="time_bar_side_inset_4">24dp</dimen>
+    <dimen name="time_bar_side_inset_5">24dp</dimen>
+    <dimen name="time_bar_side_inset_6">24dp</dimen>
+    <dimen name="time_bar_side_inset_7">24dp</dimen>
+
+    <dimen name="time_bar_offset_y_1">0dp</dimen>
+    <dimen name="time_bar_offset_x_1">0dp</dimen>
+
+    <dimen name="time_bar_offset_y_2">0dp</dimen>
+    <dimen name="time_bar_offset_x_2">0dp</dimen>
+
+    <dimen name="time_bar_offset_y_3">0dp</dimen>
+    <dimen name="time_bar_offset_x_3">0dp</dimen>
+
+    <dimen name="time_bar_offset_y_4">0dp</dimen>
+    <dimen name="time_bar_offset_x_4">0dp</dimen>
+
+    <dimen name="time_bar_offset_y_5">0dp</dimen>
+    <dimen name="time_bar_offset_x_5">0dp</dimen>
+
+    <dimen name="time_bar_offset_y_6">0dp</dimen>
+    <dimen name="time_bar_offset_x_6">0dp</dimen>
+
+    <dimen name="time_bar_offset_y_7">0dp</dimen>
+    <dimen name="time_bar_offset_x_7">0dp</dimen>
+
+    <dimen name="cards_center_width">120dp</dimen>
+    <dimen name="cards_center_height">80dp</dimen>
+
+    <dimen name="card_w">96dp</dimen>
+    <dimen name="card_h">148dp</dimen>
+    <dimen name="community_gap">10dp</dimen>
+    <dimen name="community_gap_large">16dp</dimen>
+
+    <dimen name="player_name_text_size">18sp</dimen>
+    <dimen name="player_action_text_size">18sp</dimen>
+
+</resources>

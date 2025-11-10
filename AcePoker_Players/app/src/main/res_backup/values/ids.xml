@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tag_down_x" type="id"/>
+    <item name="tag_down_y" type="id"/>
+    <item name="tag_start_tx" type="id"/>
+    <item name="tag_start_ty" type="id"/>
+    <item name="tag_stack_text" type="id"/>  <!-- для сохранения текста стэка -->
+</resources>

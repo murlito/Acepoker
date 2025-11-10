@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 1) Деревянный кант -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="56dp"/>
+            <solid android:color="#9C4E17"/>
+            <stroke android:width="6dp" android:color="#B5601C"/>
+        </shape>
+    </item>
+
+    <!-- 2) Внутренняя тень-углубление -->
+    <item android:insetLeft="8dp" android:insetTop="8dp"
+        android:insetRight="8dp" android:insetBottom="8dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="48dp"/>
+            <gradient
+                android:type="linear"
+                android:startColor="#80300000"
+                android:endColor="#00000000"
+                android:angle="270"/>
+        </shape>
+    </item>
+
+    <!-- 3) Зелёное сукно -->
+    <item android:insetLeft="16dp" android:insetTop="16dp"
+        android:insetRight="16dp" android:insetBottom="16dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="42dp"/>
+            <solid android:color="#0D5C2A"/>
+            <stroke android:width="4dp" android:color="#1C7A3B"/>
+        </shape>
+    </item>
+
+    <!-- 4) Внутренняя тонкая окантовка -->
+    <item android:insetLeft="28dp" android:insetTop="28dp"
+        android:insetRight="28dp" android:insetBottom="28dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="36dp"/>
+            <stroke android:width="2dp" android:color="#2D9E57"/>
+        </shape>
+    </item>
+
+</layer-list>

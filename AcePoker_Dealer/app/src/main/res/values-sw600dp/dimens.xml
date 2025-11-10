@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="badge_w">174dp</dimen>
+    <dimen name="badge_h">67dp</dimen>
+    <dimen name="badge_text_pad">10dp</dimen>
+    <dimen name="badge_icon_pad">10dp</dimen>
+    <dimen name="badge_name_size">18sp</dimen>
+    <dimen name="badge_info_size">16sp</dimen>
+    <dimen name="elev_badge">8dp</dimen>
+    <dimen name="badge_padding">16dp</dimen>
+    <dimen name="badge_icon_area_width">60dp</dimen>
+
+    <dimen name="card_w">77dp</dimen>
+    <dimen name="card_h">110dp</dimen>
+    <dimen name="community_gap">15dp</dimen>
+    <dimen name="community_gap_large">22dp</dimen>
+
+    <dimen name="hole_card_width">90dp</dimen>
+    <dimen name="hole_card_overlap">-60dp</dimen>
+
+    <dimen name="toggle_width">200dp</dimen>
+    <dimen name="toggle_height">150dp</dimen>
+
+    <dimen name="time_bar_height_1">8dp</dimen>
+    <dimen name="time_bar_side_inset_1">24dp</dimen>
+    <dimen name="time_bar_offset_y_1">0dp</dimen>
+    <dimen name="time_bar_offset_x_1">0dp</dimen>
+
+    <dimen name="time_bar_height_2">8dp</dimen>
+    <dimen name="time_bar_side_inset_2">24dp</dimen>
+    <dimen name="time_bar_offset_y_2">0dp</dimen>
+    <dimen name="time_bar_offset_x_2">0dp</dimen>
+
+    <dimen name="time_bar_height_3">8dp</dimen>
+    <dimen name="time_bar_side_inset_3">24dp</dimen>
+    <dimen name="time_bar_offset_y_3">0dp</dimen>
+    <dimen name="time_bar_offset_x_3">0dp</dimen>
+
+</resources>

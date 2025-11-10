@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/boardRoot"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingLeft="@dimen/board_padding_h"
+    android:paddingRight="@dimen/board_padding_h"
+    android:paddingTop="@dimen/board_padding_v"
+    android:paddingBottom="@dimen/board_padding_v">
+
+    <ImageView
+        android:id="@+id/c1"
+        android:layout_width="@dimen/card_width"
+        android:layout_height="@dimen/card_height"
+        android:layout_marginRight="@dimen/flop_gap"
+        android:src="@drawable/card_back_aceui"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"/>
+
+    <ImageView
+        android:id="@+id/c2"
+        android:layout_width="@dimen/card_width"
+        android:layout_height="@dimen/card_height"
+        android:layout_marginRight="@dimen/flop_gap"
+        android:src="@drawable/card_back_aceui"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"/>
+
+    <ImageView
+        android:id="@+id/c3"
+        android:layout_width="@dimen/card_width"
+        android:layout_height="@dimen/card_height"
+        android:layout_marginRight="@dimen/flop_gap"
+        android:src="@drawable/card_back_aceui"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"/>
+
+    <ImageView
+        android:id="@+id/c4"
+        android:layout_width="@dimen/card_width"
+        android:layout_height="@dimen/card_height"
+        android:layout_marginRight="@dimen/flop_gap"
+        android:src="@drawable/card_back_aceui"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"/>
+
+    <ImageView
+        android:id="@+id/c5"
+        android:layout_width="@dimen/card_width"
+        android:layout_height="@dimen/card_height"
+        android:src="@drawable/card_back_aceui"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"/>
+</LinearLayout>

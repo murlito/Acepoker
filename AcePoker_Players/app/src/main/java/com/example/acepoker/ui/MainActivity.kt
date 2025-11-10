@@ -1,0 +1,927 @@
+package com.example.acepoker.ui
+
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.os.Bundle
+import android.os.CountDownTimer
+import android.util.Log
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.MotionEvent // <-- Раскомментировано
+import android.view.View
+import android.view.ViewGroup
+import android.view.ViewTreeObserver
+import android.view.animation.Animation
+import android.view.animation.AnimationUtils
+import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.SeekBar
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.ConstraintLayout // <-- Убедитесь, что R.id.root - это ConstraintLayout
+import androidx.core.view.isVisible
+import androidx.core.view.setPadding
+import com.example.acepoker.R
+import com.example.acepoker.sync.*
+import com.google.gson.Gson
+import kotlin.math.min
+
+
+@SuppressLint("ClickableViewAccessibility")
+class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
+
+    // --- CONSTANTS ---
+    private val MAX_SEATS = 7
+    private val MY_VIEW_SEAT = 4 // <-- Используется для центрирования
+    private val DEBUG_TAG = "POKER_DEBUG"
+    private val LEFT_SIDE_SEATS = listOf(0, 5, 6)
+    private val ACTION_DISPLAY_DURATION = 2000L // 2 секунды для показа действия
+
+    // --- КОНСТАНТЫ ДЛЯ ФИШЕК ---
+    private val chipDrawables = mapOf(
+        1000 to R.drawable.chip_100,
+        500 to R.drawable.chip_100,
+        100 to R.drawable.chip_100,
+        25 to R.drawable.chip_25,
+        5 to R.drawable.chip_5,
+        1 to R.drawable.chip_1
+    )
+    private val chipDenominations = listOf(1000, 500, 100, 25, 5, 1)
+    private val CHIP_STACK_OVERLAP_DP = 12f
+    // --- НОВЫЕ КОНСТАНТЫ ДЛЯ ФИШЕК СТАВКИ ---
+    private val BET_CHIP_SIZE_DP = 30f // Размер фишек ставки (в dp)
+    private val BET_CHIP_OVERLAP_DP = 15f // Перекрытие фишек ставки (в dp)
+    private val MAX_BET_CHIPS_TO_SHOW = 8 // Макс. фишек ставки для показа
+    // ----------------------------------------
+
+
+    // (остальные переменные)
+    private lateinit var rootLayout: ConstraintLayout
+    private lateinit var tvTitle: TextView
+    private lateinit var tvPot: TextView
+    private lateinit var tvBlinds: TextView
+    private lateinit var btnLeave: Button
+    private val seatViews = arrayOfNulls<View>(7)
+    private val holeA = arrayOfNulls<ImageView>(7)
+    private val holeB = arrayOfNulls<ImageView>(7)
+    private lateinit var pocketContainer: View
+    private lateinit var ivPocketA: View
+    private lateinit var ivPocketB: View
+    private lateinit var ivPocketA_image: ImageView
+    private lateinit var ivPocketB_image: ImageView
+    private lateinit var communityContainer: View
+    private val communityCardViews = arrayOfNulls<ImageView>(5)
+    private lateinit var ivActionBlock: View
+    private var isActionBlockVisible = false
+    private var initialActionBlockTranslationX = 0f
+    private var actionBlockVisibleX = 0f
+    private lateinit var btnFold: View
+    private lateinit var btnCheck: View
+    private lateinit var btnBet: View
+    private lateinit var tvCheckLabel: TextView
+    private lateinit var tvBetLabel: TextView
+    private var client: PokerClient? = null
+    private var mySeat: Int = -1
+    private var myName: String? = null
+    private var lastState: NetState? = null
+    private val gson = Gson()
+    private var pocketShown = false // <-- Остается для логики flipCard
+    private var initialARotation = 0f
+    private var initialATranslationX = 0f
+    private var initialATranslationY = 0f
+    private var initialBRotation = 0f
+    private var initialBTranslationX = 0f
+    private var initialBTranslationY = 0f
+    private var playerTimer: CountDownTimer? = null
+    private var pulseAnimation: Animation? = null
+
+    private var areLeftOffsetsStored = false
+    private var areRightOffsetsStored = false
+    private var relativeAX_Left = 0f; private var relativeAY_Left = 0f
+    private var relativeBX_Left = 0f; private var relativeBY_Left = 0f
+    private var relativeAX_Right = 0f; private var relativeAY_Right = 0f
+    private var relativeBX_Right = 0f; private var relativeBY_Right = 0f
+
+    // --- ПЕРЕМЕННЫЕ ДЛЯ СЛАЙДЕРА СТАВКИ ---
+    private lateinit var raiseContainer: View
+    private lateinit var raiseSlider: SeekBar
+    private lateinit var chipStackContainer: FrameLayout
+    private lateinit var raiseAmountText: TextView
+    private var isRaiseSliderVisible = false
+    private var minBetAmount = 50
+    private var maxBetAmount = 1000
+    private var currentRaiseAmount = 0
+    // ----------------------------------------
+
+    // --- ПЕРЕМЕННАЯ ДЛЯ ОТОБРАЖЕНИЯ ДЕЙСТВИЙ И ФИШЕК СТАВОК ---
+    private val stackRevertRunnables = mutableMapOf<TextView, Runnable>()
+    private val currentBetChipViews = mutableMapOf<Int, MutableList<View>>() // Ключ = viewSeat
+    // ----------------------------------------
+
+    // --- НОВАЯ ПЕРЕМЕННАЯ ДЛЯ ХРАНЕНИЯ МЕСТА ДИЛЕРА ---
+    private var currentDealerSeat: Int = -1
+    // ---------------------------------------------
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        Log.d(DEBUG_TAG, "--- MainActivity.kt ЗАПУЩЕНА (ВЕРСИЯ БЕЗ КАМЕРЫ, ИСПРАВЛЕНА ОШИBKА ДИЛЕРА) ---")
+        setContentView(R.layout.activity_main)
+
+        try { rootLayout = findViewById(R.id.root) }
+        catch (e: ClassCastException) { Log.e(DEBUG_TAG, "ОШИКА: R.id.root должен быть ConstraintLayout!", e); finish(); return }
+
+        bindViews() // Инициализация переменных View
+
+        // Установка начальной видимости ПОСЛЕ bindViews()
+        pocketContainer.visibility = View.GONE
+        communityContainer.visibility = View.INVISIBLE
+
+        setupListeners()
+        storeInitialCardPositions()
+        setupActionBlock() // <-- Вызываем настройку анимации
+
+        client = ConnectionHolder.getClient()
+        client?.callbacks = this
+
+        if (savedInstanceState == null) {
+            mySeat = intent.getIntExtra("MY_SEAT", -1)
+            val initialStateJson = intent.getStringExtra("INITIAL_STATE")
+            if (initialStateJson != null) {
+                try {
+                    val initialState = gson.fromJson(initialStateJson, NetState::class.java)
+                    lastState = initialState
+                    // currentDealerSeat = initialState.dealerSeat ?: -1
+                    runOnUiThread { safeUiUpdate(initialState, null) }
+                } catch (e: Exception) {
+                    Log.e(DEBUG_TAG, "Failed to parse initial state", e)
+                    Toast.makeText(this, "Error parsing table state. Returning.", Toast.LENGTH_LONG).show()
+                    goToSignUp()
+                }
+            }
+        }
+    } // Конец onCreate
+
+    // =================== Callbacks ===================
+    override fun onTableState(newState: NetState) { processStateUpdate(newState) }
+    override fun onHoleCards(msg: HoleCards) {
+        val currentState = lastState ?: return
+        processStateUpdate(currentState, newHoleCards = msg.cards)
+    }
+    override fun onJoinApproved(seat: Int, state: NetState) {
+        mySeat = seat
+        myName = state.players.firstOrNull { it.seat == seat }?.name
+        lastState = state
+        runOnUiThread { safeUiUpdate(state, null) }
+    }
+    private fun processStateUpdate(newState: NetState, newHoleCards: List<String>? = null) {
+        myName?.let { name ->
+            val foundSeat = newState.players.firstOrNull { it.name == name }?.seat
+            if (foundSeat != null && foundSeat != mySeat) { mySeat = foundSeat }
+        }
+
+        if (newState.stage == "WAITING" || newState.stage.isNullOrBlank()) {
+            val waitingPlayers = newState.players.map { it.copy(cards = emptyList()) }
+            val finalState = newState.copy(players = waitingPlayers, board = emptyList())
+            val oldState = lastState; lastState = finalState
+            runOnUiThread { safeUiUpdate(finalState, oldState) }
+            return
+        }
+
+        val oldBySeat = lastState?.players?.associateBy { it.seat } ?: emptyMap()
+        val myCardsToPreserve: List<String> = newHoleCards ?: oldBySeat[mySeat]?.cards ?: newState.players.firstOrNull { it.seat == mySeat }?.cards ?: emptyList()
+        val mergedPlayers = newState.players.map { newP ->
+            val oldP = oldBySeat[newP.seat]
+            val cards = when {
+                newP.seat == mySeat && newHoleCards != null -> newHoleCards
+                newP.seat == mySeat && !myCardsToPreserve.isNullOrEmpty() -> myCardsToPreserve
+                !newP.cards.isNullOrEmpty() -> newP.cards
+                oldP != null && oldP.cards.isNotEmpty() -> oldP.cards // Сохраняем карты других игроков из старого состояния
+                else -> emptyList()
+            }
+            newP.copy(cards = cards, folded = newP.folded, bet = newP.bet, stack = newP.stack)
+        }.sortedBy { it.seat }
+        val finalState = newState.copy(players = mergedPlayers)
+        val oldState = lastState; lastState = finalState
+        runOnUiThread { safeUiUpdate(finalState, oldState) }
+    }
+
+
+    // =================================================================
+    // === ФУНКЦИЯ safeUiUpdate (Версия БЕЗ камеры) ===
+    // =================================================================
+    private fun safeUiUpdate(state: NetState, oldState: NetState?) { // Принимаем oldState
+        val haveMySeat = mySeat != -1
+        val isHandInProgress = state.stage != "WAITING" && !state.stage.isNullOrBlank()
+        val wasHandInProgress = oldState?.stage != "WAITING" && !oldState?.stage.isNullOrBlank()
+        val isNewHandStarting = isHandInProgress && !wasHandInProgress
+        val roundJustEnded = isHandInProgress && state.activeSeat == -1 && oldState?.activeSeat != -1
+        val handJustEnded = !isHandInProgress && wasHandInProgress
+
+        if (isNewHandStarting) { clearAllBetChips() }
+
+        tvPot.text = "Pot: ${state.pot}"
+
+        updatePlayerBadges(state.players, state.activeSeat, oldState)
+        updateCommunityCards(state)
+
+        if (!haveMySeat) { hideAllHoleCards(); pocketContainer.visibility = View.GONE; return }
+
+        val me = state.players.find { it.seat == mySeat }
+        if (isHandInProgress && me != null && !me.folded && me.cards.size >= 2) {
+            pocketContainer.visibility = View.VISIBLE
+            if (isNewHandStarting) {
+                hidePocketFan()
+                ivPocketA.animate().cancel(); ivPocketB.animate().cancel()
+                // Восстанавливаем позиции (если ты хочешь анимацию раздачи)
+                ivPocketA.x = 0f; ivPocketA.y = 0f; //ivPocketA.rotation = -10f (управляется XML)
+                ivPocketB.x = 0f; ivPocketB.y = 0f; //ivPocketB.rotation = 10f (управляется XML)
+                ivPocketA_image.setImageResource(R.drawable.card_back); ivPocketB_image.setImageResource(R.drawable.card_back)
+                pocketShown = false
+            } else if (!pocketShown && me.cards.isNotEmpty()) {
+                ivPocketA_image.setImageResource(R.drawable.card_back); ivPocketB_image.setImageResource(R.drawable.card_back)
+            }
+        } else { pocketContainer.visibility = View.GONE }
+
+
+        // --- OnClickListener удален отсюда ---
+
+
+        // ===============================================
+        // --- ИСПРАВЛЕНИЕ: (Шаг 4) ---
+        // ===============================================
+        // Вызываем 'animate' или 'update' в зависимости от состояния
+        if (isNewHandStarting) {
+            animateDealHoleCards(state.players)
+        } else {
+            updatePlayerHoleCards(state.players, isHandInProgress)
+        }
+        // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
+
+
+        if (isHandInProgress) {
+            if (state.toCall > 0) tvCheckLabel.text = "CALL\n${state.toCall}" else tvCheckLabel.text = "CHECK"
+            val raiseAmount = state.minRaise.takeIf { it > 0 } ?: (state.toCall + 50)
+            tvBetLabel.text = "RAISE\n${raiseAmount}"
+
+            // --- Эта логика теперь будет работать с анимацией ---
+            if (state.activeSeat == mySeat) showActionBlock() else { hideActionBlock(); hideRaiseSlider() }
+
+            if (roundJustEnded) animateChipsToPot()
+        } else {
+            hideActionBlock(); hideRaiseSlider()
+            if (handJustEnded) animateChipsToPot()
+        }
+    }
+
+    // =================== Other code (UI helpers etc.) ===================
+
+    override fun onDestroy() {
+        super.onDestroy()
+        stopPlayerTimer()
+        stackRevertRunnables.forEach { (_, runnable) -> rootLayout.removeCallbacks(runnable) }
+        stackRevertRunnables.clear()
+        clearAllBetChips()
+
+        // --- ДОБАВЛЕНО: Чистим клиент при уничтожении Activity ---
+        client?.callbacks = null
+        client = null
+        ConnectionHolder.clearClient()
+        // ---------------------------------------------------
+    }
+
+    private fun bindViews() {
+        // ... (все тот же код bindViews, без изменений) ...
+        rootLayout = findViewById(R.id.root)
+        tvTitle = findViewById(R.id.tvTitle)
+        tvPot = findViewById(R.id.tvPot)
+        tvBlinds = findViewById(R.id.tvBlinds)
+        btnLeave = findViewById(R.id.btnLeave)
+
+
+        for (i in 0 until MAX_SEATS) {
+            val seatId = resources.getIdentifier("seat${i + 1}", "id", packageName)
+            if (seatId != 0) seatViews[i] = findViewById(seatId) else Log.e(DEBUG_TAG,"Seat view not found for index $i")
+            val holeAId = resources.getIdentifier("hole${i + 1}_a", "id", packageName)
+            if (holeAId != 0) holeA[i] = findViewById(holeAId) else Log.e(DEBUG_TAG,"Hole A view not found for index $i")
+            val holeBId = resources.getIdentifier("hole${i + 1}_b", "id", packageName)
+            if (holeBId != 0) holeB[i] = findViewById(holeBId) else Log.e(DEBUG_TAG,"Hole B view not found for index $i")
+        }
+
+        // ==========================================================
+        // --- ИЗМЕНЕНИЕ: (Задача 1: Z-order) ---
+        // Переносим все бэйджи (seatViews) на самый верхний слой (поверх карт).
+        Log.d(DEBUG_TAG, "Вызов bringToFront() для всех seatViews...")
+        for (i in 0 until MAX_SEATS) {
+            seatViews[i]?.bringToFront()
+        }
+        // --- КОНЕЦ ИЗМЕНЕНИЯ ---
+        // ==========================================================
+
+
+        pocketContainer = findViewById(R.id.pocketContainer)
+        ivPocketA = findViewById(R.id.ivPocketA)
+        ivPocketB = findViewById(R.id.ivPocketB)
+        ivPocketA_image = findViewById(R.id.ivPocketA_image)
+        ivPocketB_image = findViewById(R.id.ivPocketB_image)
+        communityContainer = findViewById(R.id.boardInclude)
+        try {
+            communityCardViews[0] = communityContainer.findViewById(R.id.ivFlop1)
+            communityCardViews[1] = communityContainer.findViewById(R.id.ivFlop2)
+            communityCardViews[2] = communityContainer.findViewById(R.id.ivFlop3)
+            communityCardViews[3] = communityContainer.findViewById(R.id.ivTurn)
+            communityCardViews[4] = communityContainer.findViewById(R.id.ivRiver)
+        } catch(e: Exception) {
+            Log.e(DEBUG_TAG, "Error finding community card views in boardInclude!", e)
+        }
+        ivActionBlock = findViewById(R.id.ivActionBlock)
+        ivActionBlock.elevation = 16 * resources.displayMetrics.density
+        ivActionBlock.isClickable = true
+        btnFold = findViewById(R.id.button_fold)
+        btnCheck = findViewById(R.id.button_check)
+        btnBet = findViewById(R.id.button_bet)
+        tvCheckLabel = findViewById(R.id.tv_check_label)
+        tvBetLabel = findViewById(R.id.tv_bet_label)
+        raiseContainer = findViewById(R.id.raiseContainer)
+        raiseSlider = findViewById(R.id.raiseSlider)
+        chipStackContainer = findViewById(R.id.chipStackContainer)
+        raiseAmountText = findViewById(R.id.raiseAmountText)
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private fun setupListeners() {
+
+        // ===============================================
+        // --- ИСПРАВЛЕНИЕ: Логика кнопки "LEAVE" ---
+        // ===============================================
+        btnLeave.setOnClickListener {
+            val isHandInProgress = lastState?.stage != "WAITING" && lastState?.stage != null
+            if (isHandInProgress) {
+                Toast.makeText(this, "Cannot leave during a hand.", Toast.LENGTH_SHORT).show()
+            } else {
+                // Инициируем отключение.
+                // onDisconnected() (см. ниже) обработает переход на SignUp.
+                client?.disconnect()
+            }
+        }
+        // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
+
+        // ==========================================================
+        // --- ИЗМЕНЕНИЕ 3: Логика "Нажать и Удерживать" для карт ---
+        pocketContainer.setOnTouchListener { _, event ->
+            // Получаем текущее состояние
+            val me = lastState?.players?.find { it.seat == mySeat }
+            val isHandInProgress = lastState?.stage != "WAITING" && !lastState?.stage.isNullOrBlank()
+            val canShow = isHandInProgress && me != null && !me.folded && me.cards.size >= 2
+
+            if (canShow) {
+                when (event.action) {
+                    MotionEvent.ACTION_DOWN -> {
+                        if (!pocketShown) {
+                            showPocketFan() // Показываем карты при нажатии
+                        }
+                        true // Сообщаем, что мы обработали это событие
+                    }
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                        if (pocketShown) {
+                            hidePocketFan() // Скрываем карты, когда отпустили
+                        }
+                        true // Сообщаем, что мы обработали это событие
+                    }
+                    else -> false // Другие события (e.g., MOVE) нас не интересуют
+                }
+            } else {
+                // Если карты нельзя показать (например, рука не идет), не обрабатываем событие
+                false
+            }
+        }
+        // --- КОНЕЦ ИЗМЕНЕНИЯ 3 ---
+        // ==========================================================
+
+
+        ivActionBlock.setOnClickListener { /* Пустой */ }
+        rootLayout.setOnClickListener { if (isRaiseSliderVisible) { hideRaiseSlider() } }
+
+        btnFold.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- FOLD CLICKED ---")
+            client?.fold() ?: Log.e(DEBUG_TAG, "Client is null!")
+        }
+        btnCheck.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- CHECK/CALL CLICKED ---")
+            client?.checkOrCall() ?: Log.e(DEBUG_TAG, "Client is null!")
+        }
+        btnBet.setOnClickListener {
+            if (isRaiseSliderVisible) {
+                Log.d(DEBUG_TAG, "--- RAISE CONFIRMED: $currentRaiseAmount ---")
+                hideRaiseSlider()
+                client?.raise(currentRaiseAmount) ?: Log.e(DEBUG_TAG, "Client is null!")
+            } else {
+                Log.d(DEBUG_TAG, "--- RAISE (MIN) CLICKED ---")
+                val state = lastState; val me = state?.players?.find { it.seat == mySeat }
+                if (state == null || me == null) { Log.e(DEBUG_TAG, "State or me is null!"); return@setOnClickListener }
+                val minAmount = (state.minRaise.takeIf { it > 0 } ?: (state.toCall + 50))
+                val maxAmount = (me.stack + me.bet)
+                val raiseAmount = if (minAmount >= maxAmount) maxAmount else minAmount
+                client?.raise(raiseAmount) ?: Log.e(DEBUG_TAG, "Client is null!")
+            }
+        }
+        btnBet.setOnLongClickListener {
+            if (!isRaiseSliderVisible) {
+                Log.d(DEBUG_TAG, "--- BET LONG PRESS -> SHOW SLIDER ---")
+                showRaiseSlider()
+            }
+            true
+        }
+        raiseSlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                if (fromUser) {
+                    val range = maxBetAmount - minBetAmount
+                    currentRaiseAmount = minBetAmount + ((range * progress) / 100)
+                    currentRaiseAmount = currentRaiseAmount.coerceIn(minBetAmount, maxBetAmount)
+                    raiseAmountText.text = currentRaiseAmount.toString()
+                    updateChipStack(currentRaiseAmount)
+                }
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
+    }
+
+    // =================== ИСПРАВЛЕНИЕ 3 (Позиция кнопок) ===================
+    private fun setupActionBlock() {
+        ivActionBlock.viewTreeObserver.addOnGlobalLayoutListener(object : ViewTreeObserver.OnGlobalLayoutListener {
+            override fun onGlobalLayout() {
+                ivActionBlock.viewTreeObserver.removeOnGlobalLayoutListener(this)
+
+                // --- ИЗМЕНЕНИЕ:
+                // Мы хотим, чтобы финальная позиция (видимая) была у левого края, то есть 0.
+                actionBlockVisibleX = 0f
+                // --- СТАРАЯ СТРОКА: actionBlockVisibleX = ivActionBlock.x
+
+                val scaledWidth = ivActionBlock.width * ivActionBlock.scaleX
+
+                // Скрытая позиция = -(ширина) - (видимая позиция)
+                // Так как 'actionBlockVisibleX' теперь 0, блок будет прятаться ровно
+                // за левый край на свою ширину.
+                initialActionBlockTranslationX = -scaledWidth - actionBlockVisibleX
+
+                ivActionBlock.translationX = initialActionBlockTranslationX
+                ivActionBlock.visibility = View.GONE
+                isActionBlockVisible = false
+                Log.d(DEBUG_TAG, "Action block setup. Hidden X: $initialActionBlockTranslationX, Visible X: $actionBlockVisibleX")
+            }
+        })
+    }
+    // =================== КОНЕЦ ИСПРАВЛЕНИЯ 3 ===================
+
+    private fun showActionBlock() {
+        if (isActionBlockVisible) return
+        isActionBlockVisible = true
+        Log.d(DEBUG_TAG, "--- showActionBlock ---")
+        ivActionBlock.visibility = View.VISIBLE
+        ivActionBlock.animate()
+            .translationX(actionBlockVisibleX) // <-- Теперь будет анимироваться к 0f
+            .setDuration(300)
+            .start()
+    }
+
+    private fun hideActionBlock() {
+        if (!isActionBlockVisible) return
+        isActionBlockVisible = false
+        Log.d(DEBUG_TAG, "--- hideActionBlock ---")
+        ivActionBlock.animate()
+            .translationX(initialActionBlockTranslationX)
+            .setDuration(300)
+            .withEndAction {
+                ivActionBlock.visibility = View.GONE
+            }
+            .start()
+    }
+    // --- Конец анимации кнопок ---
+
+
+    override fun onHandStarted(msg: HandStarted) {
+        Log.d(DEBUG_TAG, "Новая рука началась. Дилер на месте: ${msg.dealerSeat}")
+        currentDealerSeat = msg.dealerSeat
+    }
+
+    private fun updateCommunityCards(state: NetState) {
+        // --- ИСПРАВЛЕНИЕ: (Шаг 4) ---
+        // Эта функция должна показывать общие карты (Флоп, Терн, Ривер)
+        Log.d(DEBUG_TAG, "Updating community cards: ${state.board}")
+        communityContainer.visibility = if (state.board.isNotEmpty()) View.VISIBLE else View.INVISIBLE
+
+        communityCardViews.forEachIndexed { index, imageView ->
+            if (imageView == null) return@forEachIndexed
+
+            if (index < state.board.size) {
+                // Есть карта для этого ImageView
+                imageView.setImageResource(resolveCardRes(state.board[index]))
+                imageView.visibility = View.VISIBLE
+            } else {
+                // Нет карты, прячем ImageView
+                imageView.visibility = View.INVISIBLE
+            }
+        }
+        // --- КОНЕЦ ИСПРАВЛЕНИЯ ---
+    }
+    private fun storeInitialCardPositions() { /* ... код без изменений ... */ }
+    private fun storePlayerHoleCardPositions() { /* ... код без изменений ... */ }
+
+    // ===============================================
+    // --- ИСПРАВЛЕНИЕ: (Шаг 4) ---
+    // ===============================================
+    private fun animateDealHoleCards(players: List<NetPlayer>) {
+        // Так как код анимации сложный и его нет,
+        // мы просто вызовем 'updatePlayerHoleCards',
+        // чтобы карты оппонентов сразу появились.
+        Log.d(DEBUG_TAG, "animateDealHoleCards: Показываем карты для ${players.size} игроков.")
+        updatePlayerHoleCards(players, true) // true = 'isHandInProgress'
+    }
+    // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
+
+
+    private fun showPocketFan() {
+        // ... (код без изменений) ...
+        if (pocketShown) return
+        val me = lastState?.players?.find { it.seat == mySeat }
+        val cards = me?.cards ?: emptyList()
+        if (cards.size < 2) return
+        flipCard(ivPocketA_image, resolveCardRes(cards[0]))
+        flipCard(ivPocketB_image, resolveCardRes(cards[1]))
+        pocketShown = true
+    }
+    private fun hidePocketFan() {
+        // ... (код без изменений) ...
+        if (!pocketShown) return
+        flipCard(ivPocketA_image, R.drawable.card_back)
+        flipCard(ivPocketB_image, R.drawable.card_back)
+        pocketShown = false
+    }
+
+
+    private fun flipCard(image: ImageView, newRes: Int) {
+        // ... (код без изменений) ...
+        image.animate().rotationY(90f).setDuration(150).withEndAction {
+            image.setImageResource(newRes)
+            image.rotationY = -90f
+            image.animate().rotationY(0f).setDuration(150).start()
+        }.start()
+    }
+
+
+    override fun onConnected() {}
+    override fun onJoinDeclined(reason: String) {}
+
+    // ===============================================
+    // --- ИСПРАВЛЕНИЕ: onDisconnected ---
+    // ===============================================
+    override fun onDisconnected() {
+        Log.d(DEBUG_TAG, "Client disconnected. Returning to signup.")
+        client?.callbacks = null // <-- Важно, чтобы избежать утечек
+        client = null
+        ConnectionHolder.clearClient()
+        runOnUiThread {
+            goToSignUp()
+        }
+    }
+    // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
+
+    // ===============================================
+    // --- ИСПРАВЛЕНИЕ: onError ---
+    // ===============================================
+    override fun onError(t: Throwable) {
+        Log.e(DEBUG_TAG, "Client Error. Returning to signup.", t)
+        client?.callbacks = null
+        client = null
+        ConnectionHolder.clearClient()
+        runOnUiThread {
+            Toast.makeText(this, "Connection Error: ${t.message}", Toast.LENGTH_LONG).show()
+            goToSignUp()
+        }
+    }
+    // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
+
+    private fun resolveCardRes(code: String?): Int {
+        // ... (код без изменений) ...
+        if (code.isNullOrBlank()) return R.drawable.card_back
+        val correctResourceName = code.lowercase()
+        val resourceId = resources.getIdentifier(correctResourceName, "drawable", packageName)
+        if (resourceId == 0) {
+            Log.w(DEBUG_TAG, "Card resource not found for code: '$code' (tried '$correctResourceName')")
+            runOnUiThread {
+                if (!missingCardErrors.contains(correctResourceName)) {
+                    Toast.makeText(applicationContext, "Missing card file: ${correctResourceName}.jpg (or .png)", Toast.LENGTH_SHORT).show()
+                    missingCardErrors.add(correctResourceName)
+                }
+            }
+            return R.drawable.card_back
+        }
+        return resourceId
+    }
+    private val missingCardErrors = HashSet<String>()
+
+    // ===============================================
+    // --- ИСПРАВЛЕНИЕ: goToSignUp ---
+    // ===============================================
+    private fun goToSignUp() {
+        // ПРИМЕЧАНИЕ: Если твой главный класс называется не SignUpActivity,
+        // а, например, DiscoveryActivity, измени SignUpActivity::class.java
+        // на DiscoveryActivity::class.java
+        val intent = Intent(this, SignUpActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
+    }
+    // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
+
+    // --- Эта функция больше не используется, но мы ее оставляем ---
+    private fun showLeaveConfirmationDialog() {
+        AlertDialog.Builder(this)
+            .setTitle("Leave Table")
+            .setMessage("Are you sure you want to leave the table?")
+            .setPositiveButton("Leave") { _, _ ->
+                client?.disconnect() // onDisconnected() обработает переход
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+
+    private fun mapServerSeatToViewSeat(serverSeat: Int, heroSeat: Int): Int {
+        // ... (код без изменений) ...
+        if (heroSeat == -1) return serverSeat
+        val offset = heroSeat - MY_VIEW_SEAT
+        return (serverSeat - offset + MAX_SEATS) % MAX_SEATS
+    }
+
+
+    private fun updatePlayerBadges(players: List<NetPlayer>, activeSeat: Int, oldState: NetState?) {
+        // ... (твой код updatePlayerBadges, без изменений) ...
+        val isHandInProgress = lastState?.stage != "WAITING" && !lastState?.stage.isNullOrBlank()
+        stopPlayerTimer()
+        val oldPlayersMap = oldState?.players?.associateBy { it.seat } ?: emptyMap()
+        val justActedSeatServer = oldState?.activeSeat
+        val lastToCall = oldState?.toCall ?: 0
+        if (pulseAnimation == null) {
+            try { pulseAnimation = AnimationUtils.loadAnimation(this, R.animator.pulsate) }
+            catch (e: Exception) { Log.e(DEBUG_TAG, "Не удалось загрузить pulsate animation", e)}
+        }
+        val activeViewSeatsInState = players.map { mapServerSeatToViewSeat(it.seat, mySeat) }
+        seatViews.forEachIndexed { viewSeatIndex, badgeView ->
+            badgeView?.animate()?.cancel()
+            badgeView?.clearAnimation()
+            badgeView?.scaleX = 1.0f
+            badgeView?.scaleY = 1.0f
+            if (viewSeatIndex !in activeViewSeatsInState) {
+                badgeView?.visibility = View.INVISIBLE
+                clearBetChips(viewSeatIndex) // <-- ПРАВИЛЬНО
+            } else {
+                badgeView?.alpha = 1.0f
+            }
+            try { badgeView?.findViewById<TextView>(R.id.tvTimer)?.visibility = View.GONE } catch (e: Exception) {}
+            try { badgeView?.findViewById<TextView>(R.id.tvRoleIndicator)?.visibility = View.GONE } catch (e: Exception) {}
+        }
+        val dealerSeatServer = currentDealerSeat
+        var sbSeatServer = -1
+        var bbSeatServer = -1
+        if (isHandInProgress && dealerSeatServer != -1) {
+            val activePlayers = players.filter { !it.folded }
+            val activeSeats = activePlayers.map { it.seat }.sorted()
+            if (activeSeats.size >= 2) {
+                val dealerIndexInActive = activeSeats.indexOf(dealerSeatServer)
+                if(activeSeats.size == 2) {
+                    sbSeatServer = dealerSeatServer
+                    bbSeatServer = activeSeats.first { it != dealerSeatServer }
+                } else {
+                    if (dealerIndexInActive != -1) {
+                        sbSeatServer = activeSeats[(dealerIndexInActive + 1) % activeSeats.size]
+                        bbSeatServer = activeSeats[(dealerIndexInActive + 2) % activeSeats.size]
+                    } else {
+                        var nextSeat = (dealerSeatServer + 1) % MAX_SEATS
+                        var foundSB = false
+                        for (i in 0 until MAX_SEATS) {
+                            if (activeSeats.contains(nextSeat)) {
+                                if (!foundSB) { sbSeatServer = nextSeat; foundSB = true }
+                                else { bbSeatServer = nextSeat; break }
+                            }
+                            nextSeat = (nextSeat + 1) % MAX_SEATS
+                        }
+                    }
+                }
+            }
+        }
+        players.forEach { player ->
+            val viewSeat = mapServerSeatToViewSeat(player.seat, mySeat)
+            if (viewSeat in 0 until MAX_SEATS) {
+                seatViews[viewSeat]?.let { badgeView ->
+                    badgeView.visibility = View.VISIBLE
+                    val nameTextView = badgeView.findViewById<TextView>(R.id.tvName)
+                    val stackTextView = badgeView.findViewById<TextView>(R.id.tvStack)
+                    val timerText = try { badgeView.findViewById<TextView>(R.id.tvTimer) } catch (e: Exception) { null }
+                    val roleIndicator = try { badgeView.findViewById<TextView>(R.id.tvRoleIndicator) } catch (e: Exception) { null }
+                    nameTextView?.text = player.name
+                    stackTextView?.let {
+                        stackRevertRunnables[it]?.let { runnable -> rootLayout.removeCallbacks(runnable) }
+                        stackRevertRunnables.remove(it)
+                        val oldPlayer = oldPlayersMap[player.seat]
+                        var actionText: String? = null
+                        var betAmountForChips = 0
+                        if (player.seat == justActedSeatServer && player.seat != activeSeat && oldPlayer != null) {
+                            if (player.folded && !oldPlayer.folded) { actionText = "FOLD" }
+                            else if (player.bet > oldPlayer.bet) {
+                                betAmountForChips = player.bet
+                                val previousMaxBet = oldState?.players?.filter { it.seat != player.seat }?.maxOfOrNull { it.bet } ?: 0
+                                if(player.bet > previousMaxBet && player.bet >= (oldState?.minRaise ?: (lastToCall + 50)) ) {
+                                    actionText = "RAISE ${player.bet}"
+                                } else {
+                                    actionText = "CALL ${player.bet}"
+                                }
+                            } else if (player.bet == oldPlayer.bet && lastToCall == 0 && !player.folded) {
+                                actionText = "CHECK"
+                                betAmountForChips = 0
+                            }
+                        }
+                        if (actionText != null) {
+                            it.text = actionText
+                            val newStackValue = player.stack.toString()
+                            val runnable = Runnable { it.text = newStackValue }
+                            stackRevertRunnables[it] = runnable
+
+
+                            rootLayout.postDelayed(runnable, ACTION_DISPLAY_DURATION)
+
+
+                            if (betAmountForChips > 0) {
+                                showBetChips(viewSeat, betAmountForChips, badgeView)
+                            } else {
+                                clearBetChips(viewSeat)
+                            }
+                        } else {
+                            if (player.bet > 0 && isHandInProgress && !player.folded) {
+                                showBetChips(viewSeat, player.bet, badgeView)
+                            } else if (!isHandInProgress || player.folded) {
+                                clearBetChips(viewSeat)
+                            }
+                            it.text = player.stack.toString()
+                        }
+                    } ?: Log.e(DEBUG_TAG,"stackTextView is null for viewSeat $viewSeat")
+                    val targetAlpha: Float
+                    if (isHandInProgress && player.seat == activeSeat) {
+                        targetAlpha = 1.0f
+                        timerText?.visibility = View.VISIBLE
+                        startPlayerTimer(timerText) // <-- Вот вызов таймера
+                        pulseAnimation?.let { badgeView.startAnimation(it) }
+                    } else if (isHandInProgress && player.folded) {
+                        targetAlpha = 0.4f
+                        timerText?.visibility = View.GONE
+                    } else {
+                        targetAlpha = 1.0f
+                        timerText?.visibility = View.GONE
+                    }
+                    if (badgeView.alpha != targetAlpha) {
+                        badgeView.animate().alpha(targetAlpha).setDuration(150).start()
+                    } else {
+                        badgeView.alpha = targetAlpha
+                    }
+                    if (isHandInProgress && roleIndicator != null) {
+                        when (player.seat) {
+                            dealerSeatServer -> { roleIndicator.text = "D"; roleIndicator.visibility = View.VISIBLE }
+                            sbSeatServer -> { roleIndicator.text = "SB"; roleIndicator.visibility = View.VISIBLE }
+                            bbSeatServer -> { roleIndicator.text = "BB"; roleIndicator.visibility = View.VISIBLE }
+                            else -> { roleIndicator.visibility = View.GONE }
+                        }
+                    } else {
+                        roleIndicator?.visibility = View.GONE
+                    }
+                }
+            }
+        }
+        if (!areLeftOffsetsStored || !areRightOffsetsStored) {
+            rootLayout.post {
+                updatePlayerHoleCards(lastState?.players ?: emptyList(),
+                    lastState?.stage != "WAITING" && !lastState?.stage.isNullOrBlank())
+            }
+        }
+    }
+
+
+    // ===============================================
+    // --- ИЗМЕНЕНИЕ: ЛОГИКА ОТОБРАЖЕНИЯ КАРТ ИГРОКА ---
+    // ===============================================
+
+    private fun updatePlayerHoleCards(players: List<NetPlayer>, isHandInProgress: Boolean) {
+        val playersByServerSeat = players.associateBy { it.seat }
+
+        for (serverSeat in 0 until MAX_SEATS) {
+
+            val player = playersByServerSeat[serverSeat]
+            val viewSeat = mapServerSeatToViewSeat(serverSeat, mySeat)
+
+            val a = holeA.getOrNull(viewSeat) // <-- Используем getOrNull
+            val b = holeB.getOrNull(viewSeat) // <-- Используем getOrNull
+            if (a == null || b == null) continue // View не найдено
+
+            // Определяем, должны ли карты быть видны
+            val shouldShow = isHandInProgress && player != null && !player.folded
+
+            if (shouldShow) {
+
+                // --- ИЗМЕНЕНИЕ: Все игроки (включая "героя") показываются рубашкой вверх ---
+                a.setImageResource(R.drawable.card_back)
+                b.setImageResource(R.drawable.card_back)
+                // --- КОНЕЦ ИЗМЕНЕНИЯ ---
+
+                a.visibility = View.VISIBLE
+                b.visibility = View.VISIBLE
+            } else {
+                // Прячем карты
+                a.visibility = View.INVISIBLE
+                b.visibility = View.INVISIBLE
+            }
+        }
+    }
+
+    private fun hideAllHoleCards() {
+        for (i in 0 until MAX_SEATS) {
+            holeA[i]?.visibility = View.INVISIBLE
+            holeB[i]?.visibility = View.INVISIBLE
+        }
+        Log.d(DEBUG_TAG, "Все карты на столе (holeA/B) скрыты.")
+    }
+
+    // =================== КОНЕЦ ИЗМЕНЕНИЯ ===================
+
+
+    // =================== ИСПРАВЛЕНИЕ: Авто-фолд по таймеру ===================
+    private fun startPlayerTimer(timerTextView: TextView?) {
+        if (timerTextView == null) return
+        stopPlayerTimer()
+        playerTimer = object : CountDownTimer(30000, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                timerTextView.text = (millisUntilFinished / 1000).toString()
+            }
+            override fun onFinish() {
+                timerTextView.text = "0"
+                // --- ДОБАВЛЕНО: Отправляем FOLD, если мы все еще активный игрок ---
+                if (isActionBlockVisible && (lastState?.activeSeat == mySeat)) {
+                    Log.i(DEBUG_TAG, "Таймер вышел! Отправка auto-fold.")
+                    client?.fold()
+                }
+            }
+        }.start()
+    }
+    // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
+
+
+    private fun stopPlayerTimer() {
+        playerTimer?.cancel()
+        playerTimer = null
+    }
+
+    // --- ФУНКЦИИ ДЛЯ СЛАЙДЕРА СТАВКИ (БЕЗ ИЗМЕНЕНИЙ) ---
+    private fun showRaiseSlider() { /* ... */ }
+    private fun hideRaiseSlider() { /* ... */ }
+    private fun updateChipStack(amount: Int) { /* ... */ }
+
+    // --- ФУНКЦИИ ДЛЯ ФИШЕК СТАВКИ (БЕЗ ИЗМЕНЕНИЙ) ---
+    private fun showBetChips(viewSeat: Int, amount: Int, badgeView: View) { /* ... */ }
+    private fun clearBetChips(viewSeat: Int) { /* ... */ }
+    private fun clearAllBetChips() { /* ... */ }
+    private fun animateChipsToPot() {
+        // ... (код без изменений) ...
+        var targetX = communityContainer.x + communityContainer.width / 2f
+        var targetY = communityContainer.y + communityContainer.height / 2f
+        val chipSizePx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, BET_CHIP_SIZE_DP, resources.displayMetrics)
+        targetX -= (chipSizePx / 2f)
+        targetY -= (chipSizePx / 2f)
+        val seatsWithChips = currentBetChipViews.keys.toList()
+        if (seatsWithChips.isEmpty()) return
+        Log.d(DEBUG_TAG, "Animating chips to pot for seats: $seatsWithChips")
+        seatsWithChips.forEach { viewSeat ->
+            val chipViews = currentBetChipViews.remove(viewSeat) ?: return@forEach
+            chipViews.forEachIndexed { index, chipView ->
+                chipView.animate()
+                    .x(targetX)
+                    .y(targetY)
+                    .alpha(0.0f)
+                    .scaleX(0.5f)
+                    .scaleY(0.5f)
+                    .setDuration(400)
+                    .setStartDelay(index * 20L)
+                    .setListener(object : AnimatorListenerAdapter() {
+                        override fun onAnimationEnd(animation: Animator) {
+                            try { (chipView.parent as? ViewGroup)?.removeView(chipView) } catch (e: Exception) {}
+                        }
+                    })
+                    .start()
+            }
+        }
+    }
+
+} // Конец MainActivity

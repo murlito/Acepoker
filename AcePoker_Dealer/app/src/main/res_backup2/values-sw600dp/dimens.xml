@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="elev_badge">7dp</dimen>
+    <dimen name="badge_padding">12dp</dimen>
+    <dimen name="badge_w">147dp</dimen>
+    <dimen name="badge_h">57dp</dimen>
+    <dimen name="badge_text_pad">8dp</dimen>
+    <dimen name="badge_icon_pad">8dp</dimen>
+    <dimen name="badge_name_size">16sp</dimen>
+    <dimen name="badge_info_size">14sp</dimen>
+
+    <dimen name="card_w">72dp</dimen>
+    <dimen name="card_h">104dp</dimen>
+    <dimen name="community_gap">12dp</dimen>
+    <dimen name="community_gap_large">18dp</dimen>
+
+    <dimen name="toggle_width">180dp</dimen>
+    <dimen name="toggle_height">130dp</dimen>
+</resources>

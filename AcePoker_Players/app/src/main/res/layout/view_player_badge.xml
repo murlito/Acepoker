@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="120dp"
+    android:layout_height="48dp"
+    android:padding="@dimen/badge_padding"
+    android:background="@drawable/bg_player_badge"
+    android:elevation="@dimen/elev_badge">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvPlayerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="PLAYER"
+            android:textStyle="bold"
+            android:textSize="@dimen/font_small"
+            android:textColor="#FFFFFFFF" />
+
+        <TextView
+            android:id="@+id/tvPlayerInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="10000"
+            android:textSize="@dimen/font_small"
+            android:textColor="#FFBFE7FF" />
+    </LinearLayout>
+</FrameLayout>

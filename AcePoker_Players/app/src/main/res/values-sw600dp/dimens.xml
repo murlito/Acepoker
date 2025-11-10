@@ -1,0 +1,49 @@
+<resources>
+    <dimen name="elev_badge">8dp</dimen>
+    <dimen name="badge_padding">14dp</dimen>
+    <dimen name="badge_w">169dp</dimen>
+    <dimen name="badge_h">66dp</dimen>
+    <dimen name="badge_text_pad">9dp</dimen>
+    <dimen name="badge_icon_pad">9dp</dimen>
+    <dimen name="badge_icon_area_width">63dp</dimen>
+    <dimen name="badge_name_size">18sp</dimen>
+    <dimen name="badge_info_size">16sp</dimen>
+
+    <dimen name="card_w">72dp</dimen>
+    <dimen name="card_h">104dp</dimen>
+    <dimen name="community_gap">12dp</dimen>
+    <dimen name="community_gap_large">18dp</dimen>
+
+    <dimen name="toggle_width">180dp</dimen>
+    <dimen name="toggle_height">130dp</dimen>
+
+    <dimen name="table_container_margin">24dp</dimen>
+    <dimen name="table_offset_x">-30dp</dimen>
+    <dimen name="table_offset_y">0dp</dimen>
+    <dimen name="elev_board">6dp</dimen>
+    <dimen name="table_outer_padding">12dp</dimen>
+    <dimen name="board_margin">18dp</dimen>
+    <dimen name="pocket_offset">0dp</dimen>
+    <dimen name="pocket_spacing">12dp</dimen>
+    <dimen name="pocket_margin_end">120dp</dimen>
+    <dimen name="pocket_margin_bottom">12dp</dimen>
+    <dimen name="seat_size">126dp</dimen>
+    <dimen name="seat_margin">18dp</dimen>
+    <dimen name="card_width">72dp</dimen>
+    <dimen name="card_height">104dp</dimen>
+    <dimen name="flop_gap">9dp</dimen>
+    <dimen name="cta_height">90dp</dimen>
+    <dimen name="pocket_peek_offset">95dp</dimen>
+    <dimen name="cta_margin">18dp</dimen>
+    <dimen name="cta_spacing">18dp</dimen>
+    <dimen name="hud_padding">18dp</dimen>
+    <dimen name="font_small">20sp</dimen>
+    <dimen name="font_medium">22sp</dimen>
+    <dimen name="font_regular">24sp</dimen>
+    <dimen name="font_large">26sp</dimen>
+    <dimen name="hole_card_width">60dp</dimen>
+    <dimen name="community_card_width">75dp</dimen>
+    <dimen name="community_card_height">105dp</dimen>
+    <dimen name="community_card_margin">6dp</dimen>
+    <dimen name="community_card_margin_large">18dp</dimen>
+</resources>

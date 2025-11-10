@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Declares IDs referenced from code even if the views are not present in layout -->
+    <item name="timeBar" type="id"/>
+</resources>

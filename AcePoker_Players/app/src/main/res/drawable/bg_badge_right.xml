@@ -1,0 +1,9 @@
+<resources>
+    <!-- Badge -->
+    <dimen name="badge_w">203dp</dimen>
+    <dimen name="badge_h">77dp</dimen>
+    <dimen name="badge_icon_pad">76dp</dimen>   <!-- ширина «иконки» в png -->
+    <dimen name="badge_text_pad">16dp</dimen>
+    <dimen name="badge_name_size">14sp</dimen>
+    <dimen name="badge_info_size">12sp</dimen>
+</resources>

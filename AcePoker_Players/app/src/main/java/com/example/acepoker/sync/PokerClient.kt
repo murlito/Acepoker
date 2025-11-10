@@ -1,0 +1,142 @@
+package com.example.acepoker.sync
+
+import android.util.Log
+import kotlinx.coroutines.*
+import org.json.JSONObject
+import java.io.BufferedReader
+import java.io.BufferedWriter
+import java.io.InputStreamReader
+import java.io.OutputStreamWriter
+import java.net.Socket
+
+class PokerClient(
+    private val host: String,
+    private val port: Int,
+    private val playerName: String,
+    private val stack: Int = 1000,
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+) {
+    companion object { private const val TAG = "PokerClient" }
+
+    interface Callbacks {
+        fun onConnected() {}
+        fun onJoinApproved(seat: Int, state: NetState) {}
+        fun onJoinDeclined(reason: String) {}
+        fun onTableState(state: NetState) {}
+        fun onHandStarted(msg: HandStarted) {}
+        fun onHoleCards(msg: HoleCards) {}
+        fun onDisconnected() {}
+        fun onError(t: Throwable) {}
+    }
+
+    private var job: Job? = null
+    private var socket: Socket? = null
+    private var writer: BufferedWriter? = null
+    var callbacks: Callbacks? = null
+
+    fun connect() {
+        if (job != null) return
+        job = scope.launch {
+            try {
+                socket = Socket(host, port)
+                val input = BufferedReader(InputStreamReader(socket!!.getInputStream()))
+                writer = BufferedWriter(OutputStreamWriter(socket!!.getOutputStream()))
+                callbacks?.onConnected()
+
+                val request = WireJson.joinRequest(playerName, stack).toString()
+                writer?.write(request); writer?.write("\n"); writer?.flush()
+
+                while (isActive) {
+                    val line = input.readLine() ?: break
+                    Log.d("SERVER_DATA", "Получено от сервера: $line")
+
+                    val obj = WireJson.parse(line) ?: continue
+                    when (WireJson.typeOf(obj)) {
+                        "join_approved" -> {
+                            val msg = WireJson.toJoinApproved(obj)
+                            callbacks?.onJoinApproved(msg.seat, msg.tableState)
+                        }
+                        "join_declined" -> {
+                            val msg = WireJson.toJoinDeclined(obj)
+                            callbacks?.onJoinDeclined(msg.reason)
+                        }
+                        "table_state" -> {
+                            val state = WireJson.toNetState(obj.optJSONObject("tableState") ?: obj)
+                            callbacks?.onTableState(state)
+                        }
+                        "hand_started" -> {
+                            val msg = WireJson.toHandStarted(obj)
+                            callbacks?.onHandStarted(msg)
+                        }
+                        "hole_cards" -> {
+                            val msg = WireJson.toHoleCards(obj)
+                            callbacks?.onHoleCards(msg)
+                        }
+                    }
+                }
+            } catch (t: Throwable) {
+                if (isActive) callbacks?.onError(t)
+            } finally {
+                socket?.close()
+                writer = null
+                callbacks?.onDisconnected()
+                job = null
+            }
+        }
+    }
+
+    private fun sendJson(json: JSONObject) {
+        scope.launch {
+            try {
+                writer?.let {
+                    val msg = json.toString()
+                    it.write(msg)
+                    it.newLine() // <-- Это очень важно для readLine() на сервере
+                    it.flush()
+                    Log.d(TAG, "Sent: $msg") // Этот лог покажет, что мы ОТПРАВИЛИ
+                } ?: Log.w(TAG, "Cannot send, writer is null.")
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to send message: ${json.optString("type")}", e)
+                disconnect()
+            }
+        }
+    }
+
+    // =================== ГЛАВНОЕ ИСПРАВЛЕНИЕ ЗДЕСЬ ===================
+    //
+    //    Мы меняем "action" на "type", чтобы сервер нас понял
+    //
+    fun fold() {
+        Log.d(TAG, "--- INSIDE PokerClient.fold() ---")
+        val json = JSONObject().put("type", "fold") // <-- ИСПРАВЛЕНО
+        sendJson(json)
+    }
+
+    fun checkOrCall() {
+        Log.d(TAG, "--- INSIDE PokerClient.checkOrCall() ---")
+        val json = JSONObject().put("type", "call") // <-- ИСПРАВЛЕНО
+        sendJson(json)
+    }
+
+    fun raise(amount: Int) {
+        Log.d(TAG, "--- INSIDE PokerClient.raise() ---")
+        val json = JSONObject().put("type", "raise").put("amount", amount) // <-- ИСПРАВЛЕНО
+        sendJson(json)
+    }
+    // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
+
+
+    fun leaveGame() {
+        scope.launch {
+            val json = JSONObject().put("type", "leave")
+            sendJson(json)
+        }
+    }
+
+    fun disconnect() {
+        try { socket?.close() } catch (_: Throwable) {}
+        job?.cancel()
+        writer = null
+        Log.d(TAG, "Disconnect called.")
+    }
+}

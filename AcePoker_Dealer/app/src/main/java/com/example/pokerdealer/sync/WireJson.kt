@@ -1,0 +1,100 @@
+package com.example.pokerdealer.sync
+
+import com.example.pokerdealer.engine.Card
+import org.json.JSONArray
+import org.json.JSONObject
+
+/**
+ * Серверная версия WireJson.
+ * Отвечает за *создание* JSON-сообщений для отправки клиентам.
+ */
+object WireJson {
+    fun parse(line: String?): JSONObject? = try { JSONObject(line) } catch (_: Throwable) { null }
+    fun typeOf(json: JSONObject?): String = json?.optString("type") ?: ""
+
+    // --- СООБЩЕНИЯ ОТ СЕРВЕРА К КЛИЕНТУ ---
+
+    fun joinApproved(seat: Int, state: NetState): String {
+        val json = JSONObject()
+            .put("type", "join_approved")
+            .put("seat", seat)
+            // Используем исправленную функцию fromNetState
+            .put("tableState", fromNetState(state))
+        return json.toString()
+    }
+
+    fun joinDeclined(reason: String): String {
+        val json = JSONObject()
+            .put("type", "join_declined")
+            .put("reason", reason)
+        return json.toString()
+    }
+
+    fun handStarted(handId: String, dealerSeat: Int): String {
+        val json = JSONObject()
+            .put("type", "hand_started")
+            .put("handId", handId)
+            .put("dealerSeat", dealerSeat)
+        return json.toString()
+    }
+
+    fun holeCards(handId: String, cards: List<Card>): String {
+        val json = JSONObject()
+            .put("type", "hole_cards")
+            .put("handId", handId)
+            .put("cards", JSONArray(cards.map { it.toString() }))
+        return json.toString()
+    }
+
+    fun tableState(state: NetState): String {
+        val json = JSONObject()
+            .put("type", "table_state")
+            // Используем исправленную функцию fromNetState
+            .put("tableState", fromNetState(state))
+        return json.toString()
+    }
+
+    // --- УДАЛЕНА НЕНУЖНАЯ ФУНКЦИЯ ---
+    // fun communityCards(...)
+
+
+    // =================== ИСПРАВЛЕНИЕ ЗДЕСЬ ===================
+    /**
+     * Превращает объект NetState в JSONObject.
+     * Эта версия ИСПРАВЛЕНА и добавляет все недостающие поля.
+     */
+    private fun fromNetState(state: NetState): JSONObject {
+        val json = JSONObject()
+
+        // 1. Конвертируем список игроков
+        val playersArray = JSONArray()
+        state.players.forEach { player ->
+            playersArray.put(JSONObject()
+                .put("seat", player.seat)
+                .put("name", player.name)
+                .put("stack", player.stack)
+                .put("folded", player.folded) // <-- ДОБАВЛЕНО
+                .put("bet", player.bet)       // <-- ДОБАВЛЕНО
+                // Карты игрока (cards) не отправляются в общем состоянии
+            )
+        }
+        json.put("players", playersArray)
+
+        // 2. Конвертируем карты на столе
+        json.put("board", JSONArray(state.board.map { it.toString() }))
+
+        // 3. Добавляем остальные поля
+        json.put("canStart", state.canStart)
+        json.put("stage", state.stage)
+
+        // --- ВОТ ИСПРАВЛЕНИЕ (ЭТИ СТРОКИ БЫЛИ НУЖНЫ) ---
+        json.put("pot", state.pot)
+        json.put("toCall", state.toCall)
+        json.put("minRaise", state.minRaise)
+        json.put("activeSeat", state.activeSeat) // <-- САМОЕ ВАЖНОЕ
+        // ---------------------------------------------
+
+        return json
+    }
+    // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
+}

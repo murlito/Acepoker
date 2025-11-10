@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gold">#FFC107</color>
+    <color name="gold_dark">#AF8300</color>
+    <color name="gold_light">@color/gold</color>
+
+    <color name="table_green">#406A2A</color>
+    <color name="pokerGreenDark">#2E4A1E</color>
+
+    <color name="pokerGreen">#406A2A</color> <color name="cta_red">#D32F2F</color>
+    <color name="cta_green">#388E3C</color>
+    <color name="panel_gray">#1E1E1E</color>
+
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="ivory">#FFFFF0</color>
+
+    <color name="dialog_beige_background">#F5F5DC</color>
+    <color name="dialog_burgundy_stroke">#800020</color>
+</resources>
