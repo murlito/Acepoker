@@ -77,4 +77,7 @@ dependencies {
 
     // ML Kit Barcode Scanning for QR codes
     implementation("com.google.mlkit:barcode-scanning:17.2.0")
+    
+    // UVCCamera for USB external cameras only
+    implementation("com.herohan:UVCAndroid:1.0.10")
 }
