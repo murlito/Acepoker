@@ -184,13 +184,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                         if (totalScanned == 1) {
                             Log.d(DEBUG_TAG, "📷 Отсканирована 1-я карта: ${card.short()}")
                             ivPocketA_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, card.short()))
-                            pocketContainer.visibility = View.VISIBLE  // ✅ Показываем карты СРАЗУ
-                            pocketShown = true  // CRITICAL: отмечаем что карты уже показаны
+                            ivPocketA_image.visibility = View.VISIBLE  // ✅ КРИТИЧЕСКИ ВАЖНО!
+                            pocketContainer.visibility = View.VISIBLE
+                            pocketShown = true
                             Toast.makeText(this@MainActivity, "✓ Отсканирована 1-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
                         } else if (totalScanned == 2) {
                             Log.d(DEBUG_TAG, "📷 Отсканирована 2-я карта: ${card.short()}")
                             ivPocketB_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, card.short()))
-                            pocketShown = true  // CRITICAL: отмечаем что карты уже показаны
+                            ivPocketB_image.visibility = View.VISIBLE  // ✅ КРИТИЧЕСКИ ВАЖНО!
+                            pocketShown = true
                             Toast.makeText(this@MainActivity, "✓ Отсканирована 2-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
                         }
                     }
@@ -202,12 +204,16 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             // Update state
                             detectedPocket.clear()
                             detectedPocket.addAll(cards.take(2))
-                            shouldScan = false  // CRITICAL: stop scanning
+                            shouldScan = false
                             
-                            // Update UI
-                            updatePocketImages()
+                            // Update UI - КРИТИЧЕСКИ ВАЖНО устанавливать visibility для ImageView!
+                            ivPocketA_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, cards[0].short()))
+                            ivPocketA_image.visibility = View.VISIBLE
+                            ivPocketB_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, cards[1].short()))
+                            ivPocketB_image.visibility = View.VISIBLE
+                            
                             cameraContainer.visibility = View.GONE
-                            pocketContainer.visibility = View.VISIBLE  // CRITICAL: show cards
+                            pocketContainer.visibility = View.VISIBLE
                             usbScannerController?.stopPreview()
                             
                             Log.d(DEBUG_TAG, "✅ Сканирование завершено: ${cards[0].short()}, ${cards[1].short()}")
@@ -326,13 +332,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             pocketContainer.visibility = View.GONE
             cameraContainer.visibility = View.GONE
             
-            // Сброс позиций анимации
+            // Сброс позиций анимации и изображений
             hidePocketFan()
             ivPocketA.animate().cancel(); ivPocketB.animate().cancel()
             ivPocketA.x = 0f; ivPocketA.y = 0f
             ivPocketB.x = 0f; ivPocketB.y = 0f
             ivPocketA_image.setImageDrawable(null)
+            ivPocketA_image.visibility = View.INVISIBLE  // Скрываем ImageView
             ivPocketB_image.setImageDrawable(null)
+            ivPocketB_image.visibility = View.INVISIBLE  // Скрываем ImageView
             
             // ПРОВЕРКА: Есть ли USB камера?
             val hasUSBCamera = usbCameraService?.hasUSBCamera() == true
@@ -1114,7 +1122,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             val drawableB = CardRenderer.getCardDrawable(this, cardB.short())
             
             ivPocketA_image.setImageResource(drawableA)
+            ivPocketA_image.visibility = View.VISIBLE  // ✅ КРИТИЧЕСКИ ВАЖНО!
             ivPocketB_image.setImageResource(drawableB)
+            ivPocketB_image.visibility = View.VISIBLE  // ✅ КРИТИЧЕСКИ ВАЖНО!
             
             pocketShown = true
             Log.d(DEBUG_TAG, "✅ Карты обновлены: ${cardA.short()}, ${cardB.short()}")

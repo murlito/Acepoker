@@ -142,6 +142,16 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
   - Server does NOT send card data (all players use USB cameras)
 - **Result**: Cards appear ONLY after successful QR scanning, not before
 
+**ImageView Visibility Fix (Nov 11, 2025 00:15):**
+- **Problem**: ImageViews (ivPocketA_image, ivPocketB_image) remained INVISIBLE even after setImageResource()
+- **Root Cause**: Code only set pocketContainer.visibility but NOT individual ImageView.visibility
+- **Solution**: 
+  - Added `ivPocketA_image.visibility = View.VISIBLE` in onCardScanned
+  - Added `ivPocketB_image.visibility = View.VISIBLE` in onCardScanned
+  - Added same in onCardsDetected and updatePocketImages
+  - Set to INVISIBLE on hand start
+- **Result**: Cards now properly visible after QR scanning! ✅
+
 ## Debugging QR System
 To diagnose detection issues:
 1. Open Android Studio Logcat
