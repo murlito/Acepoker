@@ -243,6 +243,10 @@ class USBScannerController(
         if (yuvToRgbConverter == null) {
             yuvToRgbConverter = YuvToRgbConverter(context)
         }
+        
+        // КРИТИЧНО: Переоткрываем камеру если она была закрыта
+        cameraHelper?.openCamera()
+        Log.d(TAG, "🎬 USB Camera запуск (переоткрытие)")
     }
     
     fun stopPreview() {

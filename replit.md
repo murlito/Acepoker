@@ -61,7 +61,7 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
 - **HTTP Server**: NanoHTTPD v2.3.1 (for optional MJPEG streaming)
 - **QR Generation**: Python with qrcode library
 
-## Recent Changes (Nov 10, 2025)
+## Recent Changes (Nov 11, 2025)
 
 ### Phase 1: Standalone Scanner (23:15)
 - **MAJOR PIVOT**: Switched from 4-color circular barcodes to standard QR codes
@@ -157,6 +157,27 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
 - **Root Cause**: QR codes detected successfully but onCardsDetected never called due to motion
 - **Solution**: Reduced STABLE_FRAMES_REQUIRED from 5 to 2 frames
 - **Result**: Faster confirmation while still filtering out false positives
+
+**Card Drawable Fix (Nov 11, 2025 01:00):**
+- **Problem**: CardRenderer searched for wrong file names (card_as.jpg vs sa.jpg)
+- **Root Cause**: Drawable files use [suit][rank].jpg format, but CardRenderer used card_[rank][suit] format
+- **Solution**: Rewrote CardRenderer to transform AS → sa, 9D → d9, KH → hk
+- **Result**: Cards now display correctly! ✅
+
+**Layout & Security Fix (Nov 11, 2025 01:15):**
+- **Problem**: Cards displayed side-by-side and showed open cards immediately (security risk!)
+- **Solution**: 
+  - Changed pocketContainer from LinearLayout to FrameLayout (cards overlap beautifully)
+  - Cards now show CARD BACKS first (rубашки), not open cards
+  - Touch-and-hold reveals actual cards (flip animation)
+  - Release hides them again (security!)
+- **Result**: Beautiful overlapping cards + privacy protection ✅
+
+**Camera Restart Fix (Nov 11, 2025 01:30):**
+- **Problem**: Camera didn't restart on 2nd hand (stopPreview closed camera, start() didn't reopen)
+- **Root Cause**: stopPreview() calls closeCamera(), but start() only initialized helpers without reopening
+- **Solution**: Added cameraHelper?.openCamera() in start() method
+- **Result**: Camera now restarts on every new hand! ✅
 
 ## Debugging QR System
 To diagnose detection issues:
