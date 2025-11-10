@@ -290,11 +290,20 @@ class ColorBarcodeDecoder {
             for (contour in contours) {
                 val rect = Imgproc.boundingRect(contour)
                 
-                if (rect.width < MARKER_MIN_SIZE || rect.width > MARKER_MAX_SIZE) continue
-                if (rect.height < MARKER_MIN_SIZE || rect.height > MARKER_MAX_SIZE) continue
+                if (rect.width < MARKER_MIN_SIZE || rect.width > MARKER_MAX_SIZE) {
+                    Log.d(TAG, "  ⚠️ Квадрат отклонен: размер ${rect.width}x${rect.height} (лимит: $MARKER_MIN_SIZE-$MARKER_MAX_SIZE)")
+                    continue
+                }
+                if (rect.height < MARKER_MIN_SIZE || rect.height > MARKER_MAX_SIZE) {
+                    Log.d(TAG, "  ⚠️ Квадрат отклонен: размер ${rect.width}x${rect.height} (лимит: $MARKER_MIN_SIZE-$MARKER_MAX_SIZE)")
+                    continue
+                }
                 
                 val aspectRatio = rect.width.toDouble() / rect.height.toDouble()
-                if (aspectRatio < MARKER_SQUARENESS || aspectRatio > 1.0 / MARKER_SQUARENESS) continue
+                if (aspectRatio < MARKER_SQUARENESS || aspectRatio > 1.0 / MARKER_SQUARENESS) {
+                    Log.d(TAG, "  ⚠️ Квадрат отклонен: aspect ratio=$aspectRatio (лимит: $MARKER_SQUARENESS-${1.0/MARKER_SQUARENESS})")
+                    continue
+                }
                 
                 candidatesCount++
                 
@@ -305,7 +314,10 @@ class ColorBarcodeDecoder {
                 val dy = markerCenterY - roiCenterY
                 val distFromCenter = sqrt(dx * dx + dy * dy)
                 
-                if (distFromCenter < radius * 0.60 || distFromCenter > radius * 1.15) continue
+                if (distFromCenter < radius * 0.60 || distFromCenter > radius * 1.15) {
+                    Log.d(TAG, "  ⚠️ Квадрат отклонен: расстояние=$distFromCenter, radius=$radius (лимит: ${radius*0.60}-${radius*1.15})")
+                    continue
+                }
                 
                 if (distFromCenter < bestDistance) {
                     bestDistance = distFromCenter
