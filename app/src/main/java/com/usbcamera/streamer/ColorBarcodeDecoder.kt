@@ -122,6 +122,7 @@ class ColorBarcodeDecoder {
                 
                 // Проверка на ЧЕРНЫЙ контур
                 if (!hasBlackOutline(gray, contour)) {
+                    Log.d(TAG, "❌ Контур отклонен: нет черного контура (area=$area)")
                     continue
                 }
                 
@@ -129,6 +130,7 @@ class ColorBarcodeDecoder {
                 val circularity = 4 * PI * area / (perimeter * perimeter)
                 
                 if (circularity < CIRCULARITY_THRESHOLD) {
+                    Log.d(TAG, "❌ Контур отклонен: не круглый (circularity=$circularity)")
                     continue
                 }
                 
@@ -136,6 +138,8 @@ class ColorBarcodeDecoder {
                 val centerX = (moments.m10 / moments.m00).toInt()
                 val centerY = (moments.m01 / moments.m00).toInt()
                 val radius = sqrt(area / PI).toInt()
+                
+                Log.d(TAG, "🔍 Кандидат: центр=($centerX,$centerY), R=$radius, area=$area")
                 
                 // Декодируем с HSV
                 val decodeResult = decodeCircle(hsv, gray, centerX, centerY, radius)
@@ -148,7 +152,9 @@ class ColorBarcodeDecoder {
                         cardName = cardName,
                         cardId = cardId
                     ))
-                    Log.d(TAG, "✅ Цветной код: $cardName в ($centerX, $centerY), R=$radius")
+                    Log.d(TAG, "✅ РАСПОЗНАНО: $cardName в ($centerX, $centerY), R=$radius")
+                } else {
+                    Log.d(TAG, "❌ Не декодировано: центр=($centerX,$centerY)")
                 }
             }
             
@@ -231,8 +237,11 @@ class ColorBarcodeDecoder {
             val orientationAngle = findOrientationMarker(gray, centerX, centerY, radius)
             
             if (orientationAngle == null) {
+                Log.d(TAG, "❌ Черный квадрат НЕ НАЙДЕН!")
                 return null
             }
+            
+            Log.d(TAG, "✅ Черный квадрат найден, угол=$orientationAngle°")
             
             // 2. Декодируем с учетом ориентации
             return decodeWithAngle(hsv, centerX, centerY, radius, orientationAngle)
@@ -268,8 +277,11 @@ class ColorBarcodeDecoder {
             val hierarchy = Mat()
             Imgproc.findContours(binary, contours, hierarchy, Imgproc.RETR_EXTERNAL, Imgproc.CHAIN_APPROX_SIMPLE)
             
+            Log.d(TAG, "🔎 Поиск квадрата: найдено ${contours.size} контуров в ROI")
+            
             var bestMarker: Point? = null
             var bestDistance = Double.MAX_VALUE
+            var candidatesCount = 0
             
             for (contour in contours) {
                 val rect = Imgproc.boundingRect(contour)
@@ -279,6 +291,8 @@ class ColorBarcodeDecoder {
                 
                 val aspectRatio = rect.width.toDouble() / rect.height.toDouble()
                 if (aspectRatio < MARKER_SQUARENESS || aspectRatio > 1.0 / MARKER_SQUARENESS) continue
+                
+                candidatesCount++
                 
                 val markerCenterX = rect.x + rect.width / 2.0
                 val markerCenterY = rect.y + rect.height / 2.0
@@ -299,6 +313,8 @@ class ColorBarcodeDecoder {
             binary.release()
             hierarchy.release()
             
+            Log.d(TAG, "🔎 Кандидатов квадратов: $candidatesCount")
+            
             if (bestMarker != null) {
                 val dx = bestMarker.x - roiCenterX
                 val dy = bestMarker.y - roiCenterY
@@ -307,7 +323,10 @@ class ColorBarcodeDecoder {
                 angle = (angle + 90) % 360
                 if (angle < 0) angle += 360
                 
+                Log.d(TAG, "✅ Квадрат найден на расстоянии $bestDistance, угол=$angle°")
                 return angle
+            } else {
+                Log.d(TAG, "❌ Ни один квадрат не подошел по критериям")
             }
         } catch (e: Exception) {
             Log.e(TAG, "Ошибка поиска квадрата: ${e.message}")
@@ -323,6 +342,7 @@ class ColorBarcodeDecoder {
     private fun decodeWithAngle(hsv: Mat, centerX: Int, centerY: Int, radius: Int, rotationAngle: Double): Pair<String, Int>? {
         try {
             val colors = IntArray(6)
+            val colorNames = arrayOf("Черн", "Красн", "Син", "Зелен")
             
             for (i in 0 until 6) {
                 val (radiusRatio, angleDeg) = DOT_POSITIONS[i]
@@ -334,6 +354,7 @@ class ColorBarcodeDecoder {
                 val y = (centerY + dotRadius * sin(angleRad)).toInt()
                 
                 if (x < 0 || x >= hsv.cols() || y < 0 || y >= hsv.rows()) {
+                    Log.d(TAG, "❌ Точка $i вне границ: ($x,$y)")
                     return null
                 }
                 
@@ -341,11 +362,15 @@ class ColorBarcodeDecoder {
                 val color = detectColorHSV(hsv, x, y)
                 
                 if (color == -1) {
+                    Log.d(TAG, "❌ Точка $i: цвет НЕ ОПРЕДЕЛЕН в ($x,$y)")
                     return null
                 }
                 
                 colors[i] = color
+                Log.d(TAG, "✓ Точка $i: ${colorNames[color]} ($color)")
             }
+            
+            Log.d(TAG, "📋 Все цвета: ${colors.joinToString()}")
             
             // Преобразуем 6 цветов в 12 бит
             val bits = IntArray(12)
@@ -356,6 +381,7 @@ class ColorBarcodeDecoder {
             
             // Проверяем маркер (биты 0-1 должны быть 11)
             if (bits[0] != 1 || bits[1] != 1) {
+                Log.d(TAG, "❌ Неверный маркер: биты[0-1]=${bits[0]}${bits[1]} (должно быть 11)")
                 return null
             }
             
@@ -373,6 +399,7 @@ class ColorBarcodeDecoder {
             
             val expectedChecksum = Integer.bitCount(encryptedId) % 16
             if (checksum != expectedChecksum) {
+                Log.d(TAG, "❌ Контрольная сумма: $checksum != $expectedChecksum")
                 return null
             }
             
@@ -380,6 +407,7 @@ class ColorBarcodeDecoder {
             val cardId = encryptedId xor SECRET_KEY
             
             if (cardId < 0 || cardId > 51) {
+                Log.d(TAG, "❌ Неверный ID карты: $cardId")
                 return null
             }
             

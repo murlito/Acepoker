@@ -45,4 +45,18 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
 - Created `ColorBarcodeDecoder.kt` with strict validation
 - Generated all 52 color barcodes in `color_barcodes/` directory
 - Performance: 2x faster detection, more reliable color recognition
+- **FIXED**: `hasBlackOutline()` now samples only rim (8 points, not full ROI)
+- **FIXED**: `detectColorHSV()` counts pixels per hue range (handles red's circular hue at 0°/180°)
+- **DEBUGGING**: Added comprehensive logging for all validation stages
 - Requires color printer for new card production
+
+## Debugging (Nov 10, 2025)
+To diagnose detection issues:
+1. Open Android Studio Logcat
+2. Filter by "ColorBarcodeDecoder"
+3. Look for specific rejection reasons:
+   - `❌ Контур отклонен: нет черного контура` → black outline not detected (check lighting)
+   - `❌ Черный квадрат НЕ НАЙДЕН` → orientation marker not found (check code quality)
+   - `❌ Точка N: цвет НЕ ОПРЕДЕЛЕН` → color detection failed (adjust HSV thresholds)
+   - `❌ Неверный маркер` → first dot not green (encoding error)
+   - `❌ Контрольная сумма` → data corruption (print quality issue)
