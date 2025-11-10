@@ -136,15 +136,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private var currentDealerSeat: Int = -1
     // ---------------------------------------------
     
-    // --- QR SCANNER VARIABLES ---
+    // --- USB QR SCANNER VARIABLES ---
     private lateinit var cameraContainer: View
-    private lateinit var cameraPreview: androidx.camera.view.PreviewView
-    private var scannerController: ScannerController? = null
+    private lateinit var cameraPreview: android.view.TextureView
+    private var usbScannerController: com.example.acepoker.usb.USBScannerController? = null
+    private var usbCameraService: com.example.acepoker.usb.USBCameraService? = null
     private val detectedPocket = mutableListOf<com.example.acepoker.game.GCard>()
     private var shouldScan = false
-    
-    // USB Camera Service
-    private var usbCameraService: com.example.acepoker.usb.USBCameraService? = null
     // ---------------------------------------------
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -168,13 +166,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         // Initialize USB Camera Service
         usbCameraService = com.example.acepoker.usb.USBCameraService(this)
         
-        // Initialize QR scanner
+        // Initialize USB QR scanner
         cameraContainer.visibility = View.GONE
-        scannerController = ScannerController(
+        usbScannerController = com.example.acepoker.usb.USBScannerController(
             context = this,
             lifecycleOwner = this,
-            previewView = cameraPreview,
-            listener = object : ScannerController.Listener {
+            textureView = cameraPreview,
+            listener = object : com.example.acepoker.usb.USBScannerController.Listener {
                 override fun onCardsDetected(cards: List<com.example.acepoker.game.GCard>) {
                     runOnUiThread {
                         if (cards.size >= 2) {
@@ -187,7 +185,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             updatePocketImages()
                             cameraContainer.visibility = View.GONE
                             pocketContainer.visibility = View.VISIBLE  // CRITICAL: show cards
-                            scannerController?.stopPreview()
+                            usbScannerController?.stopPreview()
                             
                             Log.d(DEBUG_TAG, "✅ QR scan complete: ${cards[0].short()}, ${cards[1].short()}")
                         }
@@ -313,8 +311,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 Log.d(DEBUG_TAG, "🎬 Новая рука началась - запускаем камеру для сканирования")
                 
                 if (ContextCompat.checkSelfPermission(this, CAMERA_PERMISSION) == PackageManager.PERMISSION_GRANTED) {
-                    scannerController?.reset()
-                    scannerController?.start()
+                    usbScannerController?.reset()
+                    usbScannerController?.start()
                 } else {
                     ActivityCompat.requestPermissions(this, arrayOf(CAMERA_PERMISSION), CAMERA_REQUEST_CODE)
                 }
@@ -355,8 +353,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     pocketContainer.visibility = View.GONE
                     
                     if (ContextCompat.checkSelfPermission(this, CAMERA_PERMISSION) == PackageManager.PERMISSION_GRANTED) {
-                        scannerController?.reset()
-                        scannerController?.start()
+                        usbScannerController?.reset()
+                        usbScannerController?.start()
                     } else {
                         ActivityCompat.requestPermissions(this, arrayOf(CAMERA_PERMISSION), CAMERA_REQUEST_CODE)
                     }
@@ -372,7 +370,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             shouldScan = false
             pocketContainer.visibility = View.GONE
             cameraContainer.visibility = View.GONE
-            scannerController?.stopPreview()
+            usbScannerController?.stopPreview()
         }
 
 
@@ -411,13 +409,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     override fun onResume() {
         super.onResume()
         if (shouldScan && ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            scannerController?.start()
+            usbScannerController?.start()
         }
     }
     
     override fun onPause() {
         super.onPause()
-        scannerController?.stopPreview()
+        usbScannerController?.stopPreview()
     }
     
 
@@ -434,8 +432,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         ConnectionHolder.clearClient()
         
         // Shutdown scanner
-        scannerController?.shutdown()
-        scannerController = null
+        usbScannerController?.shutdown()
+        usbScannerController = null
         // ---------------------------------------------------
     }
 
@@ -736,8 +734,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         ConnectionHolder.clearClient()
         
         // Shutdown scanner
-        scannerController?.shutdown()
-        scannerController = null
+        usbScannerController?.shutdown()
+        usbScannerController = null
         runOnUiThread {
             goToSignUp()
         }
@@ -754,8 +752,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         ConnectionHolder.clearClient()
         
         // Shutdown scanner
-        scannerController?.shutdown()
-        scannerController = null
+        usbScannerController?.shutdown()
+        usbScannerController = null
         runOnUiThread {
             Toast.makeText(this, "Connection Error: ${t.message}", Toast.LENGTH_LONG).show()
             goToSignUp()
@@ -1102,8 +1100,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         if (requestCode == CAMERA_REQUEST_CODE) {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 Log.d(DEBUG_TAG, "✅ Camera permission granted")
-                scannerController?.reset()
-                scannerController?.start()
+                usbScannerController?.reset()
+                usbScannerController?.start()
             } else {
                 Log.e(DEBUG_TAG, "❌ Camera permission denied")
                 Toast.makeText(this, "Разрешение камеры необходимо для сканирования карт", Toast.LENGTH_LONG).show()

@@ -190,7 +190,7 @@
         android:visibility="gone"
         android:background="#BB000000">
         
-        <androidx.camera.view.PreviewView
+        <TextureView
             android:id="@+id/cameraPreview"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
