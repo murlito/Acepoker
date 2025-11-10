@@ -301,18 +301,31 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             ivPocketB_image.setImageResource(R.drawable.card_back)
             pocketShown = false
             
-            // СРАЗУ запускаем камеру для сканирования
-            shouldScan = true
-            cameraContainer.visibility = View.VISIBLE
-            pocketContainer.visibility = View.GONE
+            // ПРОВЕРКА: Есть ли USB камера?
+            val hasUSBCamera = usbCameraService?.hasUSBCamera() == true
             
-            Log.d(DEBUG_TAG, "🎬 Новая рука началась - запускаем камеру для сканирования")
-            
-            if (ContextCompat.checkSelfPermission(this, CAMERA_PERMISSION) == PackageManager.PERMISSION_GRANTED) {
-                scannerController?.reset()
-                scannerController?.start()
+            if (hasUSBCamera) {
+                // ✅ USB камера подключена - запускаем сканер
+                shouldScan = true
+                cameraContainer.visibility = View.VISIBLE
+                pocketContainer.visibility = View.GONE
+                
+                Log.d(DEBUG_TAG, "🎬 Новая рука началась - запускаем камеру для сканирования")
+                
+                if (ContextCompat.checkSelfPermission(this, CAMERA_PERMISSION) == PackageManager.PERMISSION_GRANTED) {
+                    scannerController?.reset()
+                    scannerController?.start()
+                } else {
+                    ActivityCompat.requestPermissions(this, arrayOf(CAMERA_PERMISSION), CAMERA_REQUEST_CODE)
+                }
             } else {
-                ActivityCompat.requestPermissions(this, arrayOf(CAMERA_PERMISSION), CAMERA_REQUEST_CODE)
+                // ❌ USB камеры НЕТ - НЕ показываем камеру, НЕ запрашиваем permission
+                shouldScan = false
+                cameraContainer.visibility = View.GONE
+                pocketContainer.visibility = View.GONE
+                
+                Log.d(DEBUG_TAG, "⚠️ USB камера не подключена - сканирование недоступно")
+                Toast.makeText(this, "⚠️ Подключите USB камеру для сканирования карт", Toast.LENGTH_SHORT).show()
             }
         } else if (isHandInProgress && me != null && !me.folded) {
             // Рука в процессе - проверяем состояние карт
@@ -333,16 +346,22 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     ivPocketB_image.setImageResource(R.drawable.card_back)
                 }
             } else if (me.cards.isEmpty() && detectedPocket.isEmpty() && !shouldScan) {
-                // Карты еще не отсканированы и камера не запущена - запускаем
-                shouldScan = true
-                cameraContainer.visibility = View.VISIBLE
-                pocketContainer.visibility = View.GONE
+                // Карты еще не отсканированы и камера не запущена - проверяем USB и запускаем
+                val hasUSBCamera = usbCameraService?.hasUSBCamera() == true
                 
-                if (ContextCompat.checkSelfPermission(this, CAMERA_PERMISSION) == PackageManager.PERMISSION_GRANTED) {
-                    scannerController?.reset()
-                    scannerController?.start()
+                if (hasUSBCamera) {
+                    shouldScan = true
+                    cameraContainer.visibility = View.VISIBLE
+                    pocketContainer.visibility = View.GONE
+                    
+                    if (ContextCompat.checkSelfPermission(this, CAMERA_PERMISSION) == PackageManager.PERMISSION_GRANTED) {
+                        scannerController?.reset()
+                        scannerController?.start()
+                    } else {
+                        ActivityCompat.requestPermissions(this, arrayOf(CAMERA_PERMISSION), CAMERA_REQUEST_CODE)
+                    }
                 } else {
-                    ActivityCompat.requestPermissions(this, arrayOf(CAMERA_PERMISSION), CAMERA_REQUEST_CODE)
+                    Log.d(DEBUG_TAG, "⚠️ USB камера не подключена")
                 }
             }
         } else {
