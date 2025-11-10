@@ -329,51 +329,60 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         if (isNewHandStarting && me != null && !me.folded) {
             // Начинается новая рука - ПОЛНЫЙ СБРОС
             Log.d(DEBUG_TAG, "🎬 START HAND - сброс состояния и запуск камеры")
-            detectedPocket.clear()
-            pocketShown = false
-            shouldScan = false
+            Log.d(DEBUG_TAG, "   usbCameraService = $usbCameraService")
+            Log.d(DEBUG_TAG, "   usbScannerController = $usbScannerController")
             
-            // Скрываем карты (они появятся ТОЛЬКО после сканирования)
-            pocketContainer.visibility = View.GONE
-            cameraContainer.visibility = View.GONE
-            
-            // Сброс позиций анимации и изображений
-            hidePocketFan()
-            ivPocketA.animate().cancel(); ivPocketB.animate().cancel()
-            ivPocketA.x = 0f; ivPocketA.y = 0f
-            ivPocketB.x = 0f; ivPocketB.y = 0f
-            ivPocketA_image.setImageDrawable(null)
-            ivPocketA_image.visibility = View.INVISIBLE  // Скрываем ImageView
-            ivPocketB_image.setImageDrawable(null)
-            ivPocketB_image.visibility = View.INVISIBLE  // Скрываем ImageView
-            
-            // ПРОВЕРКА: Есть ли USB камера?
-            val hasUSBCamera = usbCameraService?.hasUSBCamera() == true
-            
-            if (hasUSBCamera) {
-                // ✅ Запускаем камеру для сканирования
-                Log.d(DEBUG_TAG, "📷 Запуск USB камеры (shouldScan был: $shouldScan)")
+            try {
+                detectedPocket.clear()
+                pocketShown = false
+                shouldScan = false
                 
-                // КРИТИЧНО: Полный перезапуск камеры!
-                // Если камера была активна - останавливаем её
-                if (shouldScan) {
-                    usbScannerController?.stopPreview()
-                    Log.d(DEBUG_TAG, "   ⏹️ Камера была активна - остановлена")
+                // Скрываем карты (они появятся ТОЛЬКО после сканирования)
+                pocketContainer.visibility = View.GONE
+                cameraContainer.visibility = View.GONE
+                
+                // Сброс позиций анимации и изображений
+                hidePocketFan()
+                ivPocketA.animate().cancel(); ivPocketB.animate().cancel()
+                ivPocketA.x = 0f; ivPocketA.y = 0f
+                ivPocketB.x = 0f; ivPocketB.y = 0f
+                ivPocketA_image.setImageDrawable(null)
+                ivPocketA_image.visibility = View.INVISIBLE  // Скрываем ImageView
+                ivPocketB_image.setImageDrawable(null)
+                ivPocketB_image.visibility = View.INVISIBLE  // Скрываем ImageView
+                
+                // ПРОВЕРКА: Есть ли USB камера?
+                val hasUSBCamera = usbCameraService?.hasUSBCamera() ?: false
+                Log.d(DEBUG_TAG, "   hasUSBCamera = $hasUSBCamera")
+                
+                if (hasUSBCamera) {
+                    // ✅ Запускаем камеру для сканирования
+                    Log.d(DEBUG_TAG, "📷 Запуск USB камеры (shouldScan был: $shouldScan)")
+                    
+                    // КРИТИЧНО: Полный перезапуск камеры!
+                    // Если камера была активна - останавливаем её
+                    if (shouldScan) {
+                        usbScannerController?.stopPreview()
+                        Log.d(DEBUG_TAG, "   ⏹️ Камера была активна - остановлена")
+                    }
+                    
+                    // Сброс состояния детектора
+                    usbScannerController?.reset()
+                    
+                    // Запуск камеры
+                    shouldScan = true
+                    cameraContainer.visibility = View.VISIBLE
+                    usbScannerController?.start()
+                    
+                    Log.d(DEBUG_TAG, "   ▶️ USB камера запущена заново")
+                } else {
+                    // ❌ USB камеры НЕТ
+                    Log.d(DEBUG_TAG, "⚠️ USB камера не подключена - сканирование недоступно")
+                    Toast.makeText(this, "⚠️ Подключите USB камеру", Toast.LENGTH_SHORT).show()
                 }
-                
-                // Сброс состояния детектора
-                usbScannerController?.reset()
-                
-                // Запуск камеры
-                shouldScan = true
-                cameraContainer.visibility = View.VISIBLE
-                usbScannerController?.start()
-                
-                Log.d(DEBUG_TAG, "   ▶️ USB камера запущена заново")
-            } else {
-                // ❌ USB камеры НЕТ
-                Log.d(DEBUG_TAG, "⚠️ USB камера не подключена - сканирование недоступно")
-                Toast.makeText(this, "⚠️ Подключите USB камеру", Toast.LENGTH_SHORT).show()
+            } catch (e: Exception) {
+                Log.e(DEBUG_TAG, "❌ ОШИБКА при запуске камеры: ${e.message}", e)
+                Toast.makeText(this, "❌ Ошибка камеры: ${e.message}", Toast.LENGTH_LONG).show()
             }
             
         } else if (isHandInProgress && me != null && !me.folded) {
