@@ -275,16 +275,51 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
         val me = state.players.find { it.seat == mySeat }
         
-        // Clear scanned cards when new hand starts
-        if (isNewHandStarting) {
+        // QR Scanner Logic - Запуск камеры СРАЗУ при начале раздачи
+        if (isNewHandStarting && me != null && !me.folded) {
+            // Начинается новая рука - СБРОС состояния карт
             detectedPocket.clear()
-            shouldScan = false
-        }
-        
-        // QR Scanner Logic
-        if (isHandInProgress && me != null && !me.folded) {
-            if (me.cards.isEmpty() && detectedPocket.isEmpty()) {
-                // Need to scan - show camera
+            hidePocketFan()
+            ivPocketA.animate().cancel(); ivPocketB.animate().cancel()
+            ivPocketA.x = 0f; ivPocketA.y = 0f
+            ivPocketB.x = 0f; ivPocketB.y = 0f
+            ivPocketA_image.setImageResource(R.drawable.card_back)
+            ivPocketB_image.setImageResource(R.drawable.card_back)
+            pocketShown = false
+            
+            // СРАЗУ запускаем камеру для сканирования
+            shouldScan = true
+            cameraContainer.visibility = View.VISIBLE
+            pocketContainer.visibility = View.GONE
+            
+            Log.d(DEBUG_TAG, "🎬 Новая рука началась - запускаем камеру для сканирования")
+            
+            if (ContextCompat.checkSelfPermission(this, CAMERA_PERMISSION) == PackageManager.PERMISSION_GRANTED) {
+                scannerController?.reset()
+                scannerController?.start()
+            } else {
+                ActivityCompat.requestPermissions(this, arrayOf(CAMERA_PERMISSION), CAMERA_REQUEST_CODE)
+            }
+        } else if (isHandInProgress && me != null && !me.folded) {
+            // Рука в процессе - проверяем состояние карт
+            if (detectedPocket.size >= 2) {
+                // Карты отсканированы - показываем их
+                shouldScan = false
+                cameraContainer.visibility = View.GONE
+                pocketContainer.visibility = View.VISIBLE
+                updatePocketImages()
+            } else if (me.cards.size >= 2) {
+                // Карты пришли с сервера - показываем нормально
+                shouldScan = false
+                cameraContainer.visibility = View.GONE
+                pocketContainer.visibility = View.VISIBLE
+                
+                if (!pocketShown && me.cards.isNotEmpty()) {
+                    ivPocketA_image.setImageResource(R.drawable.card_back)
+                    ivPocketB_image.setImageResource(R.drawable.card_back)
+                }
+            } else if (me.cards.isEmpty() && detectedPocket.isEmpty() && !shouldScan) {
+                // Карты еще не отсканированы и камера не запущена - запускаем
                 shouldScan = true
                 cameraContainer.visibility = View.VISIBLE
                 pocketContainer.visibility = View.GONE
@@ -295,43 +330,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 } else {
                     ActivityCompat.requestPermissions(this, arrayOf(CAMERA_PERMISSION), CAMERA_REQUEST_CODE)
                 }
-            } else if (detectedPocket.size >= 2) {
-                // Cards scanned - show them
-                shouldScan = false
-                cameraContainer.visibility = View.GONE
-                pocketContainer.visibility = View.VISIBLE
-                
-                if (isNewHandStarting) {
-                    hidePocketFan()
-                    ivPocketA.animate().cancel(); ivPocketB.animate().cancel()
-                    ivPocketA.x = 0f; ivPocketA.y = 0f
-                    ivPocketB.x = 0f; ivPocketB.y = 0f
-                    pocketShown = false
-                }
-                
-                // Show scanned cards
-                updatePocketImages()
-            } else if (me.cards.size >= 2) {
-                // Cards from server - show them normally
-                shouldScan = false
-                cameraContainer.visibility = View.GONE
-                pocketContainer.visibility = View.VISIBLE
-                
-                if (isNewHandStarting) {
-                    hidePocketFan()
-                    ivPocketA.animate().cancel(); ivPocketB.animate().cancel()
-                    ivPocketA.x = 0f; ivPocketA.y = 0f
-                    ivPocketB.x = 0f; ivPocketB.y = 0f
-                    ivPocketA_image.setImageResource(R.drawable.card_back)
-                    ivPocketB_image.setImageResource(R.drawable.card_back)
-                    pocketShown = false
-                } else if (!pocketShown && me.cards.isNotEmpty()) {
-                    ivPocketA_image.setImageResource(R.drawable.card_back)
-                    ivPocketB_image.setImageResource(R.drawable.card_back)
-                }
             }
         } else {
-            // Not in hand or folded
+            // Рука закончилась ИЛИ игрок сфолдил - ОСТАНАВЛИВАЕМ камеру
+            if (shouldScan) {
+                Log.d(DEBUG_TAG, "📴 Рука закончилась или fold - останавливаем камеру")
+            }
             shouldScan = false
             pocketContainer.visibility = View.GONE
             cameraContainer.visibility = View.GONE
