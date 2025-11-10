@@ -166,24 +166,57 @@ class ColorBarcodeDecoder {
     
     /**
      * Проверяет наличие ЧЕРНОГО контура у круга
+     * Проверяем только узкое кольцо по контуру, а не весь ROI!
      */
     private fun hasBlackOutline(gray: Mat, contour: MatOfPoint): Boolean {
         return try {
-            val rect = Imgproc.boundingRect(contour)
-            val margin = 5
-            val x1 = (rect.x - margin).coerceAtLeast(0)
-            val y1 = (rect.y - margin).coerceAtLeast(0)
-            val x2 = (rect.x + rect.width + margin).coerceAtMost(gray.cols() - 1)
-            val y2 = (rect.y + rect.height + margin).coerceAtMost(gray.rows() - 1)
+            // Находим центр и радиус круга
+            val moments = Imgproc.moments(contour)
+            if (moments.m00 == 0.0) return false
             
-            if (x2 <= x1 || y2 <= y1) return false
+            val centerX = (moments.m10 / moments.m00).toInt()
+            val centerY = (moments.m01 / moments.m00).toInt()
+            val area = Imgproc.contourArea(contour)
+            val radius = sqrt(area / PI).toInt()
             
-            val roi = gray.submat(y1, y2, x1, x2)
-            val mean = Core.mean(roi)
-            roi.release()
+            // Проверяем 8 точек на контуре круга
+            var blackPoints = 0
+            val numSamples = 8
             
-            // Если средняя яркость контура < 80 = черный контур
-            mean.`val`[0] < 80
+            for (i in 0 until numSamples) {
+                val angle = 2 * PI * i / numSamples
+                val x = (centerX + radius * cos(angle)).toInt()
+                val y = (centerY + radius * sin(angle)).toInt()
+                
+                // Проверяем границы
+                if (x < 0 || x >= gray.cols() || y < 0 || y >= gray.rows()) continue
+                
+                // Читаем яркость в точке контура (3x3 область)
+                var totalBrightness = 0
+                var count = 0
+                for (dx in -1..1) {
+                    for (dy in -1..1) {
+                        val sx = x + dx
+                        val sy = y + dy
+                        if (sx >= 0 && sx < gray.cols() && sy >= 0 && sy < gray.rows()) {
+                            totalBrightness += gray.get(sy, sx)[0].toInt()
+                            count++
+                        }
+                    }
+                }
+                
+                if (count > 0) {
+                    val avgBrightness = totalBrightness / count
+                    // Если точка темная (< 100) = черный контур
+                    if (avgBrightness < 100) {
+                        blackPoints++
+                    }
+                }
+            }
+            
+            // Минимум 5 из 8 точек должны быть черными
+            blackPoints >= 5
+            
         } catch (e: Exception) {
             false
         }
