@@ -185,10 +185,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             Log.d(DEBUG_TAG, "📷 Отсканирована 1-я карта: ${card.short()}")
                             ivPocketA_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, card.short()))
                             pocketContainer.visibility = View.VISIBLE  // ✅ Показываем карты СРАЗУ
+                            pocketShown = true  // CRITICAL: отмечаем что карты уже показаны
                             Toast.makeText(this@MainActivity, "✓ Отсканирована 1-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
                         } else if (totalScanned == 2) {
                             Log.d(DEBUG_TAG, "📷 Отсканирована 2-я карта: ${card.short()}")
                             ivPocketB_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, card.short()))
+                            pocketShown = true  // CRITICAL: отмечаем что карты уже показаны
                             Toast.makeText(this@MainActivity, "✓ Отсканирована 2-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
                         }
                     }
@@ -348,11 +350,19 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         } else if (isHandInProgress && me != null && !me.folded) {
             // Рука в процессе - проверяем состояние карт
             if (detectedPocket.size >= 2) {
-                // Карты отсканированы - показываем их
+                // ✅ Обе карты отсканированы - показываем их
                 shouldScan = false
                 cameraContainer.visibility = View.GONE
                 pocketContainer.visibility = View.VISIBLE
+                pocketShown = true  // CRITICAL: помечаем что карты показаны
                 updatePocketImages()
+            } else if (detectedPocket.size == 1) {
+                // ✅ Одна карта отсканирована - показываем её и продолжаем сканирование
+                shouldScan = true
+                cameraContainer.visibility = View.VISIBLE
+                pocketContainer.visibility = View.VISIBLE  // показываем контейнер с первой картой
+                pocketShown = true  // CRITICAL: помечаем что карты показаны
+                // Карта уже установлена в onCardScanned, не трогаем
             } else if (me.cards.size >= 2) {
                 // Карты пришли с сервера - показываем нормально
                 shouldScan = false
