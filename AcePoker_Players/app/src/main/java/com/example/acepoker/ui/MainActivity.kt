@@ -184,6 +184,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                         if (totalScanned == 1) {
                             Log.d(DEBUG_TAG, "📷 Отсканирована 1-я карта: ${card.short()}")
                             ivPocketA_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, card.short()))
+                            pocketContainer.visibility = View.VISIBLE  // ✅ Показываем карты СРАЗУ
                             Toast.makeText(this@MainActivity, "✓ Отсканирована 1-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
                         } else if (totalScanned == 2) {
                             Log.d(DEBUG_TAG, "📷 Отсканирована 2-я карта: ${card.short()}")
