@@ -134,6 +134,10 @@ class USBScannerController(
             currentSurface?.let { cameraHelper?.removeSurface(it) }
         }
         
+        override fun onDeviceClose(device: UsbDevice) {
+            Log.d(TAG, "📷 USB Device closed")
+        }
+        
         override fun onDetach(device: UsbDevice) {
             Log.d(TAG, "📷 USB Camera detached")
             currentDevice = null
@@ -183,8 +187,6 @@ class USBScannerController(
         // Lifecycle observer
         lifecycleOwner.lifecycle.addObserver(LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_START -> registerUSB()
-                Lifecycle.Event.ON_STOP -> unregisterUSB()
                 Lifecycle.Event.ON_DESTROY -> shutdown()
                 else -> {}
             }
@@ -215,8 +217,8 @@ class USBScannerController(
     
     fun start() {
         if (cameraHelper == null) {
-            cameraHelper = CameraHelper()
-            cameraHelper?.stateCallback = stateCallback
+            cameraHelper = CameraHelper(context)
+            cameraHelper?.setStateCallback(stateCallback)
         }
         
         if (cardDetectorHelper == null) {
@@ -226,8 +228,6 @@ class USBScannerController(
         if (yuvToRgbConverter == null) {
             yuvToRgbConverter = YuvToRgbConverter(context)
         }
-        
-        registerUSB()
     }
     
     fun stopPreview() {
@@ -246,8 +246,6 @@ class USBScannerController(
     }
     
     fun shutdown() {
-        unregisterUSB()
-        
         // Release surface
         currentSurface?.let { cameraHelper?.removeSurface(it) }
         currentSurface?.release()
@@ -262,16 +260,6 @@ class USBScannerController(
         yuvToRgbConverter = null
         
         Log.d(TAG, "🛑 USB Scanner выключен")
-    }
-    
-    private fun registerUSB() {
-        cameraHelper?.registerUSB()
-        Log.d(TAG, "🔌 USB регистрация активирована")
-    }
-    
-    private fun unregisterUSB() {
-        cameraHelper?.unregisterUSB()
-        Log.d(TAG, "🔌 USB регистрация деактивирована")
     }
     
     companion object {
