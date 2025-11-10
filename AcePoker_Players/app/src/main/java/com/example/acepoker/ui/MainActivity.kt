@@ -329,8 +329,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         if (isNewHandStarting && me != null && !me.folded) {
             // Начинается новая рука - ПОЛНЫЙ СБРОС
             Log.d(DEBUG_TAG, "🎬 START HAND - сброс состояния и запуск камеры")
-            Log.d(DEBUG_TAG, "   usbCameraService = $usbCameraService")
-            Log.d(DEBUG_TAG, "   usbScannerController = $usbScannerController")
+            
+            // ВИДИМАЯ ОТЛАДКА - показываем на экране
+            Toast.makeText(this, "🎬 START HAND - проверка камеры...", Toast.LENGTH_SHORT).show()
             
             try {
                 detectedPocket.clear()
@@ -347,20 +348,19 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 ivPocketA.x = 0f; ivPocketA.y = 0f
                 ivPocketB.x = 0f; ivPocketB.y = 0f
                 ivPocketA_image.setImageDrawable(null)
-                ivPocketA_image.visibility = View.INVISIBLE  // Скрываем ImageView
+                ivPocketA_image.visibility = View.INVISIBLE
                 ivPocketB_image.setImageDrawable(null)
-                ivPocketB_image.visibility = View.INVISIBLE  // Скрываем ImageView
+                ivPocketB_image.visibility = View.INVISIBLE
                 
                 // ПРОВЕРКА: Есть ли USB камера?
                 val hasUSBCamera = usbCameraService?.hasUSBCamera() ?: false
-                Log.d(DEBUG_TAG, "   hasUSBCamera = $hasUSBCamera")
+                Log.d(DEBUG_TAG, "   usbCameraService=$usbCameraService, hasUSBCamera=$hasUSBCamera")
                 
                 if (hasUSBCamera) {
                     // ✅ Запускаем камеру для сканирования
-                    Log.d(DEBUG_TAG, "📷 Запуск USB камеры (shouldScan был: $shouldScan)")
+                    Toast.makeText(this, "✅ USB камера найдена! Запуск...", Toast.LENGTH_SHORT).show()
                     
                     // КРИТИЧНО: Полный перезапуск камеры!
-                    // Если камера была активна - останавливаем её
                     if (shouldScan) {
                         usbScannerController?.stopPreview()
                         Log.d(DEBUG_TAG, "   ⏹️ Камера была активна - остановлена")
@@ -375,14 +375,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     usbScannerController?.start()
                     
                     Log.d(DEBUG_TAG, "   ▶️ USB камера запущена заново")
+                    Toast.makeText(this, "📷 Камера активна - сканируйте QR коды!", Toast.LENGTH_LONG).show()
                 } else {
                     // ❌ USB камеры НЕТ
-                    Log.d(DEBUG_TAG, "⚠️ USB камера не подключена - сканирование недоступно")
-                    Toast.makeText(this, "⚠️ Подключите USB камеру", Toast.LENGTH_SHORT).show()
+                    Log.d(DEBUG_TAG, "⚠️ USB камера не подключена")
+                    Toast.makeText(this, "❌ USB КАМЕРА НЕ НАЙДЕНА!\nПодключите Logitech C270", Toast.LENGTH_LONG).show()
                 }
             } catch (e: Exception) {
-                Log.e(DEBUG_TAG, "❌ ОШИБКА при запуске камеры: ${e.message}", e)
-                Toast.makeText(this, "❌ Ошибка камеры: ${e.message}", Toast.LENGTH_LONG).show()
+                Log.e(DEBUG_TAG, "❌ ОШИБКА: ${e.message}", e)
+                Toast.makeText(this, "❌ ОШИБКА: ${e.message}", Toast.LENGTH_LONG).show()
             }
             
         } else if (isHandInProgress && me != null && !me.folded) {

@@ -181,22 +181,30 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
   - Added explicit stopPreview() → reset() → start() sequence on new hand
 - **Result**: Camera now reliably restarts on EVERY hand! ✅
 
-**Security & UI Final Fix (Nov 11, 2025 01:45-02:15):**
+**Security & UI Final Fix (Nov 11, 2025 01:45-02:30):**
 - **Problem 1**: onCardScanned AND onCardsDetected showed actual cards (10♦, K♠) instead of card backs
 - **Problem 2**: pocketShown set to `true` when showing card backs (should be `false`)
 - **Problem 3**: Camera restart failed because stopPreview() called on already-stopped camera
 - **Problem 4**: App crashes when starting new hand (no error handling)
+- **Problem 5**: Camera not activating after first hand - difficult to debug without logs
 - **Solution**: 
   - Changed onCardScanned AND onCardsDetected to always show R.drawable.card_back (рубашки)
   - Fixed pocketShown logic: `false` = card backs, `true` = revealed cards
   - Added conditional stopPreview() - only stop if camera was active (shouldScan = true)
   - Added try-catch block around camera startup code with detailed error logging
-  - Added debug logs: usbCameraService, usbScannerController, hasUSBCamera values
+  - **Added on-screen Toast messages for visual debugging** (no Logcat needed!)
 - **Result**: 
   - Cards display as overlapping card backs after scanning ✅
   - Touch-to-reveal shows actual cards ✅
-  - Camera should restart reliably on every new hand ✅
-  - Better error reporting for crash debugging ✅
+  - Camera restart with visible status messages ✅
+  - Visual debugging via Toast notifications ✅
+
+**Toast Messages (Nov 11, 2025 02:30):**
+- "🎬 START HAND - проверка камеры..." - shown when hand starts
+- "✅ USB камера найдена! Запуск..." - USB camera detected
+- "📷 Камера активна - сканируйте QR коды!" - camera started successfully
+- "❌ USB КАМЕРА НЕ НАЙДЕНА!" - USB camera not connected
+- "❌ ОШИБКА: [error message]" - if crash or exception occurs
 
 ## Debugging QR System
 To diagnose detection issues:
