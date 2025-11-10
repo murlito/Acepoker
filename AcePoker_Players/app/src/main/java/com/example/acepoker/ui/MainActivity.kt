@@ -127,6 +127,14 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     // --- НОВАЯ ПЕРЕМЕННАЯ ДЛЯ ХРАНЕНИЯ МЕСТА ДИЛЕРА ---
     private var currentDealerSeat: Int = -1
     // ---------------------------------------------
+    
+    // --- QR SCANNER VARIABLES ---
+    private lateinit var cameraContainer: View
+    private lateinit var cameraPreview: androidx.camera.view.PreviewView
+    private var scannerController: ScannerController? = null
+    private val detectedPocket = mutableListOf<com.example.acepoker.game.GCard>()
+    private var shouldScan = false
+    // ---------------------------------------------
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -145,6 +153,39 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         setupListeners()
         storeInitialCardPositions()
         setupActionBlock() // <-- Вызываем настройку анимации
+        
+        // Initialize QR scanner
+        cameraContainer.visibility = View.GONE
+        scannerController = ScannerController(
+            context = this,
+            lifecycleOwner = this,
+            previewView = cameraPreview,
+            listener = object : ScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.acepoker.game.GCard>) {
+                    runOnUiThread {
+                        if (cards.size >= 2) {
+                            // Update state
+                            detectedPocket.clear()
+                            detectedPocket.addAll(cards.take(2))
+                            shouldScan = false  // CRITICAL: stop scanning
+                            
+                            // Update UI
+                            updatePocketImages()
+                            cameraContainer.visibility = View.GONE
+                            pocketContainer.visibility = View.VISIBLE  // CRITICAL: show cards
+                            scannerController?.stopPreview()
+                            
+                            Log.d(DEBUG_TAG, "✅ QR scan complete: ${cards[0].short()}, ${cards[1].short()}")
+                        }
+                    }
+                }
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@MainActivity, error, Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        )
 
         client = ConnectionHolder.getClient()
         client?.callbacks = this
@@ -233,20 +274,69 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         if (!haveMySeat) { hideAllHoleCards(); pocketContainer.visibility = View.GONE; return }
 
         val me = state.players.find { it.seat == mySeat }
-        if (isHandInProgress && me != null && !me.folded && me.cards.size >= 2) {
-            pocketContainer.visibility = View.VISIBLE
-            if (isNewHandStarting) {
-                hidePocketFan()
-                ivPocketA.animate().cancel(); ivPocketB.animate().cancel()
-                // Восстанавливаем позиции (если ты хочешь анимацию раздачи)
-                ivPocketA.x = 0f; ivPocketA.y = 0f; //ivPocketA.rotation = -10f (управляется XML)
-                ivPocketB.x = 0f; ivPocketB.y = 0f; //ivPocketB.rotation = 10f (управляется XML)
-                ivPocketA_image.setImageResource(R.drawable.card_back); ivPocketB_image.setImageResource(R.drawable.card_back)
-                pocketShown = false
-            } else if (!pocketShown && me.cards.isNotEmpty()) {
-                ivPocketA_image.setImageResource(R.drawable.card_back); ivPocketB_image.setImageResource(R.drawable.card_back)
+        
+        // Clear scanned cards when new hand starts
+        if (isNewHandStarting) {
+            detectedPocket.clear()
+            shouldScan = false
+        }
+        
+        // QR Scanner Logic
+        if (isHandInProgress && me != null && !me.folded) {
+            if (me.cards.isEmpty() && detectedPocket.isEmpty()) {
+                // Need to scan - show camera
+                shouldScan = true
+                cameraContainer.visibility = View.VISIBLE
+                pocketContainer.visibility = View.GONE
+                
+                if (ContextCompat.checkSelfPermission(this, CAMERA_PERMISSION) == PackageManager.PERMISSION_GRANTED) {
+                    scannerController?.reset()
+                    scannerController?.start()
+                } else {
+                    ActivityCompat.requestPermissions(this, arrayOf(CAMERA_PERMISSION), CAMERA_REQUEST_CODE)
+                }
+            } else if (detectedPocket.size >= 2) {
+                // Cards scanned - show them
+                shouldScan = false
+                cameraContainer.visibility = View.GONE
+                pocketContainer.visibility = View.VISIBLE
+                
+                if (isNewHandStarting) {
+                    hidePocketFan()
+                    ivPocketA.animate().cancel(); ivPocketB.animate().cancel()
+                    ivPocketA.x = 0f; ivPocketA.y = 0f
+                    ivPocketB.x = 0f; ivPocketB.y = 0f
+                    pocketShown = false
+                }
+                
+                // Show scanned cards
+                updatePocketImages()
+            } else if (me.cards.size >= 2) {
+                // Cards from server - show them normally
+                shouldScan = false
+                cameraContainer.visibility = View.GONE
+                pocketContainer.visibility = View.VISIBLE
+                
+                if (isNewHandStarting) {
+                    hidePocketFan()
+                    ivPocketA.animate().cancel(); ivPocketB.animate().cancel()
+                    ivPocketA.x = 0f; ivPocketA.y = 0f
+                    ivPocketB.x = 0f; ivPocketB.y = 0f
+                    ivPocketA_image.setImageResource(R.drawable.card_back)
+                    ivPocketB_image.setImageResource(R.drawable.card_back)
+                    pocketShown = false
+                } else if (!pocketShown && me.cards.isNotEmpty()) {
+                    ivPocketA_image.setImageResource(R.drawable.card_back)
+                    ivPocketB_image.setImageResource(R.drawable.card_back)
+                }
             }
-        } else { pocketContainer.visibility = View.GONE }
+        } else {
+            // Not in hand or folded
+            shouldScan = false
+            pocketContainer.visibility = View.GONE
+            cameraContainer.visibility = View.GONE
+            scannerController?.stopPreview()
+        }
 
 
         // --- OnClickListener удален отсюда ---
@@ -281,6 +371,19 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
     // =================== Other code (UI helpers etc.) ===================
 
+    override fun onResume() {
+        super.onResume()
+        if (shouldScan && ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            scannerController?.start()
+        }
+    }
+    
+    override fun onPause() {
+        super.onPause()
+        scannerController?.stopPreview()
+    }
+    
+
     override fun onDestroy() {
         super.onDestroy()
         stopPlayerTimer()
@@ -292,6 +395,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         client?.callbacks = null
         client = null
         ConnectionHolder.clearClient()
+        
+        // Shutdown scanner
+        scannerController?.shutdown()
+        scannerController = null
         // ---------------------------------------------------
     }
 
@@ -335,6 +442,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             communityCardViews[1] = communityContainer.findViewById(R.id.ivFlop2)
             communityCardViews[2] = communityContainer.findViewById(R.id.ivFlop3)
             communityCardViews[3] = communityContainer.findViewById(R.id.ivTurn)
+        
+        // Camera scanner views
+        cameraContainer = findViewById(R.id.cameraContainer)
+        cameraPreview = findViewById(R.id.cameraPreview)
             communityCardViews[4] = communityContainer.findViewById(R.id.ivRiver)
         } catch(e: Exception) {
             Log.e(DEBUG_TAG, "Error finding community card views in boardInclude!", e)
@@ -586,6 +697,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         client?.callbacks = null // <-- Важно, чтобы избежать утечек
         client = null
         ConnectionHolder.clearClient()
+        
+        // Shutdown scanner
+        scannerController?.shutdown()
+        scannerController = null
         runOnUiThread {
             goToSignUp()
         }
@@ -600,6 +715,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         client?.callbacks = null
         client = null
         ConnectionHolder.clearClient()
+        
+        // Shutdown scanner
+        scannerController?.shutdown()
+        scannerController = null
         runOnUiThread {
             Toast.makeText(this, "Connection Error: ${t.message}", Toast.LENGTH_LONG).show()
             goToSignUp()
@@ -925,3 +1044,34 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     }
 
 } // Конец MainActivity
+    private fun updatePocketImages() {
+        if (detectedPocket.size >= 2) {
+            val cardA = detectedPocket[0]
+            val cardB = detectedPocket[1]
+            
+            val drawableA = CardRenderer.getCardDrawable(this, cardA.short())
+            val drawableB = CardRenderer.getCardDrawable(this, cardB.short())
+            
+            ivPocketA_image.setImageResource(drawableA)
+            ivPocketB_image.setImageResource(drawableB)
+            
+            pocketShown = true
+            Log.d(DEBUG_TAG, "✅ Карты обновлены: ${cardA.short()}, ${cardB.short()}")
+        }
+    }
+
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == CAMERA_REQUEST_CODE) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Log.d(DEBUG_TAG, "✅ Camera permission granted")
+                scannerController?.reset()
+                scannerController?.start()
+            } else {
+                Log.e(DEBUG_TAG, "❌ Camera permission denied")
+                Toast.makeText(this, "Разрешение камеры необходимо для сканирования карт", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
