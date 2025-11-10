@@ -103,6 +103,7 @@ class USBScannerController(
         
         override fun onDeviceOpen(device: UsbDevice, isFirstOpen: Boolean) {
             Log.d(TAG, "📷 USB Camera permission granted")
+            currentDevice = device  // Сохраняем для переоткрытия
             cameraHelper?.openCamera()
         }
         
@@ -245,9 +246,11 @@ class USBScannerController(
     }
     
     fun start() {
+        // Создаём CameraHelper только ОДИН РАЗ!
         if (cameraHelper == null) {
             cameraHelper = CameraHelper()
             cameraHelper?.setStateCallback(stateCallback)
+            Log.d(TAG, "🎬 CameraHelper создан впервые")
         }
         
         if (cardDetectorHelper == null) {
@@ -258,47 +261,22 @@ class USBScannerController(
             yuvToRgbConverter = YuvToRgbConverter(context)
         }
         
-        // КРИТИЧНО: Регистрируем USB Monitor ПЕРЕД проверкой deviceList!
-        val registered = cameraHelper?.registerUsbMonitor(context.applicationContext)
-        Log.d(TAG, "🎬 USB Monitor регистрация: $registered")
-        
-        // Небольшая задержка чтобы USB monitor успел обработать устройства
-        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-            // ВАЖНО! Проверяем уже подключенные камеры
-            val devices = cameraHelper?.deviceList
-            Log.d(TAG, "📷 Поиск камер: найдено ${devices?.size ?: 0} устройств")
+        // КРИТИЧНО! Если камера уже была подключена ранее - переоткрываем её!
+        if (currentDevice != null) {
+            Log.d(TAG, "🎬 Переоткрываем уже подключенную камеру: ${currentDevice?.productName}")
+            listener.onError("DEBUG: Переоткрываем ${currentDevice?.productName}")
             
-            if (devices != null && devices.isNotEmpty()) {
-                val device = devices[0]  // Берём первую камеру
-                Log.d(TAG, "📷 Найдена камера: ${device.productName}")
-                
-                // ВРЕМЕННАЯ ДИАГНОСТИКА - покажем Toast
-                listener.onError("DEBUG: Найдена ${device.productName}")
-                
-                // Проверяем разрешение
-                val hasPermission = cameraHelper?.hasPermission(device) ?: false
-                Log.d(TAG, "🔐 Разрешение: $hasPermission")
-                
-                if (hasPermission) {
-                    Log.d(TAG, "✅ Разрешение есть - открываем")
-                    listener.onError("DEBUG: Разрешение OK, открываем...")
-                    cameraHelper?.selectDevice(device)  // → onDeviceOpen → onCameraOpen
-                } else {
-                    Log.d(TAG, "⚠️ Нет разрешения - запрашиваем")
-                    listener.onError("DEBUG: Запрашиваем разрешение...")
-                    cameraHelper?.requestPermission(device)
-                }
-            } else {
-                Log.d(TAG, "❌ USB камеры не найдены!")
-                listener.onError("DEBUG: deviceList вернул ${devices?.size ?: "null"}!")
-            }
-        }, 300)  // 300ms задержка
+            // Явно вызываем selectDevice для уже известной камеры
+            cameraHelper?.selectDevice(currentDevice)
+        } else {
+            Log.d(TAG, "🎬 Ждём первое подключение камеры (onAttach)...")
+            listener.onError("DEBUG: Ждём onAttach для первой камеры")
+        }
     }
     
     fun stopPreview() {
         cameraHelper?.stopPreview()
         cameraHelper?.closeCamera()
-        cameraHelper?.unregisterUsbMonitor()  // Отключаем USB monitor
         Log.d(TAG, "📷 USB Camera preview остановлен")
     }
     

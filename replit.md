@@ -32,21 +32,21 @@ Both Dealer and Player applications utilize identical QR scanning technology:
 
 ## Recent Fixes (Nov 11, 2025)
 
-### USB Camera Initialization - API Method Correction
+### USB Camera Restart - Persistent CameraHelper Pattern
 **Problem**: Camera LED doesn't turn on between hands (only works on physical reconnect)
 **Root Causes**:
-1. Used wrong API methods: `register()` / `unregister()` / `getDeviceList()` don't exist
-2. USB monitor was never registered before checking device list
-3. `stopPreview()` didn't properly unregister USB monitor
+1. Recreated `CameraHelper()` on every `start()` - destroyed USB monitor session
+2. `onAttach()` callback only fires when Android broadcasts USB_DEVICE_ATTACHED (physical connection)
+3. Already-connected cameras don't trigger `onAttach()` on second initialization
+4. Tried non-existent API methods: `register()`, `registerUsbMonitor()`, `hasPermission()`, `requestPermission()`
 
-**Solution**:
-- ✅ Corrected API calls:
-  - `cameraHelper.registerUsbMonitor(context)` instead of `register()`
-  - `cameraHelper.unregisterUsbMonitor()` instead of `unregister()`
-  - `cameraHelper.deviceList` (property) instead of `getDeviceList()`
-- ✅ Added `onCameraReady()` callback for accurate camera status
-- ✅ Implemented proper re-initialization flow: `registerUsbMonitor()` → check `deviceList` → `selectDevice()` → `onDeviceOpen()` → `openCamera()` → `onCameraOpen()` → LED on!
-- ✅ Added DEBUG Toast messages for troubleshooting without Logcat
-- ✅ 300ms delay after `registerUsbMonitor()` to allow USB enumeration
+**Solution** (based on Architect analysis + official UVCAndroid demo pattern):
+- ✅ **Persistent CameraHelper**: Create ONCE, keep alive across hands, only `release()` in `shutdown()`
+- ✅ **Cache currentDevice**: Save `UsbDevice` from `onAttach()` and `onDeviceOpen()` callbacks
+- ✅ **Explicit restart**: In `start()`, if `currentDevice != null` → call `selectDevice(currentDevice)` directly
+- ✅ **Proper stop**: `stopPreview()` calls `stopPreview()` + `closeCamera()` but NOT `release()`
+- ✅ **Callback chain**: `selectDevice()` → `onDeviceOpen()` → `openCamera()` → `onCameraOpen()` → `startPreview()` → LED on!
+- ✅ Added `onCameraReady()` callback to show Toast ONLY when camera physically ready
+- ✅ Added DEBUG Toast messages for visual troubleshooting without Logcat
 
-**Expected Result**: Camera LED should turn on automatically on each new hand without physical reconnection.
+**Expected Result**: Camera LED turns on automatically on each new hand without physical reconnection!
