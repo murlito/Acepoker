@@ -217,7 +217,7 @@ class USBScannerController(
     
     fun start() {
         if (cameraHelper == null) {
-            cameraHelper = CameraHelper(context)
+            cameraHelper = CameraHelper()
             cameraHelper?.setStateCallback(stateCallback)
         }
         
