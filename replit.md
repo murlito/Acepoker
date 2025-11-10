@@ -114,6 +114,16 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
 - USBScannerController.kt: All StateCallback methods implemented (6/6)
 - CameraHelper: Correct initialization with no-arg constructor
 
+## Scanner Behavior (Nov 10, 2025)
+✅ **Automatic camera activation on each Start Hand**
+- Camera activates immediately when dealer starts new hand
+- Shows real-time feedback after scanning each card:
+  - 1st card scanned → Shows card in pocket area + Toast notification
+  - 2nd card scanned → Shows second card + Toast notification
+  - Both cards stable (5 frames) → Switches to table view
+- Camera automatically stops after successful 2-card scan
+- Repeats on every new hand (dealer presses Start Hand)
+
 ## Debugging QR System
 To diagnose detection issues:
 1. Open Android Studio Logcat

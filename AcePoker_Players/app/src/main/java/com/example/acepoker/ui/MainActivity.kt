@@ -173,6 +173,26 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             lifecycleOwner = this,
             textureView = cameraPreview,
             listener = object : com.example.acepoker.usb.USBScannerController.Listener {
+                override fun onCardScanned(card: com.example.acepoker.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        // Добавляем карту в список если еще нет
+                        if (detectedPocket.size < totalScanned) {
+                            detectedPocket.add(card)
+                        }
+                        
+                        // Показываем промежуточный результат
+                        if (totalScanned == 1) {
+                            Log.d(DEBUG_TAG, "📷 Отсканирована 1-я карта: ${card.short()}")
+                            ivPocketA_image.setImageResource(com.example.acepoker.CardRenderer.getCardDrawable(this@MainActivity, card.short()))
+                            Toast.makeText(this@MainActivity, "✓ Отсканирована 1-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
+                        } else if (totalScanned == 2) {
+                            Log.d(DEBUG_TAG, "📷 Отсканирована 2-я карта: ${card.short()}")
+                            ivPocketB_image.setImageResource(com.example.acepoker.CardRenderer.getCardDrawable(this@MainActivity, card.short()))
+                            Toast.makeText(this@MainActivity, "✓ Отсканирована 2-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+                
                 override fun onCardsDetected(cards: List<com.example.acepoker.game.GCard>) {
                     runOnUiThread {
                         if (cards.size >= 2) {
@@ -187,10 +207,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             pocketContainer.visibility = View.VISIBLE  // CRITICAL: show cards
                             usbScannerController?.stopPreview()
                             
-                            Log.d(DEBUG_TAG, "✅ QR scan complete: ${cards[0].short()}, ${cards[1].short()}")
+                            Log.d(DEBUG_TAG, "✅ Сканирование завершено: ${cards[0].short()}, ${cards[1].short()}")
+                            Toast.makeText(this@MainActivity, "✅ Обе карты отсканированы!", Toast.LENGTH_SHORT).show()
                         }
                     }
                 }
+                
                 override fun onError(error: String) {
                     runOnUiThread {
                         Toast.makeText(this@MainActivity, error, Toast.LENGTH_SHORT).show()

@@ -31,6 +31,7 @@ class USBScannerController(
     
     interface Listener {
         fun onCardsDetected(cards: List<GCard>)
+        fun onCardScanned(card: GCard, totalScanned: Int)  // Промежуточный callback для каждой карты
         fun onError(error: String)
     }
     
@@ -163,12 +164,25 @@ class USBScannerController(
             
             val currentCards = results.map { it.short().uppercase() }.sorted()
             
+            // Callback для промежуточного состояния (1 карта отсканирована)
+            if (currentCards.size == 1 && lastDetectedCards != currentCards) {
+                Log.d(TAG, "📷 Отсканирована 1 карта: ${currentCards[0]}")
+                listener.onCardScanned(results[0], 1)
+                lastDetectedCards = currentCards
+                stableFrameCounter = 0
+            }
+            
+            // Финальная проверка (2 карты отсканированы)
             if (currentCards.size == REQUIRED_CARD_COUNT) {
                 if (currentCards == lastDetectedCards) {
                     stableFrameCounter++
                 } else {
                     stableFrameCounter = 1
                     lastDetectedCards = currentCards
+                    
+                    // Callback для второй карты
+                    Log.d(TAG, "📷 Отсканирована 2 карта: ${currentCards[1]}")
+                    listener.onCardScanned(results[1], 2)
                 }
                 
                 if (stableFrameCounter >= STABLE_FRAMES_REQUIRED) {
@@ -176,7 +190,8 @@ class USBScannerController(
                     Log.d(TAG, "✅ Обнаружено ${results.size} стабильных карт: $currentCards")
                     listener.onCardsDetected(results.take(2))
                 }
-            } else {
+            } else if (currentCards.size > REQUIRED_CARD_COUNT) {
+                // Больше 2 карт - сбрасываем
                 stableFrameCounter = 0
                 lastDetectedCards = null
             }
