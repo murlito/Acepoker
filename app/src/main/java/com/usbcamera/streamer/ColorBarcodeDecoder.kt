@@ -91,6 +91,8 @@ class ColorBarcodeDecoder {
         val results = mutableListOf<DetectedBarcode>()
         
         try {
+            Log.d(TAG, "🎬 detectAndDecode ВЫЗВАН! Bitmap: ${bitmap.width}x${bitmap.height}")
+            
             val gray = Mat()
             Imgproc.cvtColor(mat, gray, Imgproc.COLOR_RGB2GRAY)
             Imgproc.GaussianBlur(gray, gray, Size(5.0, 5.0), 0.0)
@@ -110,6 +112,8 @@ class ColorBarcodeDecoder {
             val contours = ArrayList<MatOfPoint>()
             val hierarchy = Mat()
             Imgproc.findContours(binary, contours, hierarchy, Imgproc.RETR_EXTERNAL, Imgproc.CHAIN_APPROX_SIMPLE)
+            
+            Log.d(TAG, "🔍 Найдено контуров: ${contours.size}")
             
             val imageArea = mat.rows() * mat.cols()
             
