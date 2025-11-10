@@ -55,8 +55,13 @@ To diagnose detection issues:
 1. Open Android Studio Logcat
 2. Filter by "ColorBarcodeDecoder"
 3. Look for specific rejection reasons:
-   - `❌ Контур отклонен: нет черного контура` → black outline not detected (check lighting)
+   - `❌ Контур отклонен: не круглый (circularity=0.X)` → CIRCULARITY_THRESHOLD = 0.55 (lowered from 0.7)
+   - `❌ Контур отклонен: нет черного контура` → requires 3/8 black points (lowered from 5/8), brightness < 120
    - `❌ Черный квадрат НЕ НАЙДЕН` → orientation marker not found (check code quality)
    - `❌ Точка N: цвет НЕ ОПРЕДЕЛЕН` → color detection failed (adjust HSV thresholds)
    - `❌ Неверный маркер` → first dot not green (encoding error)
    - `❌ Контрольная сумма` → data corruption (print quality issue)
+
+**Latest Fix (Nov 10, 21:48):**
+- Lowered CIRCULARITY_THRESHOLD: 0.7 → 0.55 (real-world circles are 0.55-0.65)
+- Softened hasBlackOutline(): requires 3/8 black points (was 5/8), brightness < 120 (was 100)

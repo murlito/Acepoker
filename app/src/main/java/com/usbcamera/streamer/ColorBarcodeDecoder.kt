@@ -44,7 +44,7 @@ class ColorBarcodeDecoder {
         
         private const val MIN_CIRCLE_SIZE = 0.005
         private const val MAX_CIRCLE_SIZE = 0.25
-        private const val CIRCULARITY_THRESHOLD = 0.7
+        private const val CIRCULARITY_THRESHOLD = 0.55  // Понижен с 0.7 до 0.55
         
         private const val MARKER_MIN_SIZE = 10
         private const val MARKER_MAX_SIZE = 70
@@ -217,15 +217,15 @@ class ColorBarcodeDecoder {
                 
                 if (count > 0) {
                     val avgBrightness = totalBrightness / count
-                    // Если точка темная (< 100) = черный контур
-                    if (avgBrightness < 100) {
+                    // Если точка темная (< 120) = черный контур (повышен порог)
+                    if (avgBrightness < 120) {
                         blackPoints++
                     }
                 }
             }
             
-            // Минимум 5 из 8 точек должны быть черными
-            blackPoints >= 5
+            // Минимум 3 из 8 точек должны быть черными (смягчено с 5)
+            blackPoints >= 3
             
         } catch (e: Exception) {
             false
