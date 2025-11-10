@@ -21,10 +21,6 @@ import com.serenegiant.usb.IFrameCallback
 import com.serenegiant.usb.USBMonitor
 import com.serenegiant.usb.UVCCamera
 import com.usbcamera.streamer.databinding.ActivityMainBinding
-import org.opencv.android.OpenCVLoader
-import org.opencv.android.Utils
-import org.opencv.core.*
-import org.opencv.imgproc.Imgproc
 import java.io.ByteArrayOutputStream
 
 class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
@@ -62,8 +58,8 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
     // Background thread для детекции круглых кодов
     private val detectionExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
     
-    // Декодер круглых штрих-кодов (ЦВЕТНАЯ система с 4 цветами!)
-    private var barcodeDecoder: ColorBarcodeDecoder? = null
+    // Декодер QR-кодов для игральных карт
+    private var barcodeDecoder: QRBarcodeDecoder? = null
     
     private val uncaughtExceptionHandler = Thread.UncaughtExceptionHandler { thread, throwable ->
         if (throwable is SecurityException && throwable.message?.contains("getSerialNumber") == true) {
@@ -82,19 +78,13 @@ class MainActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
             binding = ActivityMainBinding.inflate(layoutInflater)
             setContentView(binding.root)
             
-            // Инициализация OpenCV
-            if (OpenCVLoader.initDebug()) {
-                Log.d(TAG, "✅ OpenCV initialized successfully")
-                isOpenCVInitialized = true
-                barcodeDecoder = ColorBarcodeDecoder()
-                Log.d(TAG, "✅ Color Barcode Decoder initialized (4 цвета: черный, красный, синий, зеленый!)")
-            } else {
-                Log.e(TAG, "❌ OpenCV initialization failed")
-                Toast.makeText(this, "OpenCV init failed", Toast.LENGTH_SHORT).show()
-            }
+            // Инициализация QR-декодера
+            barcodeDecoder = QRBarcodeDecoder()
+            isOpenCVInitialized = true  // Для совместимости
+            Log.d(TAG, "✅ QR Barcode Decoder initialized")
             
-            Log.d(TAG, "MainActivity created - Color Barcode Scanner 📹")
-            Toast.makeText(this, "Color Barcode Scanner 🎨 (4 цвета!)", Toast.LENGTH_SHORT).show()
+            Log.d(TAG, "MainActivity created - QR Scanner 📹")
+            Toast.makeText(this, "QR Scanner 🎴", Toast.LENGTH_SHORT).show()
             
             setupUI()
             initCamera()

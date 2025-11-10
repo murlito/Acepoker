@@ -2,10 +2,10 @@ package com.usbcamera.streamer
 
 import android.graphics.Bitmap
 import android.util.Log
+import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
-import kotlinx.coroutines.tasks.await
 
 /**
  * Детектор QR-кодов для игральных карт
@@ -23,40 +23,60 @@ class QRBarcodeDecoder {
         private val SUIT_SYMBOLS = mapOf("S" to "♠", "H" to "♥", "D" to "♦", "C" to "♣")
     }
     
-    data class DetectedQRCode(
-        val rawValue: String,
+    data class DetectedBarcode(
+        val center: android.graphics.Point,
+        val radius: Double,
         val cardName: String,
-        val cornerPoints: Array<android.graphics.Point>
+        val cardId: Int
     )
     
     private val scanner = BarcodeScanning.getClient()
     
     /**
      * Синхронное декодирование QR-кодов из изображения
+     * Возвращает список в совместимом формате с ColorBarcodeDecoder
      * 
      * @param bitmap Изображение для сканирования
      * @return Список обнаруженных QR-кодов с названиями карт
      */
-    suspend fun detectAndDecode(bitmap: Bitmap): List<DetectedQRCode> {
+    fun detectAndDecode(bitmap: Bitmap): List<DetectedBarcode> {
         try {
             val inputImage = InputImage.fromBitmap(bitmap, 0)
-            val barcodes = scanner.process(inputImage).await()
             
-            val results = mutableListOf<DetectedQRCode>()
+            // Синхронно ждем результат
+            val barcodes = Tasks.await(scanner.process(inputImage))
+            
+            val results = mutableListOf<DetectedBarcode>()
             
             for (barcode in barcodes) {
-                // Обрабатываем только QR-коды
-                if (barcode.valueType == Barcode.TYPE_TEXT) {
+                // Обрабатываем только QR-коды и текстовые коды
+                if (barcode.valueType == Barcode.TYPE_TEXT || barcode.valueType == Barcode.TYPE_URL) {
                     val rawValue = barcode.rawValue ?: continue
                     
                     // Декодируем в название карты
                     val cardName = decodeCardName(rawValue)
                     if (cardName != null) {
-                        val corners = barcode.cornerPoints?.map { 
-                            android.graphics.Point(it.x, it.y) 
-                        }?.toTypedArray() ?: emptyArray()
+                        // Вычисляем центр и радиус из bounding box
+                        val boundingBox = barcode.boundingBox
+                        val center = if (boundingBox != null) {
+                            android.graphics.Point(
+                                boundingBox.centerX(),
+                                boundingBox.centerY()
+                            )
+                        } else {
+                            android.graphics.Point(0, 0)
+                        }
                         
-                        results.add(DetectedQRCode(rawValue, cardName, corners))
+                        val radius = if (boundingBox != null) {
+                            (boundingBox.width() + boundingBox.height()) / 4.0
+                        } else {
+                            0.0
+                        }
+                        
+                        // Генерируем ID карты (0-51)
+                        val cardId = calculateCardId(rawValue)
+                        
+                        results.add(DetectedBarcode(center, radius, cardName, cardId))
                         Log.d(TAG, "✅ QR-код распознан: $rawValue → $cardName")
                     } else {
                         Log.d(TAG, "⚠️ QR-код не является картой: $rawValue")
@@ -71,7 +91,7 @@ class QRBarcodeDecoder {
             return results
             
         } catch (e: Exception) {
-            Log.e(TAG, "Ошибка сканирования QR-кода: ${e.message}")
+            Log.e(TAG, "Ошибка сканирования QR-кода: ${e.message}", e)
             return emptyList()
         }
     }
@@ -106,6 +126,31 @@ class QRBarcodeDecoder {
         // Формируем название с символом масти
         val suitSymbol = SUIT_SYMBOLS[suit] ?: return null
         return "$rank$suitSymbol"
+    }
+    
+    /**
+     * Вычисляет числовой ID карты (0-51)
+     */
+    private fun calculateCardId(qrData: String): Int {
+        val rank: String
+        val suit: String
+        
+        if (qrData.length == 3 && qrData.startsWith("10")) {
+            rank = "10"
+            suit = qrData.substring(2)
+        } else if (qrData.length >= 2) {
+            rank = qrData.substring(0, qrData.length - 1)
+            suit = qrData.substring(qrData.length - 1)
+        } else {
+            return 0
+        }
+        
+        val rankIndex = RANKS.indexOf(rank)
+        val suitIndex = SUITS.indexOf(suit)
+        
+        if (rankIndex < 0 || suitIndex < 0) return 0
+        
+        return suitIndex * 13 + rankIndex
     }
     
     /**
