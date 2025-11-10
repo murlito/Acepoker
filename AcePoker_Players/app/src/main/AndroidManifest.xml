@@ -36,11 +36,7 @@
         <activity
             android:name=".ui.OnlinePlayerActivity"
             android:exported="false" />
-
         <activity
-            android:name=".ui.CardScannerActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
 
     </application>
 </manifest>
