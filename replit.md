@@ -1,7 +1,7 @@
-# USB Camera Streamer - Android App
+# AcePoker QR Scanner Integration
 
 ## Overview
-This project is a fully functional Android application designed to stream live video from a USB webcam (specifically, a Logitech C270) connected to Samsung tablets. Its primary purpose is to automatically recognize playing cards using **QR code system**. Each of the 52 playing cards features a standard QR code that can be printed on any black & white printer. The application uses Google ML Kit Barcode Scanning for fast, reliable detection under any lighting conditions, displaying the card's name upon recognition.
+This project integrates a QR code-based card scanning system into the AcePoker poker application suite. AcePoker consists of two native Android applications (Dealer and Players) that run on Samsung tablets for poker games. The scanning system uses Google ML Kit Barcode Scanning to recognize playing cards marked with standard QR codes, replacing the existing TensorFlow Lite/YOLOv8 ML-based scanner with a 100% accurate, lighting-independent solution.
 
 ## User Preferences
 - Prefers Russian language communication
@@ -9,7 +9,33 @@ This project is a fully functional Android application designed to stream live v
 - Prioritizes speed and accuracy in card detection
 
 ## System Architecture
-The application features a live camera split view, displaying the feed in two large cells. It incorporates **ML Kit Barcode Scanning** for fast, reliable QR code detection. Upon detection, the exact card name (e.g., "A♠", "K♥") is displayed. A freeze-frame preview shows captured cards with their names in two smaller cells. A debounce system (2-second cooldown per cell) prevents duplicate captures. Detection processes run on a background thread to ensure a smooth UI.
+
+### AcePoker Suite Structure
+```
+┌─────────────────────────────────┐
+│  AcePoker_Dealer (Samsung Tab)  │
+│  - USB Camera (Logitech C270)   │
+│  - QR Scanner (ML Kit)          │
+│  - Game Management              │
+│  - Network Server (PokerServer) │
+└─────────────────────────────────┘
+           │ (WiFi Network)
+           ▼
+┌─────────────────────────────────┐
+│ AcePoker_Players (Phones/Tabs)  │
+│  - Built-in Camera (CameraX)    │
+│  - QR Scanner (ML Kit)          │
+│  - Player Interface             │
+│  - Network Client (PokerClient) │
+└─────────────────────────────────┘
+```
+
+### Card Detection System
+Both applications use identical QR scanning technology:
+- **ML Kit Barcode Scanning**: Industry-standard QR code detection
+- **QRBarcodeDecoder**: Converts QR codes to card names (e.g., "AS" → "A♠")
+- **CardConverter**: Converts QR codes to Card/GCard objects
+- **Stability System**: 5-frame consistency check before accepting detection
 
 Key technical implementations include:
 - **USB Camera Detection**: Utilizes the `herohan/UVCAndroid:1.0.10` library for robust USB camera integration.
@@ -36,15 +62,26 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
 - **QR Generation**: Python with qrcode library
 
 ## Recent Changes (Nov 10, 2025)
-- **MAJOR PIVOT (23:15)**: Switched from 4-color circular barcodes to standard QR codes
-  - Reason: Color barcodes failed due to threshold issues (black square not detectable without affecting colored dots)
+
+### Phase 1: Standalone Scanner (23:15)
+- **MAJOR PIVOT**: Switched from 4-color circular barcodes to standard QR codes
+  - Reason: Color barcodes failed due to threshold issues
   - Solution: ML Kit Barcode Scanning with standard QR codes
-  - Benefits: Works with B/W printer, reliable under any lighting, industry-standard technology
+  - Benefits: Works with B/W printer, reliable under any lighting
 - Created `qr_generator.py` to generate 52 QR codes (one per card)
 - Implemented `QRBarcodeDecoder.kt` using Google ML Kit
-- Replaced OpenCV dependency with ML Kit Barcode Scanning
-- Updated MainActivity to use QR scanner instead of color decoder
-- Removed deprecated files: `color_barcodes/`, `ColorBarcodeDecoder.kt`, `color_barcode_generator.py`
+- Removed OpenCV dependencies
+
+### Phase 2: AcePoker Integration (Current)
+- **Downloaded AcePoker Applications**: Dealer (270MB) and Players (212MB)
+- **Removed TensorFlow Lite**: Deleted YOLOv8 model and dependencies from Players app
+- **Integrated QR Scanner**: 
+  - Replaced `CardDetectorHelper` (TensorFlow) with QR-based version
+  - Updated `CardScannerActivity` to use ML Kit instead of YOLO
+  - Created `CardConverter` to convert QR codes ("AS", "KH") to GCard objects
+  - Added ML Kit Barcode Scanning dependency to both apps
+- **Added USB Camera Support**: Added UVCAndroid library to Dealer app for Logitech C270
+- **Next Steps**: Complete Dealer app integration with USB camera scanning
 
 ## Debugging QR System
 To diagnose detection issues:

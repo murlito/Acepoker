@@ -25,7 +25,23 @@ object CardConverter {
     }
     
     fun cardToQR(card: Card): String {
-        return "${card.rank}${card.suit}"
+        val rankStr = when (card.rank) {
+            Rank.ACE -> "A"
+            Rank.KING -> "K"
+            Rank.QUEEN -> "Q"
+            Rank.JACK -> "J"
+            Rank.TEN -> "10"
+            else -> card.rank.v.toString()
+        }
+        
+        val suitChar = when (card.suit) {
+            Suit.SPADES -> 'S'
+            Suit.HEARTS -> 'H'
+            Suit.DIAMONDS -> 'D'
+            Suit.CLUBS -> 'C'
+        }
+        
+        return "$rankStr$suitChar"
     }
     
     private fun parseRank(ch: Char): Rank? {

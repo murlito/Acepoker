@@ -20,12 +20,11 @@ class CardDetectorHelper(
             val cards = mutableListOf<GCard>()
             
             for (barcode in detectedBarcodes) {
-                val qrCode = barcode.cardName.replace(Regex("[♠♥♦♣]"), "")
-                val card = CardConverter.qrToCard(qrCode)
+                val card = CardConverter.qrToCard(barcode.rawValue)
                 
                 if (card != null) {
                     cards.add(card)
-                    Log.d(TAG, "✅ Карта распознана: ${barcode.cardName} → $card")
+                    Log.d(TAG, "✅ Карта распознана: ${barcode.cardName} (${barcode.rawValue}) → $card")
                 }
             }
             

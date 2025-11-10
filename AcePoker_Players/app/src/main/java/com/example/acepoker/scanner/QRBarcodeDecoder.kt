@@ -27,6 +27,7 @@ class QRBarcodeDecoder {
         val center: android.graphics.Point,
         val radius: Double,
         val cardName: String,
+        val rawValue: String,
         val cardId: Int
     )
     
@@ -76,7 +77,7 @@ class QRBarcodeDecoder {
                         // Генерируем ID карты (0-51)
                         val cardId = calculateCardId(rawValue)
                         
-                        results.add(DetectedBarcode(center, radius, cardName, cardId))
+                        results.add(DetectedBarcode(center, radius, cardName, rawValue, cardId))
                         Log.d(TAG, "✅ QR-код распознан: $rawValue → $cardName")
                     } else {
                         Log.d(TAG, "⚠️ QR-код не является картой: $rawValue")
