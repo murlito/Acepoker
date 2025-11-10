@@ -258,14 +258,13 @@ class USBScannerController(
             yuvToRgbConverter = YuvToRgbConverter(context)
         }
         
-        // КРИТИЧНО: Регистрируем CameraHelper для USB событий
-        cameraHelper?.register()
-        Log.d(TAG, "🎬 USB Camera регистрация...")
+        // КРИТИЧНО: Регистрируем USB Monitor ПЕРЕД проверкой deviceList!
+        val registered = cameraHelper?.registerUsbMonitor(context.applicationContext)
+        Log.d(TAG, "🎬 USB Monitor регистрация: $registered")
         
-        // Небольшая задержка чтобы register() успел обработать устройства
+        // Небольшая задержка чтобы USB monitor успел обработать устройства
         android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
             // ВАЖНО! Проверяем уже подключенные камеры
-            // register() НЕ вызывает onAttach() для уже подключенных устройств!
             val devices = cameraHelper?.deviceList
             Log.d(TAG, "📷 Поиск камер: найдено ${devices?.size ?: 0} устройств")
             
@@ -291,7 +290,7 @@ class USBScannerController(
                 }
             } else {
                 Log.d(TAG, "❌ USB камеры не найдены!")
-                listener.onError("DEBUG: getDeviceList вернул ${devices?.size ?: "null"}!")
+                listener.onError("DEBUG: deviceList вернул ${devices?.size ?: "null"}!")
             }
         }, 300)  // 300ms задержка
     }
@@ -299,7 +298,7 @@ class USBScannerController(
     fun stopPreview() {
         cameraHelper?.stopPreview()
         cameraHelper?.closeCamera()
-        cameraHelper?.unregister()  // Отключаем USB listener
+        cameraHelper?.unregisterUsbMonitor()  // Отключаем USB monitor
         Log.d(TAG, "📷 USB Camera preview остановлен")
     }
     
@@ -309,6 +308,7 @@ class USBScannerController(
         isResultSent = false
         isProcessing = false
         frameSkipCounter = 0
+        frameCounter = 0
         Log.d(TAG, "🔄 USB Scanner сброшен")
     }
     

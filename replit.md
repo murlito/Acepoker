@@ -29,3 +29,24 @@ Both Dealer and Player applications utilize identical QR scanning technology:
 - **Barcode Scanning**: Google ML Kit Barcode Scanning 17.2.0
 - **HTTP Server**: NanoHTTPD v2.3.1 (for optional MJPEG streaming)
 - **QR Generation**: Python with `qrcode` library
+
+## Recent Fixes (Nov 11, 2025)
+
+### USB Camera Initialization - API Method Correction
+**Problem**: Camera LED doesn't turn on between hands (only works on physical reconnect)
+**Root Causes**:
+1. Used wrong API methods: `register()` / `unregister()` / `getDeviceList()` don't exist
+2. USB monitor was never registered before checking device list
+3. `stopPreview()` didn't properly unregister USB monitor
+
+**Solution**:
+- ✅ Corrected API calls:
+  - `cameraHelper.registerUsbMonitor(context)` instead of `register()`
+  - `cameraHelper.unregisterUsbMonitor()` instead of `unregister()`
+  - `cameraHelper.deviceList` (property) instead of `getDeviceList()`
+- ✅ Added `onCameraReady()` callback for accurate camera status
+- ✅ Implemented proper re-initialization flow: `registerUsbMonitor()` → check `deviceList` → `selectDevice()` → `onDeviceOpen()` → `openCamera()` → `onCameraOpen()` → LED on!
+- ✅ Added DEBUG Toast messages for troubleshooting without Logcat
+- ✅ 300ms delay after `registerUsbMonitor()` to allow USB enumeration
+
+**Expected Result**: Camera LED should turn on automatically on each new hand without physical reconnection.
