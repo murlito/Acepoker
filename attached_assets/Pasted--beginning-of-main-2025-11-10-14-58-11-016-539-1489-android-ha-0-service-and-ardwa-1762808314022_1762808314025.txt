@@ -1,0 +1,591 @@
+--------- beginning of main
+2025-11-10 14:58:11.016   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001B90EBF7492070100FF7FAD0000000000000000001F1EFF0600010920221C2C25E08F6F3A8A8181F0A8A3164AFAE4B8C68F0763E7
+2025-11-10 14:58:11.016   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:11.016   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:11.020   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:11.020   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:11.020   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:11.020   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B00018722B87B13F00100FF7FAC0000000000000000000403FF5900
+2025-11-10 14:58:11.020   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:11.020   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:11.070   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:37, last_len:0, 043E220D01100001F05BDA66B3CB0100FF7FAC0000000000000000000807FF4C0012020002
+2025-11-10 14:58:11.070   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:37, pkt_type:4, hdr_lens:3, pkt_len:34
+2025-11-10 14:58:11.070   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:37, ret:37
+2025-11-10 14:58:11.077   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBE000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:11.077   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:11.077   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:11.078   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:44, last_len:0, 043E290D011B000064B5ED60C9940100FF7FBE0000000000000000000F0E0853415F4D6F64656C2034313136
+2025-11-10 14:58:11.078   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:44, pkt_type:4, hdr_lens:3, pkt_len:41
+2025-11-10 14:58:11.078   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:44, ret:44
+2025-11-10 14:58:11.097   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D01100000E071FA42AF280100FF7FAC0000000000000000001C1BFF7500420401806628AF42FA71E02AAF42FA71DF01DD5989723202
+2025-11-10 14:58:11.097   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:11.097   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:11.103   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D0110000138E16424CA110100FF7FAA0000000000000000001F1EFF0600010920228EED79252F667E05D98AA345F1C2A6E4792F7B5305E43F
+2025-11-10 14:58:11.103   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:11.103   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:11.103   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:59, last_len:0, 043E380D01100001DC105AF99A170100FF7FAF0000000000000000001E0201061AFF4C0002152686F39CBADA4658854AA62E7E5E8B8D00010000C9
+2025-11-10 14:58:11.103   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:59, pkt_type:4, hdr_lens:3, pkt_len:56
+2025-11-10 14:58:11.103   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:59, ret:59
+2025-11-10 14:58:11.104  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:11.105  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:11.105   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:47, last_len:0, 043E2C0D01130001022DA96051440100FF7FAA0000000000000000001202011A0BFF4C0010063C1E1FB36B9A020A00
+2025-11-10 14:58:11.105   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:47, pkt_type:4, hdr_lens:3, pkt_len:44
+2025-11-10 14:58:11.105   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:47, ret:47
+2025-11-10 14:58:11.494  3350-24701 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:11.494  3350-24701 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:11.534  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:11.743   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:58, last_len:0, 043E370D01130000D5D2A75E0B6E0100FF7FAD0000000000000000001D0201061916F7FD0137AACBAECE4C43BCBA6B378AEE6642CB0000000003
+2025-11-10 14:58:11.744   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:58, pkt_type:4, hdr_lens:3, pkt_len:55
+2025-11-10 14:58:11.744   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:58, ret:58
+2025-11-10 14:58:11.744   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:43, last_len:0, 043E280D011B0000D5D2A75E0B6E0100FF7FAC0000000000000000000E030378FE09FF650002034000105A
+2025-11-10 14:58:11.744   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:43, pkt_type:4, hdr_lens:3, pkt_len:40
+2025-11-10 14:58:11.744   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:43, ret:43
+2025-11-10 14:58:11.756   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:11.756   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:11.756   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:11.756   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAA0000000000000000000403FF5900
+2025-11-10 14:58:11.756   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:11.756   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:11.768   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:48, last_len:0, 043E2D0D011300014BCDB8FA81500100FF7FAB0000000000000000001302011A020A0C0CFF4C0010077D1FA0E2290418
+2025-11-10 14:58:11.768   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:48, pkt_type:4, hdr_lens:3, pkt_len:45
+2025-11-10 14:58:11.768   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:48, ret:48
+2025-11-10 14:58:11.773   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011000011E96BBBCDA120100FF7FB40000000000000000001F1EFF0600010920220F6C060A08CE556447E81915BC84950F20D02F19549824
+2025-11-10 14:58:11.773   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:11.773   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:11.781   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001A259C6E81C1C0100FF7FB10000000000000000001F1EFF0600010920226FCFE0E89DAC8AEC18DD58F3E3FA040D4A7065D9A43CB4
+2025-11-10 14:58:11.781   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:11.781   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:11.782   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:11.782   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:11.782   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:11.810   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001E32FAA9A6A030100FF7FC70000000000000000001F1E16F3FE4A1723324953331134A5D59BF6C9D7017510F16BB25FC2FE91F9CC
+2025-11-10 14:58:11.810   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:11.810   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:11.814   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:119, last_len:0, 043E740D01000001DBEBE19E333E0101017FC70000000000000000005A5916F3FE4A1723324953331134A5D59BF6C9D7017510F16BB25FC2FE91F9CC0239A017
+2025-11-10 14:58:11.814   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:119, pkt_type:4, hdr_lens:3, pkt_len:116
+2025-11-10 14:58:11.814   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:119, ret:119
+2025-11-10 14:58:12.447   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:12.447   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:12.447   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:12.448   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAD0000000000000000000403FF5900
+2025-11-10 14:58:12.448   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:12.448   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:12.466   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:58, last_len:0, 043E370D01130000D5D2A75E0B6E0100FF7FAC0000000000000000001D0201061916F7FD0137AACBAECE4C43BCBA6B378AEE6642CB0000000003
+2025-11-10 14:58:12.466   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:58, pkt_type:4, hdr_lens:3, pkt_len:55
+2025-11-10 14:58:12.467   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:58, ret:58
+2025-11-10 14:58:12.467   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:43, last_len:0, 043E280D011B0000D5D2A75E0B6E0100FF7FAC0000000000000000000E030378FE09FF650002034000105A
+2025-11-10 14:58:12.467   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:43, pkt_type:4, hdr_lens:3, pkt_len:40
+2025-11-10 14:58:12.467   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:43, ret:43
+2025-11-10 14:58:12.537  3350-24704 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:12.537  3350-24704 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:12.582  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:13.104   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:13.104   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:13.105   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:13.105   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B00018722B87B13F00100FF7FAB0000000000000000000403FF5900
+2025-11-10 14:58:13.105   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:13.106   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:13.117   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001B90EBF7492070100FF7FAD0000000000000000001F1EFF0600010920221C2C25E08F6F3A8A8181F0A8A3164AFAE4B8C68F0763E7
+2025-11-10 14:58:13.117   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:13.117   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:13.119   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D01100000E071FA42AF280100FF7FAC0000000000000000001C1BFF7500420401806628AF42FA71E02AAF42FA71DF01DD5989723202
+2025-11-10 14:58:13.119   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:13.119   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:13.125   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:13.125   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:13.125   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:13.137   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:47, last_len:0, 043E2C0D0113000125665AD4E6660100FF7FA90000000000000000001202011A020A0C0BFF4C0010060C1966EE2458
+2025-11-10 14:58:13.137   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:47, pkt_type:4, hdr_lens:3, pkt_len:44
+2025-11-10 14:58:13.137   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:47, ret:47
+2025-11-10 14:58:13.155   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:93, last_len:0, 043E390D011300018722B87B13F00100FF7FAA0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909043E1E0D
+2025-11-10 14:58:13.156   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:93, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:13.156   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:13.156   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]: more packet, rev_len:33 
+2025-11-10 14:58:13.156   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:13.156   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:13.162   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:56, last_len:0, 043E350D011300003EFAA491E2A80100FF7FAA0000000000000000001B1AFF4C000215F5068913E783486191A4A3F37D670000DFC28E74C4
+2025-11-10 14:58:13.162   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:56, pkt_type:4, hdr_lens:3, pkt_len:53
+2025-11-10 14:58:13.162   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:56, ret:56
+2025-11-10 14:58:13.172   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBD000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:13.172   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:13.172   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:13.172   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:44, last_len:0, 043E290D011B000064B5ED60C9940100FF7FBD0000000000000000000F0E0853415F4D6F64656C2034313136
+2025-11-10 14:58:13.173   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:44, pkt_type:4, hdr_lens:3, pkt_len:41
+2025-11-10 14:58:13.173   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:44, ret:44
+2025-11-10 14:58:13.184   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:13.184   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:13.185   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:13.193   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:59, last_len:0, 043E380D01100001DC105AF99A170100FF7FAD0000000000000000001E0201061AFF4C0002152686F39CBADA4658854AA62E7E5E8B8D00010000C9
+2025-11-10 14:58:13.193   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:59, pkt_type:4, hdr_lens:3, pkt_len:56
+2025-11-10 14:58:13.193   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:59, ret:59
+2025-11-10 14:58:13.195  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:13.195  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:13.585  3350-24708 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:13.585  3350-24708 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:13.627  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:13.829   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:119, last_len:0, 043E740D01000001DBEBE19E333E0101017FC30000000000000000005A5916F3FE4A1723324953331134A5D59BF6C9D7017510F16BB25FC2FE91F9CC0239A017
+2025-11-10 14:58:13.829   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:119, pkt_type:4, hdr_lens:3, pkt_len:116
+2025-11-10 14:58:13.829   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:119, ret:119
+2025-11-10 14:58:14.464   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:59, last_len:0, 043E380D01100001DC105AF99A170100FF7FAB0000000000000000001E0201061AFF4C0002152686F39CBADA4658854AA62E7E5E8B8D00010000C9
+2025-11-10 14:58:14.465   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:59, pkt_type:4, hdr_lens:3, pkt_len:56
+2025-11-10 14:58:14.465   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:59, ret:59
+2025-11-10 14:58:14.466  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:14.466  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:14.468   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:14.468   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:14.468   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:14.469   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAC0000000000000000000403FF5900
+2025-11-10 14:58:14.469   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:14.469   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:14.476   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:59, last_len:0, 043E380D011300015B634685C1D70100FF7FAC0000000000000000001E0201061109476F7665655F48363137415F3633354208FF0388EC000A0101
+2025-11-10 14:58:14.477   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:59, pkt_type:4, hdr_lens:3, pkt_len:56
+2025-11-10 14:58:14.477   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:59, ret:59
+2025-11-10 14:58:14.482   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001B90EBF7492070100FF7FAC0000000000000000001F1EFF0600010920221C2C25E08F6F3A8A8181F0A8A3164AFAE4B8C68F0763E7
+2025-11-10 14:58:14.482   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:14.482   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:14.497   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:14.497   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:14.497   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:14.498   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAC0000000000000000000403FF5900
+2025-11-10 14:58:14.498   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:14.498   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:14.510   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D01100000801EE48D23C00100FF7FAC0000000000000000001C1BFF75004204018066C0238DE41E80C2238DE41E7F01000000000000
+2025-11-10 14:58:14.510   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:14.510   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:14.519   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001A259C6E81C1C0100FF7FAB0000000000000000001F1EFF0600010920226FCFE0E89DAC8AEC18DD58F3E3FA040D4A7065D9A43CB4
+2025-11-10 14:58:14.519   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:14.520   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:14.530   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBD000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:14.530   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:14.531   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:14.543   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:14.543   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:14.543   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:14.544   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAC0000000000000000000403FF5900
+2025-11-10 14:58:14.544   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:14.544   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:14.630  3350-24709 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:14.630  3350-24709 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:14.674  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:14.935   290-601   android.ha...e.rockchip and...cs.composer3-service.rockchip  E  wait,line=113 wait callback timeout
+2025-11-10 14:58:15.191   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:59, last_len:0, 043E380D01100001DC105AF99A170100FF7FAE0000000000000000001E0201061AFF4C0002152686F39CBADA4658854AA62E7E5E8B8D00010000C9
+2025-11-10 14:58:15.191   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:59, pkt_type:4, hdr_lens:3, pkt_len:56
+2025-11-10 14:58:15.191   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:59, ret:59
+2025-11-10 14:58:15.193  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:15.193  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:15.194   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D0110000138E16424CA110100FF7FAA0000000000000000001F1EFF0600010920228EED79252F667E05D98AA345F1C2A6E4792F7B5305E43F
+2025-11-10 14:58:15.194   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:15.194   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:15.227   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:47, last_len:0, 043E2C0D011300018B16F98C286C0100FF7FAB0000000000000000001202011A020A0C0BFF4C0010060C1966EE2458
+2025-11-10 14:58:15.227   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:47, pkt_type:4, hdr_lens:3, pkt_len:44
+2025-11-10 14:58:15.228   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:47, ret:47
+2025-11-10 14:58:15.231   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:15.231   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:15.231   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:15.238   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001E32FAA9A6A030100FF7FC30000000000000000001F1E16F3FE4A1723324953331134A5D59BF6C9D7017510F16BB25FC2FE91F9CC
+2025-11-10 14:58:15.239   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:15.239   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:15.244   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011000011E96BBBCDA120100FF7FB40000000000000000001F1EFF0600010920220F6C060A08CE556447E81915BC84950F20D02F19549824
+2025-11-10 14:58:15.244   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:15.244   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:15.252   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300017FB131CEB6650100FF7FB80000000000000000001F02010203039FFE17169FFE0000000000000000000000000000000000000000
+2025-11-10 14:58:15.252   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:15.253   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:15.254   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBE000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:15.254   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:15.255   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:15.257   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:119, last_len:0, 043E740D01000001DBEBE19E333E0101017FC70000000000000000005A5916F3FE4A1723324953331134A5D59BF6C9D7017510F16BB25FC2FE91F9CC0239A017
+2025-11-10 14:58:15.258   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:119, pkt_type:4, hdr_lens:3, pkt_len:116
+2025-11-10 14:58:15.258   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:119, ret:119
+2025-11-10 14:58:15.323 24366-24366 POKER_DEBUG             com.example.acepoker                 I  Таймер вышел! Отправка auto-fold.
+2025-11-10 14:58:15.324 24366-24366 PokerClient             com.example.acepoker                 D  --- INSIDE PokerClient.fold() ---
+2025-11-10 14:58:15.328 24366-24407 PokerClient             com.example.acepoker                 D  Sent: {"type":"fold"}
+2025-11-10 14:58:15.332 24366-24405 SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"activeSeat":0,"board":[],"canStart":true,"minRaise":50,"players":[{"bet":25,"cards":["d3","s4"],"folded":false,"name":"Asiman","seat":0,"stack":975},{"bet":50,"cards":["hk","s2"],"folded":false,"name":"Nicat","seat":1,"stack":850},{"bet":0,"cards":["h7","h4"],"folded":true,"name":"Zeynab","seat":2,"stack":1000}],"pot":75,"stage":"PREFLOP","toCall":50}
+2025-11-10 14:58:15.364 24366-24366 POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-10 14:58:15.364 24366-24366 POKER_DEBUG             com.example.acepoker                 D  ⏸️ Рука закончена но карты/камера остаются (shouldScan=true, cards=0)
+2025-11-10 14:58:15.370 24366-24366 POKER_DEBUG             com.example.acepoker                 D  --- hideActionBlock ---
+2025-11-10 14:58:15.678  3350-24710 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:15.678  3350-24710 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:15.726  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:15.898   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D01100000801EE48D23C00100FF7FAB0000000000000000001C1BFF75004204018066C0238DE41E80C2238DE41E7F01000000000000
+2025-11-10 14:58:15.898   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:15.898   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:16.554   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:16.554   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:16.554   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:16.554   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAC0000000000000000000403FF5900
+2025-11-10 14:58:16.554   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:16.555   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:16.559   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:59, last_len:0, 043E380D01100001DC105AF99A170100FF7FAD0000000000000000001E0201061AFF4C0002152686F39CBADA4658854AA62E7E5E8B8D00010000C9
+2025-11-10 14:58:16.559   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:59, pkt_type:4, hdr_lens:3, pkt_len:56
+2025-11-10 14:58:16.559   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:59, ret:59
+2025-11-10 14:58:16.560  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:16.561  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:16.576   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:58, last_len:0, 043E370D01130000D5D2A75E0B6E0100FF7FAE0000000000000000001D0201061916F7FD0137AACBAECE4C43BCBA6B378AEE6642CB0000000003
+2025-11-10 14:58:16.576   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:58, pkt_type:4, hdr_lens:3, pkt_len:55
+2025-11-10 14:58:16.576   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:58, ret:58
+2025-11-10 14:58:16.577   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:43, last_len:0, 043E280D011B0000D5D2A75E0B6E0100FF7FAE0000000000000000000E030378FE09FF650002034000105A
+2025-11-10 14:58:16.577   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:43, pkt_type:4, hdr_lens:3, pkt_len:40
+2025-11-10 14:58:16.577   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:43, ret:43
+2025-11-10 14:58:16.582   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:16.582   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:16.582   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:16.584   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAD0000000000000000000403FF5900
+2025-11-10 14:58:16.584   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:16.584   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:16.592   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBD000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:16.592   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:16.592   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:16.593   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:44, last_len:0, 043E290D011B000064B5ED60C9940100FF7FBD0000000000000000000F0E0853415F4D6F64656C2034313136
+2025-11-10 14:58:16.593   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:44, pkt_type:4, hdr_lens:3, pkt_len:41
+2025-11-10 14:58:16.593   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:44, ret:44
+2025-11-10 14:58:16.594   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:47, last_len:0, 043E2C0D01130001022DA96051440100FF7FAD0000000000000000001202011A0BFF4C0010063C1E1FB36B9A020A00
+2025-11-10 14:58:16.594   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:47, pkt_type:4, hdr_lens:3, pkt_len:44
+2025-11-10 14:58:16.594   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:47, ret:47
+2025-11-10 14:58:16.598   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001A259C6E81C1C0100FF7FAA0000000000000000001F1EFF0600010920226FCFE0E89DAC8AEC18DD58F3E3FA040D4A7065D9A43CB4
+2025-11-10 14:58:16.598   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:16.599   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:16.608   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:16.608   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:16.609   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:16.609   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAD0000000000000000000403FF5900
+2025-11-10 14:58:16.609   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:16.609   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:16.630   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:16.630   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:16.631   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:16.729  3350-24711 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:16.729  3350-24711 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:16.767  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:17.276   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:56, last_len:0, 043E350D011000012CD1B40B53610100FF7FAA0000000000000000001B02011A17FF4C0009081333C0A8014D1B58160800755CB03E2CCBE6
+2025-11-10 14:58:17.276   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:56, pkt_type:4, hdr_lens:3, pkt_len:53
+2025-11-10 14:58:17.277   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:56, ret:56
+2025-11-10 14:58:17.281   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:59, last_len:0, 043E380D01100001DC105AF99A170100FF7FAD0000000000000000001E0201061AFF4C0002152686F39CBADA4658854AA62E7E5E8B8D00010000C9
+2025-11-10 14:58:17.281   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:59, pkt_type:4, hdr_lens:3, pkt_len:56
+2025-11-10 14:58:17.282   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:59, ret:59
+2025-11-10 14:58:17.283  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:17.283  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:17.288   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:17.288   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:17.288   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:17.288   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B00018722B87B13F00100FF7FAB0000000000000000000403FF5900
+2025-11-10 14:58:17.289   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:17.289   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:17.298   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001D43558591EE90100FF7FBB0000000000000000001F1EFF4C001219D04679CD263082D70A1E536C29F031EC581A4D7156AB3E02BC
+2025-11-10 14:58:17.298   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:17.299   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:17.299   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:29, last_len:0, 043E1A0D011B0001D43558591EE90100FF7FBB00000000000000000000
+2025-11-10 14:58:17.299   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:29, pkt_type:4, hdr_lens:3, pkt_len:26
+2025-11-10 14:58:17.299   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:29, ret:29
+2025-11-10 14:58:17.305   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001B90EBF7492070100FF7FAD0000000000000000001F1EFF0600010920221C2C25E08F6F3A8A8181F0A8A3164AFAE4B8C68F0763E7
+2025-11-10 14:58:17.305   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:17.305   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:17.312   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAA0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:17.312   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:17.312   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:17.319   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBE000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:17.319   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:17.319   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:17.320   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:44, last_len:0, 043E290D011B000064B5ED60C9940100FF7FBE0000000000000000000F0E0853415F4D6F64656C2034313136
+2025-11-10 14:58:17.320   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:44, pkt_type:4, hdr_lens:3, pkt_len:41
+2025-11-10 14:58:17.320   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:44, ret:44
+2025-11-10 14:58:17.335   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:47, last_len:0, 043E2C0D011300015AD8242311430100FF7FB80000000000000000001202011A020A0C0BFF4C001006161D7B35A038
+2025-11-10 14:58:17.335   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:47, pkt_type:4, hdr_lens:3, pkt_len:44
+2025-11-10 14:58:17.335   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:47, ret:47
+2025-11-10 14:58:17.336   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:29, last_len:0, 043E1A0D011B00015AD8242311430100FF7FB800000000000000000000
+2025-11-10 14:58:17.336   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:29, pkt_type:4, hdr_lens:3, pkt_len:26
+2025-11-10 14:58:17.336   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:29, ret:29
+2025-11-10 14:58:17.339   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:17.339   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:17.339   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:17.346   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D01100000E071FA42AF280100FF7FAB0000000000000000001C1BFF7500420401806628AF42FA71E02AAF42FA71DF01DD5989723202
+2025-11-10 14:58:17.346   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:17.346   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:17.359   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:17.359   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:17.359   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:17.770  3350-24712 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:17.770  3350-24712 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:17.814  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:18.007   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:18.007   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:18.007   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:18.007   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAB0000000000000000000403FF5900
+2025-11-10 14:58:18.007   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:18.007   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:18.014   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAA0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:18.014   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:18.015   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:18.026   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:58, last_len:0, 043E370D01130000D5D2A75E0B6E0100FF7FAC0000000000000000001D0201061916F7FD0137AACBAECE4C43BCBA6B378AEE6642CB0000000003
+2025-11-10 14:58:18.026   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:58, pkt_type:4, hdr_lens:3, pkt_len:55
+2025-11-10 14:58:18.026   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:58, ret:58
+2025-11-10 14:58:18.027   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:43, last_len:0, 043E280D011B0000D5D2A75E0B6E0100FF7FAD0000000000000000000E030378FE09FF650002034000105A
+2025-11-10 14:58:18.027   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:43, pkt_type:4, hdr_lens:3, pkt_len:40
+2025-11-10 14:58:18.027   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:43, ret:43
+2025-11-10 14:58:18.028   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001B90EBF7492070100FF7FAC0000000000000000001F1EFF0600010920221C2C25E08F6F3A8A8181F0A8A3164AFAE4B8C68F0763E7
+2025-11-10 14:58:18.028   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:18.028   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:18.048   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D0110000138E16424CA110100FF7FAC0000000000000000001F1EFF0600010920228EED79252F667E05D98AA345F1C2A6E4792F7B5305E43F
+2025-11-10 14:58:18.049   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:18.049   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:18.053   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FB8000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:18.053   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:18.053   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:18.057   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001A259C6E81C1C0100FF7FB00000000000000000001F1EFF0600010920226FCFE0E89DAC8AEC18DD58F3E3FA040D4A7065D9A43CB4
+2025-11-10 14:58:18.057   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:18.057   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:18.100   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001E32FAA9A6A030100FF7FC40000000000000000001F1E16F3FE4A1723324953331134A5D59BF6C9D7017510F16BB25FC2FE91F9CC
+2025-11-10 14:58:18.100   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:18.101   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:18.758   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:58, last_len:0, 043E370D01130000D5D2A75E0B6E0100FF7FAC0000000000000000001D0201061916F7FD0137AACBAECE4C43BCBA6B378AEE6642CB0000000003
+2025-11-10 14:58:18.758   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:58, pkt_type:4, hdr_lens:3, pkt_len:55
+2025-11-10 14:58:18.758   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:58, ret:58
+2025-11-10 14:58:18.759   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:43, last_len:0, 043E280D011B0000D5D2A75E0B6E0100FF7FAC0000000000000000000E030378FE09FF650002034000105A
+2025-11-10 14:58:18.759   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:43, pkt_type:4, hdr_lens:3, pkt_len:40
+2025-11-10 14:58:18.759   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:43, ret:43
+2025-11-10 14:58:18.771   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001B90EBF7492070100FF7FAD0000000000000000001F1EFF0600010920221C2C25E08F6F3A8A8181F0A8A3164AFAE4B8C68F0763E7
+2025-11-10 14:58:18.771   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:18.771   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:18.773   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:18.773   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:18.773   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:18.773   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAD0000000000000000000403FF5900
+2025-11-10 14:58:18.773   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:18.774   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:18.785   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBD000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:18.785   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:18.785   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:18.786   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:44, last_len:0, 043E290D011B000064B5ED60C9940100FF7FBD0000000000000000000F0E0853415F4D6F64656C2034313136
+2025-11-10 14:58:18.786   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:44, pkt_type:4, hdr_lens:3, pkt_len:41
+2025-11-10 14:58:18.786   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:44, ret:44
+2025-11-10 14:58:18.790   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001A259C6E81C1C0100FF7FAC0000000000000000001F1EFF0600010920226FCFE0E89DAC8AEC18DD58F3E3FA040D4A7065D9A43CB4
+2025-11-10 14:58:18.790   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:18.790   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:18.813   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:18.813   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:18.814   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:18.814   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAC0000000000000000000403FF5900
+2025-11-10 14:58:18.814   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:18.815   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:18.820  3350-24713 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:18.820  3350-24713 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:18.832   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D01100000801EE48D23C00100FF7FAC0000000000000000001C1BFF75004204018066C0238DE41E80C2238DE41E7F01000000000000
+2025-11-10 14:58:18.833   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:18.833   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:18.862  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:19.469   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D01100000F5F90CC372680100FF7FAC0000000000000000001C1BFF750042040180666872C30CF9F56A72C30CF9F401000000000000
+2025-11-10 14:58:19.469   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:19.470   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:19.485   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:19.485   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:19.485   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:19.491   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBD000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:19.491   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:19.491   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:19.491   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:44, last_len:0, 043E290D011B000064B5ED60C9940100FF7FBD0000000000000000000F0E0853415F4D6F64656C2034313136
+2025-11-10 14:58:19.491   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:44, pkt_type:4, hdr_lens:3, pkt_len:41
+2025-11-10 14:58:19.491   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:44, ret:44
+2025-11-10 14:58:19.494   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:59, last_len:0, 043E380D01100001DC105AF99A170100FF7FAD0000000000000000001E0201061AFF4C0002152686F39CBADA4658854AA62E7E5E8B8D00010000C9
+2025-11-10 14:58:19.494   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:59, pkt_type:4, hdr_lens:3, pkt_len:56
+2025-11-10 14:58:19.494   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:59, ret:59
+2025-11-10 14:58:19.495  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:19.495  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:19.500   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001B90EBF7492070100FF7FAD0000000000000000001F1EFF0600010920221C2C25E08F6F3A8A8181F0A8A3164AFAE4B8C68F0763E7
+2025-11-10 14:58:19.500   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:19.500   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:19.510   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:19.510   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:19.510   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:19.524   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001A259C6E81C1C0100FF7FAA0000000000000000001F1EFF0600010920226FCFE0E89DAC8AEC18DD58F3E3FA040D4A7065D9A43CB4
+2025-11-10 14:58:19.524   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:19.524   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:19.530   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:47, last_len:0, 043E2C0D011300015AD8242311430100FF7FB90000000000000000001202011A020A0C0BFF4C001006161D7B35A038
+2025-11-10 14:58:19.530   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:47, pkt_type:4, hdr_lens:3, pkt_len:44
+2025-11-10 14:58:19.531   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:47, ret:47
+2025-11-10 14:58:19.531   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:29, last_len:0, 043E1A0D011B00015AD8242311430100FF7FB900000000000000000000
+2025-11-10 14:58:19.531   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:29, pkt_type:4, hdr_lens:3, pkt_len:26
+2025-11-10 14:58:19.531   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:29, ret:29
+2025-11-10 14:58:19.533   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D01100000E071FA42AF280100FF7FAB0000000000000000001C1BFF7500420401806628AF42FA71E02AAF42FA71DF01DD5989723202
+2025-11-10 14:58:19.533   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:19.534   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:19.535   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:19.535   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:19.535   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:19.538   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300017FB131CEB6650100FF7FBB0000000000000000001F02010203039FFE17169FFE0000000000000000000000000000000000000000
+2025-11-10 14:58:19.538   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:19.539   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:19.539   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:39, last_len:0, 043E240D011B00017FB131CEB6650100FF7FBB0000000000000000000A09FFE0000141CA233172
+2025-11-10 14:58:19.539   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:39, pkt_type:4, hdr_lens:3, pkt_len:36
+2025-11-10 14:58:19.539   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:39, ret:39
+2025-11-10 14:58:19.557   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:119, last_len:0, 043E740D01000001DBEBE19E333E0101017FBE0000000000000000005A5916F3FE4A1723324953331134A5D59BF6C9D7017510F16BB25FC2FE91F9CC0239A017
+2025-11-10 14:58:19.557   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:119, pkt_type:4, hdr_lens:3, pkt_len:116
+2025-11-10 14:58:19.557   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:119, ret:119
+2025-11-10 14:58:19.866  3350-24714 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:19.866  3350-24714 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:19.914  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:20.824   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAD0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:20.824   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:20.824   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:20.825   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAD0000000000000000000403FF5900
+2025-11-10 14:58:20.825   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:20.825   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:20.832   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:59, last_len:0, 043E380D011300015B634685C1D70100FF7FAB0000000000000000001E0201061109476F7665655F48363137415F3633354208FF0388EC000A0101
+2025-11-10 14:58:20.832   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:59, pkt_type:4, hdr_lens:3, pkt_len:56
+2025-11-10 14:58:20.832   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:59, ret:59
+2025-11-10 14:58:20.858   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBC000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:20.858   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:20.858   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:20.858   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:44, last_len:0, 043E290D011B000064B5ED60C9940100FF7FBD0000000000000000000F0E0853415F4D6F64656C2034313136
+2025-11-10 14:58:20.858   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:44, pkt_type:4, hdr_lens:3, pkt_len:41
+2025-11-10 14:58:20.858   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:44, ret:44
+2025-11-10 14:58:20.861   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D01100000801EE48D23C00100FF7FAC0000000000000000001C1BFF75004204018066C0238DE41E80C2238DE41E7F01000000000000
+2025-11-10 14:58:20.861   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:20.861   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:20.873   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D011000002922974AAF1C0100FF7FAA0000000000000000001C1BFF750042040180661CAF4A9722291EAF4A97222801000000000000
+2025-11-10 14:58:20.873   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:20.873   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:20.874   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001B90EBF7492070100FF7FAC0000000000000000001F1EFF0600010920221C2C25E08F6F3A8A8181F0A8A3164AFAE4B8C68F0763E7
+2025-11-10 14:58:20.874   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:20.874   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:20.879   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001A259C6E81C1C0100FF7FAD0000000000000000001F1EFF0600010920226FCFE0E89DAC8AEC18DD58F3E3FA040D4A7065D9A43CB4
+2025-11-10 14:58:20.879   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:20.879   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:20.881   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:20.881   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:20.881   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:20.898   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011000011E96BBBCDA120100FF7FB20000000000000000001F1EFF0600010920220F6C060A08CE556447E81915BC84950F20D02F19549824
+2025-11-10 14:58:20.898   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:20.899   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:20.906   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:20.906   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:20.906   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:20.915   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:47, last_len:0, 043E2C0D011300015AD8242311430100FF7FB00000000000000000001202011A020A0C0BFF4C001006161D7B35A038
+2025-11-10 14:58:20.915   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:47, pkt_type:4, hdr_lens:3, pkt_len:44
+2025-11-10 14:58:20.915   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:47, ret:47
+2025-11-10 14:58:20.915   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:29, last_len:0, 043E1A0D011B00015AD8242311430100FF7FB000000000000000000000
+2025-11-10 14:58:20.916   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:29, pkt_type:4, hdr_lens:3, pkt_len:26
+2025-11-10 14:58:20.916   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:29, ret:29
+2025-11-10 14:58:20.918  3350-24715 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:20.918  3350-24715 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:20.967  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:21.338 32011-32041 native                  com....android.googlequicksearchbox  I  I0000 00:00:1762808301.338070   32041 soda_async_impl.cc:1383] Current audio timestamp: 1762808301229869
+2025-11-10 14:58:21.563   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:21.563   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:21.563   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:21.564   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B00018722B87B13F00100FF7FAC0000000000000000000403FF5900
+2025-11-10 14:58:21.564   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:21.564   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:21.575   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBD000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:21.575   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:21.575   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:21.576   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:44, last_len:0, 043E290D011B000064B5ED60C9940100FF7FBC0000000000000000000F0E0853415F4D6F64656C2034313136
+2025-11-10 14:58:21.576   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:44, pkt_type:4, hdr_lens:3, pkt_len:41
+2025-11-10 14:58:21.576   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:44, ret:44
+2025-11-10 14:58:21.588   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:21.588   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:21.588   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:21.588   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B00018722B87B13F00100FF7FAA0000000000000000000403FF5900
+2025-11-10 14:58:21.588   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:21.589   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:21.592   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:58, last_len:0, 043E370D01130000D5D2A75E0B6E0100FF7FAD0000000000000000001D0201061916F7FD0137AACBAECE4C43BCBA6B378AEE6642CB0000000003
+2025-11-10 14:58:21.593   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:58, pkt_type:4, hdr_lens:3, pkt_len:55
+2025-11-10 14:58:21.593   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:58, ret:58
+2025-11-10 14:58:21.593   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:43, last_len:0, 043E280D011B0000D5D2A75E0B6E0100FF7FAE0000000000000000000E030378FE09FF650002034000105A
+2025-11-10 14:58:21.593   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:43, pkt_type:4, hdr_lens:3, pkt_len:40
+2025-11-10 14:58:21.593   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:43, ret:43
+2025-11-10 14:58:21.597   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:119, last_len:0, 043E740D01000001DBEBE19E333E0101017FC70000000000000000005A5916F3FE4A1723324953331134A5D59BF6C9D7017510F16BB25FC2FE91F9CC0239A017
+2025-11-10 14:58:21.597   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:119, pkt_type:4, hdr_lens:3, pkt_len:116
+2025-11-10 14:58:21.597   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:119, ret:119
+2025-11-10 14:58:21.970  3350-24716 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:21.970  3350-24716 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:22.018  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:22.232   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:58, last_len:0, 043E370D01130000D5D2A75E0B6E0100FF7FAD0000000000000000001D0201061916F7FD0137AACBAECE4C43BCBA6B378AEE6642CB0000000003
+2025-11-10 14:58:22.232   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:58, pkt_type:4, hdr_lens:3, pkt_len:55
+2025-11-10 14:58:22.232   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:58, ret:58
+2025-11-10 14:58:22.232   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:43, last_len:0, 043E280D011B0000D5D2A75E0B6E0100FF7FAD0000000000000000000E030378FE09FF650002034000105A
+2025-11-10 14:58:22.232   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:43, pkt_type:4, hdr_lens:3, pkt_len:40
+2025-11-10 14:58:22.233   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:43, ret:43
+2025-11-10 14:58:22.236   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D0110000138E16424CA110100FF7FAD0000000000000000001F1EFF0600010920228EED79252F667E05D98AA345F1C2A6E4792F7B5305E43F
+2025-11-10 14:58:22.236   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:22.236   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:22.929   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAD0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:22.929   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:22.929   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:22.930   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:33, last_len:0, 043E1E0D011B0001648BB6A5DBEB0100FF7FAC0000000000000000000403FF5900
+2025-11-10 14:58:22.930   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:33, pkt_type:4, hdr_lens:3, pkt_len:30
+2025-11-10 14:58:22.930   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:33, ret:33
+2025-11-10 14:58:22.934   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBC000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:22.934   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:22.934   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:22.934   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:44, last_len:0, 043E290D011B000064B5ED60C9940100FF7FBC0000000000000000000F0E0853415F4D6F64656C2034313136
+2025-11-10 14:58:22.934   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:44, pkt_type:4, hdr_lens:3, pkt_len:41
+2025-11-10 14:58:22.934   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:44, ret:44
+2025-11-10 14:58:22.952   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAC0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:22.952   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:22.952   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:22.956   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001B90EBF7492070100FF7FAC0000000000000000001F1EFF0600010920221C2C25E08F6F3A8A8181F0A8A3164AFAE4B8C68F0763E7
+2025-11-10 14:58:22.956   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:22.956   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:22.967   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001E32FAA9A6A030100FF7FC30000000000000000001F1E16F3FE4A1723324953331134A5D59BF6C9D7017510F16BB25FC2FE91F9CC
+2025-11-10 14:58:22.967   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:22.967   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:22.972   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:58, last_len:0, 043E370D01130000D5D2A75E0B6E0100FF7FAC0000000000000000001D0201061916F7FD0137AACBAECE4C43BCBA6B378AEE6642CB0000000003
+2025-11-10 14:58:22.972   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:58, pkt_type:4, hdr_lens:3, pkt_len:55
+2025-11-10 14:58:22.972   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:58, ret:58
+2025-11-10 14:58:22.972   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:43, last_len:0, 043E280D011B0000D5D2A75E0B6E0100FF7FAB0000000000000000000E030378FE09FF650002034000105A
+2025-11-10 14:58:22.972   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:43, pkt_type:4, hdr_lens:3, pkt_len:40
+2025-11-10 14:58:22.972   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:43, ret:43
+2025-11-10 14:58:23.001   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01130001648BB6A5DBEB0100FF7FAD0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900202020DA2101
+2025-11-10 14:58:23.001   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:23.001   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:23.022  3350-24717 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:23.022  3350-24717 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:23.062  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
+2025-11-10 14:58:23.419 32011-32041 native                  com....android.googlequicksearchbox  I  I0000 00:00:1762808303.419324   32041 soda_impl.cc:1909] Adding hotword timeout event
+2025-11-10 14:58:23.421 32011-32057 ProxyAndro...gerBackend com....android.googlequicksearchbox  W  Too many Flogger logs received before configuration. Dropping old logs.
+2025-11-10 14:58:23.421 32011-32057 ProxyAndro...gerBackend com....android.googlequicksearchbox  W  Too many Flogger logs received before configuration. Dropping old logs.
+2025-11-10 14:58:23.421 32011-32057 ProxyAndro...gerBackend com....android.googlequicksearchbox  W  Too many Flogger logs received before configuration. Dropping old logs.
+2025-11-10 14:58:23.647   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:59, last_len:0, 043E380D01100001DC105AF99A170100FF7FAC0000000000000000001E0201061AFF4C0002152686F39CBADA4658854AA62E7E5E8B8D00010000C9
+2025-11-10 14:58:23.647   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:59, pkt_type:4, hdr_lens:3, pkt_len:56
+2025-11-10 14:58:23.647   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:59, ret:59
+2025-11-10 14:58:23.648  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:23.648  1413-1494  BtGatt.ScanHelper       com.android.bluetooth                I  Skipping client for location deny list
+2025-11-10 14:58:23.657   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:23.657   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:23.658   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:23.660   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D01100000F5F90CC372680100FF7FAB0000000000000000001C1BFF750042040180666872C30CF9F56A72C30CF9F401000000000000
+2025-11-10 14:58:23.660   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:23.661   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:23.661   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:45, last_len:0, 043E2A0D0113000064B5ED60C9940100FF7FBD000000000000000000100201060302F0FF08FF43590200003900
+2025-11-10 14:58:23.662   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:45, pkt_type:4, hdr_lens:3, pkt_len:42
+2025-11-10 14:58:23.662   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:45, ret:45
+2025-11-10 14:58:23.678   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:23.678   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:23.678   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:23.686   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001B90EBF7492070100FF7FAC0000000000000000001F1EFF0600010920221C2C25E08F6F3A8A8181F0A8A3164AFAE4B8C68F0763E7
+2025-11-10 14:58:23.686   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:23.687   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:23.701   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAB0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:23.701   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:23.702   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:23.705   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:58, last_len:0, 043E370D01130000D5D2A75E0B6E0100FF7FAD0000000000000000001D0201061916F7FD0137AACBAECE4C43BCBA6B378AEE6642CB0000000003
+2025-11-10 14:58:23.705   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:58, pkt_type:4, hdr_lens:3, pkt_len:55
+2025-11-10 14:58:23.706   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:58, ret:58
+2025-11-10 14:58:23.706   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:43, last_len:0, 043E280D011B0000D5D2A75E0B6E0100FF7FAC0000000000000000000E030378FE09FF650002034000105A
+2025-11-10 14:58:23.706   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:43, pkt_type:4, hdr_lens:3, pkt_len:40
+2025-11-10 14:58:23.707   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:43, ret:43
+2025-11-10 14:58:23.718   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D01100001A259C6E81C1C0100FF7FAA0000000000000000001F1EFF0600010920226FCFE0E89DAC8AEC18DD58F3E3FA040D4A7065D9A43CB4
+2025-11-10 14:58:23.718   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:23.718   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:23.722   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D0110000138E16424CA110100FF7FA90000000000000000001F1EFF0600010920228EED79252F667E05D98AA345F1C2A6E4792F7B5305E43F
+2025-11-10 14:58:23.722   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:23.722   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:23.723   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:57, last_len:0, 043E360D01100000E071FA42AF280100FF7FAC0000000000000000001C1BFF7500420401806628AF42FA71E02AAF42FA71DF01DD5989723202
+2025-11-10 14:58:23.723   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:57, pkt_type:4, hdr_lens:3, pkt_len:54
+2025-11-10 14:58:23.723   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:57, ret:57
+2025-11-10 14:58:23.729   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:scomm[0] read:60, last_len:0, 043E390D011300018722B87B13F00100FF7FAA0000000000000000001F02010611079ECADC240EE5A9E093F3A3B5000A406E09FF5900EBDB10CA1909
+2025-11-10 14:58:23.729   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:rev_len:60, pkt_type:4, hdr_lens:3, pkt_len:57
+2025-11-10 14:58:23.729   539-1489  android.ha....0-service and...ardware.bluetooth@1.0-service  D  [SKWBT]:write to host[0] total_length:60, ret:60
+2025-11-10 14:58:24.066  3350-24718 adbd                    adbd                                 W  timed out while waiting for FUNCTIONFS_BIND, trying again
+2025-11-10 14:58:24.066  3350-24718 adbd                    adbd                                 I  UsbFfs: connection terminated: monitor thread finished
+2025-11-10 14:58:24.107  3350-3356  adbd                    adbd                                 I  opening control endpoint /dev/usb-ffs/adb/ep0
