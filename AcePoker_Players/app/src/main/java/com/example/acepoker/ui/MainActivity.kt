@@ -353,9 +353,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 // ✅ Запускаем камеру для сканирования
                 shouldScan = true
                 cameraContainer.visibility = View.VISIBLE
+                
+                // КРИТИЧНО: Сначала останавливаем, потом перезапускаем!
+                usbScannerController?.stopPreview()
                 usbScannerController?.reset()
                 usbScannerController?.start()
-                Log.d(DEBUG_TAG, "📷 USB камера активирована для сканирования")
+                
+                Log.d(DEBUG_TAG, "📷 USB камера активирована для сканирования (перезапуск)")
             } else {
                 // ❌ USB камеры НЕТ
                 Log.d(DEBUG_TAG, "⚠️ USB камера не подключена - сканирование недоступно")

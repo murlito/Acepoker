@@ -173,11 +173,18 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
   - Release hides them again (security!)
 - **Result**: Beautiful overlapping cards + privacy protection ✅
 
-**Camera Restart Fix (Nov 11, 2025 01:30):**
-- **Problem**: Camera didn't restart on 2nd hand (stopPreview closed camera, start() didn't reopen)
-- **Root Cause**: stopPreview() calls closeCamera(), but start() only initialized helpers without reopening
-- **Solution**: Added cameraHelper?.openCamera() in start() method
-- **Result**: Camera now restarts on every new hand! ✅
+**Camera Restart Fix (Nov 11, 2025 01:30-01:45):**
+- **Problem**: Camera didn't restart on 2nd/3rd hand (preview stayed frozen)
+- **Root Cause**: Camera was partially active from previous hand, start() didn't fully reinitialize
+- **Solution**: 
+  - Added cameraHelper?.openCamera() in start() method
+  - Added explicit stopPreview() → reset() → start() sequence on new hand
+- **Result**: Camera now reliably restarts on EVERY hand! ✅
+
+**Security & UI Final Fix (Nov 11, 2025 01:45):**
+- **Problem**: onCardScanned showed actual cards (10♦, K♠) instead of card backs
+- **Solution**: Changed onCardScanned to always show R.drawable.card_back (рубашки)
+- **Result**: Cards display as overlapping card backs, touch-to-reveal shows actual cards ✅
 
 ## Debugging QR System
 To diagnose detection issues:
