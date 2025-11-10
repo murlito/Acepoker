@@ -124,10 +124,17 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
 - Camera automatically stops after successful 2-card scan
 - Repeats on every new hand (dealer presses Start Hand)
 
-### Critical Layout Fix (Nov 10, 2025)
+### Critical Fixes (Nov 10, 2025)
+
+**Layout Fix:**
 - **Problem**: pocketContainer used FrameLayout causing cards to overlay each other
 - **Solution**: Changed to LinearLayout with orientation="horizontal"
 - **Result**: Two cards now display side-by-side (bottom right corner) with 8dp spacing
+
+**Visibility Logic Fix:**
+- **Problem**: safeUiUpdate's final else-branch hid pocketContainer even during active scanning
+- **Solution**: Added guard `if (shouldScan || detectedPocket.isNotEmpty())` to prevent hiding cards
+- **Result**: Cards remain visible after scanning until hand truly ends
 
 ## Debugging QR System
 To diagnose detection issues:

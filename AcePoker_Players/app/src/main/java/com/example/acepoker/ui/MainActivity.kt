@@ -400,14 +400,21 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 }
             }
         } else {
-            // Рука закончилась ИЛИ игрок сфолдил - ОСТАНАВЛИВАЕМ камеру
-            if (shouldScan) {
-                Log.d(DEBUG_TAG, "📴 Рука закончилась или fold - останавливаем камеру")
+            // Рука закончилась ИЛИ игрок сфолдил
+            // КРИТИЧЕСКАЯ ПРОВЕРКА: НЕ скрываем карты если идёт сканирование или карты уже отсканированы!
+            if (shouldScan || detectedPocket.isNotEmpty()) {
+                // Сканирование активно или карты уже есть - НЕ трогаем visibility
+                Log.d(DEBUG_TAG, "⏸️ Сканирование в процессе (shouldScan=$shouldScan, detected=${detectedPocket.size}), НЕ скрываем карты")
+            } else {
+                // Действительно конец руки и нет сканирования - скрываем всё
+                if (shouldScan) {
+                    Log.d(DEBUG_TAG, "📴 Рука закончилась или fold - останавливаем камеру")
+                }
+                shouldScan = false
+                pocketContainer.visibility = View.GONE
+                cameraContainer.visibility = View.GONE
+                usbScannerController?.stopPreview()
             }
-            shouldScan = false
-            pocketContainer.visibility = View.GONE
-            cameraContainer.visibility = View.GONE
-            usbScannerController?.stopPreview()
         }
 
 
