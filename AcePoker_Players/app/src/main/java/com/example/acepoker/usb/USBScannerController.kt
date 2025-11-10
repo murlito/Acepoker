@@ -280,6 +280,6 @@ class USBScannerController(
     companion object {
         private const val TAG = "USBScannerController"
         private const val REQUIRED_CARD_COUNT = 2
-        private const val STABLE_FRAMES_REQUIRED = 5
+        private const val STABLE_FRAMES_REQUIRED = 2  // Уменьшено с 5 до 2 для быстрого подтверждения
     }
 }

@@ -152,6 +152,12 @@ The application is built for Android (minSdk 24, targetSdk 30, compileSdk 34) an
   - Set to INVISIBLE on hand start
 - **Result**: Cards now properly visible after QR scanning! ✅
 
+**Stability Threshold Fix (Nov 11, 2025 00:30):**
+- **Problem**: STABLE_FRAMES_REQUIRED = 5 was too strict, cards moved in hands and never reached 5 stable frames
+- **Root Cause**: QR codes detected successfully but onCardsDetected never called due to motion
+- **Solution**: Reduced STABLE_FRAMES_REQUIRED from 5 to 2 frames
+- **Result**: Faster confirmation while still filtering out false positives
+
 ## Debugging QR System
 To diagnose detection issues:
 1. Open Android Studio Logcat
