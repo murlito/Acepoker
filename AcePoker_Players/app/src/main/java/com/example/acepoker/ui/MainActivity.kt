@@ -182,17 +182,28 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                         
                         // Показываем промежуточный результат
                         if (totalScanned == 1) {
-                            Log.d(DEBUG_TAG, "📷 Отсканирована 1-я карта: ${card.short()}")
-                            ivPocketA_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, card.short()))
-                            ivPocketA_image.visibility = View.VISIBLE  // ✅ КРИТИЧЕСКИ ВАЖНО!
+                            val drawable = CardRenderer.getCardDrawable(this@MainActivity, card.short())
+                            Log.d(DEBUG_TAG, "📷 Отсканирована 1-я карта: ${card.short()}, drawable=$drawable")
+                            
+                            ivPocketA_image.setImageResource(drawable)
+                            ivPocketA_image.visibility = View.VISIBLE
                             pocketContainer.visibility = View.VISIBLE
                             pocketShown = true
+                            
+                            Log.d(DEBUG_TAG, "   ivPocketA_image visibility=${ivPocketA_image.visibility}, drawable=${ivPocketA_image.drawable}")
+                            Log.d(DEBUG_TAG, "   pocketContainer visibility=${pocketContainer.visibility}")
+                            
                             Toast.makeText(this@MainActivity, "✓ Отсканирована 1-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
                         } else if (totalScanned == 2) {
-                            Log.d(DEBUG_TAG, "📷 Отсканирована 2-я карта: ${card.short()}")
-                            ivPocketB_image.setImageResource(CardRenderer.getCardDrawable(this@MainActivity, card.short()))
-                            ivPocketB_image.visibility = View.VISIBLE  // ✅ КРИТИЧЕСКИ ВАЖНО!
+                            val drawable = CardRenderer.getCardDrawable(this@MainActivity, card.short())
+                            Log.d(DEBUG_TAG, "📷 Отсканирована 2-я карта: ${card.short()}, drawable=$drawable")
+                            
+                            ivPocketB_image.setImageResource(drawable)
+                            ivPocketB_image.visibility = View.VISIBLE
                             pocketShown = true
+                            
+                            Log.d(DEBUG_TAG, "   ivPocketB_image visibility=${ivPocketB_image.visibility}, drawable=${ivPocketB_image.drawable}")
+                            
                             Toast.makeText(this@MainActivity, "✓ Отсканирована 2-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
                         }
                     }
@@ -558,7 +569,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             // Получаем текущее состояние
             val me = lastState?.players?.find { it.seat == mySeat }
             val isHandInProgress = lastState?.stage != "WAITING" && !lastState?.stage.isNullOrBlank()
-            val canShow = isHandInProgress && me != null && !me.folded && me.cards.size >= 2
+            // ✅ ИСПОЛЬЗУЕМ ОТСКАНИРОВАННЫЕ КАРТЫ (detectedPocket), НЕ me.cards!
+            val canShow = isHandInProgress && me != null && !me.folded && detectedPocket.size >= 2
 
             if (canShow) {
                 when (event.action) {
@@ -728,13 +740,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
 
     private fun showPocketFan() {
-        // ... (код без изменений) ...
+        // ✅ ИСПОЛЬЗУЕМ ОТСКАНИРОВАННЫЕ КАРТЫ (detectedPocket), НЕ me.cards!
         if (pocketShown) return
-        val me = lastState?.players?.find { it.seat == mySeat }
-        val cards = me?.cards ?: emptyList()
-        if (cards.size < 2) return
-        flipCard(ivPocketA_image, resolveCardRes(cards[0]))
-        flipCard(ivPocketB_image, resolveCardRes(cards[1]))
+        if (detectedPocket.size < 2) return
+        
+        val cardA = detectedPocket[0]
+        val cardB = detectedPocket[1]
+        
+        flipCard(ivPocketA_image, CardRenderer.getCardDrawable(this, cardA.short()))
+        flipCard(ivPocketB_image, CardRenderer.getCardDrawable(this, cardB.short()))
         pocketShown = true
     }
     private fun hidePocketFan() {
