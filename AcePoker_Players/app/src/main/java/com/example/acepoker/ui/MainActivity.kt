@@ -331,6 +331,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 cameraContainer.visibility = View.GONE
                 pocketContainer.visibility = View.VISIBLE
                 
+                // Отображаем карты с сервера (рубашкой вверх для touch-to-reveal)
+                ivPocketA_image.setImageResource(R.drawable.card_back)
+                ivPocketB_image.setImageResource(R.drawable.card_back)
+                pocketShown = false  // Карты закрыты, ждут касания
+                
                 Log.d(DEBUG_TAG, "📨 Карты уже получены с сервера: ${me.cards}, сканирование не требуется")
             } else {
                 // Карт с сервера нет - проверяем USB камеру для сканирования
