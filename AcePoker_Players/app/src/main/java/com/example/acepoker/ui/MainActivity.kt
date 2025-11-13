@@ -218,6 +218,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             
                             cameraContainer.visibility = View.GONE
                             pocketContainer.visibility = View.VISIBLE
+                            
+                            // ВАЖНО: Запускаем таймер СЕЙЧАС, если это наш ход
+                            val activeSeat = lastState?.activeSeat
+                            if (activeSeat != null && activeSeat == mySeat && isActionBlockVisible) {
+                                val timerView = seatTimers[getViewSeat(mySeat)]
+                                startPlayerTimer(timerView)
+                            }
                             pocketShown = false  // Карты закрыты (рубашки)
                             usbScannerController?.stopPreview()
                             
@@ -1003,7 +1010,14 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     if (isHandInProgress && player.seat == activeSeat) {
                         targetAlpha = 1.0f
                         timerText?.visibility = View.VISIBLE
-                        startPlayerTimer(timerText) // <-- Вот вызов таймера
+                        
+                        // Таймер запускается ВСЕГДА, кроме случая когда:
+                        // - это НАШ ход (player.seat == mySeat)
+                        // - и мы ещё НЕ просканировали свои карты (detectedPocket < 2)
+                        if (player.seat != mySeat || detectedPocket.size >= 2) {
+                            startPlayerTimer(timerText)
+                        }
+                        
                         pulseAnimation?.let { badgeView.startAnimation(it) }
                     } else if (isHandInProgress && player.folded) {
                         targetAlpha = 0.4f

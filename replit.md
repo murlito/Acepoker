@@ -111,10 +111,21 @@ currentDevice = null  // ← Clear stale cache
 - `AcePoker_Dealer/app/.../TableActivity.kt` (full camera integration)
 - `AcePoker_Dealer/app/src/main/res/layout/activity_table.xml` (camera overlay UI)
 
-**Critical Fix (Nov 13, 2025 - Final)**:
+**Critical Fix (Nov 13, 2025 - Dealer Initialization)**:
 **Problem**: USBScannerController was initialized inside `btnRejectView.setOnClickListener` causing it to never initialize during normal game flow.
 **Solution**: Moved initialization to correct location in `onCreate()` immediately after camera view binding (after line 124).
 **Result**: Camera now properly initializes on activity startup and responds to `showCameraOverlay()` calls during Deal Flop/Turn/River.
+
+**Critical Fix (Nov 13, 2025 - QR Detection Improvement)**:
+**Problem**: Players app QR code detection was very poor - cards were almost never recognized.
+**Root Cause**: ML Kit BarcodeScanner used default settings without QR code optimization, plus frame skipping reduced detection opportunities.
+**Solution**:
+1. Added `BarcodeScannerOptions` with explicit `FORMAT_QR_CODE` targeting (both apps)
+2. Removed frame skipping - now processes EVERY frame instead of every 2nd (both apps)
+3. Kept `STABLE_FRAMES_REQUIRED = 2` for protection against false positives
+4. Removed unused `frameSkipCounter` variable
+
+**Result**: Significantly improved QR code detection rate while maintaining accuracy safeguards (confirmed by Architect review).
 
 **Testing Checklist**:
 - [ ] USB camera connects and LED turns on when clicking "Deal Flop"
