@@ -19,4 +19,8 @@ class Deck {
 
     fun draw(): Card = cards.removeAt(0)
     fun size() = cards.size
+    
+    fun remove(card: Card): Boolean {
+        return cards.remove(card)
+    }
 }

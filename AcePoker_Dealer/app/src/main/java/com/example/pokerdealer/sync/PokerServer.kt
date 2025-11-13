@@ -590,6 +590,120 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     }
 
     @Synchronized
+    fun dealFlop(cardCodes: List<String>?) {
+        if (cardCodes == null) {
+            dealFlop()
+            return
+        }
+        
+        if (cardCodes.size != 3) {
+            Log.w(TAG, "dealFlop: Требуется 3 карты, получено ${cardCodes.size}")
+            return
+        }
+        
+        if (currentStage != "PREFLOP" || currentActiveSeat != -1) {
+            Log.w(TAG, "Нельзя сдать флоп. Stage=$currentStage, Active=$currentActiveSeat")
+            return
+        }
+        
+        Log.i(TAG, "ДИЛЕР: Сдача ФЛОПА с отсканированными картами: $cardCodes")
+        currentStage = "FLOP"
+        cardCodes.forEach { code ->
+            currentDeck.remove(code)
+            currentBoard.add(code)
+        }
+        Log.i(TAG, "Карты на флопе: $currentBoard")
+
+        currentToCall = 0
+        aggressiveActionOccurredThisRound = false
+        val activePlayers = seatPlayers.values.toList()
+            .filter { !it.folded && it.stack > 0 }
+            .sortedBy { it.seat }
+
+        currentActiveSeat = findFirstPlayerToAct(activePlayers)
+        if (currentActiveSeat == -1) {
+            Log.w(TAG, "Нет активных игроков для хода на флопе.")
+            endBettingRound()
+        } else {
+            defaultRoundClosingPlayer = findLastPlayerToAct(activePlayers)
+            lastAggressorSeat = defaultRoundClosingPlayer
+            startAutoActionTimer(currentActiveSeat)
+        }
+        broadcastTableState()
+    }
+
+    @Synchronized
+    fun dealTurn(cardCode: String?) {
+        if (cardCode == null) {
+            dealTurn()
+            return
+        }
+        
+        if (currentStage != "FLOP" || currentActiveSeat != -1) {
+            Log.w(TAG, "Нельзя сдать тёрн. Stage=$currentStage, Active=$currentActiveSeat")
+            return
+        }
+        
+        Log.i(TAG, "ДИЛЕР: Сдача ТЁРНА с отсканированной картой: $cardCode")
+        currentStage = "TURN"
+        currentDeck.remove(cardCode)
+        currentBoard.add(cardCode)
+        Log.i(TAG, "Карта на тёрне: ${currentBoard.last()}")
+
+        currentToCall = 0
+        aggressiveActionOccurredThisRound = false
+        val activePlayers = seatPlayers.values.toList()
+            .filter { !it.folded && it.stack > 0 }
+            .sortedBy { it.seat }
+
+        currentActiveSeat = findFirstPlayerToAct(activePlayers)
+        if (currentActiveSeat == -1) {
+            endBettingRound()
+        } else {
+            defaultRoundClosingPlayer = findLastPlayerToAct(activePlayers)
+            lastAggressorSeat = defaultRoundClosingPlayer
+            startAutoActionTimer(currentActiveSeat)
+        }
+        broadcastTableState()
+    }
+
+    @Synchronized
+    fun dealRiver(cardCode: String?) {
+        if (cardCode == null) {
+            dealRiver()
+            return
+        }
+        
+        if (currentStage != "TURN" || currentActiveSeat != -1) {
+            Log.w(TAG, "Нельзя сдать ривер. Stage=$currentStage, Active=$currentActiveSeat")
+            return
+        }
+        
+        Log.i(TAG, "ДИЛЕР: Сдача РИВЕРА с отсканированной картой: $cardCode")
+        currentStage = "RIVER"
+        currentDeck.remove(cardCode)
+        currentBoard.add(cardCode)
+        Log.i(TAG, "Карта на ривере: ${currentBoard.last()}")
+
+        currentToCall = 0
+        aggressiveActionOccurredThisRound = false
+        val activePlayers = seatPlayers.values.toList()
+            .filter { !it.folded && it.stack > 0 }
+            .sortedBy { it.seat }
+
+        currentActiveSeat = findFirstPlayerToAct(activePlayers)
+        if (currentActiveSeat == -1) {
+            Log.w(TAG, "Нет активных игроков для хода на ривере.")
+            endBettingRound()
+        } else {
+            defaultRoundClosingPlayer = findLastPlayerToAct(activePlayers)
+            lastAggressorSeat = defaultRoundClosingPlayer
+            startAutoActionTimer(currentActiveSeat)
+        }
+        broadcastTableState()
+    }
+
+    @Synchronized
     fun newHand() {
         Log.d(TAG, "Вызов newHand() (сброс стола)")
         newHandInternal()

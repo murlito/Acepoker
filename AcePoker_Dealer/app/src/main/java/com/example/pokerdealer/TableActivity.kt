@@ -599,34 +599,55 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         
         hideCameraOverlay()
         
-        // Convert GCard to String (e.g., "AS", "KH")
+        // Convert GCard to PokerServer format (e.g., "sa", "hk", "d10")
+        // Format: suit (lowercase) + rank (lowercase), TEN = "t"
         val cardCodes = cards.map { 
+            val s = when (it.suit) {
+                com.example.pokerdealer.game.GSuit.SPADES -> "s"
+                com.example.pokerdealer.game.GSuit.HEARTS -> "h"
+                com.example.pokerdealer.game.GSuit.DIAMONDS -> "d"
+                com.example.pokerdealer.game.GSuit.CLUBS -> "c"
+            }
             val r = when (it.rank) {
-                com.example.pokerdealer.game.GRank.ACE -> "A"
-                com.example.pokerdealer.game.GRank.KING -> "K"
-                com.example.pokerdealer.game.GRank.QUEEN -> "Q"
-                com.example.pokerdealer.game.GRank.JACK -> "J"
-                com.example.pokerdealer.game.GRank.TEN -> "10"
+                com.example.pokerdealer.game.GRank.ACE -> "a"
+                com.example.pokerdealer.game.GRank.KING -> "k"
+                com.example.pokerdealer.game.GRank.QUEEN -> "q"
+                com.example.pokerdealer.game.GRank.JACK -> "j"
+                com.example.pokerdealer.game.GRank.TEN -> "t"
                 else -> it.rank.v.toString()
             }
-            val s = when (it.suit) {
-                com.example.pokerdealer.game.GSuit.SPADES -> "S"
-                com.example.pokerdealer.game.GSuit.HEARTS -> "H"
-                com.example.pokerdealer.game.GSuit.DIAMONDS -> "D"
-                com.example.pokerdealer.game.GSuit.CLUBS -> "C"
-            }
-            "$r$s"
+            "$s$r"  // suit FIRST, then rank (PokerServer format)
         }
         
         Log.d(TAG, "✅ Карты готовы для передачи в PokerServer: $cardCodes")
         
-        // TODO: Call server?.submitCommunityCards() when implemented
-        // For now, just call the regular deal methods
+        // Передаем отсканированные карты в server
         val lastState = this.lastState
         when (lastState?.stage) {
-            "PREFLOP" -> server?.dealFlop()
-            "FLOP" -> server?.dealTurn()
-            "TURN" -> server?.dealRiver()
+            "PREFLOP" -> {
+                if (cardCodes.size == 3) {
+                    server?.dealFlop(cardCodes)
+                    Log.i(TAG, "✅ Flop отсканирован и передан: $cardCodes")
+                } else {
+                    Log.w(TAG, "⚠️ Для Flop требуется 3 карты, отсканировано: ${cardCodes.size}")
+                }
+            }
+            "FLOP" -> {
+                if (cardCodes.size == 1) {
+                    server?.dealTurn(cardCodes[0])
+                    Log.i(TAG, "✅ Turn отсканирован и передан: ${cardCodes[0]}")
+                } else {
+                    Log.w(TAG, "⚠️ Для Turn требуется 1 карта, отсканировано: ${cardCodes.size}")
+                }
+            }
+            "TURN" -> {
+                if (cardCodes.size == 1) {
+                    server?.dealRiver(cardCodes[0])
+                    Log.i(TAG, "✅ River отсканирован и передан: ${cardCodes[0]}")
+                } else {
+                    Log.w(TAG, "⚠️ Для River требуется 1 карта, отсканировано: ${cardCodes.size}")
+                }
+            }
             else -> Log.w(TAG, "⚠️ Неожиданный stage для сканирования: ${lastState?.stage}")
         }
     }

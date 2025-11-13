@@ -286,6 +286,37 @@ class GameEngine {
         return riverCard
     }
 
+
+    fun dealFlop(cards: List<Card>?): List<Card> {
+        if (cards == null) return dealFlop()
+        if (cards.size != 3) return emptyList()
+        if (board.isNotEmpty()) return emptyList()
+        
+        deck.draw() // Сжигаем карту
+        cards.forEach { deck.remove(it) }
+        board.addAll(cards)
+        return cards
+    }
+
+    fun dealTurn(card: Card?): Card? {
+        if (card == null) return dealTurn()
+        if (board.size != 3) return null
+        
+        deck.draw() // Сжигаем карту
+        deck.remove(card)
+        board.add(card)
+        return card
+    }
+
+    fun dealRiver(card: Card?): Card? {
+        if (card == null) return dealRiver()
+        if (board.size != 4) return null
+        
+        deck.draw() // Сжигаем карту
+        deck.remove(card)
+        board.add(card)
+        return card
+    }
     fun endHand() {
         Log.d("GameEngine", "--- ENDING HAND ---")
         // TODO: Здесь должна быть логика расчета победителя и раздачи банка
