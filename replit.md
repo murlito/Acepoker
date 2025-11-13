@@ -146,6 +146,24 @@ if (player.seat != mySeat || detectedPocket.size >= 2) {
 
 **Result**: Players must scan their cards before action timer begins, preventing unfair time pressure (confirmed by Architect review).
 
+**Critical Fix (Nov 13, 2025 - Dealer Scanned Wrong Cards)**:
+**Problem**: Dealer scanned one cards (e.g., AS, KH, 10D) but showed completely different random cards on the table.
+**Root Cause**: TableActivity called server?.dealFlop() WITHOUT passing scanned cards → PokerServer generated random cards from deck.
+**Solution** (Architect Approach 1):
+1. ✅ Added Card.fromCode() companion object for future use with GameEngine
+2. ✅ Added Deck.remove(card) for future use with GameEngine  
+3. ✅ Overloaded GameEngine.dealFlop/Turn/River(cards) for future use
+4. ✅ Overloaded PokerServer.dealFlop/Turn/River(cardCodes) with null fallback to random
+5. ✅ Fixed TableActivity cardCode format: "AS", "10H" → "sa", "ht" (suit-first lowercase, TEN="t")
+6. ✅ TableActivity now calls server?.dealFlop(cardCodes), server?.dealTurn(cardCode), server?.dealRiver(cardCode)
+7. ✅ currentDeck.remove(code) now works correctly (format matches)
+
+**Card Format Convention**:
+- PokerServer deck format: [s|h|d|c][2-9|t|j|q|k|a] (suit first, lowercase, TEN="t")
+- Example: "sa" (Ace of Spades), "ht" (Ten of Hearts), "d2" (Two of Diamonds)
+
+**Result**: Scanned cards display EXACTLY on table, no duplicates, fallback to random works when not scanning (confirmed by Architect Pass).
+
 **Testing Checklist**:
 - [ ] USB camera connects and LED turns on when clicking "Deal Flop"
 - [ ] Progress shows "Сканирование: 1/3", "2/3", "3/3" as cards detected
