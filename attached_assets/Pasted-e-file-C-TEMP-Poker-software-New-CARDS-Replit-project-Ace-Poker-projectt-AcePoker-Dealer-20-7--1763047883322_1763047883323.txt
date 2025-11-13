@@ -1,0 +1,256 @@
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:758:6 Expecting an element
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:758:7 Unexpected tokens (use ';' to separate expressions on the same line)
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:789:9 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:789:11 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:789:16 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:789:19 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:789:20 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:789:36 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:789:38 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:793:9 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:793:28 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:793:29 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:794:5 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:913:1 Expecting a top level declaration
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:17:1 Class 'PokerServer' is not abstract and does not implement abstract member public abstract fun close(): Unit defined in java.lang.AutoCloseable
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:747:17 Unresolved reference: applyStageTransition
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:759:5 Modifier 'private' is not applicable to 'local function'
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:789:38 Function declaration must have a name
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:790:19 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:790:51 Unresolved reference: currentBoard
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:790:108 Unresolved reference: currentActiveSeat
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:800:9 Unresolved reference: currentToCall
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:801:9 Unresolved reference: aggressiveActionOccurredThisRound
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:803:29 Unresolved reference: seatPlayers
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:804:24 Unresolved reference: it
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:804:37 Unresolved reference: it
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:805:25 Unresolved reference: it
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:807:9 Unresolved reference: currentActiveSeat
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:807:29 Unresolved reference: findFirstPlayerToAct
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:808:13 Unresolved reference: currentActiveSeat
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:809:19 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:810:13 Unresolved reference: endBettingRound
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:812:13 Unresolved reference: defaultRoundClosingPlayer
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:812:41 Unresolved reference: findLastPlayerToAct
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:813:13 Unresolved reference: lastAggressorSeat
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:813:33 Unresolved reference: defaultRoundClosingPlayer
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:814:13 Unresolved reference: startAutoActionTimer
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:814:34 Unresolved reference: currentActiveSeat
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:815:19 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:815:67 Unresolved reference: currentActiveSeat
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:821:15 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:823:9 Unresolved reference: broadcastTableState
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:827:9 Unresolved reference: currentStage
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:828:9 Unresolved reference: currentPot
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:829:9 Unresolved reference: currentToCall
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:830:9 Unresolved reference: currentActiveSeat
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:831:9 Unresolved reference: lastAggressorSeat
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:832:9 Unresolved reference: defaultRoundClosingPlayer
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:833:9 Unresolved reference: aggressiveActionOccurredThisRound
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:834:9 Unresolved reference: currentBoard
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:835:9 Unresolved reference: currentDeck
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:836:9 Unresolved reference: currentDeck
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:836:28 Unresolved reference: createShuffledDeck
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:838:9 Unresolved reference: seatPlayers
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:838:21 Overload resolution ambiguity: 
+public inline fun <T> Iterable<TypeVariable(T)>.forEach(action: (TypeVariable(T)) -> Unit): Unit defined in kotlin.collections
+public inline fun <K, V> Map<out TypeVariable(K), TypeVariable(V)>.forEach(action: (Map.Entry<TypeVariable(K), TypeVariable(V)>) -> Unit): Unit defined in kotlin.collections
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:838:31 Cannot infer a type for this parameter. Please specify it explicitly.
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:839:13 Unresolved reference: seatPlayers
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:846:22 Unresolved reference: pending
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:848:19 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:853:19 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:861:23 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:865:15 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:867:9 Unresolved reference: approved
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:868:9 Unresolved reference: writerToSeat
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:869:9 Unresolved reference: seatPlayers
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:870:21 Unresolved reference: currentState
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:874:9 Unresolved reference: scope
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:875:18 Suspend function 'sendMessage' should be called only from a coroutine or another suspend function
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:876:23 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:878:13 Unresolved reference: broadcastTableState
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:884:22 Unresolved reference: pending
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:886:19 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:889:15 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:897:19 Unresolved reference: TAG
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:903:18 Unresolved reference: seatPlayers
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:911:82 Unresolved reference: scope
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:911:97 Unresolved reference: approved
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:911:113 Overload resolution ambiguity: 
+public inline fun <T> Iterable<TypeVariable(T)>.forEach(action: (TypeVariable(T)) -> Unit): Unit defined in kotlin.collections
+public inline fun <K, V> Map<out TypeVariable(K), TypeVariable(V)>.forEach(action: (Map.Entry<TypeVariable(K), TypeVariable(V)>) -> Unit): Unit defined in kotlin.collections
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:911:127 Unresolved reference: it
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:911:142 Suspend function 'sendMessage' should be called only from a coroutine or another suspend function
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:911:154 Unresolved reference: it
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:912:5 Modifier 'override' is not applicable to 'top level function'
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:912:42 Unresolved reference: server
+Ask Gemini
+
+e: file:///C:/TEMP/Poker_software/New_CARDS/Replit_project/Ace_Poker_projectt/AcePoker_Dealer%20(7)/AcePoker_Dealer/app/src/main/java/com/example/pokerdealer/sync/PokerServer.kt:912:61 Unresolved reference: job
+Ask Gemini
+
