@@ -40,6 +40,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     private val currentDeck = mutableListOf<String>()
 
     // ===============================================
+    private var pendingStageTransition: String? = null  // FLOP/TURN/RIVER - применяется в endBettingRound
     // --- ДОБАВЛЕНО: Для правильного завершения раунда (Шаг 7) ---
     // ===============================================
     /** Место игрока, который должен ходить ПОСЛЕДНИМ в раунде ПО УМОЛЧАНИЮ
@@ -714,17 +715,6 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             .sortedBy { it.seat }
 
         currentActiveSeat = findFirstPlayerToAct(activePlayers)
-        if (currentActiveSeat == -1) {
-            Log.w(TAG, "Нет активных игроков для хода на ривере.")
-            endBettingRound()
-        } else {
-            defaultRoundClosingPlayer = findLastPlayerToAct(activePlayers)
-            lastAggressorSeat = defaultRoundClosingPlayer
-            startAutoActionTimer(currentActiveSeat)
-        }
-        broadcastTableState()
-    }
-
     /**
      * Progressive board card dealing - добавляет карты на доску incremental (1-3 за раз)
      * Автоматически меняет stage когда достигнут threshold (Flop=3, Turn=4, River=5)
@@ -739,35 +729,59 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 currentDeck.remove(code)
                 currentBoard.add(code)
                 Log.d(TAG, "📍 Карта добавлена на доску: $code (всего: ${currentBoard.size})")
-            } else {
-                Log.w(TAG, "⚠️ Карта $code уже на доске, пропускаем")
             }
         }
         
-        // Проверяем достигли ли мы threshold для смены stage
-        // ВАЖНО: Меняем stage ТОЛЬКО если betting round закончен (currentActiveSeat == -1)
-        val shouldTransition = when {
-            currentBoard.size == 3 && currentStage == "PREFLOP" -> true
-            currentBoard.size == 4 && currentStage == "FLOP" -> true
-            currentBoard.size == 5 && currentStage == "TURN" -> true
-            else -> false
+        // Определяем target stage по количеству карт
+        val targetStage = when {
+            currentBoard.size >= 5 -> "RIVER"
+            currentBoard.size >= 4 -> "TURN"
+            currentBoard.size >= 3 -> "FLOP"
+            else -> null
         }
         
-        if (shouldTransition && currentActiveSeat == -1) {
-            // Betting round закончен - можем менять stage
-            when (currentBoard.size) {
-                3 -> {
-                    Log.i(TAG, "✅ FLOP COMPLETE (3 cards): $currentBoard")
-                    currentStage = "FLOP"
-                    startBettingRound()
-                }
-                4 -> {
-                    Log.i(TAG, "✅ TURN COMPLETE (4 cards): $currentBoard")
-                    currentStage = "TURN"
-                    startBettingRound()
-                }
-                5 -> {
-                    Log.i(TAG, "✅ RIVER COMPLETE (5 cards): $currentBoard")
+        // Проверяем нужен ли stage transition
+        if (targetStage != null && targetStage != currentStage) {
+            if (currentActiveSeat == -1) {
+                // Betting round закончен - применяем transition сразу
+                applyStageTransition(targetStage)
+            } else {
+                // Betting round активен - откладываем transition
+                pendingStageTransition = targetStage
+                Log.w(TAG, "⏳ Stage transition отложен ($targetStage), ждем окончания betting round")
+                broadcastTableState()  // Показываем карты, но stage не меняем
+            }
+        } else {
+            broadcastTableState()
+        }
+    }
+     */
+    private fun applyStageTransition(targetStage: String) {
+        currentStage = targetStage
+        pendingStageTransition = null
+        
+        Log.i(TAG, "✅ Stage transition: $targetStage")
+        
+        currentToCall = 0
+        aggressiveActionOccurredThisRound = false
+        
+        val activePlayers = seatPlayers.values.toList()
+            .filter { !it.folded && it.stack > 0 }
+            .sortedBy { it.seat }
+        
+        currentActiveSeat = findFirstPlayerToAct(activePlayers)
+        if (currentActiveSeat == -1) {
+            Log.w(TAG, "Нет активных игроков для betting round на $targetStage")
+            endBettingRound()
+        } else {
+            defaultRoundClosingPlayer = findLastPlayerToAct(activePlayers)
+            lastAggressorSeat = defaultRoundClosingPlayer
+            startAutoActionTimer(currentActiveSeat)
+            Log.d(TAG, "Betting round начат на $targetStage, ход игрока $currentActiveSeat")
+        }
+        
+        broadcastTableState()
+    }
                     currentStage = "RIVER"
                     startBettingRound()
                 }
