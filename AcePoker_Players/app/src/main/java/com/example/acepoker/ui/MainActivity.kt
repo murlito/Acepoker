@@ -222,7 +222,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             // ВАЖНО: Запускаем таймер СЕЙЧАС, если это наш ход
                             val activeSeat = lastState?.activeSeat
                             if (activeSeat != null && activeSeat == mySeat && isActionBlockVisible) {
-                                val timerView = seatTimers[getViewSeat(mySeat)]
+                                val viewSeat = mapServerSeatToViewSeat(mySeat, mySeat)
+                                val badgeView = seatViews[viewSeat]
+                                val timerView = try { badgeView?.findViewById<TextView>(R.id.tvTimer) } catch (e: Exception) { null }
                                 startPlayerTimer(timerView)
                             }
                             pocketShown = false  // Карты закрыты (рубашки)
