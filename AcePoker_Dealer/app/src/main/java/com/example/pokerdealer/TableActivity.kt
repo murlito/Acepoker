@@ -53,6 +53,15 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     private lateinit var btnRejectView: Button
     private var pendingCurrent: JoinRequest? = null
 
+    // USB QR Scanner
+    private lateinit var cameraContainer: View
+    private lateinit var cameraPreview: android.view.TextureView
+    private lateinit var tvScanProgress: TextView
+    private lateinit var btnCancelScan: Button
+    private var usbScannerController: com.example.pokerdealer.usb.USBScannerController? = null
+    private val scannedCommunityCards = mutableListOf<com.example.pokerdealer.game.GCard>()
+    private var requiredScanCount = 0
+
     // net
     private var server: PokerServer? = null
     private var broadcaster: DiscoveryBroadcaster? = null
@@ -103,17 +112,542 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         btnApproveView    = findViewById(R.id.btnApprove)
         btnRejectView     = findViewById(R.id.btnReject)
         joinPanel.visibility = View.GONE
+
+        // camera scanner
+        cameraContainer = findViewById(R.id.cameraContainer)
+        cameraPreview = findViewById(R.id.cameraPreview)
+        tvScanProgress = findViewById(R.id.tvScanProgress)
+        btnCancelScan = findViewById(R.id.btnCancelScan)
+        cameraContainer.visibility = View.GONE
         // --- КОНЕЦ findViewById ---
 
         btnApproveView.setOnClickListener {
             pendingCurrent?.let { req -> server?.approveRequest(req) } // Вызываем @Synchronized функцию
             pendingCurrent = null
             joinPanel.visibility = View.GONE
+
+        // camera scanner
+        cameraContainer = findViewById(R.id.cameraContainer)
+        cameraPreview = findViewById(R.id.cameraPreview)
+        tvScanProgress = findViewById(R.id.tvScanProgress)
+        btnCancelScan = findViewById(R.id.btnCancelScan)
+        cameraContainer.visibility = View.GONE
         }
         btnRejectView.setOnClickListener {
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+        }
             pendingCurrent?.let { req -> server?.declineRequest(req) } // Вызываем @Synchronized функцию
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+        }
             pendingCurrent = null
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+        }
             joinPanel.visibility = View.GONE
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+        }
+
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+        }
+        // camera scanner
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+        }
+        cameraContainer = findViewById(R.id.cameraContainer)
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+        }
+        cameraPreview = findViewById(R.id.cameraPreview)
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+        }
+        tvScanProgress = findViewById(R.id.tvScanProgress)
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+        }
+        btnCancelScan = findViewById(R.id.btnCancelScan)
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+        }
+        cameraContainer.visibility = View.GONE
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+        }
+        }
+
+        // USB Scanner initialization
+        usbScannerController = com.example.pokerdealer.usb.USBScannerController(
+            context = this,
+            lifecycleOwner = this,
+            textureView = cameraPreview,
+            listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
+                override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
+                    runOnUiThread {
+                        Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        handleScannedCards(cards)
+                    }
+                }
+
+                override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
+                    runOnUiThread {
+                        tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
+                    }
+                }
+
+                override fun onCameraReady() {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
+                    }
+                }
+
+                override fun onError(error: String) {
+                    runOnUiThread {
+                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
+                        hideCameraOverlay()
+                    }
+                }
+            }
+        )
+
+        // Cancel scan button
+        btnCancelScan.setOnClickListener {
+            usbScannerController?.stopPreview()
+            hideCameraOverlay()
+            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
         }
 
         // одна кнопка
@@ -303,22 +837,22 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                     server?.startHand()
                 }
 
-                // Если PREFLOP закончился (игроки походили), сдаем FLOP
+                // Если PREFLOP закончился (игроки походили), сканируем FLOP (3 карты)
                 stage == "PREFLOP" && activeSeat == -1 -> {
-                    Log.d(TAG, "Отправка команды dealFlop на сервер...")
-                    server?.dealFlop()
+                    Log.d(TAG, "Запуск сканирования FLOP (3 карты)...")
+                    runOnUiThread { showCameraOverlay(3) }
                 }
 
-                // Если FLOP закончился, сдаем TURN
+                // Если FLOP закончился, сканируем TURN (1 карта)
                 stage == "FLOP" && activeSeat == -1 -> {
-                    Log.d(TAG, "Отправка команды dealTurn на сервер...")
-                    server?.dealTurn()
+                    Log.d(TAG, "Запуск сканирования TURN (1 карта)...")
+                    runOnUiThread { showCameraOverlay(1) }
                 }
 
-                // Если TURN закончился, сдаем RIVER
+                // Если TURN закончился, сканируем RIVER (1 карта)
                 stage == "TURN" && activeSeat == -1 -> {
-                    Log.d(TAG, "Отправка команды dealRiver на сервер...")
-                    server?.dealRiver()
+                    Log.d(TAG, "Запуск сканирования RIVER (1 карта)...")
+                    runOnUiThread { showCameraOverlay(1) }
                 }
 
                 // Если RIVER закончился, показываем карты (пока просто начинаем новую руку)
@@ -499,4 +1033,89 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         playerTimer = null
     }
 
-} // Конец TableActivity
+
+    // === USB SCANNER HELPER METHODS ===
+    
+    private fun showCameraOverlay(cardCount: Int) {
+        requiredScanCount = cardCount
+        scannedCommunityCards.clear()
+        
+        cameraContainer.visibility = View.VISIBLE
+        tvScanProgress.text = "Сканирование: 0/$cardCount"
+        
+        usbScannerController?.reset()
+        usbScannerController?.startScan(cardCount, 30000)
+        
+        // Disable primary button during scan
+        btnPrimary.isEnabled = false
+        
+        Log.d(TAG, "📷 Camera overlay показан, ожидаем $cardCount карт")
+    }
+    
+    private fun hideCameraOverlay() {
+        cameraContainer.visibility = View.GONE
+        usbScannerController?.stopPreview()
+        
+        // Re-enable primary button
+        btnPrimary.isEnabled = true
+        
+        Log.d(TAG, "📷 Camera overlay скрыт")
+    }
+    
+    private fun handleScannedCards(cards: List<com.example.pokerdealer.game.GCard>) {
+        scannedCommunityCards.clear()
+        scannedCommunityCards.addAll(cards)
+        
+        hideCameraOverlay()
+        
+        // Convert GCard to String (e.g., "AS", "KH")
+        val cardCodes = cards.map { 
+            val r = when (it.rank) {
+                com.example.pokerdealer.game.GRank.ACE -> "A"
+                com.example.pokerdealer.game.GRank.KING -> "K"
+                com.example.pokerdealer.game.GRank.QUEEN -> "Q"
+                com.example.pokerdealer.game.GRank.JACK -> "J"
+                com.example.pokerdealer.game.GRank.TEN -> "10"
+                else -> it.rank.v.toString()
+            }
+            val s = when (it.suit) {
+                com.example.pokerdealer.game.GSuit.SPADES -> "S"
+                com.example.pokerdealer.game.GSuit.HEARTS -> "H"
+                com.example.pokerdealer.game.GSuit.DIAMONDS -> "D"
+                com.example.pokerdealer.game.GSuit.CLUBS -> "C"
+            }
+            "$r$s"
+        }
+        
+        Log.d(TAG, "✅ Карты готовы для передачи в PokerServer: $cardCodes")
+        
+        // TODO: Call server?.submitCommunityCards() when implemented
+        // For now, just call the regular deal methods
+        val lastState = this.lastState
+        when (lastState?.stage) {
+            "PREFLOP" -> server?.dealFlop()
+            "FLOP" -> server?.dealTurn()
+            "TURN" -> server?.dealRiver()
+            else -> Log.w(TAG, "⚠️ Неожиданный stage для сканирования: ${lastState?.stage}")
+        }
+    }
+    
+    override fun onStart() {
+        super.onStart()
+        // USB scanner lifecycle handled automatically by USBScannerController
+    }
+    
+    override fun onStop() {
+        super.onStop()
+        usbScannerController?.stopPreview()
+    }
+    
+    override fun onDestroy() {
+        super.onDestroy()
+        usbScannerController?.shutdown()
+        usbScannerController = null
+        
+        server?.stop()
+        broadcaster?.stop()
+    }
+}

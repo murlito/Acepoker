@@ -52,6 +52,10 @@ class USBScannerController(
     private var currentSurface: Surface? = null
     private var frameCounter = 0
     
+    // Dynamic card count requirement (Flop=3, Turn=1, River=1)
+    private var requiredCardCount = 2  // Default for players
+    private var scanTimeoutMs: Long = 30000  // 30 seconds timeout
+    
     // Frame callback for QR scanning
     private val frameCallback = IFrameCallback { frame ->
         // Skip every other frame for performance
@@ -187,26 +191,26 @@ class USBScannerController(
                 stableFrameCounter = 0
             }
             
-            // Финальная проверка (2 карты отсканированы)
-            if (currentCards.size == REQUIRED_CARD_COUNT) {
+            // Финальная проверка (N карт отсканированы)
+            if (currentCards.size == requiredCardCount) {
                 if (currentCards == lastDetectedCards) {
                     stableFrameCounter++
                 } else {
                     stableFrameCounter = 1
                     lastDetectedCards = currentCards
                     
-                    // Callback для второй карты
-                    Log.d(TAG, "📷 Отсканирована 2 карта: ${currentCards[1]}")
-                    listener.onCardScanned(results[1], 2)
+                    // Callback для последней карты
+                    Log.d(TAG, "📷 Отсканирована карта ${currentCards.size}/$requiredCardCount: ${currentCards.last()}")
+                    listener.onCardScanned(results[currentCards.size - 1], currentCards.size)
                 }
                 
                 if (stableFrameCounter >= STABLE_FRAMES_REQUIRED) {
                     isResultSent = true
                     Log.d(TAG, "✅ Обнаружено ${results.size} стабильных карт: $currentCards")
-                    listener.onCardsDetected(results.take(2))
+                    listener.onCardsDetected(results.take(requiredCardCount))
                 }
-            } else if (currentCards.size > REQUIRED_CARD_COUNT) {
-                // Больше 2 карт - сбрасываем
+            } else if (currentCards.size > requiredCardCount) {
+                // Больше N карт - сбрасываем
                 stableFrameCounter = 0
                 lastDetectedCards = null
             }
@@ -243,6 +247,13 @@ class USBScannerController(
             
             override fun onSurfaceTextureUpdated(surface: android.graphics.SurfaceTexture) {}
         }
+    }
+    
+    fun startScan(cardCount: Int, timeoutMs: Long = 30000) {
+        requiredCardCount = cardCount
+        scanTimeoutMs = timeoutMs
+        Log.d(TAG, "🎯 Запуск сканирования: $cardCount карт, timeout ${timeoutMs}ms")
+        start()
     }
     
     fun start() {
@@ -317,7 +328,6 @@ class USBScannerController(
     
     companion object {
         private const val TAG = "USBScannerController"
-        private const val REQUIRED_CARD_COUNT = 2
         private const val STABLE_FRAMES_REQUIRED = 2  // Уменьшено с 5 до 2 для быстрого подтверждения
     }
 }
