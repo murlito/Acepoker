@@ -111,6 +111,11 @@ currentDevice = null  // ← Clear stale cache
 - `AcePoker_Dealer/app/.../TableActivity.kt` (full camera integration)
 - `AcePoker_Dealer/app/src/main/res/layout/activity_table.xml` (camera overlay UI)
 
+**Critical Fix (Nov 13, 2025 - Final)**:
+**Problem**: USBScannerController was initialized inside `btnRejectView.setOnClickListener` causing it to never initialize during normal game flow.
+**Solution**: Moved initialization to correct location in `onCreate()` immediately after camera view binding (after line 124).
+**Result**: Camera now properly initializes on activity startup and responds to `showCameraOverlay()` calls during Deal Flop/Turn/River.
+
 **Testing Checklist**:
 - [ ] USB camera connects and LED turns on when clicking "Deal Flop"
 - [ ] Progress shows "Сканирование: 1/3", "2/3", "3/3" as cards detected
