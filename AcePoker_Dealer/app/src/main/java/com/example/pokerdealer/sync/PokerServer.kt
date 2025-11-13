@@ -715,10 +715,16 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             .sortedBy { it.seat }
 
         currentActiveSeat = findFirstPlayerToAct(activePlayers)
-    /**
-     * Progressive board card dealing - добавляет карты на доску incremental (1-3 за раз)
-     * Автоматически меняет stage когда достигнут threshold (Flop=3, Turn=4, River=5)
-     */
+        if (currentActiveSeat == -1) {
+            endBettingRound()
+        } else {
+            defaultRoundClosingPlayer = findLastPlayerToAct(activePlayers)
+            lastAggressorSeat = defaultRoundClosingPlayer
+            startAutoActionTimer(currentActiveSeat)
+        }
+        broadcastTableState()
+    }
+
     @Synchronized
     fun dealBoardCards(cardCodes: List<String>) {
         if (cardCodes.isEmpty()) return
@@ -749,13 +755,13 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 // Betting round активен - откладываем transition
                 pendingStageTransition = targetStage
                 Log.w(TAG, "⏳ Stage transition отложен ($targetStage), ждем окончания betting round")
-                broadcastTableState()  // Показываем карты, но stage не меняем
+                broadcastTableState()
             }
         } else {
             broadcastTableState()
         }
     }
-     */
+
     private fun applyStageTransition(targetStage: String) {
         currentStage = targetStage
         pendingStageTransition = null
@@ -778,16 +784,6 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             lastAggressorSeat = defaultRoundClosingPlayer
             startAutoActionTimer(currentActiveSeat)
             Log.d(TAG, "Betting round начат на $targetStage, ход игрока $currentActiveSeat")
-        }
-        
-        broadcastTableState()
-    }
-                    currentStage = "RIVER"
-                    startBettingRound()
-                }
-            }
-        } else if (shouldTransition) {
-            Log.w(TAG, "⚠️ Карты отсканированы (${currentBoard.size}), но betting round еще активен (seat $currentActiveSeat). Ожидание окончания раунда...")
         }
         
         broadcastTableState()
