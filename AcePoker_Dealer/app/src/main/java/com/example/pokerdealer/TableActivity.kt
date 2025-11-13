@@ -154,25 +154,24 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                 }
 
                 override fun onCameraReady() {
-                    runOnUiThread {
-                        Toast.makeText(this@TableActivity, "📷 Камера готова! Отсканируйте карты", Toast.LENGTH_SHORT).show()
-                    }
+                    // Камера работает в background - не показываем уведомления
                 }
 
                 override fun onError(error: String) {
                     runOnUiThread {
-                        Toast.makeText(this@TableActivity, "❌ $error", Toast.LENGTH_LONG).show()
-                        hideCameraOverlay()
+                        Toast.makeText(this@TableActivity, "❌ Камера: $error", Toast.LENGTH_LONG).show()
+                        // Error recovery: re-enable primary button
+                        btnPrimary.isEnabled = true
                     }
                 }
             }
         )
 
-        // Cancel scan button
+        // Cancel scan button (не используется в background mode, но оставляем для совместимости)
         btnCancelScan.setOnClickListener {
-            usbScannerController?.stopPreview()
-            hideCameraOverlay()
-            Toast.makeText(this, "Сканирование отменено", Toast.LENGTH_SHORT).show()
+            usbScannerController?.pauseScanning()
+            btnPrimary.isEnabled = true  // Re-enable primary button
+            Toast.makeText(this, "Сканирование приостановлено", Toast.LENGTH_SHORT).show()
         }
 
         // одна кнопка
@@ -370,20 +369,35 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
 
                 // Если PREFLOP закончился (игроки походили), сканируем FLOP (3 карты)
                 stage == "PREFLOP" && activeSeat == -1 -> {
-                    Log.d(TAG, "Запуск сканирования FLOP (3 карты)...")
-                    runOnUiThread { showCameraOverlay(3) }
+                    Log.d(TAG, "Запуск background сканирования FLOP (3 карты)...")
+                    requiredScanCount = 3
+                    scannedCommunityCards.clear()
+                    runOnUiThread { 
+                        usbScannerController?.startBackgroundScanning(3)
+                        btnPrimary.isEnabled = false  // Отключаем кнопку пока не отсканируем
+                    }
                 }
 
                 // Если FLOP закончился, сканируем TURN (1 карта)
                 stage == "FLOP" && activeSeat == -1 -> {
-                    Log.d(TAG, "Запуск сканирования TURN (1 карта)...")
-                    runOnUiThread { showCameraOverlay(1) }
+                    Log.d(TAG, "Запуск background сканирования TURN (1 карта)...")
+                    requiredScanCount = 1
+                    scannedCommunityCards.clear()
+                    runOnUiThread { 
+                        usbScannerController?.startBackgroundScanning(1)
+                        btnPrimary.isEnabled = false
+                    }
                 }
 
                 // Если TURN закончился, сканируем RIVER (1 карта)
                 stage == "TURN" && activeSeat == -1 -> {
-                    Log.d(TAG, "Запуск сканирования RIVER (1 карта)...")
-                    runOnUiThread { showCameraOverlay(1) }
+                    Log.d(TAG, "Запуск background сканирования RIVER (1 карта)...")
+                    requiredScanCount = 1
+                    scannedCommunityCards.clear()
+                    runOnUiThread { 
+                        usbScannerController?.startBackgroundScanning(1)
+                        btnPrimary.isEnabled = false
+                    }
                 }
 
                 // Если RIVER закончился, показываем карты (пока просто начинаем новую руку)
@@ -567,37 +581,12 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
 
     // === USB SCANNER HELPER METHODS ===
     
-    private fun showCameraOverlay(cardCount: Int) {
-        requiredScanCount = cardCount
-        scannedCommunityCards.clear()
-        
-        cameraContainer.visibility = View.VISIBLE
-        tvScanProgress.text = "Сканирование: 0/$cardCount"
-        
-        usbScannerController?.reset()
-        usbScannerController?.startScan(cardCount, 30000)
-        
-        // Disable primary button during scan
-        btnPrimary.isEnabled = false
-        
-        Log.d(TAG, "📷 Camera overlay показан, ожидаем $cardCount карт")
-    }
-    
-    private fun hideCameraOverlay() {
-        cameraContainer.visibility = View.GONE
-        usbScannerController?.stopPreview()
-        
-        // Re-enable primary button
-        btnPrimary.isEnabled = true
-        
-        Log.d(TAG, "📷 Camera overlay скрыт")
-    }
-    
     private fun handleScannedCards(cards: List<com.example.pokerdealer.game.GCard>) {
         scannedCommunityCards.clear()
         scannedCommunityCards.addAll(cards)
         
-        hideCameraOverlay()
+        // Re-enable primary button
+        btnPrimary.isEnabled = true
         
         // Convert GCard to PokerServer format (e.g., "sa", "hk", "d10")
         // Format: suit (lowercase) + rank (lowercase), TEN = "t"

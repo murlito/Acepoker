@@ -175,49 +175,34 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             listener = object : com.example.acepoker.usb.USBScannerController.Listener {
                 override fun onCardScanned(card: com.example.acepoker.game.GCard, totalScanned: Int) {
                     runOnUiThread {
-                        // Добавляем карту в список если еще нет
+                        // Update state only - NO UI manipulation
                         if (detectedPocket.size < totalScanned) {
                             detectedPocket.add(card)
                         }
                         
-                        // БЕЗОПАСНОСТЬ: Показываем РУБАШКИ, не открытые карты!
-                        if (totalScanned == 1) {
-                            Log.d(DEBUG_TAG, "📷 Отсканирована 1-я карта: ${card.short()} (показываем рубашку)")
-                            
-                            ivPocketA_image.setImageResource(R.drawable.card_back)  // РУБАШКА!
-                            ivPocketA_image.visibility = View.VISIBLE
-                            pocketContainer.visibility = View.VISIBLE
-                            pocketShown = false  // Карты закрыты
-                            
-                            Toast.makeText(this@MainActivity, "✓ Отсканирована 1-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
-                        } else if (totalScanned == 2) {
-                            Log.d(DEBUG_TAG, "📷 Отсканирована 2-я карта: ${card.short()} (показываем рубашку)")
-                            
-                            ivPocketB_image.setImageResource(R.drawable.card_back)  // РУБАШКА!
-                            ivPocketB_image.visibility = View.VISIBLE
-                            pocketShown = false  // Карты закрыты
-                            
-                            Toast.makeText(this@MainActivity, "✓ Отсканирована 2-я карта: ${card.short()}", Toast.LENGTH_SHORT).show()
-                        }
+                        // Background scanning: silent operation, let safeUiUpdate handle UI
+                        Log.d(DEBUG_TAG, "📷 Background scan: карта $totalScanned/2: ${card.short()}")
                     }
                 }
                 
                 override fun onCardsDetected(cards: List<com.example.acepoker.game.GCard>) {
                     runOnUiThread {
                         if (cards.size >= 2) {
-                            // Update state
+                            // Update detectedPocket state
                             detectedPocket.clear()
                             detectedPocket.addAll(cards.take(2))
                             shouldScan = false
                             
-                            // БЕЗОПАСНОСТЬ: Показываем РУБАШКИ, НЕ открытые карты!
+                            Log.d(DEBUG_TAG, "✅ Background scan: обе карты ${cards[0].short()}, ${cards[1].short()}")
+                            
+                            // КРИТИЧНО: Показываем карты напрямую (safeUiUpdate может не вызваться если state не обновился)
+                            // Показываем РУБАШКИ, не открытые карты
                             ivPocketA_image.setImageResource(R.drawable.card_back)
                             ivPocketA_image.visibility = View.VISIBLE
                             ivPocketB_image.setImageResource(R.drawable.card_back)
                             ivPocketB_image.visibility = View.VISIBLE
-                            
-                            cameraContainer.visibility = View.GONE
                             pocketContainer.visibility = View.VISIBLE
+                            pocketShown = false
                             
                             // ВАЖНО: Запускаем таймер СЕЙЧАС, если это наш ход
                             val activeSeat = lastState?.activeSeat
@@ -227,20 +212,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                                 val timerView = try { badgeView?.findViewById<TextView>(R.id.tvTimer) } catch (e: Exception) { null }
                                 startPlayerTimer(timerView)
                             }
-                            pocketShown = false  // Карты закрыты (рубашки)
-                            usbScannerController?.stopPreview()
-                            
-                            Log.d(DEBUG_TAG, "✅ Сканирование завершено (рубашки): ${cards[0].short()}, ${cards[1].short()}")
-                            Toast.makeText(this@MainActivity, "✅ Обе карты отсканированы!", Toast.LENGTH_SHORT).show()
                         }
                     }
                 }
                 
                 override fun onCameraReady() {
-                    runOnUiThread {
-                        Log.d(DEBUG_TAG, "✅ Камера РЕАЛЬНО включена!")
-                        Toast.makeText(this@MainActivity, "📷 Камера активна - сканируйте QR коды!", Toast.LENGTH_LONG).show()
-                    }
+                    // Камера работает в background - не показываем уведомления
+                    Log.d(DEBUG_TAG, "✅ Камера РЕАЛЬНО включена (background mode)")
                 }
                 
                 override fun onError(error: String) {
@@ -346,9 +324,6 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             // Начинается новая рука - ПОЛНЫЙ СБРОС
             Log.d(DEBUG_TAG, "🎬 START HAND - сброс состояния и запуск камеры")
             
-            // ВИДИМАЯ ОТЛАДКА - показываем на экране
-            Toast.makeText(this, "🎬 START HAND - проверка камеры...", Toast.LENGTH_SHORT).show()
-            
             try {
                 detectedPocket.clear()
                 pocketShown = false
@@ -373,8 +348,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 Log.d(DEBUG_TAG, "   usbCameraService=$usbCameraService, hasUSBCamera=$hasUSBCamera")
                 
                 if (hasUSBCamera) {
-                    // ✅ Запускаем камеру для сканирования
-                    Toast.makeText(this, "✅ USB камера найдена! Запуск...", Toast.LENGTH_SHORT).show()
+                    // ✅ Запускаем камеру для сканирования в background (silent)
+                    Log.d(DEBUG_TAG, "✅ USB камера найдена - запуск background scanning")
                     
                     // КРИТИЧНО: Полный перезапуск камеры!
                     if (shouldScan) {
@@ -385,9 +360,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     // Сброс состояния детектора
                     usbScannerController?.reset()
                     
-                    // Запуск камеры
+                    // Запуск камеры в BACKGROUND (камера не видна пользователю)
                     shouldScan = true
-                    cameraContainer.visibility = View.VISIBLE
+                    cameraContainer.visibility = View.GONE  // ← BACKGROUND MODE!
                     usbScannerController?.start()
                     
                     Log.d(DEBUG_TAG, "   ▶️ USB камера запускается (ждём onCameraReady)...")
@@ -415,20 +390,17 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 Log.d(DEBUG_TAG, "✅ Обе карты отсканированы - показываем РУБАШКИ, скрываем камеру")
                 
             } else if (detectedPocket.size == 1) {
-                // ✅ ОДНА КАРТА - показываем РУБАШКУ и оставляем камеру
+                // ✅ ОДНА КАРТА - продолжаем сканирование в background (НЕ показываем пока обе не отсканированы)
                 shouldScan = true
-                cameraContainer.visibility = View.VISIBLE
-                pocketContainer.visibility = View.VISIBLE
-                pocketShown = false  // false = РУБАШКА (не открытая карта!)
-                Log.d(DEBUG_TAG, "📷 Одна карта отсканирована - показываем РУБАШКУ, камера активна")
+                cameraContainer.visibility = View.GONE  // ← BACKGROUND MODE!
+                pocketContainer.visibility = View.GONE  // Прячем пока обе не отсканированы
+                Log.d(DEBUG_TAG, "📷 Одна карта отсканирована - ждём вторую, камера в background")
                 
             } else {
-                // ⏳ НЕТ ОТСКАНИРОВАННЫХ КАРТ - оставляем камеру активной
-                if (shouldScan) {
-                    cameraContainer.visibility = View.VISIBLE
-                    pocketContainer.visibility = View.GONE
-                    Log.d(DEBUG_TAG, "⏳ Сканирование в процессе...")
-                }
+                // ⏳ НЕТ ОТСКАНИРОВАННЫХ КАРТ - камера работает в background
+                cameraContainer.visibility = View.GONE  // ← BACKGROUND MODE!
+                pocketContainer.visibility = View.GONE
+                Log.d(DEBUG_TAG, "⏳ Сканирование в background...")
             }
             
         } else {
