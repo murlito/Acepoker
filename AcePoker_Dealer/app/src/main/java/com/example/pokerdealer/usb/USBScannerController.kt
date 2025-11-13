@@ -261,23 +261,31 @@ class USBScannerController(
             yuvToRgbConverter = YuvToRgbConverter(context)
         }
         
-        // КРИТИЧНО! Если камера уже была подключена ранее - переоткрываем её!
-        if (currentDevice != null) {
-            Log.d(TAG, "🎬 Переоткрываем уже подключенную камеру: ${currentDevice?.productName}")
-            listener.onError("DEBUG: Переоткрываем ${currentDevice?.productName}")
+        // КРИТИЧНО! Берём СВЕЖИЙ device из deviceList вместо stale currentDevice!
+        val deviceList = cameraHelper?.deviceList
+        if (deviceList != null && deviceList.isNotEmpty()) {
+            val freshDevice = deviceList[0]
+            Log.d(TAG, "🎬 Переоткрываем камеру (свежий device): ${freshDevice.productName}")
             
-            // Явно вызываем selectDevice для уже известной камеры
+            // Явно вызываем selectDevice для СВЕЖЕГО device
+            cameraHelper?.selectDevice(freshDevice)
+        } else if (currentDevice != null) {
+            // Fallback на кешированный device (только для первого запуска)
+            Log.d(TAG, "⚠️ deviceList пустой, пробуем кешированный device: ${currentDevice?.productName}")
             cameraHelper?.selectDevice(currentDevice)
         } else {
             Log.d(TAG, "🎬 Ждём первое подключение камеры (onAttach)...")
-            listener.onError("DEBUG: Ждём onAttach для первой камеры")
         }
     }
     
     fun stopPreview() {
         cameraHelper?.stopPreview()
         cameraHelper?.closeCamera()
-        Log.d(TAG, "📷 USB Camera preview остановлен")
+        
+        // Очищаем stale device чтобы start() брал свежий из deviceList
+        currentDevice = null
+        
+        Log.d(TAG, "📷 USB Camera preview остановлен, device очищен")
     }
     
     fun reset() {
