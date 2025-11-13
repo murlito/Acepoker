@@ -127,6 +127,25 @@ currentDevice = null  // ← Clear stale cache
 
 **Result**: Significantly improved QR code detection rate while maintaining accuracy safeguards (confirmed by Architect review).
 
+**Critical Fix (Nov 13, 2025 - Action Timer Delay)**:
+**Problem**: Action timer started immediately when player's turn began, even if they hadn't scanned their cards yet.
+**Solution**:
+1. Timer delayed for local player until cards are scanned (`detectedPocket.size >= 2`)
+2. Timer still runs normally for opponents (no blocking)
+3. After card scanning completes, timer starts automatically if it's player's turn
+
+**Логика**:
+```kotlin
+// Timer starts ALWAYS, except when:
+// - it's OUR turn (player.seat == mySeat)
+// - and we haven't scanned our cards yet (detectedPocket < 2)
+if (player.seat != mySeat || detectedPocket.size >= 2) {
+    startPlayerTimer(timerText)
+}
+```
+
+**Result**: Players must scan their cards before action timer begins, preventing unfair time pressure (confirmed by Architect review).
+
 **Testing Checklist**:
 - [ ] USB camera connects and LED turns on when clicking "Deal Flop"
 - [ ] Progress shows "Сканирование: 1/3", "2/3", "3/3" as cards detected
