@@ -44,7 +44,6 @@ class USBScannerController(
     private var lastDetectedCards: List<String>? = null
     private var isResultSent = false
     private var isProcessing = false
-    private var frameSkipCounter = 0
     
     private var currentDevice: UsbDevice? = null
     private var currentWidth = 640
@@ -54,12 +53,7 @@ class USBScannerController(
     
     // Frame callback for QR scanning
     private val frameCallback = IFrameCallback { frame ->
-        // Skip every other frame for performance
-        frameSkipCounter++
-        if (frameSkipCounter % 2 != 0) {
-            return@IFrameCallback
-        }
-        
+        // Process every frame for better QR detection (no skip)
         if (isProcessing || isResultSent) {
             return@IFrameCallback
         }
@@ -293,7 +287,6 @@ class USBScannerController(
         lastDetectedCards = null
         isResultSent = false
         isProcessing = false
-        frameSkipCounter = 0
         frameCounter = 0
         Log.d(TAG, "🔄 USB Scanner сброшен")
     }
@@ -318,6 +311,6 @@ class USBScannerController(
     companion object {
         private const val TAG = "USBScannerController"
         private const val REQUIRED_CARD_COUNT = 2
-        private const val STABLE_FRAMES_REQUIRED = 2  // Уменьшено с 5 до 2 для быстрого подтверждения
+        private const val STABLE_FRAMES_REQUIRED = 2  // Минимальная стабильность для предотвращения false positives
     }
 }

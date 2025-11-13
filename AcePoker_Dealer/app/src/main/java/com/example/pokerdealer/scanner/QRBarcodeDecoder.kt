@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.util.Log
 import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.barcode.BarcodeScanning
+import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 
@@ -31,7 +32,11 @@ class QRBarcodeDecoder {
         val cardId: Int
     )
     
-    private val scanner = BarcodeScanning.getClient()
+    private val options = BarcodeScannerOptions.Builder()
+        .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
+        .build()
+    
+    private val scanner = BarcodeScanning.getClient(options)
     
     /**
      * Синхронное декодирование QR-кодов из изображения
