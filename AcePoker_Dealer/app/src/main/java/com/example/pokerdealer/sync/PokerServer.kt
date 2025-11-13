@@ -470,6 +470,28 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         // 3. --- ГЛАВНОЕ: СИГНАЛ ДИЛЕРУ ---
         currentActiveSeat = -1
         autoActionJob?.cancel()
+        
+        // 4. Проверяем pending stage transitions (если карты были отсканированы во время betting)
+        when {
+            currentBoard.size == 3 && currentStage == "PREFLOP" -> {
+                Log.i(TAG, "✅ Pending FLOP transition triggered (cards scanned during betting)")
+                currentStage = "FLOP"
+                startBettingRound()
+                return  // Early return - startBettingRound уже вызовет broadcastTableState
+            }
+            currentBoard.size == 4 && currentStage == "FLOP" -> {
+                Log.i(TAG, "✅ Pending TURN transition triggered (cards scanned during betting)")
+                currentStage = "TURN"
+                startBettingRound()
+                return
+            }
+            currentBoard.size == 5 && currentStage == "TURN" -> {
+                Log.i(TAG, "✅ Pending RIVER transition triggered (cards scanned during betting)")
+                currentStage = "RIVER"
+                startBettingRound()
+                return
+            }
+        }
 
         Log.d(TAG, "Ожидание действия от дилера...")
 
@@ -701,6 +723,83 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             startAutoActionTimer(currentActiveSeat)
         }
         broadcastTableState()
+    }
+
+    /**
+     * Progressive board card dealing - добавляет карты на доску incremental (1-3 за раз)
+     * Автоматически меняет stage когда достигнут threshold (Flop=3, Turn=4, River=5)
+     */
+    @Synchronized
+    fun dealBoardCards(cardCodes: List<String>) {
+        if (cardCodes.isEmpty()) return
+        
+        // Добавляем каждую карту на доску (если её там еще нет)
+        cardCodes.forEach { code ->
+            if (code !in currentBoard) {
+                currentDeck.remove(code)
+                currentBoard.add(code)
+                Log.d(TAG, "📍 Карта добавлена на доску: $code (всего: ${currentBoard.size})")
+            } else {
+                Log.w(TAG, "⚠️ Карта $code уже на доске, пропускаем")
+            }
+        }
+        
+        // Проверяем достигли ли мы threshold для смены stage
+        // ВАЖНО: Меняем stage ТОЛЬКО если betting round закончен (currentActiveSeat == -1)
+        val shouldTransition = when {
+            currentBoard.size == 3 && currentStage == "PREFLOP" -> true
+            currentBoard.size == 4 && currentStage == "FLOP" -> true
+            currentBoard.size == 5 && currentStage == "TURN" -> true
+            else -> false
+        }
+        
+        if (shouldTransition && currentActiveSeat == -1) {
+            // Betting round закончен - можем менять stage
+            when (currentBoard.size) {
+                3 -> {
+                    Log.i(TAG, "✅ FLOP COMPLETE (3 cards): $currentBoard")
+                    currentStage = "FLOP"
+                    startBettingRound()
+                }
+                4 -> {
+                    Log.i(TAG, "✅ TURN COMPLETE (4 cards): $currentBoard")
+                    currentStage = "TURN"
+                    startBettingRound()
+                }
+                5 -> {
+                    Log.i(TAG, "✅ RIVER COMPLETE (5 cards): $currentBoard")
+                    currentStage = "RIVER"
+                    startBettingRound()
+                }
+            }
+        } else if (shouldTransition) {
+            Log.w(TAG, "⚠️ Карты отсканированы (${currentBoard.size}), но betting round еще активен (seat $currentActiveSeat). Ожидание окончания раунда...")
+        }
+        
+        broadcastTableState()
+    }
+    
+    /**
+     * Начало нового раунда торгов (после флопа/терна/ривера)
+     */
+    private fun startBettingRound() {
+        currentToCall = 0
+        aggressiveActionOccurredThisRound = false
+        
+        val activePlayers = seatPlayers.values.toList()
+            .filter { !it.folded && it.stack > 0 }
+            .sortedBy { it.seat }
+        
+        currentActiveSeat = findFirstPlayerToAct(activePlayers)
+        if (currentActiveSeat == -1) {
+            Log.w(TAG, "Нет активных игроков для betting round")
+            endBettingRound()
+        } else {
+            defaultRoundClosingPlayer = findLastPlayerToAct(activePlayers)
+            lastAggressorSeat = defaultRoundClosingPlayer
+            startAutoActionTimer(currentActiveSeat)
+            Log.d(TAG, "Betting round начат, ход игрока на месте $currentActiveSeat")
+        }
     }
 
     @Synchronized
