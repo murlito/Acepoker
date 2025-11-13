@@ -40,9 +40,6 @@ class USBScannerController(
     private var cardDetectorHelper: CardDetectorHelper? = null
     private var yuvToRgbConverter: YuvToRgbConverter? = null
     
-    private var stableFrameCounter = 0
-    private var lastDetectedCards: List<String>? = null
-    private var isResultSent = false
     private var isProcessing = false
     
     private var currentDevice: UsbDevice? = null
@@ -51,14 +48,17 @@ class USBScannerController(
     private var currentSurface: Surface? = null
     private var frameCounter = 0
     
-    // Dynamic card count requirement (Flop=3, Turn=1, River=1)
-    private var requiredCardCount = 2  // Default for players
-    private var scanTimeoutMs: Long = 30000  // 30 seconds timeout
+    // Progressive scanning state
+    private val emittedCards = mutableSetOf<String>()  // Отсканированные карты (dedupe)
+    private val emittedGCards = mutableListOf<GCard>()  // GCard объекты для final callback
+    private val cardStability = mutableMapOf<String, Int>()  // Счетчик стабильности для каждой карты
+    private var scanningPaused = false
+    private var targetCardCount = 3  // Для автопаузы после N карт
     
     // Frame callback for QR scanning
     private val frameCallback = IFrameCallback { frame ->
         // Process every frame for better QR detection (no skip)
-        if (isProcessing || isResultSent) {
+        if (isProcessing || scanningPaused) {
             return@IFrameCallback
         }
         
@@ -173,41 +173,47 @@ class USBScannerController(
         }
         
         override fun onResults(results: List<GCard>, imageWidth: Int, imageHeight: Int) {
-            if (isResultSent) return
+            if (scanningPaused) return
             
-            val currentCards = results.map { it.short().uppercase() }.sorted()
+            val currentCardsInFrame = results.map { it.short().uppercase() }.toSet()
             
-            // Callback для промежуточного состояния (1 карта отсканирована)
-            if (currentCards.size == 1 && lastDetectedCards != currentCards) {
-                Log.d(TAG, "📷 Отсканирована 1 карта: ${currentCards[0]}")
-                listener.onCardScanned(results[0], 1)
-                lastDetectedCards = currentCards
-                stableFrameCounter = 0
-            }
-            
-            // Финальная проверка (N карт отсканированы)
-            if (currentCards.size == requiredCardCount) {
-                if (currentCards == lastDetectedCards) {
-                    stableFrameCounter++
-                } else {
-                    stableFrameCounter = 1
-                    lastDetectedCards = currentCards
-                    
-                    // Callback для последней карты
-                    Log.d(TAG, "📷 Отсканирована карта ${currentCards.size}/$requiredCardCount: ${currentCards.last()}")
-                    listener.onCardScanned(results[currentCards.size - 1], currentCards.size)
+            // Проверяем каждую карту из результата
+            for (detectedCardCode in currentCardsInFrame) {
+                if (detectedCardCode in emittedCards) {
+                    // Карта уже отсканирована - сбрасываем её счетчик (она не исчезла!)
+                    cardStability.remove(detectedCardCode)
+                    continue
                 }
                 
-                if (stableFrameCounter >= STABLE_FRAMES_REQUIRED) {
-                    isResultSent = true
-                    Log.d(TAG, "✅ Обнаружено ${results.size} стабильных карт: $currentCards")
-                    listener.onCardsDetected(results.take(requiredCardCount))
+                // Увеличиваем счетчик стабильности для НОВОЙ карты
+                val count = cardStability.getOrDefault(detectedCardCode, 0) + 1
+                cardStability[detectedCardCode] = count
+                
+                // Если карта стабильна >= STABLE_FRAMES → отправляем
+                if (count >= STABLE_FRAMES_REQUIRED) {
+                    emittedCards.add(detectedCardCode)
+                    cardStability.remove(detectedCardCode)
+                    
+                    // Находим GCard для этой карты
+                    val gCard = results.find { it.short().uppercase() == detectedCardCode }
+                    gCard?.let {
+                        emittedGCards.add(it)  // Кешируем для final callback
+                        Log.d(TAG, "✅ Новая стабильная карта: $detectedCardCode (${emittedCards.size}/$targetCardCount)")
+                        listener.onCardScanned(it, emittedCards.size)
+                    }
+                    
+                    // Если набрали targetCardCount → вызываем final callback и автопауза
+                    if (emittedCards.size >= targetCardCount) {
+                        Log.d(TAG, "🎯 Достигнут лимит карт ($targetCardCount), вызываем final callback")
+                        listener.onCardsDetected(emittedGCards.toList())  // Final callback
+                        pauseScanning()
+                        break
+                    }
                 }
-            } else if (currentCards.size > requiredCardCount) {
-                // Больше N карт - сбрасываем
-                stableFrameCounter = 0
-                lastDetectedCards = null
             }
+            
+            // Сбрасываем стабильность для карт которые исчезли из кадра
+            cardStability.keys.retainAll(currentCardsInFrame)
         }
     }
     
@@ -243,11 +249,42 @@ class USBScannerController(
         }
     }
     
+    /**
+     * Запуск background сканирования (камера работает непрерывно, карты показываются по мере детектирования)
+     * @param targetCount Количество карт после которого произойдет автопауза (Flop=3, Turn=1, River=1)
+     */
+    fun startBackgroundScanning(targetCount: Int) {
+        scanningPaused = false
+        emittedCards.clear()
+        emittedGCards.clear()
+        cardStability.clear()
+        targetCardCount = targetCount
+        Log.d(TAG, "🎬 Background scanning started, target: $targetCount cards")
+        start()  // Ensure camera is running
+    }
+    
+    /**
+     * Пауза сканирования (камера продолжает работать, но карты не детектируются)
+     */
+    fun pauseScanning() {
+        scanningPaused = true
+        Log.d(TAG, "⏸️ Scanning paused")
+    }
+    
+    /**
+     * Возобновить сканирование
+     */
+    fun resumeScanning() {
+        scanningPaused = false
+        Log.d(TAG, "▶️ Scanning resumed")
+    }
+    
+    /**
+     * Deprecated: Use startBackgroundScanning() instead
+     */
+    @Deprecated("Use startBackgroundScanning()")
     fun startScan(cardCount: Int, timeoutMs: Long = 30000) {
-        requiredCardCount = cardCount
-        scanTimeoutMs = timeoutMs
-        Log.d(TAG, "🎯 Запуск сканирования: $cardCount карт, timeout ${timeoutMs}ms")
-        start()
+        startBackgroundScanning(cardCount)
     }
     
     fun start() {
@@ -294,9 +331,10 @@ class USBScannerController(
     }
     
     fun reset() {
-        stableFrameCounter = 0
-        lastDetectedCards = null
-        isResultSent = false
+        emittedCards.clear()
+        emittedGCards.clear()
+        cardStability.clear()
+        scanningPaused = false
         isProcessing = false
         frameCounter = 0
         Log.d(TAG, "🔄 USB Scanner сброшен")
