@@ -50,3 +50,72 @@ Both Dealer and Player applications utilize identical QR scanning technology:
 - ✅ Added DEBUG Toast messages for visual troubleshooting without Logcat
 
 **Expected Result**: Camera LED turns on automatically on each new hand without physical reconnection!
+
+## Recent Updates (Nov 13, 2025)
+
+### Fresh Device Fix - USB Camera Restart Between Hands
+**Problem**: Camera LED still doesn't turn on between hands despite persistent CameraHelper
+**Root Cause**: After `stopPreview()` + `closeCamera()`, the cached `currentDevice` becomes **stale**. When `start()` calls `selectDevice(currentDevice)` with the same closed instance, `CameraHelper` short-circuits (sees same device already marked closed) and skips `onDeviceOpen/onCameraOpen/onCameraReady` callbacks → LED never turns on.
+
+**Solution** (based on Architect debugging analysis):
+- ✅ **Fresh Device Selection**: In `start()`, fetch fresh `UsbDevice` from `cameraHelper?.deviceList` instead of reusing stale `currentDevice`
+- ✅ **Clear Stale Cache**: Set `currentDevice = null` in `stopPreview()` to prevent reuse of closed device
+- ✅ **Fallback Logic**: If `deviceList` is empty, fallback to cached device (for first-time initialization only)
+
+**Code Changes**:
+```kotlin
+// In start():
+val deviceList = cameraHelper?.deviceList
+if (deviceList != null && deviceList.isNotEmpty()) {
+    val freshDevice = deviceList[0]  // ← FRESH device!
+    cameraHelper?.selectDevice(freshDevice)
+}
+
+// In stopPreview():
+currentDevice = null  // ← Clear stale cache
+```
+
+**Expected Result**: Camera LED now turns on reliably on every hand restart!
+
+### Dealer App - Full USB Camera Integration
+**What's New**: Integrated USB QR scanner into `AcePoker_Dealer` for scanning community cards (Flop/Turn/River)
+
+**Implementation**:
+1. **Variable Card Count Support**:
+   - Added `startScan(cardCount: Int, timeoutMs: Long)` method
+   - Dynamic `requiredCardCount` (Flop=3, Turn=1, River=1)
+   - Progress tracking: "Сканирование: 2/3"
+
+2. **Camera Overlay UI** (`activity_table.xml`):
+   - Full-screen overlay with `TextureView` preview
+   - Real-time progress display
+   - Cancel button for aborting scan
+   - Elevation 20dp to appear above game UI
+
+3. **TableActivity Integration**:
+   - `USBScannerController` lifecycle management (onCreate/onDestroy)
+   - Callbacks: `onCardsDetected`, `onCardScanned`, `onCameraReady`, `onError`
+   - Helper methods: `showCameraOverlay(count)`, `hideCameraOverlay()`, `handleScannedCards()`
+   - Modified `handlePrimaryClick()`: Deal Flop → `showCameraOverlay(3)`, Deal Turn/River → `showCameraOverlay(1)`
+
+4. **Card Flow**:
+   - Dealer clicks "Deal Flop" → Camera overlay appears → Scan 3 cards → Overlay hides → `server.dealFlop()` called
+   - Same pattern for Turn (1 card) and River (1 card)
+
+**Files Added/Modified**:
+- `AcePoker_Dealer/app/.../usb/USBScannerController.kt` (copied from Players + variable count support)
+- `AcePoker_Dealer/app/.../engine/CardDetectorHelper.kt` (copied from Players)
+- `AcePoker_Dealer/app/.../ui/YuvToRgbConverter.kt` (copied from Players)
+- `AcePoker_Dealer/app/.../game/GCard.kt` (compatibility layer for GRank/GSuit)
+- `AcePoker_Dealer/app/.../scanner/CardConverter.kt` (added `qrToGCard()` method)
+- `AcePoker_Dealer/app/.../TableActivity.kt` (full camera integration)
+- `AcePoker_Dealer/app/src/main/res/layout/activity_table.xml` (camera overlay UI)
+
+**Testing Checklist**:
+- [ ] USB camera connects and LED turns on when clicking "Deal Flop"
+- [ ] Progress shows "Сканирование: 1/3", "2/3", "3/3" as cards detected
+- [ ] Overlay hides and cards appear on table after scanning 3 cards
+- [ ] Turn and River work with 1 card each
+- [ ] Cancel button stops scanning and returns to game
+- [ ] Camera restarts correctly on next deal
+- [ ] No crashes on USB disconnect/reconnect
