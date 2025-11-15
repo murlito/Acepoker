@@ -211,7 +211,9 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             pot = currentPot,
             toCall = currentToCall,
             minRaise = bigBlind, // TODO: Правильно считать minRaise
-            activeSeat = currentActiveSeat
+            activeSeat = currentActiveSeat,
+            smallBlind = smallBlind,
+            bigBlind = bigBlind
         )
     }
 

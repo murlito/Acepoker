@@ -670,7 +670,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         btnAdd.setOnClickListener {
             Log.d(DEBUG_TAG, "--- ADD BIG BLIND ---")
             val state = lastState
-            val bigBlind = state?.blinds?.big ?: 50
+            val bigBlind = state?.bigBlind ?: 50
             updateRaiseAmount(currentRaiseAmount + bigBlind)
         }
 

@@ -92,6 +92,8 @@ object WireJson {
         json.put("toCall", state.toCall)
         json.put("minRaise", state.minRaise)
         json.put("activeSeat", state.activeSeat) // <-- САМОЕ ВАЖНОЕ
+        json.put("smallBlind", state.smallBlind)
+        json.put("bigBlind", state.bigBlind)
         // ---------------------------------------------
 
         return json

@@ -23,7 +23,9 @@ data class NetState(
     val pot: Int = 0,
     val toCall: Int = 0,     // Сколько нужно доплатить текущему игроку
     val minRaise: Int = 0, // Минимальная сумма для рейза
-    val activeSeat: Int = -1 // Чей сейчас ход (-1 если торги_закончены)
+    val activeSeat: Int = -1, // Чей сейчас ход (-1 если торги_закончены)
+    val smallBlind: Int = 25, // Размер малого блайнда
+    val bigBlind: Int = 50    // Размер большого блайнда
 )
 
 data class JoinRequest(val id: String, val name: String, val stack: Int)

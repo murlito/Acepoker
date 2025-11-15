@@ -25,7 +25,9 @@ data class NetState(
     val pot: Int = 0,
     val toCall: Int = 0,
     val minRaise: Int = 0,
-    val activeSeat: Int = -1
+    val activeSeat: Int = -1,
+    val smallBlind: Int = 25,
+    val bigBlind: Int = 50
 )
 
 data class JoinRequest(val id: String, val name: String, val stack: Int)
@@ -65,7 +67,7 @@ object NetModels {
                         val newId = UUID.randomUUID().toString()
                         JoinRequest(id = newId, name = name, stack = stack)
 
-                    } else if (type == "fold" || type == "call" || type == "raise") {
+                    } else if (type == "fold" || type == "call" || type == "raise" || type == "check") {
                         // --- ЭТО ИСПРАВЛЕНИЕ ---
                         // Клиент прислал {"type":"fold"} или {"type":"raise", "amount":50}
                         // Нам нужно создать наш класс PlayerAction, где поле называется actionType
