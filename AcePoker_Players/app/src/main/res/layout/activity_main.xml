@@ -303,7 +303,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center|top"
             android:layout_marginTop="100dp"
-            android:text="Отсканируйте ваши 2 карты"
+            android:text="Scanning..."
             android:textColor="@android:color/white"
             android:textSize="20sp"
             android:textStyle="bold"

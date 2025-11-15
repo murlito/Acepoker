@@ -194,14 +194,19 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             
                             Log.d(DEBUG_TAG, "✅ Background scan: обе карты ${cards[0].short()}, ${cards[1].short()}")
                             
-                            // КРИТИЧНО: Показываем карты напрямую (safeUiUpdate может не вызваться если state не обновился)
-                            // Показываем РУБАШКИ, не открытые карты
+                            // КРИТИЧНО: Показываем РУБАШКИ в pocketContainer
+                            // Игрок сможет открыть карты через touch-and-hold
                             ivPocketA_image.setImageResource(R.drawable.card_back)
                             ivPocketA_image.visibility = View.VISIBLE
                             ivPocketB_image.setImageResource(R.drawable.card_back)
                             ivPocketB_image.visibility = View.VISIBLE
                             pocketContainer.visibility = View.VISIBLE
-                            pocketShown = false
+                            pocketShown = false  // false = РУБАШКИ (можно открыть через hold)
+                            
+                            // Обновляем badge игрока - показываем отсканированные карты
+                            val currentPlayers = lastState?.players ?: emptyList()
+                            val isHandInProgress = lastState?.stage != "WAITING" && !lastState?.stage.isNullOrBlank()
+                            updatePlayerHoleCards(currentPlayers, isHandInProgress)
                             
                             // ВАЖНО: Запускаем таймер СЕЙЧАС, если это наш ход
                             val activeSeat = lastState?.activeSeat
@@ -1058,9 +1063,19 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
             if (shouldShow) {
 
-                // --- ИЗМЕНЕНИЕ: Все игроки (включая "героя") показываются рубашкой вверх ---
-                a.setImageResource(R.drawable.card_back)
-                b.setImageResource(R.drawable.card_back)
+                // --- ИЗМЕНЕНИЕ: Если это МЫ и карты отсканированы - показываем их ---
+                if (player.seat == mySeat && detectedPocket.size >= 2) {
+                    // Показываем отсканированные карты на badge
+                    Log.d(DEBUG_TAG, "🎴 Показываем отсканированные карты на badge: ${detectedPocket[0].short()}, ${detectedPocket[1].short()}")
+                    val cardADrawable = CardRenderer.getCardDrawable(this, detectedPocket[0].short())
+                    val cardBDrawable = CardRenderer.getCardDrawable(this, detectedPocket[1].short())
+                    a.setImageDrawable(cardADrawable)
+                    b.setImageDrawable(cardBDrawable)
+                } else {
+                    // Для всех остальных - рубашка
+                    a.setImageResource(R.drawable.card_back)
+                    b.setImageResource(R.drawable.card_back)
+                }
                 // --- КОНЕЦ ИЗМЕНЕНИЯ ---
 
                 a.visibility = View.VISIBLE
