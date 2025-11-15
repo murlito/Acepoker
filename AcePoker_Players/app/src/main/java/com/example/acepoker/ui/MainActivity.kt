@@ -86,14 +86,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var communityContainer: View
     private val communityCardViews = arrayOfNulls<ImageView>(5)
     private lateinit var ivActionBlock: View
-    private var isActionBlockVisible = false
-    private var initialActionBlockTranslationX = 0f
-    private var actionBlockVisibleX = 0f
-    private lateinit var btnFold: View
-    private lateinit var btnCheck: View
-    private lateinit var btnBet: View
-    private lateinit var tvCheckLabel: TextView
-    private lateinit var tvBetLabel: TextView
+    private lateinit var btnAction: View
+    private lateinit var tvActionLabel: TextView
+    private lateinit var btnAdd: Button
+    private lateinit var btn2x: Button
+    private lateinit var btn3x: Button
+    private lateinit var btn5x: Button
+    private var isRaiseMode = false
     private var client: PokerClient? = null
     private var mySeat: Int = -1
     private var myName: String? = null
@@ -206,7 +205,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             
                             // ВАЖНО: Запускаем таймер СЕЙЧАС, если это наш ход
                             val activeSeat = lastState?.activeSeat
-                            if (activeSeat != null && activeSeat == mySeat && isActionBlockVisible) {
+                            if (activeSeat != null && activeSeat == mySeat && ivActionBlock.visibility == View.VISIBLE) {
                                 val viewSeat = mapServerSeatToViewSeat(mySeat, mySeat)
                                 val badgeView = seatViews[viewSeat]
                                 val timerView = try { badgeView?.findViewById<TextView>(R.id.tvTimer) } catch (e: Exception) { null }
@@ -434,25 +433,36 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
 
 
-        if (isHandInProgress) {
-            // ИСПРАВЛЕНО: Проверяем не просто toCall > 0, а toCall > текущая ставка игрока
-            val myBet = me?.bet ?: 0
-            if (state.toCall > myBet) {
-                val amountToCall = state.toCall - myBet
-                tvCheckLabel.text = "CALL\n$amountToCall"
-            } else {
-                tvCheckLabel.text = "CHECK"
-            }
+        if (isHandInProgress && me != null && !me.folded) {
+            val myBet = me.bet
             
-            val raiseAmount = state.minRaise.takeIf { it > 0 } ?: (state.toCall + 50)
-            tvBetLabel.text = "RAISE\n${raiseAmount}"
+            if (isRaiseMode) {
+                tvActionLabel.text = "RAISE\n$currentRaiseAmount"
+                raiseContainer.visibility = View.VISIBLE
+            } else {
+                raiseContainer.visibility = View.GONE
+                
+                if (state.toCall > myBet) {
+                    val amountToCall = state.toCall - myBet
+                    tvActionLabel.text = "CALL\n$amountToCall"
+                } else {
+                    tvActionLabel.text = "CHECK"
+                }
+            }
 
-            // --- Эта логика теперь будет работать с анимацией ---
-            if (state.activeSeat == mySeat) showActionBlock() else { hideActionBlock(); hideRaiseSlider() }
+            if (state.activeSeat == mySeat) {
+                ivActionBlock.visibility = View.VISIBLE
+            } else {
+                ivActionBlock.visibility = View.GONE
+                if (isRaiseMode) hideRaiseSlider()
+            }
 
             if (roundJustEnded) animateChipsToPot()
         } else {
-            hideActionBlock(); hideRaiseSlider()
+            tvActionLabel.text = "FOLD"
+            ivActionBlock.visibility = View.GONE
+            raiseContainer.visibility = View.GONE
+            if (isRaiseMode) hideRaiseSlider()
             if (handJustEnded) animateChipsToPot()
         }
     }
@@ -547,11 +557,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         ivActionBlock = findViewById(R.id.ivActionBlock)
         ivActionBlock.elevation = 16 * resources.displayMetrics.density
         ivActionBlock.isClickable = true
-        btnFold = findViewById(R.id.button_fold)
-        btnCheck = findViewById(R.id.button_check)
-        btnBet = findViewById(R.id.button_bet)
-        tvCheckLabel = findViewById(R.id.tv_check_label)
-        tvBetLabel = findViewById(R.id.tv_bet_label)
+        btnAction = findViewById(R.id.button_action)
+        tvActionLabel = findViewById(R.id.tv_action_label)
+        btnAdd = findViewById(R.id.btn_add)
+        btn2x = findViewById(R.id.btn_2x)
+        btn3x = findViewById(R.id.btn_3x)
+        btn5x = findViewById(R.id.btn_5x)
         raiseContainer = findViewById(R.id.raiseContainer)
         raiseSlider = findViewById(R.id.raiseSlider)
         chipStackContainer = findViewById(R.id.chipStackContainer)
@@ -611,47 +622,74 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
 
         ivActionBlock.setOnClickListener { /* Пустой */ }
-        rootLayout.setOnClickListener { if (isRaiseSliderVisible) { hideRaiseSlider() } }
+        rootLayout.setOnClickListener { if (isRaiseMode) { hideRaiseSlider() } }
 
-        btnFold.setOnClickListener {
-            Log.d(DEBUG_TAG, "--- FOLD CLICKED ---")
-            client?.fold() ?: Log.e(DEBUG_TAG, "Client is null!")
-        }
-        btnCheck.setOnClickListener {
-            Log.d(DEBUG_TAG, "--- CHECK/CALL CLICKED ---")
-            val state = lastState; val me = state?.players?.find { it.seat == mySeat }
-            if (state != null && me != null) {
-                val myBet = me.bet
-                if (state.toCall > myBet) {
-                    client?.call() ?: Log.e(DEBUG_TAG, "Client is null!")
-                } else {
-                    client?.check() ?: Log.e(DEBUG_TAG, "Client is null!")
-                }
-            } else {
+        btnAction.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- ACTION BUTTON CLICKED ---")
+            val state = lastState
+            val me = state?.players?.find { it.seat == mySeat }
+            
+            if (state == null || me == null) {
                 Log.e(DEBUG_TAG, "State or me is null!")
+                return@setOnClickListener
             }
-        }
-        btnBet.setOnClickListener {
-            if (isRaiseSliderVisible) {
+
+            if (isRaiseMode) {
                 Log.d(DEBUG_TAG, "--- RAISE CONFIRMED: $currentRaiseAmount ---")
                 hideRaiseSlider()
                 client?.raise(currentRaiseAmount) ?: Log.e(DEBUG_TAG, "Client is null!")
             } else {
-                Log.d(DEBUG_TAG, "--- RAISE (MIN) CLICKED ---")
-                val state = lastState; val me = state?.players?.find { it.seat == mySeat }
-                if (state == null || me == null) { Log.e(DEBUG_TAG, "State or me is null!"); return@setOnClickListener }
-                val minAmount = (state.minRaise.takeIf { it > 0 } ?: (state.toCall + 50))
-                val maxAmount = (me.stack + me.bet)
-                val raiseAmount = if (minAmount >= maxAmount) maxAmount else minAmount
-                client?.raise(raiseAmount) ?: Log.e(DEBUG_TAG, "Client is null!")
+                val myBet = me.bet
+                val actionText = tvActionLabel.text.toString()
+                
+                when {
+                    actionText.startsWith("FOLD") -> {
+                        Log.d(DEBUG_TAG, "--- FOLD ---")
+                        client?.fold() ?: Log.e(DEBUG_TAG, "Client is null!")
+                    }
+                    actionText.startsWith("CALL") -> {
+                        Log.d(DEBUG_TAG, "--- CALL ---")
+                        client?.call() ?: Log.e(DEBUG_TAG, "Client is null!")
+                    }
+                    actionText.startsWith("CHECK") -> {
+                        Log.d(DEBUG_TAG, "--- CHECK ---")
+                        client?.check() ?: Log.e(DEBUG_TAG, "Client is null!")
+                    }
+                }
             }
         }
-        btnBet.setOnLongClickListener {
-            if (!isRaiseSliderVisible) {
-                Log.d(DEBUG_TAG, "--- BET LONG PRESS -> SHOW SLIDER ---")
+        
+        btnAction.setOnLongClickListener {
+            if (!isRaiseMode) {
+                Log.d(DEBUG_TAG, "--- ACTION LONG PRESS -> SHOW RAISE SLIDER ---")
                 showRaiseSlider()
             }
             true
+        }
+
+        btnAdd.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- ADD BIG BLIND ---")
+            val state = lastState
+            val bigBlind = state?.blinds?.big ?: 50
+            updateRaiseAmount(currentRaiseAmount + bigBlind)
+        }
+
+        btn2x.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- 2X POT ---")
+            val pot = lastState?.pot ?: 0
+            updateRaiseAmount(pot * 2)
+        }
+
+        btn3x.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- 3X POT ---")
+            val pot = lastState?.pot ?: 0
+            updateRaiseAmount(pot * 3)
+        }
+
+        btn5x.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- 5X POT ---")
+            val pot = lastState?.pot ?: 0
+            updateRaiseAmount(pot * 5)
         }
         raiseSlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
@@ -668,57 +706,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         })
     }
 
-    // =================== ИСПРАВЛЕНИЕ 3 (Позиция кнопок) ===================
     private fun setupActionBlock() {
-        ivActionBlock.viewTreeObserver.addOnGlobalLayoutListener(object : ViewTreeObserver.OnGlobalLayoutListener {
-            override fun onGlobalLayout() {
-                ivActionBlock.viewTreeObserver.removeOnGlobalLayoutListener(this)
-
-                // --- ИЗМЕНЕНИЕ:
-                // Мы хотим, чтобы финальная позиция (видимая) была у левого края, то есть 0.
-                actionBlockVisibleX = 0f
-                // --- СТАРАЯ СТРОКА: actionBlockVisibleX = ivActionBlock.x
-
-                val scaledWidth = ivActionBlock.width * ivActionBlock.scaleX
-
-                // Скрытая позиция = -(ширина) - (видимая позиция)
-                // Так как 'actionBlockVisibleX' теперь 0, блок будет прятаться ровно
-                // за левый край на свою ширину.
-                initialActionBlockTranslationX = -scaledWidth - actionBlockVisibleX
-
-                ivActionBlock.translationX = initialActionBlockTranslationX
-                ivActionBlock.visibility = View.GONE
-                isActionBlockVisible = false
-                Log.d(DEBUG_TAG, "Action block setup. Hidden X: $initialActionBlockTranslationX, Visible X: $actionBlockVisibleX")
-            }
-        })
+        ivActionBlock.visibility = View.GONE
+        raiseContainer.visibility = View.GONE
+        Log.d(DEBUG_TAG, "Action block setup complete")
     }
-    // =================== КОНЕЦ ИСПРАВЛЕНИЯ 3 ===================
-
-    private fun showActionBlock() {
-        if (isActionBlockVisible) return
-        isActionBlockVisible = true
-        Log.d(DEBUG_TAG, "--- showActionBlock ---")
-        ivActionBlock.visibility = View.VISIBLE
-        ivActionBlock.animate()
-            .translationX(actionBlockVisibleX) // <-- Теперь будет анимироваться к 0f
-            .setDuration(300)
-            .start()
-    }
-
-    private fun hideActionBlock() {
-        if (!isActionBlockVisible) return
-        isActionBlockVisible = false
-        Log.d(DEBUG_TAG, "--- hideActionBlock ---")
-        ivActionBlock.animate()
-            .translationX(initialActionBlockTranslationX)
-            .setDuration(300)
-            .withEndAction {
-                ivActionBlock.visibility = View.GONE
-            }
-            .start()
-    }
-    // --- Конец анимации кнопок ---
 
 
     override fun onHandStarted(msg: HandStarted) {
@@ -1103,7 +1095,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             override fun onFinish() {
                 timerTextView.text = "0"
                 // --- ДОБАВЛЕНО: Отправляем FOLD, если мы все еще активный игрок ---
-                if (isActionBlockVisible && (lastState?.activeSeat == mySeat)) {
+                if (ivActionBlock.visibility == View.VISIBLE && (lastState?.activeSeat == mySeat)) {
                     Log.i(DEBUG_TAG, "Таймер вышел! Отправка auto-fold.")
                     client?.fold()
                 }
@@ -1118,10 +1110,94 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         playerTimer = null
     }
 
-    // --- ФУНКЦИИ ДЛЯ СЛАЙДЕРА СТАВКИ (БЕЗ ИЗМЕНЕНИЙ) ---
-    private fun showRaiseSlider() { /* ... */ }
-    private fun hideRaiseSlider() { /* ... */ }
-    private fun updateChipStack(amount: Int) { /* ... */ }
+    // --- ФУНКЦИИ ДЛЯ СЛАЙДЕРА СТАВКИ ---
+    private fun showRaiseSlider() {
+        if (isRaiseMode) return
+        
+        val state = lastState
+        val me = state?.players?.find { it.seat == mySeat }
+        if (state == null || me == null) return
+        
+        val myBet = me.bet
+        minBetAmount = (state.minRaise.takeIf { it > 0 } ?: (state.toCall + 50)).coerceAtLeast(state.toCall + 1)
+        maxBetAmount = (me.stack + myBet).coerceAtLeast(minBetAmount)
+        currentRaiseAmount = minBetAmount
+        
+        raiseSlider.progress = 0
+        raiseAmountText.text = currentRaiseAmount.toString()
+        updateChipStack(currentRaiseAmount)
+        
+        isRaiseMode = true
+        raiseContainer.visibility = View.VISIBLE
+        tvActionLabel.text = "RAISE\n$currentRaiseAmount"
+        
+        Log.d(DEBUG_TAG, "Raise slider shown: min=$minBetAmount, max=$maxBetAmount")
+    }
+    
+    private fun hideRaiseSlider() {
+        if (!isRaiseMode) return
+        
+        isRaiseMode = false
+        raiseContainer.visibility = View.GONE
+        
+        val state = lastState
+        val me = state?.players?.find { it.seat == mySeat }
+        if (state != null && me != null) {
+            val myBet = me.bet
+            if (state.toCall > myBet) {
+                val amountToCall = state.toCall - myBet
+                tvActionLabel.text = "CALL\n$amountToCall"
+            } else {
+                tvActionLabel.text = "CHECK"
+            }
+        }
+        
+        Log.d(DEBUG_TAG, "Raise slider hidden")
+    }
+    
+    private fun updateRaiseAmount(amount: Int) {
+        currentRaiseAmount = amount.coerceIn(minBetAmount, maxBetAmount)
+        val progress = ((currentRaiseAmount - minBetAmount) * 100) / (maxBetAmount - minBetAmount).coerceAtLeast(1)
+        raiseSlider.progress = progress
+        raiseAmountText.text = currentRaiseAmount.toString()
+        updateChipStack(currentRaiseAmount)
+        tvActionLabel.text = "RAISE\n$currentRaiseAmount"
+    }
+    
+    private fun updateChipStack(amount: Int) {
+        chipStackContainer.removeAllViews()
+        
+        var remaining = amount
+        val chipCounts = mutableMapOf<Int, Int>()
+        
+        for (denom in chipDenominations) {
+            if (remaining >= denom) {
+                val count = remaining / denom
+                chipCounts[denom] = count
+                remaining %= denom
+            }
+        }
+        
+        val overlapPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, CHIP_STACK_OVERLAP_DP, resources.displayMetrics)
+        var currentY = 0f
+        
+        chipCounts.forEach { (denom, count) ->
+            val drawable = chipDrawables[denom] ?: return@forEach
+            repeat(count.coerceAtMost(5)) {
+                val chipView = ImageView(this).apply {
+                    setImageResource(drawable)
+                    layoutParams = FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT
+                    ).apply {
+                        topMargin = currentY.toInt()
+                    }
+                }
+                chipStackContainer.addView(chipView)
+                currentY += overlapPx
+            }
+        }
+    }
 
     // --- ФУНКЦИИ ДЛЯ ФИШЕК СТАВКИ (БЕЗ ИЗМЕНЕНИЙ) ---
     private fun showBetChips(viewSeat: Int, amount: Int, badgeView: View) { /* ... */ }
