@@ -489,7 +489,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     
     override fun onPause() {
         super.onPause()
-        usbScannerController?.stopPreview()
+        // НЕ останавливаем камеру во время активного сканирования (фоновая камера)
+        // Останавливаем только если сканирование не нужно
+        if (!shouldScan) {
+            usbScannerController?.stopPreview()
+        }
     }
     
 

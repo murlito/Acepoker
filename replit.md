@@ -18,13 +18,14 @@ Both applications share identical QR scanning technology:
 -   **Core Technology**: Google ML Kit Barcode Scanning for robust QR code detection.
 -   **Card Conversion**: `QRBarcodeDecoder` and `CardConverter` translate QR codes (e.g., "AS") into `Card/GCard` objects.
 -   **Stability System**: A 2-frame consistency check ensures detection stability.
--   **USB Camera Integration (Dealer)**: Utilizes `herohan/UVCAndroid` for USB cameras (e.g., Logitech C270), providing live preview, digital zoom, and efficient frame processing (NV21 → RenderScript → Bitmap → ML Kit). Features persistent `CameraHelper` for reliable restarts between hands.
+-   **USB Camera Integration (Dealer & Players)**: Utilizes `herohan/UVCAndroid` for USB cameras (e.g., Logitech C270), providing live preview, digital zoom, and efficient frame processing (NV21 → RenderScript → Bitmap → ML Kit). Features persistent `CameraHelper` with **smart permission management** - USB device permissions are cached and reused, eliminating repeated permission dialogs. Camera continues running during lifecycle changes (onPause/onResume) when scanning is active.
 -   **Embedded Camera Integration (Players)**: Integrates QR scanning directly into `MainActivity` using `ScannerController` for lifecycle-aware camera management.
 -   **QR Code Design**: Standard QR codes, one per card, generated via Python, designed for reliable scanning under various lighting conditions.
 -   **Android Platform**: Targets Android (minSdk 24, targetSdk 30, compileSdk 34) supporting armeabi-v7a and arm64-v8a.
 -   **UI/UX**: Scanned cards are displayed in a `FrameLayout`, initially as card backs, revealed by a touch-and-hold gesture. Camera activation and display are managed to enhance privacy and provide a clean interface. Scanning now operates in the background without visible camera overlay.
 -   **Action Timer Delay**: The action timer for local players is delayed until their pocket cards are scanned, preventing premature time pressure.
 -   **Dealer Scanned Cards**: The system ensures scanned community cards are accurately passed to the server and displayed on the table, with a consistent card format (`[s|h|d|c][2-9|t|j|q|k|a]`).
+-   **Permission Management**: USB camera permissions are requested only once per session. The `currentDevice` reference is preserved across camera restarts, preventing repeated permission dialogs. Players app only stops USB camera when scanning is inactive (`shouldScan = false`).
 
 ## External Dependencies
 -   **USB Camera Library**: `herohan/UVCAndroid:1.0.10`

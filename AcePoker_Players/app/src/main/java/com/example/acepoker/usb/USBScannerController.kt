@@ -255,20 +255,21 @@ class USBScannerController(
             yuvToRgbConverter = YuvToRgbConverter(context)
         }
         
-        // КРИТИЧНО! Берём СВЕЖИЙ device из deviceList вместо stale currentDevice!
-        val deviceList = cameraHelper?.deviceList
-        if (deviceList != null && deviceList.isNotEmpty()) {
-            val freshDevice = deviceList[0]
-            Log.d(TAG, "🎬 Переоткрываем камеру (свежий device): ${freshDevice.productName}")
-            
-            // Явно вызываем selectDevice для СВЕЖЕГО device
-            cameraHelper?.selectDevice(freshDevice)
-        } else if (currentDevice != null) {
-            // Fallback на кешированный device (только для первого запуска)
-            Log.d(TAG, "⚠️ deviceList пустой, пробуем кешированный device: ${currentDevice?.productName}")
+        // ПРИОРИТЕТ 1: Используем сохранённый currentDevice (уже есть разрешение)
+        if (currentDevice != null) {
+            Log.d(TAG, "🎬 Переоткрываем камеру (сохранённый device с разрешением): ${currentDevice?.productName}")
             cameraHelper?.selectDevice(currentDevice)
-        } else {
-            Log.d(TAG, "🎬 Ждём первое подключение камеры (onAttach)...")
+        } 
+        // ПРИОРИТЕТ 2: Если device нет, берём из deviceList (запросит разрешение)
+        else {
+            val deviceList = cameraHelper?.deviceList
+            if (deviceList != null && deviceList.isNotEmpty()) {
+                val freshDevice = deviceList[0]
+                Log.d(TAG, "🎬 Первый запуск камеры (запросим разрешение): ${freshDevice.productName}")
+                cameraHelper?.selectDevice(freshDevice)
+            } else {
+                Log.d(TAG, "⚠️ USB камера не найдена, ждём подключения...")
+            }
         }
     }
     
@@ -276,10 +277,10 @@ class USBScannerController(
         cameraHelper?.stopPreview()
         cameraHelper?.closeCamera()
         
-        // Очищаем stale device чтобы start() брал свежий из deviceList
-        currentDevice = null
+        // НЕ очищаем currentDevice! Иначе при повторном start() будет запрос разрешения
+        // currentDevice сохраняется для быстрого переоткрытия БЕЗ повторного диалога
         
-        Log.d(TAG, "📷 USB Camera preview остановлен, device очищен")
+        Log.d(TAG, "📷 USB Camera preview остановлен (device сохранён)")
     }
     
     fun reset() {
