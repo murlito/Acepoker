@@ -1064,13 +1064,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             if (shouldShow) {
 
                 // --- ИЗМЕНЕНИЕ: Если это МЫ и карты отсканированы - показываем их ---
-                if (player.seat == mySeat && detectedPocket.size >= 2) {
+                if (player?.seat == mySeat && detectedPocket.size >= 2) {
                     // Показываем отсканированные карты на badge
                     Log.d(DEBUG_TAG, "🎴 Показываем отсканированные карты на badge: ${detectedPocket[0].short()}, ${detectedPocket[1].short()}")
-                    val cardADrawable = CardRenderer.getCardDrawable(this, detectedPocket[0].short())
-                    val cardBDrawable = CardRenderer.getCardDrawable(this, detectedPocket[1].short())
-                    a.setImageDrawable(cardADrawable)
-                    b.setImageDrawable(cardBDrawable)
+                    val cardAResId = CardRenderer.getCardDrawable(this, detectedPocket[0].short())
+                    val cardBResId = CardRenderer.getCardDrawable(this, detectedPocket[1].short())
+                    a.setImageResource(cardAResId)
+                    b.setImageResource(cardBResId)
                 } else {
                     // Для всех остальных - рубашка
                     a.setImageResource(R.drawable.card_back)
