@@ -92,6 +92,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var btn2x: Button
     private lateinit var btn3x: Button
     private lateinit var btn5x: Button
+    private lateinit var btnPlus: Button
+    private lateinit var btnMinus: Button
     private var isRaiseMode = false
     private var client: PokerClient? = null
     private var mySeat: Int = -1
@@ -460,33 +462,37 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         if (isHandInProgress && me != null && !me.folded) {
             val myBet = me.bet
             
-            if (isRaiseMode) {
-                tvActionLabel.text = "RAISE\n$currentRaiseAmount"
-                raiseContainer.visibility = View.VISIBLE
-            } else {
-                raiseContainer.visibility = View.GONE
-                
-                if (state.toCall > myBet) {
-                    val amountToCall = state.toCall - myBet
-                    tvActionLabel.text = "CALL\n$amountToCall"
-                } else {
-                    tvActionLabel.text = "CHECK"
-                }
-            }
-
+            // НОВАЯ ЛОГИКА: Инициализация диапазона ставок при показе action block
             if (state.activeSeat == mySeat) {
+                // ИСПРАВЛЕНИЕ: Правильная инициализация minBetAmount
+                // Если minRaise == 0 (check/call situation) → minBet = toCall (для call/check)
+                // Если minRaise > 0 (raise required) → minBet = minRaise
+                val callAmount = (state.toCall - myBet).coerceAtLeast(0)
+                minBetAmount = if (state.minRaise > 0) {
+                    state.minRaise
+                } else {
+                    callAmount  // Для call/check минимум = сумма для call (может быть 0 для check)
+                }
+                maxBetAmount = (me.stack + myBet).coerceAtLeast(minBetAmount.coerceAtLeast(1))
+                
+                // Устанавливаем начальную позицию слайдера на минимум (для CALL/CHECK)
+                if (currentRaiseAmount < minBetAmount || currentRaiseAmount > maxBetAmount) {
+                    currentRaiseAmount = minBetAmount
+                    raiseSlider.progress = 0
+                }
+                
+                // Обновляем текст кнопки (CALL/CHECK или RAISE)
+                updateRaiseAmount(currentRaiseAmount)
+                
                 ivActionBlock.visibility = View.VISIBLE
+                Log.d(DEBUG_TAG, "Action block shown: min=$minBetAmount, max=$maxBetAmount, current=$currentRaiseAmount")
             } else {
                 ivActionBlock.visibility = View.GONE
-                if (isRaiseMode) hideRaiseSlider()
             }
 
             if (roundJustEnded) animateChipsToPot()
         } else {
-            tvActionLabel.text = "FOLD"
             ivActionBlock.visibility = View.GONE
-            raiseContainer.visibility = View.GONE
-            if (isRaiseMode) hideRaiseSlider()
             if (handJustEnded) animateChipsToPot()
         }
     }
@@ -592,6 +598,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         btn2x = findViewById(R.id.btn_2x)
         btn3x = findViewById(R.id.btn_3x)
         btn5x = findViewById(R.id.btn_5x)
+        btnPlus = findViewById(R.id.btn_plus)
+        btnMinus = findViewById(R.id.btn_minus)
         raiseContainer = findViewById(R.id.raiseContainer)
         raiseSlider = findViewById(R.id.raiseSlider)
         chipStackContainer = findViewById(R.id.chipStackContainer)
@@ -688,37 +696,52 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             }
         }
         
+        // НОВЫЙ ДИЗАЙН: Long-press больше не нужен, слайдер всегда виден
         btnAction.setOnLongClickListener {
-            if (!isRaiseMode) {
-                Log.d(DEBUG_TAG, "--- ACTION LONG PRESS -> SHOW RAISE SLIDER ---")
-                showRaiseSlider()
-            }
+            // Ничего не делаем - интерфейс управления ставками всегда доступен
             true
         }
 
-        btnAdd.setOnClickListener {
-            Log.d(DEBUG_TAG, "--- ADD BIG BLIND ---")
+        // Кнопка + (увеличить ставку на Big Blind)
+        btnPlus.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- PLUS: Increase by BB ---")
             val state = lastState
             val bigBlind = state?.bigBlind ?: 50
             updateRaiseAmount(currentRaiseAmount + bigBlind)
         }
 
+        // Кнопка - (уменьшить ставку на Big Blind)
+        btnMinus.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- MINUS: Decrease by BB ---")
+            val state = lastState
+            val bigBlind = state?.bigBlind ?: 50
+            updateRaiseAmount(currentRaiseAmount - bigBlind)
+        }
+
+        // Кнопка 2.0x (умножить текущую ставку на 2)
         btn2x.setOnClickListener {
-            Log.d(DEBUG_TAG, "--- 2X POT ---")
-            val pot = lastState?.pot ?: 0
-            updateRaiseAmount(pot * 2)
+            Log.d(DEBUG_TAG, "--- 2.0X: Multiply by 2 ---")
+            updateRaiseAmount(currentRaiseAmount * 2)
+        }
+
+        // Кнопка 5.0x (умножить текущую ставку на 5)
+        btn5x.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- 5.0X: Multiply by 5 ---")
+            updateRaiseAmount(currentRaiseAmount * 5)
+        }
+
+        // Старые кнопки (скрыты, для обратной совместимости)
+        btnAdd.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- ADD BIG BLIND (OLD) ---")
+            val state = lastState
+            val bigBlind = state?.bigBlind ?: 50
+            updateRaiseAmount(currentRaiseAmount + bigBlind)
         }
 
         btn3x.setOnClickListener {
-            Log.d(DEBUG_TAG, "--- 3X POT ---")
+            Log.d(DEBUG_TAG, "--- 3X POT (OLD) ---")
             val pot = lastState?.pot ?: 0
             updateRaiseAmount(pot * 3)
-        }
-
-        btn5x.setOnClickListener {
-            Log.d(DEBUG_TAG, "--- 5X POT ---")
-            val pot = lastState?.pot ?: 0
-            updateRaiseAmount(pot * 5)
         }
         raiseSlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
@@ -1208,12 +1231,55 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     }
     
     private fun updateRaiseAmount(amount: Int) {
+        // ИСПРАВЛЕНИЕ: Зажимаем amount в допустимый диапазон
         currentRaiseAmount = amount.coerceIn(minBetAmount, maxBetAmount)
-        val progress = ((currentRaiseAmount - minBetAmount) * 100) / (maxBetAmount - minBetAmount).coerceAtLeast(1)
+        
+        // ИСПРАВЛЕНИЕ: Синхронизируем slider progress
+        val progress = if (maxBetAmount > minBetAmount) {
+            ((currentRaiseAmount - minBetAmount) * 100) / (maxBetAmount - minBetAmount)
+        } else {
+            0
+        }
         raiseSlider.progress = progress
+        
+        // Обновляем отображение суммы
         raiseAmountText.text = currentRaiseAmount.toString()
         updateChipStack(currentRaiseAmount)
-        tvActionLabel.text = "RAISE\n$currentRaiseAmount"
+        
+        // ИСПРАВЛЕНИЕ: Правильная логика определения действия
+        val state = lastState
+        val me = state?.players?.find { it.seat == mySeat }
+        
+        if (state != null && me != null) {
+            val myBet = me.bet
+            val toCall = state.toCall
+            val callAmount = (toCall - myBet).coerceAtLeast(0)
+            
+            // Если currentRaiseAmount == callAmount (или minBetAmount == callAmount)
+            // → это CALL или CHECK
+            if (currentRaiseAmount == callAmount && callAmount > 0) {
+                // Это CALL
+                tvActionLabel.text = "CALL\n$callAmount"
+                isRaiseMode = false
+            } else if (currentRaiseAmount == callAmount && callAmount == 0) {
+                // Это CHECK
+                tvActionLabel.text = "CHECK"
+                isRaiseMode = false
+            } else if (currentRaiseAmount > callAmount) {
+                // Это RAISE
+                tvActionLabel.text = "RAISE\n$currentRaiseAmount"
+                isRaiseMode = true
+            } else {
+                // Fallback: если сумма меньше call → это fold (не должно происходить)
+                tvActionLabel.text = "FOLD"
+                isRaiseMode = false
+            }
+        } else {
+            tvActionLabel.text = "RAISE\n$currentRaiseAmount"
+            isRaiseMode = true
+        }
+        
+        Log.d(DEBUG_TAG, "Raise amount updated: $currentRaiseAmount (min=$minBetAmount, max=$maxBetAmount, mode: ${if(isRaiseMode) "RAISE" else "CALL/CHECK"})")
     }
     
     private fun updateChipStack(amount: Int) {

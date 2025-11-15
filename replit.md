@@ -4,6 +4,7 @@
 This project integrates a highly accurate, lighting-independent QR code-based card scanning system into the AcePoker suite's native Android applications (Dealer and Players). Utilizing Google ML Kit Barcode Scanning, it replaces an existing ML-based scanner to achieve 100% accurate card recognition, significantly improving the reliability and user experience of the poker platform. The system supports both USB cameras for the Dealer app and embedded cameras for the Player app, ensuring seamless operation across different devices.
 
 ## Recent Improvements
+-   **Modern Betting Interface**: New horizontal slider-based betting UI with +/- buttons, 2.0x/5.0x multipliers, and large circular action button. Automatically switches between CALL/CHECK/RAISE based on slider position.
 -   **Join Request Queue**: Dealer app now uses a queue system (`ArrayDeque`) to handle multiple simultaneous join requests. All requests are processed sequentially, preventing lost requests when multiple players connect at once.
 -   **Retry Button on Player Wait Screen**: Players see a retry button after 15 seconds if dealer approval hasn't arrived, allowing them to resend their join request if it was lost.
 -   **Badge Display**: Player badges always show card backs (not open cards), even for local player. Open cards are only visible in the pocket container at bottom of screen.
