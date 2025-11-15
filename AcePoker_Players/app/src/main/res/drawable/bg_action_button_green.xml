@@ -1,11 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-    <solid android:color="#4CAF50"/>
-    <stroke
-        android:width="4dp"
-        android:color="#2E7D32"/>
-    <size
-        android:width="140dp"
-        android:height="140dp"/>
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <!-- Внешнее свечение (glow) -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#4000FF00"/>
+            <size android:width="120dp" android:height="120dp"/>
+        </shape>
+    </item>
+    
+    <!-- Темная тень по краю -->
+    <item android:top="2dp" android:left="2dp" android:right="2dp" android:bottom="2dp">
+        <shape android:shape="oval">
+            <solid android:color="#1A1A1A"/>
+        </shape>
+    </item>
+    
+    <!-- Зеленый градиент -->
+    <item android:top="4dp" android:left="4dp" android:right="4dp" android:bottom="4dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="60dp"
+                android:centerColor="#50C878"
+                android:endColor="#228B22"
+                android:centerX="0.5"
+                android:centerY="0.3"/>
+            <stroke android:width="2dp" android:color="#40D080"/>
+        </shape>
+    </item>
+    
+    <!-- Светлый блик сверху -->
+    <item android:top="6dp" android:left="20dp" android:right="20dp" android:bottom="70dp">
+        <shape android:shape="oval">
+            <solid android:color="#3FFFFFFF"/>
+        </shape>
+    </item>
+    
+</layer-list>

@@ -139,13 +139,14 @@
 
         </FrameLayout>
 
-        <!-- НОВЫЙ СОВРЕМЕННЫЙ ИНТЕРФЕЙС УПРАВЛЕНИЯ СТАВКАМИ -->
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <!-- НОВЫЙ СОВРЕМЕННЫЙ ИНТЕРФЕЙС УПРАВЛЕНИЯ СТАВКАМИ (ТОЧНАЯ КОПИЯ ДИЗАЙНА) -->
+        <LinearLayout
             android:id="@+id/ivActionBlock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="20dp"
-            android:background="#CC3A3A3A"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:background="@drawable/bg_action_container"
             android:elevation="12dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -154,101 +155,102 @@
             android:visibility="invisible"
             tools:visibility="visible">
 
-            <!-- Кнопки +/- слева вертикально -->
+            <!-- ЛЕВАЯ КОЛОНКА: Кнопки +/- вертикально -->
             <LinearLayout
                 android:id="@+id/plusMinusContainer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent">
+                android:layout_gravity="center_vertical">
 
                 <Button
                     android:id="@+id/btn_plus"
-                    android:layout_width="70dp"
+                    android:layout_width="60dp"
                     android:layout_height="45dp"
-                    android:layout_marginBottom="6dp"
+                    android:layout_marginBottom="8dp"
                     android:text="+"
-                    android:textSize="28sp"
+                    android:textSize="24sp"
                     android:textStyle="bold"
                     android:textColor="#2A2A2A"
-                    android:backgroundTint="#C4B5A0"
-                    app:cornerRadius="8dp"/>
+                    android:background="@drawable/bg_beige_button"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"/>
 
                 <Button
                     android:id="@+id/btn_minus"
-                    android:layout_width="70dp"
+                    android:layout_width="60dp"
                     android:layout_height="45dp"
                     android:text="−"
-                    android:textSize="28sp"
+                    android:textSize="24sp"
                     android:textStyle="bold"
                     android:textColor="#2A2A2A"
-                    android:backgroundTint="#C4B5A0"
-                    app:cornerRadius="8dp"/>
+                    android:background="@drawable/bg_beige_button"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"/>
             </LinearLayout>
 
-            <!-- Слайдер посередине -->
-            <SeekBar
-                android:id="@+id/raiseSlider"
-                android:layout_width="280dp"
-                android:layout_height="wrap_content"
-                android:progress="0"
-                android:max="100"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:progressTint="#C4B5A0"
-                android:thumbTint="#2A2A2A"
-                app:layout_constraintStart_toEndOf="@+id/plusMinusContainer"
-                app:layout_constraintEnd_toStartOf="@+id/multiplierContainer"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"/>
-
-            <!-- Кнопки 2.0x и 5.0x справа от слайдера -->
+            <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА: Слайдер сверху, кнопки 2x/5x снизу -->
             <LinearLayout
-                android:id="@+id/multiplierContainer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginEnd="16dp"
-                app:layout_constraintEnd_toStartOf="@+id/button_action"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent">
+                android:orientation="vertical"
+                android:layout_marginStart="12dp"
+                android:layout_gravity="center_vertical">
 
-                <Button
-                    android:id="@+id/btn_2x"
-                    android:layout_width="70dp"
-                    android:layout_height="96dp"
-                    android:layout_marginEnd="6dp"
-                    android:text="2.0x"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="#2A2A2A"
-                    android:backgroundTint="#C4B5A0"
-                    app:cornerRadius="8dp"/>
+                <!-- Слайдер сверху -->
+                <SeekBar
+                    android:id="@+id/raiseSlider"
+                    android:layout_width="220dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:progress="0"
+                    android:max="100"
+                    android:progressBackgroundTint="#1A1A1A"
+                    android:progressTint="#C4B5A0"
+                    android:thumbTint="#C4B5A0"/>
 
-                <Button
-                    android:id="@+id/btn_5x"
-                    android:layout_width="70dp"
-                    android:layout_height="96dp"
-                    android:text="5.0x"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="#2A2A2A"
-                    android:backgroundTint="#C4B5A0"
-                    app:cornerRadius="8dp"/>
+                <!-- Кнопки 2.0x и 5.0x горизонтально под слайдером -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btn_2x"
+                        android:layout_width="105dp"
+                        android:layout_height="45dp"
+                        android:layout_marginEnd="10dp"
+                        android:text="2.0x"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#2A2A2A"
+                        android:background="@drawable/bg_beige_button"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"/>
+
+                    <Button
+                        android:id="@+id/btn_5x"
+                        android:layout_width="105dp"
+                        android:layout_height="45dp"
+                        android:text="5.0x"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#2A2A2A"
+                        android:background="@drawable/bg_beige_button"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"/>
+                </LinearLayout>
             </LinearLayout>
 
-            <!-- Большая круглая зелёная кнопка CALL справа -->
+            <!-- ПРАВАЯ КОЛОНКА: Большая круглая зелёная кнопка ACTION -->
             <FrameLayout
                 android:id="@+id/button_action"
-                android:layout_width="140dp"
-                android:layout_height="140dp"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_marginStart="16dp"
+                android:layout_gravity="center_vertical"
                 android:background="@drawable/bg_action_button_green"
-                android:elevation="4dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent">
+                android:elevation="6dp">
                 
                 <TextView
                     android:id="@+id/tv_action_label"
@@ -258,10 +260,12 @@
                     android:gravity="center"
                     android:text="CALL\n15"
                     android:textColor="@android:color/white"
-                    android:textSize="32sp"
+                    android:textSize="28sp"
                     android:textStyle="bold"
-                    android:lineSpacingExtra="4dp"/>
+                    android:lineSpacingExtra="2dp"/>
             </FrameLayout>
+
+        </LinearLayout>
 
             <!-- Скрытый контейнер для chipStack и raiseAmountText (для обратной совместимости) -->
             <FrameLayout
