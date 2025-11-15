@@ -51,7 +51,8 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     private lateinit var tvRequestInfoView: TextView
     private lateinit var btnApproveView: Button
     private lateinit var btnRejectView: Button
-    private var pendingCurrent: JoinRequest? = null
+    private val pendingQueue = ArrayDeque<JoinRequest>()  // ОЧЕРЕДЬ запросов вместо одного
+    private var currentRequest: JoinRequest? = null  // Текущий отображаемый запрос
 
     // USB QR Scanner
     private lateinit var cameraContainer: View
@@ -123,14 +124,20 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
 
         // Join request handlers
         btnApproveView.setOnClickListener {
-            pendingCurrent?.let { req -> server?.approveRequest(req) }
-            pendingCurrent = null
-            joinPanel.visibility = View.GONE
+            currentRequest?.let { req -> 
+                server?.approveRequest(req)
+                Log.d(TAG, "✅ Запрос от ${req.name} одобрен")
+            }
+            currentRequest = null
+            showNextRequest()  // Показываем следующий запрос из очереди
         }
         btnRejectView.setOnClickListener {
-            pendingCurrent?.let { req -> server?.declineRequest(req) }
-            pendingCurrent = null
-            joinPanel.visibility = View.GONE
+            currentRequest?.let { req -> 
+                server?.declineRequest(req)
+                Log.d(TAG, "❌ Запрос от ${req.name} отклонён")
+            }
+            currentRequest = null
+            showNextRequest()  // Показываем следующий запрос из очереди
         }
 
         // USB Scanner initialization
@@ -212,9 +219,30 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
 
     override fun onJoinRequest(req: JoinRequest) {
         runOnUiThread {
-            pendingCurrent = req
-            tvRequestInfoView.text = "Player '${req.name}' (${req.stack}) wants to join..."
+            Log.d(TAG, "📩 Получен join request от ${req.name} (${req.stack})")
+            pendingQueue.add(req)  // Добавляем в очередь
+            Log.d(TAG, "   Всего запросов в очереди: ${pendingQueue.size}")
+            
+            // Если сейчас не показываем запрос - показываем этот
+            if (currentRequest == null) {
+                showNextRequest()
+            }
+        }
+    }
+    
+    // Показать следующий запрос из очереди
+    private fun showNextRequest() {
+        if (pendingQueue.isEmpty()) {
+            // Очередь пуста - скрываем панель
+            joinPanel.visibility = View.GONE
+            currentRequest = null
+            Log.d(TAG, "✅ Очередь запросов пуста")
+        } else {
+            // Берём следующий запрос из очереди
+            currentRequest = pendingQueue.removeFirst()
+            tvRequestInfoView.text = "Player '${currentRequest?.name}' (${currentRequest?.stack}) wants to join... (${pendingQueue.size} more waiting)"
             joinPanel.visibility = View.VISIBLE
+            Log.d(TAG, "👀 Показываем запрос от ${currentRequest?.name}, осталось в очереди: ${pendingQueue.size}")
         }
     }
 

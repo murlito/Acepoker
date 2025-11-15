@@ -17,7 +17,7 @@ import com.example.acepoker.sync.ConnectionHolder
 import com.example.acepoker.sync.DiscoveryListener
 import com.example.acepoker.sync.NetState
 import com.example.acepoker.sync.PokerClient
-import com.google.gson.Gson // <-- ДОБАВЛЕН ИМПОРТ
+import com.google.gson.Gson
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -29,6 +29,10 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var progressBar: ProgressBar
     private lateinit var btnRetry: Button
     private val TAG = "OnlinePlayerActivity"
+    
+    // Таймер для показа retry кнопки если approval не пришёл
+    private val retryHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var retryRunnable: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +56,7 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
         btnRetry.setOnClickListener {
             btnRetry.visibility = View.GONE
             progressBar.visibility = View.VISIBLE
+            cancelRetryTimer()  // Отменяем старый таймер
             startSearch()
         }
 
@@ -88,44 +93,59 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
     private fun onConnectionFailed(message: String) {
         runOnUiThread {
             Log.e(TAG, "Connection Failed: $message")
+            cancelRetryTimer()  // Отменяем таймер
             progressBar.visibility = View.GONE
             btnRetry.visibility = View.VISIBLE
             setStatus(message)
+        }
+    }
+    
+    // Запустить таймер для показа retry кнопки
+    private fun startRetryTimer() {
+        cancelRetryTimer()  // Отменяем старый таймер если есть
+        
+        retryRunnable = Runnable {
+            if (!isFinishing) {
+                Log.d(TAG, "⏰ Таймаут ожидания approval (15 сек) - показываем кнопку retry")
+                btnRetry.visibility = View.VISIBLE
+                progressBar.visibility = View.GONE
+                setStatus("Still waiting for dealer... (You can retry if needed)")
+            }
+        }
+        retryHandler.postDelayed(retryRunnable!!, 15000) // 15 секунд
+        Log.d(TAG, "⏱️ Запущен таймер retry (15 сек)")
+    }
+    
+    // Отменить таймер
+    private fun cancelRetryTimer() {
+        retryRunnable?.let {
+            retryHandler.removeCallbacks(it)
+            retryRunnable = null
+            Log.d(TAG, "⏱️ Таймер retry отменён")
         }
     }
 
     override fun onJoinApproved(seat: Int, state: NetState) {
         runOnUiThread {
             Log.d(TAG, "!!! ПОЛУЧЕН ОТВЕТ 'onJoinApproved' !!! Место: $seat. Переходим на стол...")
+            cancelRetryTimer()  // Отменяем таймер - approval получен!
             setStatus("Approved! Joining table...")
             navigateToTable(seat, state)
         }
     }
 
-    // =================== ИСПРАВЛЕНИЕ КРЭША ЗДЕСЬ ===================
-    /**
-     * Эта функция исправлена.
-     * Вместо создания неполного JSON вручную,
-     * она использует Gson для полной и правильной сериализации.
-     * Это исправит NullPointerException в MainActivity.
-     */
     private fun navigateToTable(seat: Int, initialState: NetState) {
         Log.d(TAG, "Создаем Intent для перехода на MainActivity.")
-
-        // --- ИСПРАВЛЕНИЕ: Используем Gson для полной и правильной сериализации ---
         val stateJson = Gson().toJson(initialState)
-        // ----------------------------------------------------------------------
-
         val i = Intent(this, MainActivity::class.java).apply {
             putExtra("PLAYER_NAME", playerName)
             putExtra("MY_SEAT", seat)
-            putExtra("INITIAL_STATE", stateJson) // <-- Теперь это полный JSON
+            putExtra("INITIAL_STATE", stateJson)
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         }
         startActivity(i)
         finish()
     }
-    // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
 
     private fun setStatus(message: String) {
         tvStatus.text = message
@@ -135,23 +155,26 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
         runOnUiThread {
             Log.d(TAG, "onConnected: Соединение установлено. Отправлен запрос. Ждем одобрения дилера...")
             setStatus("Waiting for dealer approval...")
+            startRetryTimer()  // Запускаем таймер - если через 15 сек approval не придёт, покажем retry
         }
     }
 
     override fun onJoinDeclined(reason: String) {
-        // --- Показываем ошибку и кнопку Retry ---
         onConnectionFailed("Join declined: $reason")
     }
 
     override fun onDisconnected() {
         if (!isFinishing) {
-            // --- Показываем ошибку и кнопку Retry ---
             onConnectionFailed("Disconnected from server.")
         }
     }
 
     override fun onError(t: Throwable) {
-        // --- Показываем ошибку и кнопку Retry ---
         onConnectionFailed("Connection Error: ${t.message}")
+    }
+    
+    override fun onDestroy() {
+        super.onDestroy()
+        cancelRetryTimer()  // Очистка при уничтожении Activity
     }
 }
