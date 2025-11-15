@@ -138,6 +138,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     // --- USB QR SCANNER VARIABLES ---
     private lateinit var cameraContainer: View
     private lateinit var cameraPreview: android.view.TextureView
+    private lateinit var tvScanningOverlay: TextView
     private var usbScannerController: com.example.acepoker.usb.USBScannerController? = null
     private var usbCameraService: com.example.acepoker.usb.USBCameraService? = null
     private val detectedPocket = mutableListOf<com.example.acepoker.game.GCard>()
@@ -191,6 +192,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             detectedPocket.clear()
                             detectedPocket.addAll(cards.take(2))
                             shouldScan = false
+                            
+                            // СКРЫВАЕМ "SCANNING..." и камеру - сканирование завершено
+                            tvScanningOverlay.visibility = View.GONE
+                            cameraContainer.visibility = View.GONE
                             
                             Log.d(DEBUG_TAG, "✅ Background scan: обе карты ${cards[0].short()}, ${cards[1].short()}")
                             
@@ -364,9 +369,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     // Сброс состояния детектора
                     usbScannerController?.reset()
                     
-                    // Запуск камеры в BACKGROUND (камера не видна пользователю)
+                    // Запуск камеры: показываем SCANNING... и debug окно камеры
                     shouldScan = true
-                    cameraContainer.visibility = View.GONE  // ← BACKGROUND MODE!
+                    tvScanningOverlay.visibility = View.VISIBLE  // ← Показываем "SCANNING..."
+                    cameraContainer.visibility = View.VISIBLE    // ← Показываем debug окно камеры
                     usbScannerController?.start()
                     
                     Log.d(DEBUG_TAG, "   ▶️ USB камера запускается (ждём onCameraReady)...")
@@ -394,11 +400,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 Log.d(DEBUG_TAG, "✅ Обе карты отсканированы - показываем РУБАШКИ, скрываем камеру")
                 
             } else if (detectedPocket.size == 1) {
-                // ✅ ОДНА КАРТА - продолжаем сканирование в background (НЕ показываем пока обе не отсканированы)
+                // ✅ ОДНА КАРТА - продолжаем сканирование (показываем SCANNING...)
                 shouldScan = true
-                cameraContainer.visibility = View.GONE  // ← BACKGROUND MODE!
+                tvScanningOverlay.visibility = View.VISIBLE  // ← Продолжаем показывать "SCANNING..."
+                cameraContainer.visibility = View.VISIBLE    // ← Камера продолжает работать
                 pocketContainer.visibility = View.GONE  // Прячем пока обе не отсканированы
-                Log.d(DEBUG_TAG, "📷 Одна карта отсканирована - ждём вторую, камера в background")
+                Log.d(DEBUG_TAG, "📷 Одна карта отсканирована - ждём вторую")
                 
             } else {
                 // ⏳ НЕТ ОТСКАНИРОВАННЫХ КАРТ - камера работает в background
@@ -555,14 +562,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             communityCardViews[1] = communityContainer.findViewById(R.id.ivFlop2)
             communityCardViews[2] = communityContainer.findViewById(R.id.ivFlop3)
             communityCardViews[3] = communityContainer.findViewById(R.id.ivTurn)
-        
-        // Camera scanner views
-        cameraContainer = findViewById(R.id.cameraContainer)
-        cameraPreview = findViewById(R.id.cameraPreview)
             communityCardViews[4] = communityContainer.findViewById(R.id.ivRiver)
         } catch(e: Exception) {
             Log.e(DEBUG_TAG, "Error finding community card views in boardInclude!", e)
         }
+        
+        // Camera scanner views
+        cameraContainer = findViewById(R.id.cameraContainer)
+        cameraPreview = findViewById(R.id.cameraPreview)
+        tvScanningOverlay = findViewById(R.id.tvScanningOverlay)
         ivActionBlock = findViewById(R.id.ivActionBlock)
         ivActionBlock.elevation = 16 * resources.displayMetrics.density
         ivActionBlock.isClickable = true
@@ -1004,11 +1012,23 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                         targetAlpha = 1.0f
                         timerText?.visibility = View.VISIBLE
                         
-                        // Таймер запускается ВСЕГДА, кроме случая когда:
-                        // - это НАШ ход (player.seat == mySeat)
-                        // - и мы ещё НЕ просканировали свои карты (detectedPocket < 2)
-                        if (player.seat != mySeat || detectedPocket.size >= 2) {
+                        // Таймер запускается ТОЛЬКО если:
+                        // 1. Это НЕ наш ход (player.seat != mySeat) - запускаем таймер сразу
+                        // 2. Это НАШ ход (player.seat == mySeat) - запускаем таймер ТОЛЬКО после сканирования карт
+                        val isOurTurn = (player.seat == mySeat)
+                        val haveScannedCards = (detectedPocket.size >= 2)
+                        
+                        if (!isOurTurn) {
+                            // Ход другого игрока - запускаем таймер сразу
+                            Log.d(DEBUG_TAG, "⏱️ Таймер: ход игрока seat=${player.seat} (НЕ наш ход)")
                             startPlayerTimer(timerText)
+                        } else if (haveScannedCards) {
+                            // Наш ход И карты отсканированы - запускаем таймер
+                            Log.d(DEBUG_TAG, "⏱️ Таймер: НАШ ход, карты отсканированы (${detectedPocket.size})")
+                            startPlayerTimer(timerText)
+                        } else {
+                            // Наш ход НО карты ещё не отсканированы - НЕ запускаем таймер
+                            Log.d(DEBUG_TAG, "⏸️ Таймер НЕ запущен: НАШ ход, карты НЕ отсканированы (${detectedPocket.size}/2)")
                         }
                         
                         pulseAnimation?.let { badgeView.startAnimation(it) }

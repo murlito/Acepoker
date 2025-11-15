@@ -286,12 +286,17 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- CAMERA PREVIEW WINDOW (маленькое окно для отладки) -->
     <FrameLayout
         android:id="@+id/cameraContainer"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="80dp"
+        android:layout_marginEnd="16dp"
         android:visibility="gone"
-        android:background="#BB000000">
+        android:background="#AA000000"
+        android:elevation="10dp">
         
         <TextureView
             android:id="@+id/cameraPreview"
@@ -301,15 +306,29 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center|top"
-            android:layout_marginTop="100dp"
-            android:text="Scanning..."
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="4dp"
+            android:text="Camera Debug"
             android:textColor="@android:color/white"
-            android:textSize="20sp"
-            android:textStyle="bold"
+            android:textSize="10sp"
             android:background="#80000000"
-            android:padding="16dp" />
+            android:padding="4dp" />
             
     </FrameLayout>
+
+    <!-- SCANNING TEXT OVERLAY (большой текст поверх экрана) -->
+    <TextView
+        android:id="@+id/tvScanningOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="SCANNING..."
+        android:textColor="#FFFF00"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:background="#AA000000"
+        android:padding="24dp"
+        android:visibility="gone"
+        android:elevation="15dp" />
 
 </FrameLayout>
