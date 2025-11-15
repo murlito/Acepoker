@@ -95,8 +95,9 @@ class USBScannerController(
     private val stateCallback = object : ICameraHelper.StateCallback {
         override fun onAttach(device: UsbDevice) {
             Log.d(TAG, "📷 USB Camera attached: ${device.productName}")
+            // ТОЛЬКО сохраняем device, НЕ вызываем selectDevice!
+            // selectDevice будет вызван из start() когда нужно
             currentDevice = device
-            cameraHelper?.selectDevice(device)
         }
         
         override fun onDeviceOpen(device: UsbDevice, isFirstOpen: Boolean) {
@@ -305,15 +306,17 @@ class USBScannerController(
         
         // ПРИОРИТЕТ 1: Используем сохранённый currentDevice (уже есть разрешение)
         if (currentDevice != null) {
-            Log.d(TAG, "🎬 Переоткрываем камеру (сохранённый device с разрешением): ${currentDevice?.productName}")
-            cameraHelper?.selectDevice(currentDevice)
+            Log.d(TAG, "🎬 Переоткрываем камеру (requestPermission для сохранённого device): ${currentDevice?.productName}")
+            // Используем requestPermission вместо selectDevice - это НЕ покажет диалог если разрешение уже есть
+            cameraHelper?.requestPermission(currentDevice)
         } 
         // ПРИОРИТЕТ 2: Если device нет, берём из deviceList (запросит разрешение)
         else {
             val deviceList = cameraHelper?.deviceList
             if (deviceList != null && deviceList.isNotEmpty()) {
                 val freshDevice = deviceList[0]
-                Log.d(TAG, "🎬 Первый запуск камеры (запросим разрешение): ${freshDevice.productName}")
+                currentDevice = freshDevice  // Сохраняем для будущих перезапусков
+                Log.d(TAG, "🎬 Первый запуск камеры (selectDevice запросит разрешение): ${freshDevice.productName}")
                 cameraHelper?.selectDevice(freshDevice)
             } else {
                 Log.d(TAG, "⚠️ USB камера не найдена, ждём подключения...")

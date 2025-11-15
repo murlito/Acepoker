@@ -213,14 +213,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             val isHandInProgress = lastState?.stage != "WAITING" && !lastState?.stage.isNullOrBlank()
                             updatePlayerHoleCards(currentPlayers, isHandInProgress)
                             
-                            // ВАЖНО: Запускаем таймер СЕЙЧАС, если это наш ход
-                            val activeSeat = lastState?.activeSeat
-                            if (activeSeat != null && activeSeat == mySeat && ivActionBlock.visibility == View.VISIBLE) {
-                                val viewSeat = mapServerSeatToViewSeat(mySeat, mySeat)
-                                val badgeView = seatViews[viewSeat]
-                                val timerView = try { badgeView?.findViewById<TextView>(R.id.tvTimer) } catch (e: Exception) { null }
-                                startPlayerTimer(timerView)
-                            }
+                            // ВАЖНО: Вызываем safeUiUpdate чтобы таймер запустился через правильную логику
+                            // (updatePlayerBadges проверит все условия и запустит таймер если нужно)
+                            lastState?.let { safeUiUpdate(it, lastState) }
                         }
                     }
                 }
