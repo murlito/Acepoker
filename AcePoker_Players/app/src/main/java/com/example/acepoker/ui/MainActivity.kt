@@ -143,6 +143,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private var usbCameraService: com.example.acepoker.usb.USBCameraService? = null
     private val detectedPocket = mutableListOf<com.example.acepoker.game.GCard>()
     private var shouldScan = false
+    private var lastScannedStage: String? = null  // Stage когда были отсканированы карты
     // ---------------------------------------------
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -192,6 +193,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             detectedPocket.clear()
                             detectedPocket.addAll(cards.take(2))
                             shouldScan = false
+                            // НЕ сохраняем stage здесь! Сохраним в safeUiUpdate после обновления state
                             
                             // СКРЫВАЕМ "SCANNING..." и камеру - сканирование завершено
                             tvScanningOverlay.visibility = View.GONE
@@ -310,6 +312,23 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         val roundJustEnded = isHandInProgress && state.activeSeat == -1 && oldState?.activeSeat != -1
         val handJustEnded = !isHandInProgress && wasHandInProgress
 
+        // КРИТИЧНО: БЕЗУСЛОВНО сбрасываем карты и stage при ЛЮБОЙ новой руке или окончании руки
+        // Это гарантирует что старые карты НЕ будут считаться актуальными
+        if (isNewHandStarting || handJustEnded) {
+            detectedPocket.clear()
+            lastScannedStage = null
+            shouldScan = false
+            pocketShown = false
+            Log.d(DEBUG_TAG, "🔄 СБРОС КАРТ И STAGE: isNewHandStarting=$isNewHandStarting, handJustEnded=$handJustEnded")
+        }
+        
+        // ВАЖНО: Если карты отсканированы НО stage ещё не установлен - устанавливаем ТЕКУЩИЙ stage
+        // Это гарантирует что lastScannedStage соответствует АКТУАЛЬНОЙ раздаче
+        if (detectedPocket.size >= 2 && lastScannedStage == null && isHandInProgress) {
+            lastScannedStage = state.stage
+            Log.d(DEBUG_TAG, "✅ Stage установлен после сканирования: ${lastScannedStage}")
+        }
+
         if (isNewHandStarting) { clearAllBetChips() }
 
         tvPot.text = "Pot: ${state.pot}"
@@ -325,13 +344,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         // QR SCANNER LOGIC - КАРТЫ ТОЛЬКО ИЗ QR СКАНИРОВАНИЯ!
         // =========================================================
         if (isNewHandStarting && me != null && !me.folded) {
-            // Начинается новая рука - ПОЛНЫЙ СБРОС
-            Log.d(DEBUG_TAG, "🎬 START HAND - сброс состояния и запуск камеры")
+            // Начинается новая рука - запуск камеры для сканирования
+            // detectedPocket, lastScannedStage, pocketShown, shouldScan уже сброшены в начале safeUiUpdate
+            Log.d(DEBUG_TAG, "🎬 START HAND - запуск камеры для сканирования")
             
             try {
-                detectedPocket.clear()
-                pocketShown = false
-                shouldScan = false
                 
                 // Скрываем карты (они появятся ТОЛЬКО после сканирования)
                 pocketContainer.visibility = View.GONE
@@ -1011,7 +1028,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                         // 1. Это НЕ наш ход (player.seat != mySeat) - запускаем таймер сразу
                         // 2. Это НАШ ход (player.seat == mySeat) - запускаем таймер ТОЛЬКО после сканирования карт
                         val isOurTurn = (player.seat == mySeat)
-                        val haveScannedCards = (detectedPocket.size >= 2)
+                        // ВАЖНО: Проверяем что lastScannedStage установлен (не null) - это значит карты отсканированы для ТЕКУЩЕЙ руки
+                        // НЕ проверяем конкретный stage, потому что stage меняется (PREFLOP→FLOP→TURN→RIVER)
+                        val haveScannedCards = (detectedPocket.size >= 2) && (lastScannedStage != null)
                         
                         if (!isOurTurn) {
                             // Ход другого игрока - запускаем таймер сразу
@@ -1019,11 +1038,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             startPlayerTimer(timerText)
                         } else if (haveScannedCards) {
                             // Наш ход И карты отсканированы - запускаем таймер
-                            Log.d(DEBUG_TAG, "⏱️ Таймер: НАШ ход, карты отсканированы (${detectedPocket.size})")
+                            Log.d(DEBUG_TAG, "⏱️ Таймер: НАШ ход, карты отсканированы (cards=${detectedPocket.size}, scannedStage=${lastScannedStage})")
                             startPlayerTimer(timerText)
                         } else {
                             // Наш ход НО карты ещё не отсканированы - НЕ запускаем таймер
-                            Log.d(DEBUG_TAG, "⏸️ Таймер НЕ запущен: НАШ ход, карты НЕ отсканированы (${detectedPocket.size}/2)")
+                            Log.d(DEBUG_TAG, "⏸️ Таймер НЕ запущен: НАШ ход, карты НЕ отсканированы (cards=${detectedPocket.size}/2, scannedStage=${lastScannedStage})")
                         }
                         
                         pulseAnimation?.let { badgeView.startAnimation(it) }
