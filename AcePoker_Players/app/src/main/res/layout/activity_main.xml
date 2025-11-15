@@ -216,7 +216,7 @@
                         android:max="100"
                         android:progressBackgroundTint="#00000000"
                         android:progressTint="#C4B5A0"
-                        android:thumbTint="#C4B5A0"
+                        android:thumb="@drawable/seekbar_thumb"
                         android:minHeight="28dp"
                         android:maxHeight="28dp"/>
                 </FrameLayout>
