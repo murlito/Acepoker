@@ -6,6 +6,8 @@ This project integrates a highly accurate, lighting-independent QR code-based ca
 ## Recent Improvements
 -   **Join Request Queue**: Dealer app now uses a queue system (`ArrayDeque`) to handle multiple simultaneous join requests. All requests are processed sequentially, preventing lost requests when multiple players connect at once.
 -   **Retry Button on Player Wait Screen**: Players see a retry button after 15 seconds if dealer approval hasn't arrived, allowing them to resend their join request if it was lost.
+-   **Badge Display**: Player badges always show card backs (not open cards), even for local player. Open cards are only visible in the pocket container at bottom of screen.
+-   **Timer Protection**: Action timer stops if local player hasn't scanned cards yet, preventing time pressure during scanning. Timer includes duplicate-start protection.
 
 ## User Preferences
 - Prefers Russian language communication
