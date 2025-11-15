@@ -256,19 +256,21 @@ class USBScannerController(
             yuvToRgbConverter = YuvToRgbConverter(context)
         }
         
-        // ПРИОРИТЕТ 1: Используем сохранённый currentDevice (уже есть разрешение)
+        // ПРИОРИТЕТ 1: Используем сохранённый currentDevice
         if (currentDevice != null) {
-            Log.d(TAG, "🎬 Переоткрываем камеру (requestPermission для сохранённого device): ${currentDevice?.productName}")
-            // Используем requestPermission вместо selectDevice - это НЕ покажет диалог если разрешение уже есть
-            cameraHelper?.requestPermission(currentDevice)
+            // selectDevice автоматически проверит разрешение:
+            // - Если разрешение уже есть → откроет камеру БЕЗ диалога
+            // - Если нет разрешения → покажет диалог (только первый раз)
+            Log.d(TAG, "🎬 Переоткрываем камеру (сохранённый device): ${currentDevice?.productName}")
+            cameraHelper?.selectDevice(currentDevice)
         } 
-        // ПРИОРИТЕТ 2: Если device нет, берём из deviceList (запросит разрешение)
+        // ПРИОРИТЕТ 2: Если device нет, берём из deviceList
         else {
             val deviceList = cameraHelper?.deviceList
             if (deviceList != null && deviceList.isNotEmpty()) {
                 val freshDevice = deviceList[0]
                 currentDevice = freshDevice  // Сохраняем для будущих перезапусков
-                Log.d(TAG, "🎬 Первый запуск камеры (selectDevice запросит разрешение): ${freshDevice.productName}")
+                Log.d(TAG, "🎬 Первый запуск камеры: ${freshDevice.productName}")
                 cameraHelper?.selectDevice(freshDevice)
             } else {
                 Log.d(TAG, "⚠️ USB камера не найдена, ждём подключения...")
