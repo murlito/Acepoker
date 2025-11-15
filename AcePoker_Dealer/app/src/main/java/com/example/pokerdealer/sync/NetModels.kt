@@ -13,7 +13,8 @@ data class NetPlayer(
     val stack: Int,
     val cards: List<String> = emptyList(),
     val folded: Boolean = false,
-    val bet: Int = 0
+    val bet: Int = 0,
+    val allIn: Boolean = false
 )
 
 data class NetState(

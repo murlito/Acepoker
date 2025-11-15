@@ -13,6 +13,7 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+import kotlin.math.min
 
 class PokerServer(private val port: Int = 49377, private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)) : AutoCloseable {
 
@@ -220,7 +221,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     @Synchronized
     fun startHand(): Boolean {
         Log.i(TAG, "Вызов startHand()...")
-        newHandInternal() // Тасует колоду, сбрасывает все
+        newHandInternal()
 
         val players = seatPlayers.values.toList().filter { it.stack > 0 }.sortedBy { it.seat }
         if (players.size < 2) {
@@ -231,48 +232,88 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         Log.d(TAG, "Начинаем раздачу для ${players.size} игроков.")
         currentStage = "PREFLOP"
 
-        // TODO: Правильно сдвинуть дилера
-        dealerSeat = 0 // Пока дилер всегда на 0 месте
+        // Ротация дилера (Button двигается на следующего активного игрока)
+        dealerSeat = getNextActiveSeat(dealerSeat, players)
+        Log.d(TAG, "Дилер (Button) на месте: $dealerSeat")
 
-        // --- Упрощенная логика блайндов и позиций ---
-        // (Нужно будет заменить на логику с dealerSeat)
-        val sbPlayer = players[0]
-        val bbPlayer = players[1]
-        val utgPlayer = if (players.size > 2) players[2] else null
+        val isHeadsUp = players.size == 2
+        val sbSeat: Int
+        val bbSeat: Int
 
-        seatPlayers[sbPlayer.seat] = sbPlayer.copy(
-            stack = sbPlayer.stack - smallBlind,
-            bet = smallBlind
-        )
-        seatPlayers[bbPlayer.seat] = bbPlayer.copy(
-            stack = bbPlayer.stack - bigBlind,
-            bet = bigBlind
-        )
+        if (isHeadsUp) {
+            // В heads-up: Button = SB
+            sbSeat = dealerSeat
+            bbSeat = getNextActiveSeat(sbSeat, players)
+            Log.d(TAG, "Heads-up: Button/SB=$sbSeat, BB=$bbSeat")
+        } else {
+            // При 3+ игроках: SB слева от Button, BB слева от SB
+            sbSeat = getNextActiveSeat(dealerSeat, players)
+            bbSeat = getNextActiveSeat(sbSeat, players)
+            Log.d(TAG, "Button=$dealerSeat, SB=$sbSeat, BB=$bbSeat")
+        }
 
-        currentPot = smallBlind + bigBlind
-        currentToCall = bigBlind
+        // Снимаем блайнды с проверкой на достаточность фишек
+        val sbPlayer = seatPlayers[sbSeat]
+        val bbPlayer = seatPlayers[bbSeat]
 
-        // --- Устанавливаем, кто ходит и кто "закрывает" раунд ---
-        currentActiveSeat = utgPlayer?.seat ?: sbPlayer.seat // Ходит UTG или SB (если хедз-ап)
-        lastAggressorSeat = bbPlayer.seat // Последний агрессор - BB
-        defaultRoundClosingPlayer = bbPlayer.seat // По умолчанию раунд закроет BB
-        aggressiveActionOccurredThisRound = true // Блайнды - это агрессия
-        // --- КОНЕЦ ИЗМЕНЕНИЙ ---
+        var actualSB = smallBlind
+        var actualBB = bigBlind
+
+        if (sbPlayer != null) {
+            val sbAmount = min(smallBlind, sbPlayer.stack)
+            val sbIsAllIn = (sbAmount == sbPlayer.stack)
+            actualSB = sbAmount
+            
+            seatPlayers[sbSeat] = sbPlayer.copy(
+                stack = sbPlayer.stack - sbAmount,
+                bet = sbAmount,
+                allIn = sbIsAllIn
+            )
+            
+            if (sbIsAllIn) {
+                Log.i(TAG, "SB (место $sbSeat) идет ALL-IN на блайнде ($sbAmount/$smallBlind)")
+            }
+        }
+        
+        if (bbPlayer != null) {
+            val bbAmount = min(bigBlind, bbPlayer.stack)
+            val bbIsAllIn = (bbAmount == bbPlayer.stack)
+            actualBB = bbAmount
+            
+            seatPlayers[bbSeat] = bbPlayer.copy(
+                stack = bbPlayer.stack - bbAmount,
+                bet = bbAmount,
+                allIn = bbIsAllIn
+            )
+            
+            if (bbIsAllIn) {
+                Log.i(TAG, "BB (место $bbSeat) идет ALL-IN на блайнде ($bbAmount/$bigBlind)")
+            }
+        }
+
+        currentPot = 0
+        currentToCall = actualBB
+
+        // Используем новые функции для определения порядка ходов
+        currentActiveSeat = findFirstPlayerToAct(players)
+        defaultRoundClosingPlayer = findLastPlayerToAct(players)
+        lastAggressorSeat = bbSeat
+        aggressiveActionOccurredThisRound = true
+
+        Log.d(TAG, "Первый ходит: $currentActiveSeat, Последний: $defaultRoundClosingPlayer")
 
         val handId = UUID.randomUUID().toString()
 
         scope.launch {
             approved.forEach { (seat, writer) ->
                 val player = seatPlayers[seat]
-                // Раздаем карты только тем, кто участвует (имеет стек > 0)
                 if (player != null && players.any { p -> p.seat == seat }) {
                     val realCards = listOf(drawCard(), drawCard())
-                    seatPlayers[seat] = player.copy(cards = realCards, folded = false, bet = player.bet) // Сохраняем bet блайндов
+                    seatPlayers[seat] = player.copy(cards = realCards, folded = false)
                     val msg = NetModels.encode(HoleCards(handId, realCards))
                     sendMessage(writer, msg)
                 } else if (player != null) {
-                    // Если у игрока 0 стек, просто обнуляем его карты
-                    seatPlayers[seat] = player.copy(cards = emptyList(), folded = true, bet = 0)
+                    seatPlayers[seat] = player.copy(cards = emptyList(), folded = true, bet = 0, allIn = false)
                 }
             }
 
@@ -285,6 +326,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
 
         return true
     }
+
 
     // =======================================================
     // --- ИСПРАВЛЕНИЕ: handlePlayerAction (Шаг 7) ---
@@ -307,43 +349,104 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         Log.d(TAG, "Таймер для $seat отменен ($currentStage). Обработка действия: ${action.actionType}")
 
 
-        // 2. Обрабатываем действие
+        // 2. Обрабатываем действие С ВАЛИДАЦИЕЙ
         var playerMadeAggressiveAction = false
         when (action.actionType) {
             "fold" -> {
                 seatPlayers[seat] = player.copy(folded = true)
                 Log.i(TAG, "Игрок $seat: FOLD")
             }
-            "call", "check" -> { // Check - это Call(0)
-                // TODO: Добавить реальную логику Call (вычет стека, добавление к bet)
-                val amountToCall = currentToCall - player.bet
-                val finalBet = player.bet + amountToCall // Должно быть равно currentToCall
-                seatPlayers[seat] = player.copy(bet = finalBet /*, stack = player.stack - amountToCall */)
-                Log.i(TAG, "Игрок $seat: ${action.actionType.uppercase()} ($amountToCall) -> Bet=$finalBet (ToCall=$currentToCall)")
+            
+            "check" -> {
+                // ВАЛИДАЦИЯ: Check разрешен только когда игрок уже уравнял ставку
+                if (currentToCall > player.bet) {
+                    Log.w(TAG, "Игрок $seat: CHECK недопустим (ToCall=$currentToCall > Bet=${player.bet}). Требуется Call или Fold.")
+                    return // Игнорируем недопустимое действие
+                }
+                // Check = Call(0)
+                Log.i(TAG, "Игрок $seat: CHECK (ToCall=$currentToCall, Bet=${player.bet})")
             }
+            
+            "call" -> {
+                // ВАЛИДАЦИЯ: Вычисляем сумму для колла с учетом стека
+                val amountNeeded = currentToCall - player.bet
+                val amountToCall = min(amountNeeded, player.stack)
+                val finalBet = player.bet + amountToCall
+                val newStack = player.stack - amountToCall
+                val isAllIn = (newStack == 0 && amountToCall < amountNeeded)
+                
+                seatPlayers[seat] = player.copy(
+                    bet = finalBet, 
+                    stack = newStack,
+                    allIn = isAllIn
+                )
+                
+                if (isAllIn) {
+                    Log.i(TAG, "Игрок $seat: CALL ALL-IN ($amountToCall из $amountNeeded) -> Bet=$finalBet, Stack=$newStack")
+                } else {
+                    Log.i(TAG, "Игрок $seat: CALL ($amountToCall) -> Bet=$finalBet, Stack=$newStack (ToCall=$currentToCall)")
+                }
+            }
+            
             "raise" -> {
-                // TODO: Добавить реальную логику Raise (проверка minRaise, вычет стека, обновление currentToCall)
-                val raiseAmount = action.amount // Полная сумма ставки (не добавка!)
-                seatPlayers[seat] = player.copy(bet = raiseAmount /*, stack = player.stack - (raiseAmount - player.bet) */)
+                val raiseAmount = action.amount // Полная сумма ставки игрока
+                
+                // ВАЛИДАЦИЯ 1: Минимальный рейз
+                val minRaise = currentToCall + bigBlind
+                if (raiseAmount < minRaise && raiseAmount < player.stack + player.bet) {
+                    Log.w(TAG, "Игрок $seat: RAISE недопустим (сумма $raiseAmount < минимум $minRaise). Требуется минимум $minRaise или All-In.")
+                    return // Игнорируем недопустимое действие
+                }
+                
+                // ВАЛИДАЦИЯ 2: Проверка достаточности фишек
+                val amountToAdd = raiseAmount - player.bet
+                val maxPossible = player.stack + player.bet // Максимально возможная ставка
+                
+                val finalRaiseAmount: Int
+                val finalStack: Int
+                val isAllIn: Boolean
+                
+                if (raiseAmount > maxPossible) {
+                    // Недостаточно фишек - автоматический All-In на всю сумму
+                    finalRaiseAmount = maxPossible
+                    finalStack = 0
+                    isAllIn = true
+                    Log.i(TAG, "Игрок $seat: RAISE ALL-IN (попытка $raiseAmount, фактически $finalRaiseAmount) -> Stack=0")
+                } else {
+                    finalRaiseAmount = raiseAmount
+                    finalStack = player.stack - amountToAdd
+                    isAllIn = (finalStack == 0)
+                    if (isAllIn) {
+                        Log.i(TAG, "Игрок $seat: RAISE ALL-IN ($finalRaiseAmount) -> Stack=0")
+                    } else {
+                        Log.i(TAG, "Игрок $seat: RAISE до $finalRaiseAmount (+${finalRaiseAmount - player.bet}) -> Stack=$finalStack")
+                    }
+                }
+                
+                seatPlayers[seat] = player.copy(
+                    bet = finalRaiseAmount, 
+                    stack = finalStack,
+                    allIn = isAllIn
+                )
 
                 // --- ВАЖНО: Обновляем агрессора и флаг ---
                 lastAggressorSeat = seat
                 aggressiveActionOccurredThisRound = true
-                currentToCall = raiseAmount // Новая сумма для колла
-                Log.i(TAG, "Игрок $seat: RAISE до $raiseAmount")
+                currentToCall = finalRaiseAmount // Новая сумма для колла
                 playerMadeAggressiveAction = true
             }
+            
             "noop" -> { // Ничего не делаем, нужно для отладки или пропуска хода
                 Log.d(TAG, "Игрок $seat: NOOP")
             }
         }
 
-        // 3. --- ПРОВЕРКА: ОСТАЛСЯ ЛИ ТОЛЬКО ОДИН ИГРОК? ---
+        // 3. --- ПРОВЕРКА: ОСТАЛСЯ ЛИ ТОЛЬКО ОДИН АКТИВНЫЙ ИГРОК? ---
         val activePlayers = seatPlayers.values.toList()
-            .filter { !it.folded && it.stack > 0 } // Не "пас" и есть фишки
+            .filter { !it.folded } // Все, кто не сфолдил
             .sortedBy { it.seat }
 
-        Log.d(TAG, "Активных игроков осталось: ${activePlayers.size}")
+        Log.d(TAG, "Активных игроков (не folded): ${activePlayers.size}")
 
         if (activePlayers.size == 1) {
             Log.i(TAG, "Остался только один игрок (Место ${activePlayers[0].seat}). Раздача завершена.")
@@ -352,40 +455,24 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             return
         }
 
-        // 4. --- ПРОВЕРКА ОКОНЧАНИЯ РАУНДА ТОРГОВ (если игроков > 1) ---
-        var roundOver = false
-
-        // Определяем, кто должен ходить следующим
-        val nextPotentialSeat = findNextPlayerToAct(seat, activePlayers)
-
-        // Условие 1: Действие вернулось к последнему агрессору, и он НЕ сделал рейз.
-        if (seat == lastAggressorSeat && !playerMadeAggressiveAction) {
-            Log.d(TAG, "Условие 1: Ход вернулся к агрессору ($seat) и он не повысил.")
-            roundOver = true
-        }
-
-        // Условие 2: Рейза в этом раунде НЕ БЫЛО, и действие вернулось к игроку,
-        // который должен был ходить последним по умолчанию (BB или Button).
-        if (!aggressiveActionOccurredThisRound && seat == defaultRoundClosingPlayer) {
-            Log.d(TAG, "Условие 2: Агрессии не было, ход вернулся к закрывающему ($seat).")
-            roundOver = true
-        }
-
-        // Условие 3 (Префлоп): Если BB чекает (никто не рейзил до него).
-        if (currentStage == "PREFLOP" && seat == defaultRoundClosingPlayer && action.actionType == "check" && !aggressiveActionOccurredThisRound) {
-            Log.d(TAG, "Условие 3 (Префлоп): BB чекнул.")
-            roundOver = true
-        }
-
-
-        if (roundOver) {
-            endBettingRound() // Вызываем функцию завершения РАУНДА ТОРГОВ
+        // 4. --- ПРОВЕРКА ОКОНЧАНИЯ РАУНДА ТОРГОВ ---
+        // Используем новую функцию isRoundComplete()
+        if (isRoundComplete()) {
+            Log.i(TAG, "Раунд торгов завершен: все игроки уравняли ставку или all-in.")
+            endBettingRound()
         } else {
-            // Раунд не окончен, передаем ход
-            currentActiveSeat = nextPotentialSeat
-            Log.i(TAG, "Ход переходит к месту $currentActiveSeat")
-            // Запускаем таймер для следующего игрока
-            startAutoActionTimer(currentActiveSeat)
+            // Раунд не окончен, передаем ход следующему игроку
+            val nextSeat = getNextActiveSeat(seat)
+            
+            if (nextSeat == -1) {
+                // Нет игроков, которые могут действовать (все all-in или folded)
+                Log.w(TAG, "Нет игроков для хода (все all-in или folded). Завершаем раунд.")
+                endBettingRound()
+            } else {
+                currentActiveSeat = nextSeat
+                Log.i(TAG, "Ход переходит к месту $currentActiveSeat")
+                startAutoActionTimer(currentActiveSeat)
+            }
         }
 
         // 5. Отправляем всем новое состояние
@@ -394,6 +481,47 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
 
     // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
 
+    /**
+     * Проверяет, завершен ли раунд торгов.
+     * Раунд завершен, когда все активные игроки (не folded):
+     * - Либо уравняли ставку (bet == currentToCall)
+     * - Либо пошли all-in (stack == 0)
+     */
+    private fun isRoundComplete(): Boolean {
+        val activePlayers = seatPlayers.values.filter { !it.folded }
+        
+        // Если остался 1 или меньше игроков - раунд точно завершен
+        if (activePlayers.size <= 1) return true
+        
+        // Все ли уравняли ставку или all-in?
+        val allMatched = activePlayers.all { player ->
+            player.bet == currentToCall || player.stack == 0
+        }
+        
+        return allMatched
+    }
+
+    /**
+     * Находит следующего активного игрока, который может действовать.
+     * Пропускает игроков с folded = true или stack = 0 (all-in).
+     */
+    private fun getNextActiveSeat(fromSeat: Int): Int {
+        val playersWhoCanAct = seatPlayers.values
+            .filter { !it.folded && it.stack > 0 }
+            .sortedBy { it.seat }
+        
+        if (playersWhoCanAct.isEmpty()) return -1
+        
+        // Ищем первого игрока ПОСЛЕ fromSeat
+        val nextPlayers = playersWhoCanAct.filter { it.seat > fromSeat }
+        
+        return if (nextPlayers.isNotEmpty()) {
+            nextPlayers.first().seat
+        } else {
+            // Если никого после - берем первого (круговой обход)
+            playersWhoCanAct.first().seat
+        }
+    }
 
     @Synchronized
     private fun endHandAndAwardPot(winnerSeat: Int) {
@@ -402,10 +530,9 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
 
         val winner = seatPlayers[winnerSeat]
         if (winner != null) {
-            // TODO: Реально добавить 'currentPot' и все ставки ('bet') к стеку победителя
             val totalPot = currentPot + seatPlayers.values.sumOf { it.bet }
             Log.i(TAG, "Победитель: ${winner.name} (Место $winnerSeat). Забирает банк: $totalPot")
-            // seatPlayers[winnerSeat] = winner.copy(stack = winner.stack + totalPot, bet = 0)
+            seatPlayers[winnerSeat] = winner.copy(stack = winner.stack + totalPot, bet = 0)
         } else {
             Log.e(TAG, "Не найден победитель с местом $winnerSeat!")
         }
@@ -422,27 +549,10 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
 
         // Сбросим ставки и карты у всех игроков (на всякий случай)
         seatPlayers.forEach { (seat, player) ->
-            seatPlayers[seat] = player.copy(cards = emptyList(), folded = false, bet = 0)
+            seatPlayers[seat] = player.copy(cards = emptyList(), folded = false, bet = 0, allIn = false)
         }
 
         // broadcastTableState() будет вызван после return из handlePlayerAction
-    }
-
-    private fun findNextPlayerToAct(currentSeat: Int, activePlayers: List<NetPlayer>): Int {
-        if (activePlayers.isEmpty()) return -1 // На всякий случай
-
-        // Ищем индекс текущего игрока в списке АКТИВНЫХ
-        val currentIndex = activePlayers.indexOfFirst { it.seat == currentSeat }
-
-        return if (currentIndex != -1) {
-            // Берем следующего по кругу в списке АКТИВНЫХ
-            activePlayers[(currentIndex + 1) % activePlayers.size].seat
-        } else {
-            // Если текущий игрок не найден (например, только что сфолдил),
-            // найдем первого активного ПОСЛЕ него по номеру места
-            activePlayers.firstOrNull { it.seat > currentSeat }?.seat
-                ?: activePlayers.first().seat // Или самого первого, если круг замкнулся
-        }
     }
 
     // ===============================================
@@ -508,16 +618,52 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         }
     }
 
+private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
+        if (players.isEmpty()) return -1
+        
+        val sortedPlayers = players.sortedBy { it.seat }
+        val nextPlayers = sortedPlayers.filter { it.seat > fromSeat }
+        
+        return if (nextPlayers.isNotEmpty()) {
+            nextPlayers.first().seat
+        } else {
+            sortedPlayers.first().seat
+        }
+    }
+
     private fun findFirstPlayerToAct(activePlayers: List<NetPlayer>): Int {
-        // TODO: Реализовать реальную логику (найти SB или первого слева от дилера)
-        // А пока просто берем первого активного игрока
-        return activePlayers.firstOrNull()?.seat ?: -1
+        if (activePlayers.isEmpty()) return -1
+        
+        return when (currentStage) {
+            "PREFLOP" -> {
+                if (activePlayers.size == 2) {
+                    dealerSeat
+                } else {
+                    val sbSeat = getNextActiveSeat(dealerSeat, activePlayers)
+                    val bbSeat = getNextActiveSeat(sbSeat, activePlayers)
+                    getNextActiveSeat(bbSeat, activePlayers)
+                }
+            }
+            "FLOP", "TURN", "RIVER" -> {
+                getNextActiveSeat(dealerSeat, activePlayers)
+            }
+            else -> activePlayers.firstOrNull()?.seat ?: -1
+        }
     }
 
     private fun findLastPlayerToAct(activePlayers: List<NetPlayer>): Int {
-        // TODO: Реализовать реальную логику (найти Дилера/Button)
-        // А пока просто берем последнего активного игрока
-        return activePlayers.lastOrNull()?.seat ?: -1
+        if (activePlayers.isEmpty()) return -1
+        
+        return when (currentStage) {
+            "PREFLOP" -> {
+                val sbSeat = getNextActiveSeat(dealerSeat, activePlayers)
+                getNextActiveSeat(sbSeat, activePlayers)
+            }
+            "FLOP", "TURN", "RIVER" -> {
+                dealerSeat
+            }
+            else -> activePlayers.lastOrNull()?.seat ?: -1
+        }
     }
 
     // ===============================================
@@ -832,7 +978,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         currentDeck.addAll(createShuffledDeck()) // Создаем и тасуем новую
 
         seatPlayers.forEach { (seat, player) ->
-            seatPlayers[seat] = player.copy(cards = emptyList(), folded = false, bet = 0)
+            seatPlayers[seat] = player.copy(cards = emptyList(), folded = false, bet = 0, allIn = false)
         }
     }
 
