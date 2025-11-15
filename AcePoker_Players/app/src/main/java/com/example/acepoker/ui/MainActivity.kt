@@ -1034,14 +1034,23 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                         
                         if (!isOurTurn) {
                             // Ход другого игрока - запускаем таймер сразу
-                            Log.d(DEBUG_TAG, "⏱️ Таймер: ход игрока seat=${player.seat} (НЕ наш ход)")
-                            startPlayerTimer(timerText)
+                            if (playerTimer == null) {
+                                Log.d(DEBUG_TAG, "⏱️ Таймер: ход игрока seat=${player.seat} (НЕ наш ход)")
+                                startPlayerTimer(timerText)
+                            }
                         } else if (haveScannedCards) {
                             // Наш ход И карты отсканированы - запускаем таймер
-                            Log.d(DEBUG_TAG, "⏱️ Таймер: НАШ ход, карты отсканированы (cards=${detectedPocket.size}, scannedStage=${lastScannedStage})")
-                            startPlayerTimer(timerText)
+                            if (playerTimer == null) {
+                                Log.d(DEBUG_TAG, "⏱️ Таймер: НАШ ход, карты отсканированы (cards=${detectedPocket.size}, scannedStage=${lastScannedStage})")
+                                startPlayerTimer(timerText)
+                            }
                         } else {
                             // Наш ход НО карты ещё не отсканированы - НЕ запускаем таймер
+                            // ВАЖНО: Останавливаем таймер если он почему-то запущен
+                            if (playerTimer != null) {
+                                Log.d(DEBUG_TAG, "⏹️ ОСТАНАВЛИВАЕМ таймер - карты НЕ отсканированы!")
+                                stopPlayerTimer()
+                            }
                             Log.d(DEBUG_TAG, "⏸️ Таймер НЕ запущен: НАШ ход, карты НЕ отсканированы (cards=${detectedPocket.size}/2, scannedStage=${lastScannedStage})")
                         }
                         
@@ -1101,20 +1110,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
             if (shouldShow) {
 
-                // --- ИЗМЕНЕНИЕ: Если это МЫ и карты отсканированы - показываем их ---
-                if (player?.seat == mySeat && detectedPocket.size >= 2) {
-                    // Показываем отсканированные карты на badge
-                    Log.d(DEBUG_TAG, "🎴 Показываем отсканированные карты на badge: ${detectedPocket[0].short()}, ${detectedPocket[1].short()}")
-                    val cardAResId = CardRenderer.getCardDrawable(this, detectedPocket[0].short())
-                    val cardBResId = CardRenderer.getCardDrawable(this, detectedPocket[1].short())
-                    a.setImageResource(cardAResId)
-                    b.setImageResource(cardBResId)
-                } else {
-                    // Для всех остальных - рубашка
-                    a.setImageResource(R.drawable.card_back)
-                    b.setImageResource(R.drawable.card_back)
-                }
-                // --- КОНЕЦ ИЗМЕНЕНИЯ ---
+                // ВАЖНО: На badge ВСЕГДА показываем РУБАШКИ (даже для локального игрока)
+                // Открытые карты игрок видит только в большом pocketContainer внизу экрана
+                a.setImageResource(R.drawable.card_back)
+                b.setImageResource(R.drawable.card_back)
 
                 a.visibility = View.VISIBLE
                 b.visibility = View.VISIBLE
