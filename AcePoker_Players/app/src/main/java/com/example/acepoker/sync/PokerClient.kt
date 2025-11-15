@@ -112,9 +112,15 @@ class PokerClient(
         sendJson(json)
     }
 
-    fun checkOrCall() {
-        Log.d(TAG, "--- INSIDE PokerClient.checkOrCall() ---")
-        val json = JSONObject().put("type", "call") // <-- ИСПРАВЛЕНО
+    fun check() {
+        Log.d(TAG, "--- INSIDE PokerClient.check() ---")
+        val json = JSONObject().put("type", "check")
+        sendJson(json)
+    }
+
+    fun call() {
+        Log.d(TAG, "--- INSIDE PokerClient.call() ---")
+        val json = JSONObject().put("type", "call")
         sendJson(json)
     }
 

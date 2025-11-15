@@ -435,7 +435,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
 
         if (isHandInProgress) {
-            if (state.toCall > 0) tvCheckLabel.text = "CALL\n${state.toCall}" else tvCheckLabel.text = "CHECK"
+            // ИСПРАВЛЕНО: Проверяем не просто toCall > 0, а toCall > текущая ставка игрока
+            val myBet = me?.bet ?: 0
+            if (state.toCall > myBet) {
+                val amountToCall = state.toCall - myBet
+                tvCheckLabel.text = "CALL\n$amountToCall"
+            } else {
+                tvCheckLabel.text = "CHECK"
+            }
+            
             val raiseAmount = state.minRaise.takeIf { it > 0 } ?: (state.toCall + 50)
             tvBetLabel.text = "RAISE\n${raiseAmount}"
 
@@ -611,7 +619,17 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
         btnCheck.setOnClickListener {
             Log.d(DEBUG_TAG, "--- CHECK/CALL CLICKED ---")
-            client?.checkOrCall() ?: Log.e(DEBUG_TAG, "Client is null!")
+            val state = lastState; val me = state?.players?.find { it.seat == mySeat }
+            if (state != null && me != null) {
+                val myBet = me.bet
+                if (state.toCall > myBet) {
+                    client?.call() ?: Log.e(DEBUG_TAG, "Client is null!")
+                } else {
+                    client?.check() ?: Log.e(DEBUG_TAG, "Client is null!")
+                }
+            } else {
+                Log.e(DEBUG_TAG, "State or me is null!")
+            }
         }
         btnBet.setOnClickListener {
             if (isRaiseSliderVisible) {
