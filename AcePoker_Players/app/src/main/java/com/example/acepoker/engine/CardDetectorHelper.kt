@@ -18,10 +18,10 @@ class CardDetectorHelper(
         try {
             detectCounter++
             if (detectCounter % 10 == 1) {  // Every 10 frames
-                Log.d(TAG, "🔍 ML Kit вызван ($detectCounter раз)")
+                Log.d(TAG, "🔍 ML Kit вызван ($detectCounter раз, rotation=$imageRotation°)")
             }
             
-            val detectedBarcodes = qrDecoder.detectAndDecode(image)
+            val detectedBarcodes = qrDecoder.detectAndDecode(image, imageRotation)
             
             if (detectCounter % 10 == 1 && detectedBarcodes.isEmpty()) {
                 Log.d(TAG, "   ⚠️ QR коды не найдены")

@@ -43,11 +43,12 @@ class QRBarcodeDecoder {
      * Возвращает список в совместимом формате с ColorBarcodeDecoder
      * 
      * @param bitmap Изображение для сканирования
+     * @param rotationDegrees Угол поворота изображения (0, 90, 180, 270)
      * @return Список обнаруженных QR-кодов с названиями карт
      */
-    fun detectAndDecode(bitmap: Bitmap): List<DetectedBarcode> {
+    fun detectAndDecode(bitmap: Bitmap, rotationDegrees: Int = 0): List<DetectedBarcode> {
         try {
-            val inputImage = InputImage.fromBitmap(bitmap, 0)
+            val inputImage = InputImage.fromBitmap(bitmap, rotationDegrees)
             
             // Синхронно ждем результат
             val barcodes = Tasks.await(scanner.process(inputImage))

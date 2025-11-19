@@ -51,6 +51,10 @@ class USBScannerController(
     private var currentSurface: Surface? = null
     private var frameCounter = 0
     
+    // НАСТРОЙКА: Угол поворота изображения камеры (0, 90, 180, 270)
+    // Попробуйте разные значения если QR коды не распознаются
+    var cameraRotation = 0
+    
     // Frame callback for QR scanning
     private val frameCallback = IFrameCallback { frame ->
         // Process every frame for better QR detection (no skip)
@@ -72,8 +76,8 @@ class USBScannerController(
             }
             
             if (bitmap != null) {
-                // Process with QR scanner
-                cardDetectorHelper?.detect(bitmap, 0)
+                // Process with QR scanner (используем настраиваемый rotation)
+                cardDetectorHelper?.detect(bitmap, cameraRotation)
                 bitmap.recycle() // Free bitmap memory
             } else {
                 if (frameCounter == 5) {  // Log once
