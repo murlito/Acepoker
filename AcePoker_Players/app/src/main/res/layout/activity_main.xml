@@ -279,53 +279,51 @@
 
         </LinearLayout>
 
-            <!-- Скрытый контейнер для chipStack и raiseAmountText (для обратной совместимости) -->
-            <FrameLayout
-                android:id="@+id/chipStackContainer"
-                android:layout_width="1dp"
-                android:layout_height="1dp"
-                android:visibility="gone"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"/>
+        <!-- Скрытый контейнер для chipStack и raiseAmountText (для обратной совместимости) -->
+        <FrameLayout
+            android:id="@+id/chipStackContainer"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
 
-            <TextView
-                android:id="@+id/raiseAmountText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@android:color/white"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:text="100"
-                android:background="#AA000000"
-                android:padding="8dp"
-                android:layout_marginBottom="8dp"
-                app:layout_constraintBottom_toTopOf="@+id/raiseSlider"
-                app:layout_constraintStart_toStartOf="@+id/raiseSlider"
-                app:layout_constraintEnd_toEndOf="@+id/raiseSlider"/>
+        <TextView
+            android:id="@+id/raiseAmountText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:text="100"
+            android:background="#AA000000"
+            android:padding="8dp"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintBottom_toTopOf="@+id/raiseSlider"
+            app:layout_constraintStart_toStartOf="@+id/raiseSlider"
+            app:layout_constraintEnd_toEndOf="@+id/raiseSlider"/>
 
-            <!-- Контейнер для быстрых кнопок (скрыт, старый дизайн) -->
-            <LinearLayout
-                android:id="@+id/raiseContainer"
-                android:layout_width="1dp"
-                android:layout_height="1dp"
-                android:visibility="gone"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+        <!-- Контейнер для быстрых кнопок (скрыт, старый дизайн) -->
+        <LinearLayout
+            android:id="@+id/raiseContainer"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-                <Button
-                    android:id="@+id/btn_add"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:visibility="gone"/>
+            <Button
+                android:id="@+id/btn_add"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"/>
 
-                <Button
-                    android:id="@+id/btn_3x"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:visibility="gone"/>
-            </LinearLayout>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            <Button
+                android:id="@+id/btn_3x"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"/>
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
