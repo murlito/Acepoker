@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     
-    <!-- Pressed state: слегка затемненный -->
+    <!-- Pressed state: с затемнением -->
     <item android:state_pressed="true">
         <layer-list>
             <item>
                 <bitmap 
-                    android:src="@drawable/btn_beige_3d"
+                    android:src="@drawable/btn_beige_flat"
                     android:gravity="fill"/>
             </item>
-            <!-- Полупрозрачный черный overlay при нажатии -->
+            <!-- Затемнение при нажатии -->
             <item>
                 <shape android:shape="rectangle">
                     <solid android:color="#30000000"/>
@@ -19,10 +19,10 @@
         </layer-list>
     </item>
     
-    <!-- Normal state: оригинальное 3D изображение -->
+    <!-- Normal state: плоское изображение -->
     <item>
         <bitmap 
-            android:src="@drawable/btn_beige_3d"
+            android:src="@drawable/btn_beige_flat"
             android:gravity="fill"/>
     </item>
     

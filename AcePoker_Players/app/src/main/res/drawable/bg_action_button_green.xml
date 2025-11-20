@@ -6,7 +6,7 @@
         <layer-list>
             <item>
                 <bitmap 
-                    android:src="@drawable/btn_action_green_3d"
+                    android:src="@drawable/btn_action_green_flat"
                     android:gravity="fill"/>
             </item>
             <!-- Затемнение при нажатии -->
@@ -23,17 +23,17 @@
         <layer-list>
             <item>
                 <bitmap 
-                    android:src="@drawable/btn_action_green_3d"
+                    android:src="@drawable/btn_action_green_flat"
                     android:gravity="fill"
                     android:alpha="0.5"/>
             </item>
         </layer-list>
     </item>
     
-    <!-- Normal state: оригинальное 3D изображение -->
+    <!-- Normal state: плоское изображение -->
     <item>
         <bitmap 
-            android:src="@drawable/btn_action_green_3d"
+            android:src="@drawable/btn_action_green_flat"
             android:gravity="fill"/>
     </item>
     
