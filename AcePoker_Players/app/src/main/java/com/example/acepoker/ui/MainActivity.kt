@@ -519,28 +519,24 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             
             // НОВАЯ ЛОГИКА: Инициализация диапазона ставок при показе action block
             if (state.activeSeat == mySeat) {
-                // ИСПРАВЛЕНИЕ: Правильная инициализация minBetAmount
-                // Если minRaise == 0 (check/call situation) → minBet = toCall (для call/check)
-                // Если minRaise > 0 (raise required) → minBet = minRaise
+                // ИСПРАВЛЕНИЕ: Минимум слайдера всегда = сумма для CALL
                 val callAmount = (state.toCall - myBet).coerceAtLeast(0)
-                minBetAmount = if (state.minRaise > 0) {
-                    state.minRaise
-                } else {
-                    callAmount  // Для call/check минимум = сумма для call (может быть 0 для check)
-                }
+                minBetAmount = callAmount  // Минимум слайдера = call amount
+                
+                // Максимум = весь стек игрока + его текущая ставка
                 maxBetAmount = (me.stack + myBet).coerceAtLeast(minBetAmount.coerceAtLeast(1))
                 
-                // Устанавливаем начальную позицию слайдера на минимум (для CALL/CHECK)
+                // Устанавливаем начальную позицию слайдера на минимум (CALL/CHECK)
                 if (currentRaiseAmount < minBetAmount || currentRaiseAmount > maxBetAmount) {
                     currentRaiseAmount = minBetAmount
                     raiseSlider.progress = 0
                 }
                 
-                // Обновляем текст кнопки (CALL/CHECK или RAISE)
+                // Обновляем текст кнопки (CALL/CHECK при progress==0, RAISE при progress>0)
                 updateRaiseAmount(currentRaiseAmount)
                 
                 ivActionBlock.visibility = View.VISIBLE
-                Log.d(DEBUG_TAG, "Action block shown: min=$minBetAmount, max=$maxBetAmount, current=$currentRaiseAmount")
+                Log.d(DEBUG_TAG, "Action block shown: callAmount=$callAmount, min=$minBetAmount, max=$maxBetAmount, current=$currentRaiseAmount")
             } else {
                 ivActionBlock.visibility = View.GONE
             }
