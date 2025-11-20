@@ -8,8 +8,8 @@ This project integrates a highly accurate, lighting-independent QR code-based ca
     - Left column: +/- buttons (58x50dp) for Big Blind adjustments
     - Center column: Dark recessed slider track (220dp) + 2.0x/5.0x multiplier buttons (104x50dp) below
     - Right column: Large green circular ACTION button (120dp) with gradient and glow
-    - Dark rounded container (#4A4A4A) with gradient, shadow, and 28dp corner radius
-    - Beige buttons (#C4B5A0) with gradient, bevel effect, and highlight
+    - Dark rounded container (#4A4A4A) with XML gradient, shadow, and 28dp corner radius
+    - **Custom UI Assets**: Integrated user-provided PNG assets (btn_plus.png, btn_minus.png, btn_2x.png, btn_5x.png, btn_action_green.png, slider_track.png, slider_thumb.png) with professional bevel effects, metallic rims, and realistic lighting. Container background created with multi-layered XML drawable (chrome rim effect, subtle highlights, inner shadows).
     - Auto-switching between CALL/CHECK/RAISE based on slider position
 -   **Join Request Queue**: Dealer app now uses a queue system (`ArrayDeque`) to handle multiple simultaneous join requests. All requests are processed sequentially, preventing lost requests when multiple players connect at once.
 -   **Retry Button on Player Wait Screen**: Players see a retry button after 15 seconds if dealer approval hasn't arrived, allowing them to resend their join request if it was lost.
