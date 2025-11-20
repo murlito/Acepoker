@@ -15,6 +15,8 @@ This project integrates a highly accurate, lighting-independent QR code-based ca
 -   **Retry Button on Player Wait Screen**: Players see a retry button after 15 seconds if dealer approval hasn't arrived, allowing them to resend their join request if it was lost.
 -   **Badge Display**: Player badges always show card backs (not open cards), even for local player. Open cards are only visible in the pocket container at bottom of screen.
 -   **Timer Protection**: Action timer stops if local player hasn't scanned cards yet, preventing time pressure during scanning. Timer includes duplicate-start protection.
+-   **QR Code Rotation Support**: ML Kit now receives proper rotation parameter (0/90/180/270°) for USB camera frames. Configurable via `USBScannerController.cameraRotation` in `MainActivity.kt` line 246. This fixes issues where QR codes appear rotated due to USB camera orientation.
+-   **Automatic WiFi→LAN Network Switching**: After join approval from dealer, player app automatically switches from WiFi to Ethernet (LAN) using modern Android NetworkRequest API. Uses `ConnectivityManager.bindProcessToNetwork()` to bind all connections (including WebSocket) to Ethernet while keeping WiFi as fallback. Graceful degradation if Ethernet unavailable.
 
 ## User Preferences
 - Prefers Russian language communication
@@ -24,7 +26,7 @@ This project integrates a highly accurate, lighting-independent QR code-based ca
 ## System Architecture
 
 ### AcePoker Suite Structure
-The AcePoker suite consists of `AcePoker_Dealer` (Samsung Tablets with USB Camera) and `AcePoker_Players` (phones/tablets with built-in cameras), communicating over WiFi.
+The AcePoker suite consists of `AcePoker_Dealer` (Samsung Tablets with USB Camera) and `AcePoker_Players` (phones/tablets with built-in cameras), communicating initially over WiFi. After join approval, player apps automatically switch to LAN (Ethernet) for stable local network connection.
 
 ### Card Detection System
 Both applications share identical QR scanning technology:
@@ -39,6 +41,7 @@ Both applications share identical QR scanning technology:
 -   **Action Timer Delay**: The action timer for local players is delayed until their pocket cards are scanned, preventing premature time pressure. The timer logic uses explicit checks (`isOurTurn` and `haveScannedCards`) with debug logging for all timer start conditions. Timer startup is routed through `safeUiUpdate` to ensure proper sequencing with card detection. Cards are validated by stage (`lastScannedStage`) to prevent old cards from previous hands being counted as scanned.
 -   **Dealer Scanned Cards**: The system ensures scanned community cards are accurately passed to the server and displayed on the table, with a consistent card format (`[s|h|d|c][2-9|t|j|q|k|a]`).
 -   **Permission Management**: USB camera permissions are requested only once per session. The `currentDevice` reference is preserved across camera restarts, preventing repeated permission dialogs. Players app only stops USB camera when scanning is inactive (`shouldScan = false`).
+-   **Network Management**: `NetworkSwitcher` class handles automatic WiFi→LAN switching using modern Android APIs. On Android 10+, uses `requestNetwork()` + `bindProcessToNetwork()` instead of deprecated `setWifiEnabled()`. Checks all available networks (not just active) to detect Ethernet. Network callbacks handle automatic fallback to WiFi if Ethernet is lost.
 
 ## External Dependencies
 -   **USB Camera Library**: `herohan/UVCAndroid:1.0.10`

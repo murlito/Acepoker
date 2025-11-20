@@ -143,6 +143,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var tvScanningOverlay: TextView
     private var usbScannerController: com.example.acepoker.usb.USBScannerController? = null
     private var usbCameraService: com.example.acepoker.usb.USBCameraService? = null
+    private var networkSwitcher: com.example.acepoker.network.NetworkSwitcher? = null
     private val detectedPocket = mutableListOf<com.example.acepoker.game.GCard>()
     private var shouldScan = false
     private var lastScannedStage: String? = null  // Stage когда были отсканированы карты
@@ -168,6 +169,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         
         // Initialize USB Camera Service
         usbCameraService = com.example.acepoker.usb.USBCameraService(this)
+        
+        // Initialize Network Switcher для автоматического переключения WiFi → LAN
+        networkSwitcher = com.example.acepoker.network.NetworkSwitcher(this)
         
         // Initialize USB QR scanner
         cameraContainer.visibility = View.GONE
@@ -273,7 +277,53 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         mySeat = seat
         myName = state.players.firstOrNull { it.seat == seat }?.name
         lastState = state
-        runOnUiThread { safeUiUpdate(state, null) }
+        
+        // 🔄 АВТОМАТИЧЕСКОЕ ПЕРЕКЛЮЧЕНИЕ WiFi → LAN после подтверждения от дилера
+        runOnUiThread {
+            networkSwitcher?.let { switcher ->
+                val currentNetwork = switcher.getCurrentNetworkType()
+                Log.d(DEBUG_TAG, "📡 Текущая сеть: $currentNetwork")
+                
+                if (currentNetwork == "WiFi") {
+                    Log.d(DEBUG_TAG, "🔄 Попытка переключения WiFi → LAN (современный подход)...")
+                    
+                    // Используем новый API с callbacks
+                    switcher.switchToLAN(
+                        onSuccess = {
+                            runOnUiThread {
+                                Toast.makeText(
+                                    this,
+                                    "✅ Переключено на LAN. WiFi остается как fallback.",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                                Log.d(DEBUG_TAG, "✅ Процесс привязан к LAN. WebSocket автоматически переключен.")
+                            }
+                        },
+                        onFailure = { error ->
+                            runOnUiThread {
+                                Toast.makeText(
+                                    this,
+                                    "⚠️ LAN недоступен: $error. Продолжаем на WiFi.",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                                Log.w(DEBUG_TAG, "⚠️ Переключение не удалось: $error")
+                            }
+                        }
+                    )
+                } else if (currentNetwork == "LAN/Ethernet") {
+                    Log.d(DEBUG_TAG, "✅ Уже подключен к LAN")
+                    Toast.makeText(
+                        this,
+                        "✅ Подключено через LAN",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } else {
+                    Log.d(DEBUG_TAG, "ℹ️ Текущая сеть: $currentNetwork (не WiFi и не LAN)")
+                }
+            }
+            
+            safeUiUpdate(state, null)
+        }
     }
     private fun processStateUpdate(newState: NetState, newHoleCards: List<String>? = null) {
         myName?.let { name ->
@@ -542,6 +592,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         // Shutdown scanner
         usbScannerController?.shutdown()
         usbScannerController = null
+        
+        // Cleanup network switcher (освобождаем NetworkCallback)
+        networkSwitcher?.cleanup()
+        networkSwitcher = null
         // ---------------------------------------------------
     }
 
