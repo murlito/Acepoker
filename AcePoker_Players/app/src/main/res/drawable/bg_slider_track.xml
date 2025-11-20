@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Темный утопленный трек слайдера с 3D эффектом -->
-<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
-    android:src="@drawable/bg_slider_track_3d"
-    android:gravity="fill"/>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <!-- Темный recessed track -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#1A1A1A"/>
+            <corners android:radius="14dp"/>
+        </shape>
+    </item>
+    
+    <!-- Внутренняя тень сверху -->
+    <item android:top="1dp" android:left="1dp" android:right="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#0F0F0F"/>
+            <corners android:radius="14dp"/>
+        </shape>
+    </item>
+    
+</layer-list>
