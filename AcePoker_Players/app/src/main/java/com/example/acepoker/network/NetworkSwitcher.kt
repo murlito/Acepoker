@@ -106,6 +106,17 @@ class NetworkSwitcher(private val context: Context) {
             return
         }
         
+        // КРИТИЧНО: Отменяем предыдущий callback если был (предотвращаем memory leak)
+        networkCallback?.let {
+            try {
+                connectivityManager.unregisterNetworkCallback(it)
+                Log.d(TAG, "🧹 Отменен предыдущий NetworkCallback")
+            } catch (e: Exception) {
+                Log.w(TAG, "Не удалось отменить предыдущий callback: ${e.message}")
+            }
+            networkCallback = null
+        }
+        
         // Проверяем доступность Ethernet среди всех сетей
         if (!isEthernetAvailable()) {
             val error = "Ethernet (LAN) недоступен"
@@ -119,8 +130,8 @@ class NetworkSwitcher(private val context: Context) {
             .addTransportType(NetworkCapabilities.TRANSPORT_ETHERNET)
             .build()
         
-        // Создаем callback для отслеживания состояния сети
-        networkCallback = object : ConnectivityManager.NetworkCallback() {
+        // Создаем НОВЫЙ callback для отслеживания состояния сети
+        val newCallback = object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
                 Log.d(TAG, "✅ Ethernet network доступен")
                 ethernetNetwork = network
@@ -148,12 +159,16 @@ class NetworkSwitcher(private val context: Context) {
             }
         }
         
+        // Сохраняем новый callback ПЕРЕД регистрацией
+        networkCallback = newCallback
+        
         // Запрашиваем Ethernet network
         try {
-            connectivityManager.requestNetwork(request, networkCallback!!)
+            connectivityManager.requestNetwork(request, newCallback)
             Log.d(TAG, "📡 NetworkRequest для Ethernet отправлен...")
         } catch (e: Exception) {
             Log.e(TAG, "❌ Ошибка при запросе Ethernet network", e)
+            networkCallback = null  // Очищаем при ошибке
             onFailure("Ошибка: ${e.message}")
         }
     }

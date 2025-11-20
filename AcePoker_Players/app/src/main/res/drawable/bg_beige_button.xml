@@ -1,34 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
     
-    <!-- Темная граница/тень снизу (bevel эффект) -->
-    <item android:top="0dp" android:left="0dp" android:right="0dp" android:bottom="3dp">
-        <shape android:shape="rectangle">
-            <solid android:color="#7A6A5A"/>
-            <corners android:radius="8dp"/>
-        </shape>
+    <!-- Pressed state: слегка затемненный -->
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <bitmap 
+                    android:src="@drawable/btn_beige_3d"
+                    android:gravity="fill"/>
+            </item>
+            <!-- Полупрозрачный черный overlay при нажатии -->
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="#30000000"/>
+                    <corners android:radius="8dp"/>
+                </shape>
+            </item>
+        </layer-list>
     </item>
     
-    <!-- Основной бежевый градиент -->
-    <item android:top="0dp" android:left="0dp" android:right="0dp" android:bottom="1dp">
-        <shape android:shape="rectangle">
-            <gradient
-                android:type="linear"
-                android:angle="270"
-                android:startColor="#D5C5B0"
-                android:centerColor="#C4B5A0"
-                android:endColor="#B4A590"/>
-            <corners android:radius="8dp"/>
-            <stroke android:width="1dp" android:color="#8A7A6A"/>
-        </shape>
+    <!-- Normal state: оригинальное 3D изображение -->
+    <item>
+        <bitmap 
+            android:src="@drawable/btn_beige_3d"
+            android:gravity="fill"/>
     </item>
     
-    <!-- Светлый блик сверху -->
-    <item android:top="2dp" android:left="4dp" android:right="4dp" android:bottom="35dp">
-        <shape android:shape="rectangle">
-            <solid android:color="#30FFFFFF"/>
-            <corners android:radius="4dp"/>
-        </shape>
-    </item>
-    
-</layer-list>
+</selector>
