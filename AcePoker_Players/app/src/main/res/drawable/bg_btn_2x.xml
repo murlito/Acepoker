@@ -2,18 +2,58 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
         <layer-list>
-            <item>
-                <bitmap android:src="@drawable/btn_2x" android:gravity="fill"/>
-            </item>
-            <item>
+            <item android:top="0dp" android:left="1dp" android:right="1dp" android:bottom="3dp">
                 <shape android:shape="rectangle">
-                    <solid android:color="#30000000"/>
-                    <corners android:radius="8dp"/>
+                    <solid android:color="#50000000"/>
+                    <corners android:radius="6dp"/>
+                </shape>
+            </item>
+            <item android:top="1dp" android:left="0dp" android:right="0dp" android:bottom="2dp">
+                <shape android:shape="rectangle">
+                    <gradient android:type="linear" android:angle="270" android:startColor="#A89B88" android:centerColor="#9A8A75" android:endColor="#8A7A65"/>
+                    <corners android:radius="6dp"/>
                 </shape>
             </item>
         </layer-list>
     </item>
     <item>
-        <bitmap android:src="@drawable/btn_2x" android:gravity="fill"/>
+        <layer-list>
+            <item android:top="0dp" android:left="2dp" android:right="2dp" android:bottom="4dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#60000000"/>
+                    <corners android:radius="8dp"/>
+                </shape>
+            </item>
+            <item android:top="0dp" android:left="0dp" android:right="0dp" android:bottom="2dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#6A5A45"/>
+                    <corners android:radius="8dp"/>
+                </shape>
+            </item>
+            <item android:top="1dp" android:left="1dp" android:right="1dp" android:bottom="3dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#D8CDB8"/>
+                    <corners android:radius="7dp"/>
+                </shape>
+            </item>
+            <item android:top="2dp" android:left="2dp" android:right="2dp" android:bottom="4dp">
+                <shape android:shape="rectangle">
+                    <gradient android:type="linear" android:angle="270" android:startColor="#D8CDB8" android:centerColor="#C4B5A0" android:endColor="#A89B88"/>
+                    <corners android:radius="6dp"/>
+                </shape>
+            </item>
+            <item android:top="2dp" android:left="10dp" android:right="10dp" android:bottom="35dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#40FFFFFF"/>
+                    <corners android:radius="3dp"/>
+                </shape>
+            </item>
+            <item android:top="35dp" android:left="5dp" android:right="5dp" android:bottom="5dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#30000000"/>
+                    <corners android:radius="3dp"/>
+                </shape>
+            </item>
+        </layer-list>
     </item>
 </selector>
