@@ -156,14 +156,28 @@ class SignUpActivity : AppCompatActivity() {
     }
     
     override fun onBackPressed() {
+        Log.d(DEBUG_TAG, "🔙 onBackPressed() called")
         // Show password dialog for admin exit
         showAdminPasswordDialog()
     }
     
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_BACK) {
+            Log.d(DEBUG_TAG, "🔙 BACK key pressed (onKeyDown)")
+            // Show password dialog for admin exit
+            showAdminPasswordDialog()
+            return true // Consume the event
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+    
     private fun showAdminPasswordDialog() {
+        Log.d(DEBUG_TAG, "🔐 showAdminPasswordDialog() called")
+        
         val builder = android.app.AlertDialog.Builder(this)
         builder.setTitle("Выход из Kiosk Mode")
         builder.setMessage("Введите пароль администратора:")
+        builder.setCancelable(false) // Prevent dismissal by touching outside
         
         // Create password input field
         val input = android.widget.EditText(this)
@@ -205,7 +219,14 @@ class SignUpActivity : AppCompatActivity() {
             dialog.dismiss()
         }
         
-        builder.show()
+        try {
+            val dialog = builder.create()
+            dialog.show()
+            Log.d(DEBUG_TAG, "✅ Admin password dialog shown")
+        } catch (e: Exception) {
+            Log.e(DEBUG_TAG, "❌ Failed to show dialog: ${e.message}", e)
+            Toast.makeText(this, "Ошибка показа диалога: ${e.message}", Toast.LENGTH_LONG).show()
+        }
     }
     
     override fun onKeyLongPress(keyCode: Int, event: KeyEvent?): Boolean {
