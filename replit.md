@@ -4,6 +4,7 @@
 This project integrates a highly accurate, lighting-independent QR code-based card scanning system into the AcePoker suite's native Android applications (Dealer and Players). Utilizing Google ML Kit Barcode Scanning, it replaces an existing ML-based scanner to achieve 100% accurate card recognition, significantly improving the reliability and user experience of the poker platform. The system supports both USB cameras for the Dealer app and embedded cameras for the Player app, ensuring seamless operation across different devices.
 
 ## Recent Improvements
+-   **Build Fix (Nov 22, 2025)**: Fixed compilation error in `MainActivity.kt` - removed `onDismissFailed()` callback (API 28+ only) to ensure compatibility with targetSdk 30. Keyguard dismiss now uses null callback.
 -   **Kiosk Mode for Poker Club Deployment**: Professional lock-down system for commercial tablets:
     - **Always-On Screen**: `FLAG_KEEP_SCREEN_ON` prevents screen timeout during games
     - **Auto-Unlock**: `KeyguardManager` + `setShowWhenLocked` automatically unlocks screen without physical buttons

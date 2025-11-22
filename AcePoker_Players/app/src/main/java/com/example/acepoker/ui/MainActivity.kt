@@ -1483,16 +1483,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
             
-            // Request dismiss keyguard
+            // Request dismiss keyguard (callback is optional)
             val keyguardManager = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
-            keyguardManager?.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
-                override fun onDismissSucceeded() {
-                    Log.d(DEBUG_TAG, "✅ Keyguard dismissed")
-                }
-                override fun onDismissFailed() {
-                    Log.d(DEBUG_TAG, "⚠️ Keyguard dismiss failed")
-                }
-            })
+            keyguardManager?.requestDismissKeyguard(this, null)
+            Log.d(DEBUG_TAG, "✅ Keyguard dismiss requested")
         } else {
             @Suppress("DEPRECATION")
             window.addFlags(
