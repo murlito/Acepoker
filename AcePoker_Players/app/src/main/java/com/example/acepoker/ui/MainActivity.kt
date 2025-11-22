@@ -1501,6 +1501,17 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager
         val adminName = ComponentName(this, KioskAdminReceiver::class.java)
         
+        // DIAGNOSTIC LOGGING
+        Log.d(DEBUG_TAG, "🔍 Diagnostic: packageName = $packageName")
+        Log.d(DEBUG_TAG, "🔍 Diagnostic: dpm = $dpm")
+        if (dpm != null) {
+            val isDeviceOwner = dpm.isDeviceOwnerApp(packageName)
+            val isLockTaskPermitted = dpm.isLockTaskPermitted(packageName)
+            Log.d(DEBUG_TAG, "🔍 Diagnostic: isDeviceOwnerApp($packageName) = $isDeviceOwner")
+            Log.d(DEBUG_TAG, "🔍 Diagnostic: isLockTaskPermitted($packageName) = $isLockTaskPermitted")
+            Log.d(DEBUG_TAG, "🔍 Diagnostic: adminName = $adminName")
+        }
+        
         // Only attempt Lock Task Mode if Device Owner is properly configured
         if (dpm != null && dpm.isDeviceOwnerApp(packageName) && dpm.isLockTaskPermitted(packageName)) {
             Log.d(DEBUG_TAG, "✅ This app is Device Owner - enabling Lock Task Mode")
