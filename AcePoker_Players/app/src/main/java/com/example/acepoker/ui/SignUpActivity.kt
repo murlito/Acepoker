@@ -23,6 +23,13 @@ class SignUpActivity : AppCompatActivity() {
 
     private lateinit var etName: EditText
     private lateinit var btnRegister: Button
+    private lateinit var secretExitZone: View
+    
+    // Secret exit zone tap tracking
+    private var tapCount = 0
+    private var lastTapTime = 0L
+    private val TAP_TIMEOUT = 3000L // 3 seconds
+    private val REQUIRED_TAPS = 5
     
     companion object {
         private const val DEBUG_TAG = "POKER_DEBUG"
@@ -38,6 +45,10 @@ class SignUpActivity : AppCompatActivity() {
 
         etName = findViewById(R.id.etName)
         btnRegister = findViewById(R.id.btnRegister)
+        secretExitZone = findViewById(R.id.secretExitZone)
+
+        // Setup secret exit zone (tap 5 times quickly)
+        setupSecretExitZone()
 
         // Если имя уже вводили — подставим из prefs
         val prefs = getSharedPreferences("acepoker", MODE_PRIVATE)
@@ -60,6 +71,43 @@ class SignUpActivity : AppCompatActivity() {
             startActivity(i)
             finish()
         }
+    }
+    
+    // ===================================================================
+    // SECRET EXIT ZONE - Admin exit via hidden tap zone
+    // ===================================================================
+    
+    private fun setupSecretExitZone() {
+        secretExitZone.setOnClickListener {
+            val currentTime = System.currentTimeMillis()
+            
+            // Reset counter if too much time passed since last tap
+            if (currentTime - lastTapTime > TAP_TIMEOUT) {
+                tapCount = 0
+                Log.d(DEBUG_TAG, "🔄 Tap counter reset (timeout)")
+            }
+            
+            tapCount++
+            lastTapTime = currentTime
+            
+            Log.d(DEBUG_TAG, "👆 Secret zone tapped: $tapCount/$REQUIRED_TAPS")
+            
+            if (tapCount >= REQUIRED_TAPS) {
+                // 5 taps detected - show admin password dialog
+                Log.d(DEBUG_TAG, "🔓 5 taps detected - showing admin dialog")
+                tapCount = 0 // Reset counter
+                showAdminPasswordDialog()
+            } else {
+                // Show subtle feedback (optional - can comment out)
+                Toast.makeText(
+                    this, 
+                    "👆 ${tapCount}/${REQUIRED_TAPS}", 
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+        
+        Log.d(DEBUG_TAG, "✅ Secret exit zone configured (top-right corner)")
     }
     
     // ===================================================================
