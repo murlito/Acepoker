@@ -4,7 +4,7 @@
 This project integrates a highly accurate, lighting-independent QR code-based card scanning system into the AcePoker suite's native Android applications (Dealer and Players). Utilizing Google ML Kit Barcode Scanning, it replaces an existing ML-based scanner to achieve 100% accurate card recognition, significantly improving the reliability and user experience of the poker platform. The system supports both USB cameras for the Dealer app and embedded cameras for the Player app, ensuring seamless operation across different devices.
 
 ## Recent Improvements
--   **Password-Protected Admin Exit (Nov 22, 2025)**: Added password dialog on BACK button press. Admin can exit Kiosk Mode by entering password "admin123" (configurable in MainActivity.kt line 1587). stopLockTask() + finish() on correct password.
+-   **Password-Protected Admin Exit (Nov 22, 2025)**: Added password dialog on BACK button press in SignUpActivity and MainActivity. Admin can exit Kiosk Mode by entering password "admin123" (configurable in code). stopLockTask() + finish() on correct password. Kiosk Mode added to SignUpActivity as primary entry point.
 -   **Lock Task Mode Fix (Nov 22, 2025)**: Fixed critical bug where isLockTaskPermitted() was checked BEFORE setLockTaskPackages(), preventing Lock Task Mode activation. Now whitelist is set first, then startLockTask() is called.
 -   **Build Fix (Nov 22, 2025)**: Fixed compilation error in `MainActivity.kt` - removed `onDismissFailed()` callback (API 28+ only) to ensure compatibility with targetSdk 30. Keyguard dismiss now uses null callback.
 -   **Kiosk Mode for Poker Club Deployment**: Professional lock-down system for commercial tablets:
