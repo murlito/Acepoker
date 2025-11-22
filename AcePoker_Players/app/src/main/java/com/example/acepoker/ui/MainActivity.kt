@@ -1561,15 +1561,63 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     }
     
     override fun onBackPressed() {
-        // BLOCK BACK BUTTON - do nothing (kiosk mode)
-        Log.d(DEBUG_TAG, "🔒 BACK button blocked (kiosk mode)")
-        // Don't call super.onBackPressed() - prevents exit
+        // Show password dialog for admin exit
+        showAdminPasswordDialog()
+    }
+    
+    private fun showAdminPasswordDialog() {
+        val builder = android.app.AlertDialog.Builder(this)
+        builder.setTitle("Выход из Kiosk Mode")
+        builder.setMessage("Введите пароль администратора:")
+        
+        // Create password input field
+        val input = android.widget.EditText(this)
+        input.inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+        input.hint = "Пароль"
+        builder.setView(input)
+        
+        // OK button - check password
+        builder.setPositiveButton("OK") { dialog, _ ->
+            val enteredPassword = input.text.toString()
+            
+            // Admin password (можно изменить на свой)
+            val ADMIN_PASSWORD = "admin123"
+            
+            if (enteredPassword == ADMIN_PASSWORD) {
+                Log.d(DEBUG_TAG, "✅ Correct admin password - exiting Kiosk Mode")
+                Toast.makeText(this, "✅ Выход разрешён", Toast.LENGTH_SHORT).show()
+                
+                // Stop Lock Task Mode
+                try {
+                    stopLockTask()
+                    Log.d(DEBUG_TAG, "✅ Lock Task Mode stopped")
+                } catch (e: IllegalStateException) {
+                    Log.w(DEBUG_TAG, "⚠️ Not in Lock Task Mode: ${e.message}")
+                }
+                
+                // Exit application
+                finish()
+            } else {
+                Log.w(DEBUG_TAG, "❌ Incorrect admin password")
+                Toast.makeText(this, "❌ Неверный пароль!", Toast.LENGTH_SHORT).show()
+            }
+            dialog.dismiss()
+        }
+        
+        // Cancel button
+        builder.setNegativeButton("Отмена") { dialog, _ ->
+            Log.d(DEBUG_TAG, "🔒 Admin exit cancelled")
+            dialog.dismiss()
+        }
+        
+        builder.show()
     }
     
     override fun onKeyLongPress(keyCode: Int, event: KeyEvent?): Boolean {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
-            Log.d(DEBUG_TAG, "🔒 BACK long-press blocked (kiosk mode)")
-            return true // Block long press too
+            // Long press also shows password dialog
+            showAdminPasswordDialog()
+            return true
         }
         return super.onKeyLongPress(keyCode, event)
     }
