@@ -1501,26 +1501,16 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager
         val adminName = ComponentName(this, KioskAdminReceiver::class.java)
         
-        // DIAGNOSTIC LOGGING
-        Log.d(DEBUG_TAG, "🔍 Diagnostic: packageName = $packageName")
-        Log.d(DEBUG_TAG, "🔍 Diagnostic: dpm = $dpm")
-        if (dpm != null) {
-            val isDeviceOwner = dpm.isDeviceOwnerApp(packageName)
-            val isLockTaskPermitted = dpm.isLockTaskPermitted(packageName)
-            Log.d(DEBUG_TAG, "🔍 Diagnostic: isDeviceOwnerApp($packageName) = $isDeviceOwner")
-            Log.d(DEBUG_TAG, "🔍 Diagnostic: isLockTaskPermitted($packageName) = $isLockTaskPermitted")
-            Log.d(DEBUG_TAG, "🔍 Diagnostic: adminName = $adminName")
-        }
-        
         // Only attempt Lock Task Mode if Device Owner is properly configured
-        if (dpm != null && dpm.isDeviceOwnerApp(packageName) && dpm.isLockTaskPermitted(packageName)) {
+        if (dpm != null && dpm.isDeviceOwnerApp(packageName)) {
             Log.d(DEBUG_TAG, "✅ This app is Device Owner - enabling Lock Task Mode")
             
             try {
-                // Whitelist this app for Lock Task Mode
+                // FIRST: Whitelist this app for Lock Task Mode
                 dpm.setLockTaskPackages(adminName, arrayOf(packageName))
+                Log.d(DEBUG_TAG, "✅ App added to Lock Task whitelist")
                 
-                // Check if already in Lock Task Mode BEFORE calling startLockTask()
+                // THEN: Check if already in Lock Task Mode BEFORE calling startLockTask()
                 val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
                 val alreadyLocked = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                     activityManager?.lockTaskModeState != ActivityManager.LOCK_TASK_MODE_NONE
