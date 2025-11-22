@@ -248,11 +248,12 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
             val ADMIN_PASSWORD = "admin123"
             
             if (enteredPassword == ADMIN_PASSWORD) {
-                android.util.Log.d(TAG, "✅ Correct admin password - exiting application")
-                Toast.makeText(this, "✅ Выход разрешён", Toast.LENGTH_SHORT).show()
+                android.util.Log.d(TAG, "✅ Correct admin password - returning to SignUp")
+                Toast.makeText(this, "✅ Возврат к регистрации", Toast.LENGTH_SHORT).show()
                 
-                // Exit application
-                finishAffinity() // Close all activities
+                // Return to SignUpActivity (which is in Lock Task Mode)
+                // User can exit from there using the secret zone
+                finish()
             } else {
                 android.util.Log.w(TAG, "❌ Incorrect admin password")
                 Toast.makeText(this, "❌ Неверный пароль!", Toast.LENGTH_SHORT).show()
