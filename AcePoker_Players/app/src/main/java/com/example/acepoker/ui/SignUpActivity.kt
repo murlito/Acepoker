@@ -66,10 +66,10 @@ class SignUpActivity : AppCompatActivity() {
             prefs.edit().putString("player_name", name).apply()
 
             // Переход в авто-коннект (он пошлёт join с этим именем)
+            // НЕ вызываем finish() чтобы можно было вернуться назад
             val i = Intent(this, OnlinePlayerActivity::class.java)
                 .putExtra("PLAYER_NAME", name)
             startActivity(i)
-            finish()
         }
     }
     
