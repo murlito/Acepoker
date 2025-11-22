@@ -158,6 +158,14 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private var shouldScan = false
     private var lastScannedStage: String? = null  // Stage когда были отсканированы карты
     // ---------------------------------------------
+    
+    // --- SECRET EXIT ZONE VARIABLES ---
+    private lateinit var secretExitZone: View
+    private var tapCount = 0
+    private var lastTapTime = 0L
+    private val TAP_TIMEOUT = 3000L
+    private val REQUIRED_TAPS = 5
+    // ---------------------------------------------
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -172,6 +180,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         catch (e: ClassCastException) { Log.e(DEBUG_TAG, "ОШИКА: R.id.root должен быть ConstraintLayout!", e); finish(); return }
 
         bindViews() // Инициализация переменных View
+        
+        // Setup secret exit zone (tap 5 times quickly)
+        setupSecretExitZone()
 
         // Установка начальной видимости ПОСЛЕ bindViews()
         pocketContainer.visibility = View.GONE
@@ -702,6 +713,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         raiseSlider = findViewById(R.id.raiseSlider)
         chipStackContainer = findViewById(R.id.chipStackContainer)
         raiseAmountText = findViewById(R.id.raiseAmountText)
+        
+        // Secret exit zone
+        secretExitZone = findViewById(R.id.secretExitZone)
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -1466,6 +1480,42 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
     }
 
+    // ===================================================================
+    // SECRET EXIT ZONE - Admin exit via hidden tap zone
+    // ===================================================================
+    
+    private fun setupSecretExitZone() {
+        secretExitZone.setOnClickListener {
+            val currentTime = System.currentTimeMillis()
+            
+            // Reset counter if too much time passed since last tap
+            if (currentTime - lastTapTime > TAP_TIMEOUT) {
+                tapCount = 0
+                Log.d(DEBUG_TAG, "🔄 Tap counter reset (timeout)")
+            }
+            
+            tapCount++
+            lastTapTime = currentTime
+            
+            Log.d(DEBUG_TAG, "👆 Secret zone tapped: $tapCount/$REQUIRED_TAPS")
+            
+            if (tapCount >= REQUIRED_TAPS) {
+                // 5 taps detected - show admin password dialog
+                Log.d(DEBUG_TAG, "🔓 5 taps detected - showing admin dialog")
+                tapCount = 0 // Reset counter
+                showAdminPasswordDialog()
+            } else {
+                // Show subtle feedback (optional - can comment out)
+                Toast.makeText(
+                    this, 
+                    "👆 ${tapCount}/${REQUIRED_TAPS}", 
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+        
+        Log.d(DEBUG_TAG, "✅ Secret exit zone configured (top-right corner)")
+    }
 
     // ===================================================================
     // KIOSK MODE FUNCTIONS - Keep Screen On + Lock Task Mode
