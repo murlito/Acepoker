@@ -80,6 +80,14 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
 
     /** Сиды, которым в этой раздаче реально раздали карты (теперь используется только для анимации). */
     private val seatsDealtThisHand = mutableSetOf<Int>()
+    
+    // --- SECRET EXIT ZONE VARIABLES ---
+    private lateinit var secretExitZone: View
+    private var tapCount = 0
+    private var lastTapTime = 0L
+    private val TAP_TIMEOUT = 3000L
+    private val REQUIRED_TAPS = 5
+    // ---------------------------------------------
 
     // --- TAG для логов ---
     companion object { private const val TAG = "TableActivity" }
@@ -120,6 +128,10 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         tvScanProgress = findViewById(R.id.tvScanProgress)
         btnCancelScan = findViewById(R.id.btnCancelScan)
         cameraContainer.visibility = View.GONE
+        
+        // secret exit zone
+        secretExitZone = findViewById(R.id.secretExitZone)
+        setupSecretExitZone()
         // --- КОНЕЦ findViewById ---
 
         // Join request handlers
@@ -666,6 +678,93 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                 }
             }
             else -> Log.w(TAG, "⚠️ Неожиданный stage для сканирования: ${lastState?.stage}")
+        }
+    }
+    
+    // ===================================================================
+    // SECRET EXIT ZONE - Admin exit via hidden tap zone
+    // ===================================================================
+    
+    private fun setupSecretExitZone() {
+        secretExitZone.setOnClickListener {
+            val currentTime = System.currentTimeMillis()
+            
+            // Reset counter if too much time passed since last tap
+            if (currentTime - lastTapTime > TAP_TIMEOUT) {
+                tapCount = 0
+                Log.d(TAG, "🔄 Tap counter reset (timeout)")
+            }
+            
+            tapCount++
+            lastTapTime = currentTime
+            
+            Log.d(TAG, "👆 Secret zone tapped: $tapCount/$REQUIRED_TAPS")
+            
+            if (tapCount >= REQUIRED_TAPS) {
+                // 5 taps detected - show admin password dialog
+                Log.d(TAG, "🔓 5 taps detected - showing admin dialog")
+                tapCount = 0 // Reset counter
+                showAdminPasswordDialog()
+            } else {
+                // Show subtle feedback (optional - can comment out)
+                Toast.makeText(
+                    this, 
+                    "👆 ${tapCount}/${REQUIRED_TAPS}", 
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+        
+        Log.d(TAG, "✅ Secret exit zone configured (top-right corner)")
+    }
+    
+    private fun showAdminPasswordDialog() {
+        Log.d(TAG, "🔐 showAdminPasswordDialog() called")
+        
+        val builder = android.app.AlertDialog.Builder(this)
+        builder.setTitle("Выход из приложения")
+        builder.setMessage("Введите пароль администратора:")
+        builder.setCancelable(false) // Prevent dismissal by touching outside
+        
+        // Create password input field
+        val input = android.widget.EditText(this)
+        input.inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+        input.hint = "Пароль"
+        builder.setView(input)
+        
+        // OK button - check password
+        builder.setPositiveButton("OK") { dialog, _ ->
+            val enteredPassword = input.text.toString()
+            
+            // Admin password (можно изменить на свой)
+            val ADMIN_PASSWORD = "admin123"
+            
+            if (enteredPassword == ADMIN_PASSWORD) {
+                Log.d(TAG, "✅ Correct admin password - exiting application")
+                Toast.makeText(this, "✅ Выход разрешён", Toast.LENGTH_SHORT).show()
+                
+                // Exit application
+                finishAffinity() // Close all activities
+            } else {
+                Log.w(TAG, "❌ Incorrect admin password")
+                Toast.makeText(this, "❌ Неверный пароль!", Toast.LENGTH_SHORT).show()
+            }
+            dialog.dismiss()
+        }
+        
+        // Cancel button
+        builder.setNegativeButton("Отмена") { dialog, _ ->
+            Log.d(TAG, "🔒 Admin exit cancelled")
+            dialog.dismiss()
+        }
+        
+        try {
+            val dialog = builder.create()
+            dialog.show()
+            Log.d(TAG, "✅ Admin password dialog shown")
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ Failed to show dialog: ${e.message}", e)
+            Toast.makeText(this, "Ошибка показа диалога: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
     
