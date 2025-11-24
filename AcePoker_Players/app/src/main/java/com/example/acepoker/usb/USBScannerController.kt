@@ -50,6 +50,7 @@ class USBScannerController(
     private var currentHeight = 480
     private var currentSurface: Surface? = null
     private var frameCounter = 0
+    private var pendingStart = false  // Флаг: камера должна запуститься когда TextureView готов
     
     // НАСТРОЙКА: Угол поворота изображения камеры (0, 90, 180, 270)
     // Попробуйте разные значения если QR коды не распознаются
@@ -224,11 +225,20 @@ class USBScannerController(
         // TextureView surface listener
         textureView.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
             override fun onSurfaceTextureAvailable(surface: android.graphics.SurfaceTexture, width: Int, height: Int) {
+                Log.d(TAG, "✅ TextureView стал доступен: ${width}x${height}")
+                
                 // Create surface only once
                 if (currentSurface == null) {
                     currentSurface = Surface(surface)
                 }
                 currentSurface?.let { cameraHelper?.addSurface(it, false) }
+                
+                // ВАЖНО! Если камера ждала когда TextureView станет готов - запускаем её СЕЙЧАС
+                if (pendingStart) {
+                    Log.d(TAG, "🚀 TextureView готов! Запускаем отложенную камеру...")
+                    pendingStart = false
+                    startCameraInternal()
+                }
             }
             
             override fun onSurfaceTextureSizeChanged(surface: android.graphics.SurfaceTexture, width: Int, height: Int) {}
@@ -267,12 +277,28 @@ class USBScannerController(
             yuvToRgbConverter = YuvToRgbConverter(context)
         }
         
+        // КРИТИЧНО! Проверяем готовность TextureView
+        if (!textureView.isAvailable) {
+            Log.d(TAG, "⏸️ TextureView НЕ готов (size=0x0) - ОТКЛАДЫВАЕМ запуск камеры")
+            Log.d(TAG, "   Камера запустится автоматически в onSurfaceTextureAvailable")
+            pendingStart = true
+            return
+        }
+        
+        // TextureView готов - запускаем камеру сразу
+        Log.d(TAG, "✅ TextureView готов - запускаем камеру сразу")
+        startCameraInternal()
+    }
+    
+    private fun startCameraInternal() {
+        Log.d(TAG, "🚀 startCameraInternal() - РЕАЛЬНЫЙ запуск камеры")
+        
         // ПРИОРИТЕТ 1: Используем сохранённый currentDevice
         if (currentDevice != null) {
             // selectDevice автоматически проверит разрешение:
             // - Если разрешение уже есть → откроет камеру БЕЗ диалога
             // - Если нет разрешения → покажет диалог (только первый раз)
-            Log.d(TAG, "🎬 Переоткрываем камеру (сохранённый device): ${currentDevice?.productName}")
+            Log.d(TAG, "   🎬 Переоткрываем камеру (сохранённый device): ${currentDevice?.productName}")
             cameraHelper?.selectDevice(currentDevice)
         } 
         // ПРИОРИТЕТ 2: Если device нет, берём из deviceList
@@ -281,10 +307,10 @@ class USBScannerController(
             if (deviceList != null && deviceList.isNotEmpty()) {
                 val freshDevice = deviceList[0]
                 currentDevice = freshDevice  // Сохраняем для будущих перезапусков
-                Log.d(TAG, "🎬 Первый запуск камеры: ${freshDevice.productName}")
+                Log.d(TAG, "   🎬 Первый запуск камеры: ${freshDevice.productName}")
                 cameraHelper?.selectDevice(freshDevice)
             } else {
-                Log.d(TAG, "⚠️ USB камера не найдена, ждём подключения...")
+                Log.d(TAG, "   ⚠️ USB камера не найдена, ждём подключения...")
             }
         }
     }
