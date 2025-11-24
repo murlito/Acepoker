@@ -10,7 +10,7 @@ android {
     defaultConfig {
         applicationId = "com.example.acepoker"
         minSdk = 24
-        targetSdk = 27  // Понижено с 34 до 27 для исправления Android 10+ USB permission bug
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 

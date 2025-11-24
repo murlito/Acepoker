@@ -132,11 +132,8 @@ class USBScannerController(
                 }
             }
             
-            // Create and store surface reference (fix surface leak)
-            if (currentSurface == null) {
-                currentSurface = textureView.surfaceTexture?.let { Surface(it) }
-            }
-            currentSurface?.let { cameraHelper?.addSurface(it, false) }
+            // Surface уже создан в onSurfaceTextureAvailable, просто используем его
+            // НЕ создаём surface здесь - это вызывает дублирование!
             
             // Set frame callback for QR scanning (using NV21 format for Android compatibility)
             cameraHelper?.setFrameCallback(frameCallback, com.serenegiant.usb.UVCCamera.PIXEL_FORMAT_NV21)
@@ -266,19 +263,8 @@ class USBScannerController(
         
         // Создаём CameraHelper только ОДИН РАЗ!
         if (cameraHelper == null) {
-            // КРИТИЧНО! Передаём context чтобы библиотека могла показать диалог разрешения
             cameraHelper = CameraHelper()
             cameraHelper?.setStateCallback(stateCallback)
-            
-            // ИСПРАВЛЕНИЕ: Регистрируем CameraHelper с Activity контекстом
-            // Это НЕОБХОДИМО чтобы библиотека могла запросить USB разрешение через диалог
-            if (context is android.app.Activity) {
-                cameraHelper?.register(context)
-                Log.d(TAG, "   ✅ CameraHelper зарегистрирован с Activity контекстом")
-            } else {
-                Log.e(TAG, "   ⚠️ Context не является Activity - разрешение может не работать!")
-            }
-            
             Log.d(TAG, "   🎬 CameraHelper создан впервые")
         } else {
             Log.d(TAG, "   ♻️ CameraHelper уже существует")
@@ -356,12 +342,6 @@ class USBScannerController(
         currentSurface?.let { cameraHelper?.removeSurface(it) }
         currentSurface?.release()
         currentSurface = null
-        
-        // Unregister CameraHelper перед release
-        if (context is android.app.Activity) {
-            cameraHelper?.unregister()
-            Log.d(TAG, "   ✅ CameraHelper unregistered from Activity")
-        }
         
         cameraHelper?.release()
         cameraHelper = null
