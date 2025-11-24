@@ -184,9 +184,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         // Setup secret exit zone (tap 5 times quickly)
         setupSecretExitZone()
 
-        // Установка начальной видимости ПОСЛЕ bindViews()
+        // Установка начальной видимости DOPO bindViews()
         pocketContainer.visibility = View.GONE
         communityContainer.visibility = View.INVISIBLE
+
+        // ===== REQUEST CAMERA PERMISSION =====
+        requestCameraPermission()
+        // =====================================
 
         setupListeners()
         storeInitialCardPositions()
@@ -1480,6 +1484,49 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
     }
 
+    // ===================================================================
+    // CAMERA PERMISSION REQUEST
+    // ===================================================================
+    
+    private fun requestCameraPermission() {
+        if (ContextCompat.checkSelfPermission(
+                this,
+                CAMERA_PERMISSION
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            // Permission is not granted - request it
+            Log.d(DEBUG_TAG, "📷 Запрашиваю разрешение на камеру")
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(CAMERA_PERMISSION),
+                CAMERA_REQUEST_CODE
+            )
+        } else {
+            // Permission already granted
+            Log.d(DEBUG_TAG, "✅ Разрешение на камеру уже дано")
+        }
+    }
+    
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        
+        when (requestCode) {
+            CAMERA_REQUEST_CODE -> {
+                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    Log.d(DEBUG_TAG, "✅ Разрешение на камеру ДАНО!")
+                    Toast.makeText(this, "Camera permission granted", Toast.LENGTH_SHORT).show()
+                } else {
+                    Log.w(DEBUG_TAG, "❌ Разрешение на камеру ОТКЛОНЕНО!")
+                    Toast.makeText(this, "Camera permission denied - scanning won't work", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+    
     // ===================================================================
     // SECRET EXIT ZONE - Admin exit via hidden tap zone
     // ===================================================================
