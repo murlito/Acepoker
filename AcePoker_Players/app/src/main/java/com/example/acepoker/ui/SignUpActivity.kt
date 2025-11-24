@@ -39,10 +39,13 @@ class SignUpActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sign_up)
         
+        // Получаем SharedPreferences ОДИН РАЗ для всего метода
+        val settingsPrefs = getSharedPreferences("acepoker_settings", MODE_PRIVATE)
+        val prefs = getSharedPreferences("acepoker", MODE_PRIVATE)
+        
         // ===== KIOSK MODE INITIALIZATION =====
         // ВАЖНО! Не включаем KIOSK режим пока не получено USB разрешение
-        val prefs = getSharedPreferences("acepoker_settings", MODE_PRIVATE)
-        val usbPermissionObtained = prefs.getBoolean("usb_permission_obtained", false)
+        val usbPermissionObtained = settingsPrefs.getBoolean("usb_permission_obtained", false)
         
         if (usbPermissionObtained) {
             Log.d(DEBUG_TAG, "✅ USB разрешение получено ранее - включаем KIOSK режим")
@@ -60,7 +63,6 @@ class SignUpActivity : AppCompatActivity() {
         setupSecretExitZone()
 
         // Если имя уже вводили — подставим из prefs
-        val prefs = getSharedPreferences("acepoker", MODE_PRIVATE)
         val saved = prefs.getString("player_name", "") ?: ""
         if (saved.isNotBlank()) etName.setText(saved)
 
