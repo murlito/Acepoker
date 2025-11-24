@@ -479,12 +479,25 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 cameraContainer.visibility = View.VISIBLE    // ← ПРИНУДИТЕЛЬНО показываем (красный фон для теста)
                 
                 Log.d(DEBUG_TAG, "   📺 cameraContainer FORCED VISIBLE")
-                Log.d(DEBUG_TAG, "   📺 cameraContainer size: ${cameraContainer.width}x${cameraContainer.height}")
+                Log.d(DEBUG_TAG, "   📺 cameraContainer size (before layout): ${cameraContainer.width}x${cameraContainer.height}")
                 
-                usbScannerController?.start()
-                
-                Log.d(DEBUG_TAG, "   ▶️ USB камера запускается (ждём onCameraReady)...")
-                Toast.makeText(this, "🎬 Запуск камеры...", Toast.LENGTH_SHORT).show()
+                // КРИТИЧНО! Дожидаемся когда cameraContainer получит реальные размеры после layout
+                cameraContainer.viewTreeObserver.addOnGlobalLayoutListener(object : android.view.ViewTreeObserver.OnGlobalLayoutListener {
+                    override fun onGlobalLayout() {
+                        // Удаляем listener чтобы вызвался только один раз
+                        cameraContainer.viewTreeObserver.removeOnGlobalLayoutListener(this)
+                        
+                        if (cameraContainer.width > 0 && cameraContainer.height > 0) {
+                            Log.d(DEBUG_TAG, "   ✅ Layout готов! cameraContainer size: ${cameraContainer.width}x${cameraContainer.height}")
+                            Log.d(DEBUG_TAG, "   ▶️ USB камера запускается (ждём onCameraReady)...")
+                            usbScannerController?.start()
+                            Toast.makeText(this@MainActivity, "🎬 Запуск камеры...", Toast.LENGTH_SHORT).show()
+                        } else {
+                            Log.e(DEBUG_TAG, "   ❌ Layout прошел, но размер все еще 0x0!")
+                            Toast.makeText(this@MainActivity, "❌ Камера: контейнер 0x0", Toast.LENGTH_LONG).show()
+                        }
+                    }
+                })
             } catch (e: Exception) {
                 Log.e(DEBUG_TAG, "❌ ОШИБКА: ${e.message}", e)
                 Toast.makeText(this, "❌ ОШИБКА: ${e.message}", Toast.LENGTH_LONG).show()
