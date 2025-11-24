@@ -39,21 +39,13 @@ class SignUpActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sign_up)
         
-        // Получаем SharedPreferences ОДИН РАЗ для всего метода
-        val settingsPrefs = getSharedPreferences("acepoker_settings", MODE_PRIVATE)
-        val prefs = getSharedPreferences("acepoker", MODE_PRIVATE)
-        
         // ===== KIOSK MODE INITIALIZATION =====
-        // ВАЖНО! Не включаем KIOSK режим пока не получено USB разрешение
-        val usbPermissionObtained = settingsPrefs.getBoolean("usb_permission_obtained", false)
-        
-        if (usbPermissionObtained) {
-            Log.d(DEBUG_TAG, "✅ USB разрешение получено ранее - включаем KIOSK режим")
-            setupKioskMode()
-        } else {
-            Log.d(DEBUG_TAG, "⏸️ USB разрешение ещё не получено - KIOSK режим ОТКЛЮЧЕН")
-        }
+        // ОТКЛЮЧЕНО! KIOSK режим блокирует диалог USB разрешения
+        // setupKioskMode()
+        Log.d(DEBUG_TAG, "⏸️ KIOSK режим ОТКЛЮЧЕН для тестирования USB камеры")
         // =====================================
+        
+        val prefs = getSharedPreferences("acepoker", MODE_PRIVATE)
 
         etName = findViewById(R.id.etName)
         btnRegister = findViewById(R.id.btnRegister)

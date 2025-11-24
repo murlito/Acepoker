@@ -173,19 +173,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         setContentView(R.layout.activity_main)
         
         // ===== KIOSK MODE INITIALIZATION =====
-        // ВАЖНО! Не включаем KIOSK режим пока не получено USB разрешение
-        // Это позволит появиться диалогу USB разрешения при первом запуске
-        val prefs = getSharedPreferences("acepoker_settings", Context.MODE_PRIVATE)
-        val usbPermissionObtained = prefs.getBoolean("usb_permission_obtained", false)
-        
-        if (usbPermissionObtained) {
-            Log.d(DEBUG_TAG, "✅ USB разрешение получено ранее - включаем KIOSK режим")
-            setupKioskMode()
-        } else {
-            Log.d(DEBUG_TAG, "⏸️ USB разрешение ещё не получено - KIOSK режим ОТКЛЮЧЕН")
-            Log.d(DEBUG_TAG, "   Диалог USB разрешения сможет появиться")
-            Log.d(DEBUG_TAG, "   KIOSK режим включится автоматически после получения разрешения")
-        }
+        // ОТКЛЮЧЕНО! KIOSK режим блокирует диалог USB разрешения
+        // setupKioskMode()
+        Log.d(DEBUG_TAG, "⏸️ KIOSK режим ОТКЛЮЧЕН для тестирования USB камеры")
         // =====================================
 
         try { rootLayout = findViewById(R.id.root) }
@@ -272,24 +262,6 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 override fun onCameraReady() {
                     // Камера работает в background - не показываем уведомления
                     Log.d(DEBUG_TAG, "✅ Камера РЕАЛЬНО включена (background mode)")
-                    
-                    // ВАЖНО! Сохраняем что USB разрешение получено
-                    val prefs = getSharedPreferences("acepoker_settings", Context.MODE_PRIVATE)
-                    val alreadyObtained = prefs.getBoolean("usb_permission_obtained", false)
-                    
-                    if (!alreadyObtained) {
-                        Log.d(DEBUG_TAG, "🎉 USB РАЗРЕШЕНИЕ ПОЛУЧЕНО ВПЕРВЫЕ!")
-                        Log.d(DEBUG_TAG, "   Сохраняем флаг и включаем KIOSK режим...")
-                        
-                        prefs.edit().putBoolean("usb_permission_obtained", true).apply()
-                        
-                        runOnUiThread {
-                            Toast.makeText(this@MainActivity, "✅ USB камера подключена!\n🔒 Включаем KIOSK режим...", Toast.LENGTH_LONG).show()
-                            
-                            // Включаем KIOSK режим теперь когда разрешение получено
-                            setupKioskMode()
-                        }
-                    }
                 }
                 
                 override fun onError(error: String) {
