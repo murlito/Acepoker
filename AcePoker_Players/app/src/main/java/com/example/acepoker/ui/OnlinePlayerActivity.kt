@@ -78,16 +78,38 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
     private fun startSearch() {
         lifecycleScope.launch {
             setStatus("Searching for dealer...")
-            Log.d(TAG, "Начинаем поиск дилера...")
-            val dealerInfo = DiscoveryListener.listen()
+            Log.d(TAG, "Начинаем поиск дилера (таймаут увеличен до 20 сек)...")
+            
+            // АВТОМАТИЧЕСКИЙ RETRY: 2 попытки по 20 секунд каждая
+            var dealerInfo: Pair<String, Int>? = null
+            var attemptCount = 0
+            val maxAttempts = 2
+            
+            while (dealerInfo == null && attemptCount < maxAttempts) {
+                attemptCount++
+                Log.d(TAG, "🔄 Попытка $attemptCount из $maxAttempts...")
+                
+                if (attemptCount > 1) {
+                    setStatus("Retrying... (attempt $attemptCount)")
+                }
+                
+                // Увеличен таймаут до 20 секунд (было 8)
+                dealerInfo = DiscoveryListener.listen(timeoutMs = 20000L)
+                
+                if (dealerInfo == null && attemptCount < maxAttempts) {
+                    Log.d(TAG, "⚠️ Попытка $attemptCount не удалась, пробуем снова...")
+                }
+            }
 
             if (dealerInfo != null) {
                 val host = dealerInfo.first
                 val port = dealerInfo.second
+                Log.d(TAG, "✅ Дилер найден после $attemptCount попыток: $host:$port")
                 doConnect(host, port)
             } else {
-                // Если дилер не найден, показываем ошибку и кнопку Retry
-                onConnectionFailed("Dealer not found. Please try again.")
+                // Если дилер не найден после всех попыток, показываем ошибку и кнопку Retry
+                Log.e(TAG, "❌ Дилер не найден после $maxAttempts попыток")
+                onConnectionFailed("Dealer not found after $attemptCount attempts. Please check WiFi and try again.")
             }
         }
     }
