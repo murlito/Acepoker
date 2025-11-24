@@ -96,19 +96,23 @@ class USBScannerController(
     private val stateCallback = object : ICameraHelper.StateCallback {
         override fun onAttach(device: UsbDevice) {
             Log.d(TAG, "📷 USB Camera attached: ${device.productName}")
+            Log.d(TAG, "   VID: ${device.vendorId}, PID: ${device.productId}")
             // ТОЛЬКО сохраняем device, НЕ вызываем selectDevice!
             // selectDevice будет вызван из start() когда нужно
             currentDevice = device
         }
         
         override fun onDeviceOpen(device: UsbDevice, isFirstOpen: Boolean) {
-            Log.d(TAG, "📷 USB Camera permission granted")
+            Log.d(TAG, "📷 USB Camera permission granted (callback fired)")
+            Log.d(TAG, "   Device: ${device.productName}, isFirstOpen=$isFirstOpen")
             currentDevice = device  // Сохраняем для переоткрытия
+            Log.d(TAG, "   Opening camera...")
             cameraHelper?.openCamera()
         }
         
         override fun onCameraOpen(device: UsbDevice) {
-            Log.d(TAG, "📷 USB Camera opened successfully")
+            Log.d(TAG, "📷 USB Camera opened successfully (callback fired)")
+            Log.d(TAG, "   Device: ${device.productName}")
             
             // Start preview
             cameraHelper?.startPreview()
@@ -299,18 +303,23 @@ class USBScannerController(
             // - Если разрешение уже есть → откроет камеру БЕЗ диалога
             // - Если нет разрешения → покажет диалог (только первый раз)
             Log.d(TAG, "   🎬 Переоткрываем камеру (сохранённый device): ${currentDevice?.productName}")
+            Log.d(TAG, "   Calling selectDevice()...")
             cameraHelper?.selectDevice(currentDevice)
+            Log.d(TAG, "   selectDevice() returned. Waiting for callbacks...")
         } 
         // ПРИОРИТЕТ 2: Если device нет, берём из deviceList
         else {
             val deviceList = cameraHelper?.deviceList
+            Log.d(TAG, "   Device list size: ${deviceList?.size ?: 0}")
             if (deviceList != null && deviceList.isNotEmpty()) {
                 val freshDevice = deviceList[0]
                 currentDevice = freshDevice  // Сохраняем для будущих перезапусков
                 Log.d(TAG, "   🎬 Первый запуск камеры: ${freshDevice.productName}")
+                Log.d(TAG, "   Calling selectDevice()...")
                 cameraHelper?.selectDevice(freshDevice)
+                Log.d(TAG, "   selectDevice() returned. Waiting for callbacks...")
             } else {
-                Log.d(TAG, "   ⚠️ USB камера не найдена, ждём подключения...")
+                Log.e(TAG, "   ❌ USB камера не найдена в deviceList!")
             }
         }
     }
