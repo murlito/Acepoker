@@ -266,8 +266,19 @@ class USBScannerController(
         
         // Создаём CameraHelper только ОДИН РАЗ!
         if (cameraHelper == null) {
+            // КРИТИЧНО! Передаём context чтобы библиотека могла показать диалог разрешения
             cameraHelper = CameraHelper()
             cameraHelper?.setStateCallback(stateCallback)
+            
+            // ИСПРАВЛЕНИЕ: Регистрируем CameraHelper с Activity контекстом
+            // Это НЕОБХОДИМО чтобы библиотека могла запросить USB разрешение через диалог
+            if (context is android.app.Activity) {
+                cameraHelper?.register(context)
+                Log.d(TAG, "   ✅ CameraHelper зарегистрирован с Activity контекстом")
+            } else {
+                Log.e(TAG, "   ⚠️ Context не является Activity - разрешение может не работать!")
+            }
+            
             Log.d(TAG, "   🎬 CameraHelper создан впервые")
         } else {
             Log.d(TAG, "   ♻️ CameraHelper уже существует")
@@ -300,20 +311,9 @@ class USBScannerController(
         // ПРИОРИТЕТ 1: Используем сохранённый currentDevice
         if (currentDevice != null) {
             Log.d(TAG, "   🎬 Переоткрываем камеру (сохранённый device): ${currentDevice?.productName}")
-            
-            // ИСПРАВЛЕНИЕ: Явно запрашиваем разрешение ПЕРЕД selectDevice
-            val hasPermission = cameraHelper?.hasPermission(currentDevice) ?: false
-            Log.d(TAG, "   hasPermission=$hasPermission")
-            
-            if (!hasPermission) {
-                Log.d(TAG, "   📋 Запрашиваем USB разрешение (покажется диалог)...")
-                cameraHelper?.requestPermission(currentDevice)
-                Log.d(TAG, "   requestPermission() вызван. Ждём onDeviceOpen...")
-            } else {
-                Log.d(TAG, "   ✅ Разрешение уже есть, открываем камеру...")
-                cameraHelper?.selectDevice(currentDevice)
-                Log.d(TAG, "   selectDevice() returned. Waiting for callbacks...")
-            }
+            Log.d(TAG, "   Calling selectDevice()...")
+            cameraHelper?.selectDevice(currentDevice)
+            Log.d(TAG, "   selectDevice() returned. Waiting for onDeviceOpen callback...")
         } 
         // ПРИОРИТЕТ 2: Если device нет, берём из deviceList
         else {
@@ -323,20 +323,9 @@ class USBScannerController(
                 val freshDevice = deviceList[0]
                 currentDevice = freshDevice  // Сохраняем для будущих перезапусков
                 Log.d(TAG, "   🎬 Первый запуск камеры: ${freshDevice.productName}")
-                
-                // ИСПРАВЛЕНИЕ: Явно запрашиваем разрешение ПЕРЕД selectDevice
-                val hasPermission = cameraHelper?.hasPermission(freshDevice) ?: false
-                Log.d(TAG, "   hasPermission=$hasPermission")
-                
-                if (!hasPermission) {
-                    Log.d(TAG, "   📋 Запрашиваем USB разрешение (покажется диалог)...")
-                    cameraHelper?.requestPermission(freshDevice)
-                    Log.d(TAG, "   requestPermission() вызван. Ждём onDeviceOpen...")
-                } else {
-                    Log.d(TAG, "   ✅ Разрешение уже есть, открываем камеру...")
-                    cameraHelper?.selectDevice(freshDevice)
-                    Log.d(TAG, "   selectDevice() returned. Waiting for callbacks...")
-                }
+                Log.d(TAG, "   Calling selectDevice()...")
+                cameraHelper?.selectDevice(freshDevice)
+                Log.d(TAG, "   selectDevice() returned. Waiting for onDeviceOpen callback...")
             } else {
                 Log.e(TAG, "   ❌ USB камера не найдена в deviceList!")
             }
@@ -367,6 +356,12 @@ class USBScannerController(
         currentSurface?.let { cameraHelper?.removeSurface(it) }
         currentSurface?.release()
         currentSurface = null
+        
+        // Unregister CameraHelper перед release
+        if (context is android.app.Activity) {
+            cameraHelper?.unregister()
+            Log.d(TAG, "   ✅ CameraHelper unregistered from Activity")
+        }
         
         cameraHelper?.release()
         cameraHelper = null
