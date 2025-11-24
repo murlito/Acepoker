@@ -40,7 +40,16 @@ class SignUpActivity : AppCompatActivity() {
         setContentView(R.layout.activity_sign_up)
         
         // ===== KIOSK MODE INITIALIZATION =====
-        setupKioskMode()
+        // ВАЖНО! Не включаем KIOSK режим пока не получено USB разрешение
+        val prefs = getSharedPreferences("acepoker_settings", MODE_PRIVATE)
+        val usbPermissionObtained = prefs.getBoolean("usb_permission_obtained", false)
+        
+        if (usbPermissionObtained) {
+            Log.d(DEBUG_TAG, "✅ USB разрешение получено ранее - включаем KIOSK режим")
+            setupKioskMode()
+        } else {
+            Log.d(DEBUG_TAG, "⏸️ USB разрешение ещё не получено - KIOSK режим ОТКЛЮЧЕН")
+        }
         // =====================================
 
         etName = findViewById(R.id.etName)
