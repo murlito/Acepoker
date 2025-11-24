@@ -1507,26 +1507,6 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
     }
     
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        
-        when (requestCode) {
-            CAMERA_REQUEST_CODE -> {
-                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    Log.d(DEBUG_TAG, "✅ Разрешение на камеру ДАНО!")
-                    Toast.makeText(this, "Camera permission granted", Toast.LENGTH_SHORT).show()
-                } else {
-                    Log.w(DEBUG_TAG, "❌ Разрешение на камеру ОТКЛОНЕНО!")
-                    Toast.makeText(this, "Camera permission denied - scanning won't work", Toast.LENGTH_LONG).show()
-                }
-            }
-        }
-    }
-    
     // ===================================================================
     // SECRET EXIT ZONE - Admin exit via hidden tap zone
     // ===================================================================
@@ -1734,9 +1714,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == CAMERA_REQUEST_CODE) {
-            // NOTE: USB cameras don't need CAMERA permission, this is legacy code
-            // We rely on USB permission from UVCCamera library instead
-            Log.d(DEBUG_TAG, "Camera permission callback (not used for USB cameras)")
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Log.d(DEBUG_TAG, "✅ Camera permission granted")
+                Toast.makeText(this, "Camera permission granted", Toast.LENGTH_SHORT).show()
+            } else {
+                Log.w(DEBUG_TAG, "❌ Camera permission denied")
+                Toast.makeText(this, "Camera permission denied - scanning won't work", Toast.LENGTH_LONG).show()
+            }
         }
     }
 }
