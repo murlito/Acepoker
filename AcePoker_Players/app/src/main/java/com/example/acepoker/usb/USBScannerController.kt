@@ -53,7 +53,7 @@ class USBScannerController(
     
     // НАСТРОЙКА: Угол поворота изображения камеры (0, 90, 180, 270)
     // Попробуйте разные значения если QR коды не распознаются
-    var cameraRotation = 0
+    var cameraRotation = 90  // ← Измените на 0, 180, 270 если не работает
     
     // Frame callback for QR scanning
     private val frameCallback = IFrameCallback { frame ->

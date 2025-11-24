@@ -273,7 +273,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         // 🔧 НАСТРОЙКА ROTATION ДЛЯ USB КАМЕРЫ
         // Попробуйте разные значения: 0, 90, 180, 270
         // Если QR коды не сканируются, измените значение и перезапустите приложение
-        usbScannerController?.cameraRotation = 0  // ИЗМЕНИТЕ ЗДЕСЬ если не работает
+        usbScannerController?.cameraRotation = 90  // Поменял на 90 для USB камер (часто требуется)
 
         client = ConnectionHolder.getClient()
         client?.callbacks = this
