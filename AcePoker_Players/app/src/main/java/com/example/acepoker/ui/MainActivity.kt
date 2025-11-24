@@ -461,32 +461,30 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 Log.d(DEBUG_TAG, "   cameraPreview.isAvailable=${cameraPreview.isAvailable}")
                 Log.d(DEBUG_TAG, "========================================")
                 
-                if (hasUSBCamera) {
-                    // ✅ Запускаем камеру для сканирования в background (silent)
-                    Log.d(DEBUG_TAG, "✅ USB камера найдена - запуск background scanning")
-                    
-                    // КРИТИЧНО: Полный перезапуск камеры!
-                    if (shouldScan) {
-                        usbScannerController?.stopPreview()
-                        Log.d(DEBUG_TAG, "   ⏹️ Камера была активна - остановлена")
-                    }
-                    
-                    // Сброс состояния детектора
-                    usbScannerController?.reset()
-                    
-                    // Запуск камеры: показываем SCANNING... и debug окно камеры
-                    shouldScan = true
-                    tvScanningOverlay.visibility = View.VISIBLE  // ← Показываем "SCANNING..."
-                    cameraContainer.visibility = View.VISIBLE    // ← Показываем debug окно камеры
-                    usbScannerController?.start()
-                    
-                    Log.d(DEBUG_TAG, "   ▶️ USB камера запускается (ждём onCameraReady)...")
-                    // Toast покажется ПОЗЖЕ в onCameraReady() когда камера реально включится!
-                } else {
-                    // ❌ USB камеры НЕТ
-                    Log.d(DEBUG_TAG, "⚠️ USB камера не подключена")
-                    Toast.makeText(this, "❌ USB КАМЕРА НЕ НАЙДЕНА!\nПодключите Logitech C270", Toast.LENGTH_LONG).show()
+                // ТЕСТ: Пропускаем проверку hasUSBCamera - всегда пытаемся запустить
+                Log.d(DEBUG_TAG, "✅ Попытка запуска USB камеры (ТЕСТ БЕЗ ПРОВЕРКИ)")
+                
+                // КРИТИЧНО: Полный перезапуск камеры!
+                if (shouldScan) {
+                    usbScannerController?.stopPreview()
+                    Log.d(DEBUG_TAG, "   ⏹️ Камера была активна - остановлена")
                 }
+                
+                // Сброс состояния детектора
+                usbScannerController?.reset()
+                
+                // Запуск камеры: ПРИНУДИТЕЛЬНО показываем контейнер
+                shouldScan = true
+                tvScanningOverlay.visibility = View.VISIBLE  // ← Показываем "SCANNING..."
+                cameraContainer.visibility = View.VISIBLE    // ← ПРИНУДИТЕЛЬНО показываем (красный фон для теста)
+                
+                Log.d(DEBUG_TAG, "   📺 cameraContainer FORCED VISIBLE")
+                Log.d(DEBUG_TAG, "   📺 cameraContainer size: ${cameraContainer.width}x${cameraContainer.height}")
+                
+                usbScannerController?.start()
+                
+                Log.d(DEBUG_TAG, "   ▶️ USB камера запускается (ждём onCameraReady)...")
+                Toast.makeText(this, "🎬 Запуск камеры...", Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
                 Log.e(DEBUG_TAG, "❌ ОШИБКА: ${e.message}", e)
                 Toast.makeText(this, "❌ ОШИБКА: ${e.message}", Toast.LENGTH_LONG).show()
