@@ -1,0 +1,179 @@
+--------- beginning of main
+---------------------------- PROCESS STARTED (8319) for package com.example.acepoker ----------------------------
+2025-11-24 01:40:30.554  8319-8319  xample.acepoker         com.example.acepoker                 W  Accessing hidden method Lcom/android/internal/util/ArrayUtils;->removeInt([II)[I (blocked, linking, denied)
+2025-11-24 01:40:30.554  8319-8319  xample.acepoker         com.example.acepoker                 W  Accessing hidden method Lcom/android/internal/util/ArrayUtils;->removeInt([II)[I (blocked, linking, denied)
+2025-11-24 01:40:30.568  8319-8319  CompatChangeReporter    com.example.acepoker                 D  Compat change id reported: 242716250; UID 10219; state: ENABLED
+2025-11-24 01:40:30.607  8319-8319  ziparchive              com.example.acepoker                 W  Unable to open '/data/app/~~8Ko7NyS-7AEdGBdqf-ialA==/com.example.acepoker-xM3MsdCNnLTMNwyg8doJAQ==/base.dm': No such file or directory
+2025-11-24 01:40:30.607  8319-8319  ziparchive              com.example.acepoker                 W  Unable to open '/data/app/~~8Ko7NyS-7AEdGBdqf-ialA==/com.example.acepoker-xM3MsdCNnLTMNwyg8doJAQ==/base.dm': No such file or directory
+2025-11-24 01:40:30.969  8319-8319  nativeloader            com.example.acepoker                 D  Configuring clns-7 for other apk /data/app/~~8Ko7NyS-7AEdGBdqf-ialA==/com.example.acepoker-xM3MsdCNnLTMNwyg8doJAQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~8Ko7NyS-7AEdGBdqf-ialA==/com.example.acepoker-xM3MsdCNnLTMNwyg8doJAQ==/lib/arm64:/data/app/~~8Ko7NyS-7AEdGBdqf-ialA==/com.example.acepoker-xM3MsdCNnLTMNwyg8doJAQ==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.example.acepoker
+2025-11-24 01:40:30.984  8319-8319  GraphicsEnvironment     com.example.acepoker                 V  Currently set values for:
+2025-11-24 01:40:30.984  8319-8319  GraphicsEnvironment     com.example.acepoker                 V    angle_gl_driver_selection_pkgs=[]
+2025-11-24 01:40:30.984  8319-8319  GraphicsEnvironment     com.example.acepoker                 V    angle_gl_driver_selection_values=[]
+2025-11-24 01:40:30.985  8319-8319  GraphicsEnvironment     com.example.acepoker                 V  Global.Settings values are invalid: number of packages: 0, number of values: 0
+2025-11-24 01:40:30.985  8319-8319  GraphicsEnvironment     com.example.acepoker                 V  Neither updatable production driver nor prerelease driver is supported.
+2025-11-24 01:40:31.022  8319-8319  nativeloader            com.example.acepoker                 D  Load libunipnp_jni.so using system ns (caller=/system_ext/framework/unipnp-framework.jar): ok
+2025-11-24 01:40:31.063  8319-8356  vulkan                  com.example.acepoker                 D  searching for layers in '/data/app/~~8Ko7NyS-7AEdGBdqf-ialA==/com.example.acepoker-xM3MsdCNnLTMNwyg8doJAQ==/lib/arm64'
+2025-11-24 01:40:31.063  8319-8356  vulkan                  com.example.acepoker                 D  searching for layers in '/data/app/~~8Ko7NyS-7AEdGBdqf-ialA==/com.example.acepoker-xM3MsdCNnLTMNwyg8doJAQ==/base.apk!/lib/arm64-v8a'
+2025-11-24 01:40:31.059  8319-8319  RenderThread            com.example.acepoker                 W  type=1400 audit(0.0:529): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=52059 scontext=u:r:untrusted_app:s0:c219,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.example.acepoker
+2025-11-24 01:40:31.119  8319-8319  AppCompatDelegate       com.example.acepoker                 D  Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2025-11-24 01:40:31.201  8319-8319  xample.acepoker         com.example.acepoker                 W  Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+2025-11-24 01:40:31.271  8319-8319  UniResources            com.example.acepoker                 D  loading res/drawable-nodpi-v4/bg_signup.png took 66ms, try to save
+2025-11-24 01:40:31.375  8319-8319  POKER_DEBUG             com.example.acepoker                 D  🔒 Setting up Kiosk Mode (SignUpActivity)...
+2025-11-24 01:40:31.375  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Screen will stay on
+2025-11-24 01:40:31.382  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Keyguard dismiss requested
+2025-11-24 01:40:31.382  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Screen unlock configured
+2025-11-24 01:40:31.385  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ This app is Device Owner - enabling Lock Task Mode
+2025-11-24 01:40:31.406  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ App added to Lock Task whitelist
+2025-11-24 01:40:31.407  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Lock Task Mode ENABLED - HOME/Recent buttons hidden
+2025-11-24 01:40:31.407  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Fullscreen immersive mode enabled
+2025-11-24 01:40:31.408  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Secret exit zone configured (top-right corner)
+2025-11-24 01:40:31.459  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Fullscreen immersive mode enabled
+2025-11-24 01:40:31.475  8319-8319  HWUI                    com.example.acepoker                 W  Unknown dataspace 0
+2025-11-24 01:40:31.551  8319-8319  xample.acepoker         com.example.acepoker                 I  hook_module_init libgui_unisoc_utils.so over, map size:3, library handle:0x8927ee0166a608b5
+2025-11-24 01:40:31.551  8319-8319  UnisocBufferQueueHelper com.example.acepoker                 I  Unisoc-Graphics: UnisocBufferQueueHelper create, this:0xb4000071f18b3450, size:88
+2025-11-24 01:40:31.551  8319-8319  xample.acepoker         com.example.acepoker                 I  createUnisocBufferQueueHelperFactory success, get instance 0xb4000071f18b3450
+2025-11-24 01:40:31.551  8319-8319  xample.acepoker         com.example.acepoker                 I  Unisoc-Graphics: UnisocFrameRecord create, this:0xb4000073018da810, size:296, enable:0
+2025-11-24 01:40:31.551  8319-8319  xample.acepoker         com.example.acepoker                 I  createUnisocFrameRecordFactory success, get instance 0xb4000073018da810
+2025-11-24 01:40:31.571  8319-8375  mali_gralloc            com.example.acepoker                 D  register: id=21700000269, handle=0xb4000073818b7f50, importpid=8319
+2025-11-24 01:40:31.573  8319-8375  mali_gralloc            com.example.acepoker                 D  register: id=2170000026a, handle=0xb4000073818b8190, importpid=8319
+2025-11-24 01:40:31.575  8319-8375  mali_gralloc            com.example.acepoker                 D  register: id=2170000026b, handle=0xb4000073818be010, importpid=8319
+2025-11-24 01:40:31.650  8319-8319  Choreographer           com.example.acepoker                 W  Already have a pending vsync event.  There should only be one at a time.
+2025-11-24 01:40:31.655  8319-8319  KioskAdmin              com.example.acepoker                 D  Lock Task Mode entering: com.example.acepoker
+2025-11-24 01:40:31.662  8319-8319  CheckTime               com.example.acepoker                 W  App running slow: Executing com.example.acepoker.admin.KioskAdminReceiver scheduleReceive took 237ms
+2025-11-24 01:40:31.710  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Fullscreen immersive mode enabled
+2025-11-24 01:40:31.883  8319-8378  InteractionJankMonitor  com.example.acepoker                 W  Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.example.acepoker
+2025-11-24 01:40:31.933  8319-8332  xample.acepoker         com.example.acepoker                 I  Compiler allocated 4206KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+2025-11-24 01:40:32.512  8319-8332  xample.acepoker         com.example.acepoker                 I  Compiler allocated 6642KB to compile void android.view.ViewRootImpl.performTraversals()
+2025-11-24 01:40:35.520  8319-8319  OnlinePlayerActivity    com.example.acepoker                 D  ✅ Secret exit zone configured (top-right corner)
+2025-11-24 01:40:35.560  8319-8319  OnlinePlayerActivity    com.example.acepoker                 D  Начинаем поиск дилера (таймаут увеличен до 20 сек)...
+2025-11-24 01:40:35.560  8319-8319  OnlinePlayerActivity    com.example.acepoker                 D  🔄 Попытка 1 из 2...
+2025-11-24 01:40:35.567  8319-8388  TrafficStats            com.example.acepoker                 D  tagSocket(183) with statsTag=0xffffffff, statsUid=-1
+2025-11-24 01:40:35.616  8319-8391  mali_gralloc            com.example.acepoker                 D  register: id=21700000272, handle=0xb4000073818c4e50, importpid=8319
+2025-11-24 01:40:35.617  8319-8391  mali_gralloc            com.example.acepoker                 D  register: id=21700000273, handle=0xb4000073818c5ab0, importpid=8319
+2025-11-24 01:40:35.619  8319-8391  mali_gralloc            com.example.acepoker                 D  register: id=21700000274, handle=0xb4000073818c3e90, importpid=8319
+2025-11-24 01:40:35.645  8319-8319  Choreographer           com.example.acepoker                 W  Already have a pending vsync event.  There should only be one at a time.
+2025-11-24 01:40:35.654  8319-8319  VRI[SignUpActivity]     com.example.acepoker                 D  visibilityChanged oldVisibility=true newVisibility=false
+2025-11-24 01:40:35.659  8319-8356  mali_gralloc            com.example.acepoker                 D  unregister: id=21700000269, handle=0xb4000073818b7f50, base=0x0, importpid=8319, clone_count=0
+2025-11-24 01:40:35.659  8319-8356  HWUI                    com.example.acepoker                 D  endAllActiveAnimators on 0xb4000071a18b3c40 (RippleDrawable) with handle 0xb4000072018ee1c0
+2025-11-24 01:40:35.674  8319-8392  mali_gralloc            com.example.acepoker                 D  unregister: id=2170000026b, handle=0xb4000073818be010, base=0x0, importpid=8319, clone_count=0
+2025-11-24 01:40:35.675  8319-8392  mali_gralloc            com.example.acepoker                 D  unregister: id=2170000026a, handle=0xb4000073818b8190, base=0x0, importpid=8319, clone_count=0
+2025-11-24 01:40:36.774  8319-8397  ProfileInstaller        com.example.acepoker                 D  Installing profile for com.example.acepoker
+2025-11-24 01:40:37.671  8319-8388  Discovery               com.example.acepoker                 D  RX 'ACE_POKER;192.168.1.194;49377' from 192.168.1.194
+2025-11-24 01:40:37.671  8319-8388  Discovery               com.example.acepoker                 D  dealer found: 192.168.1.194:49377
+2025-11-24 01:40:37.673  8319-8319  OnlinePlayerActivity    com.example.acepoker                 D  ✅ Дилер найден после 1 попыток: 192.168.1.194:49377
+2025-11-24 01:40:37.680  8319-8319  OnlinePlayerActivity    com.example.acepoker                 D  Создаем PokerClient для игрока 'Murad'
+2025-11-24 01:40:37.688  8319-8319  ConnectionHolder        com.example.acepoker                 D  Client ATTACHED
+2025-11-24 01:40:37.688  8319-8319  OnlinePlayerActivity    com.example.acepoker                 D  Клиент создан и слушает ответы. Ждем ответа от сервера.
+2025-11-24 01:40:37.688  8319-8388  TrafficStats            com.example.acepoker                 D  tagSocket(169) with statsTag=0xffffffff, statsUid=-1
+2025-11-24 01:40:37.769  8319-8319  OnlinePlayerActivity    com.example.acepoker                 D  onConnected: Соединение установлено. Отправлен запрос. Ждем одобрения дилера...
+2025-11-24 01:40:37.771  8319-8319  OnlinePlayerActivity    com.example.acepoker                 D  ⏱️ Запущен таймер retry (15 сек)
+2025-11-24 01:40:40.190  8319-8388  SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"seat":0,"tableState":{"activeSeat":-1,"board":[],"canStart":true,"minRaise":50,"players":[{"bet":0,"cards":[],"folded":false,"name":"Murad","seat":0,"stack":1000},{"bet":0,"cards":[],"folded":false,"name":"Nicat","seat":1,"stack":950},{"bet":0,"cards":[],"folded":false,"name":"Asimsn","seat":2,"stack":1000}],"pot":0,"stage":"WAITING","toCall":0}}
+2025-11-24 01:40:40.200  8319-8319  OnlinePlayerActivity    com.example.acepoker                 D  !!! ПОЛУЧЕН ОТВЕТ 'onJoinApproved' !!! Место: 0. Переходим на стол...
+2025-11-24 01:40:40.201  8319-8319  OnlinePlayerActivity    com.example.acepoker                 D  ⏱️ Таймер retry отменён
+2025-11-24 01:40:40.202  8319-8388  SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"activeSeat":-1,"board":[],"canStart":true,"minRaise":50,"players":[{"bet":0,"cards":[],"folded":false,"name":"Murad","seat":0,"stack":1000},{"bet":0,"cards":[],"folded":false,"name":"Nicat","seat":1,"stack":950},{"bet":0,"cards":[],"folded":false,"name":"Asimsn","seat":2,"stack":1000}],"pot":0,"stage":"WAITING","toCall":0}
+2025-11-24 01:40:40.203  8319-8319  OnlinePlayerActivity    com.example.acepoker                 D  Создаем Intent для перехода на MainActivity.
+2025-11-24 01:40:40.346  8319-8319  POKER_DEBUG             com.example.acepoker                 D  --- MainActivity.kt ЗАПУЩЕНА (ВЕРСИЯ БЕЗ КАМЕРЫ, ИСПРАВЛЕНА ОШИBKА ДИЛЕРА) ---
+2025-11-24 01:40:40.601  8319-8319  POKER_DEBUG             com.example.acepoker                 D  🔒 Setting up Kiosk Mode...
+2025-11-24 01:40:40.601  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Screen will stay on
+2025-11-24 01:40:40.607  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Keyguard dismiss requested
+2025-11-24 01:40:40.607  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Screen unlock configured
+2025-11-24 01:40:40.610  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ This app is Device Owner - enabling Lock Task Mode
+2025-11-24 01:40:40.632  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ App added to Lock Task whitelist
+2025-11-24 01:40:40.633  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Lock Task Mode already active
+2025-11-24 01:40:40.633  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Fullscreen immersive mode enabled
+2025-11-24 01:40:40.636  8319-8319  POKER_DEBUG             com.example.acepoker                 D  Вызов bringToFront() для всех seatViews...
+2025-11-24 01:40:40.637  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Secret exit zone configured (top-right corner)
+2025-11-24 01:40:40.638  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Разрешение на камеру уже дано
+2025-11-24 01:40:40.639  8319-8319  POKER_DEBUG             com.example.acepoker                 D  Action block setup complete
+2025-11-24 01:40:40.654  8319-8319  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-24 01:40:40.654  8319-8319  USBScannerController    com.example.acepoker                 D  📷 USB Camera preview остановлен (device сохранён)
+2025-11-24 01:40:40.654  8319-8319  POKER_DEBUG             com.example.acepoker                 D  📴 Камера остановлена, карты скрыты
+2025-11-24 01:40:40.689  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Fullscreen immersive mode enabled
+2025-11-24 01:40:40.753  8319-8401  mali_gralloc            com.example.acepoker                 D  register: id=21700000279, handle=0xb4000073818c6dd0, importpid=8319
+2025-11-24 01:40:40.754  8319-8401  mali_gralloc            com.example.acepoker                 D  register: id=2170000027a, handle=0xb4000073818c8450, importpid=8319
+2025-11-24 01:40:40.756  8319-8401  mali_gralloc            com.example.acepoker                 D  register: id=2170000027b, handle=0xb4000073818c9410, importpid=8319
+2025-11-24 01:40:40.789  8319-8319  Choreographer           com.example.acepoker                 W  Already have a pending vsync event.  There should only be one at a time.
+2025-11-24 01:40:40.795  8319-8319  VRI[Online...rActivity] com.example.acepoker                 D  visibilityChanged oldVisibility=true newVisibility=false
+2025-11-24 01:40:40.826  8319-8345  mali_gralloc            com.example.acepoker                 D  unregister: id=21700000272, handle=0xb4000073818c4e50, base=0x0, importpid=8319, clone_count=0
+2025-11-24 01:40:40.833  8319-8345  mali_gralloc            com.example.acepoker                 D  unregister: id=21700000274, handle=0xb4000073818c3e90, base=0x0, importpid=8319, clone_count=0
+2025-11-24 01:40:40.834  8319-8345  mali_gralloc            com.example.acepoker                 D  unregister: id=21700000273, handle=0xb4000073818c5ab0, base=0x0, importpid=8319, clone_count=0
+2025-11-24 01:40:40.844  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Fullscreen immersive mode enabled
+2025-11-24 01:40:40.898  8319-8319  WindowOnBackDispatcher  com.example.acepoker                 W  sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@bf7b4fd
+2025-11-24 01:40:55.262  8319-8388  SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"cards":["ca","ct"],"handId":"11012021-a43f-4762-8ffe-6d99202b2956"}
+2025-11-24 01:40:55.269  8319-8319  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-24 01:40:55.269  8319-8319  USBScannerController    com.example.acepoker                 D  📷 USB Camera preview остановлен (device сохранён)
+2025-11-24 01:40:55.269  8319-8319  POKER_DEBUG             com.example.acepoker                 D  📴 Камера остановлена, карты скрыты
+2025-11-24 01:40:55.368  8319-8388  SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"activeSeat":2,"board":[],"canStart":true,"minRaise":50,"players":[{"bet":25,"cards":["ca","ct"],"folded":false,"name":"Murad","seat":0,"stack":975},{"bet":50,"cards":["da","cq"],"folded":false,"name":"Nicat","seat":1,"stack":900},{"bet":0,"cards":["dq","sk"],"folded":false,"name":"Asimsn","seat":2,"stack":1000}],"pot":75,"stage":"PREFLOP","toCall":50}
+2025-11-24 01:40:55.378  8319-8319  POKER_DEBUG             com.example.acepoker                 D  🔄 СБРОС КАРТ И STAGE: isNewHandStarting=true, handJustEnded=false
+2025-11-24 01:40:55.382  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ⏱️ Таймер: ход игрока seat=2 (НЕ наш ход)
+2025-11-24 01:40:55.382  8319-8319  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-24 01:40:55.382  8319-8319  POKER_DEBUG             com.example.acepoker                 D  🎬 START HAND - запуск камеры для сканирования
+2025-11-24 01:40:55.383  8319-8319  USBCameraService        com.example.acepoker                 D  🔍 Проверка USB устройств...
+2025-11-24 01:40:55.388  8319-8319  USBCameraService        com.example.acepoker                 D  📱 Найдено USB устройств: 1
+2025-11-24 01:40:55.388  8319-8319  USBCameraService        com.example.acepoker                 D    Устройство #0:
+2025-11-24 01:40:55.388  8319-8319  USBCameraService        com.example.acepoker                 D      Название: icspring camera
+2025-11-24 01:40:55.388  8319-8319  USBCameraService        com.example.acepoker                 D      VID: 13030, PID: 37409
+2025-11-24 01:40:55.388  8319-8319  USBCameraService        com.example.acepoker                 D      Интерфейсов: 11
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D        Интерфейс #0: класс=14, подкласс=1
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D        Интерфейс #1: класс=14, подкласс=2
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D        Интерфейс #2: класс=14, подкласс=2
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D        Интерфейс #3: класс=14, подкласс=2
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D        Интерфейс #4: класс=14, подкласс=2
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D        Интерфейс #5: класс=14, подкласс=2
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D        Интерфейс #6: класс=14, подкласс=2
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D        Интерфейс #7: класс=14, подкласс=2
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D        Интерфейс #8: класс=1, подкласс=1
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D        Интерфейс #9: класс=1, подкласс=2
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D        Интерфейс #10: класс=1, подкласс=2
+2025-11-24 01:40:55.389  8319-8319  USBCameraService        com.example.acepoker                 D  ✅ USB КАМЕРА НАЙДЕНА: icspring camera
+2025-11-24 01:40:55.389  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ========================================
+2025-11-24 01:40:55.389  8319-8319  POKER_DEBUG             com.example.acepoker                 D  📷 ДИАГНОСТИКА USB КАМЕРЫ:
+2025-11-24 01:40:55.389  8319-8319  POKER_DEBUG             com.example.acepoker                 D     usbCameraService=com.example.acepoker.usb.USBCameraService@2a1b740
+2025-11-24 01:40:55.389  8319-8319  POKER_DEBUG             com.example.acepoker                 D     hasUSBCamera=true
+2025-11-24 01:40:55.389  8319-8319  POKER_DEBUG             com.example.acepoker                 D     usbScannerController=com.example.acepoker.usb.USBScannerController@30b679
+2025-11-24 01:40:55.389  8319-8319  POKER_DEBUG             com.example.acepoker                 D     cameraContainer.visibility=GONE
+2025-11-24 01:40:55.390  8319-8319  POKER_DEBUG             com.example.acepoker                 D     cameraPreview.isAvailable=false
+2025-11-24 01:40:55.390  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ========================================
+2025-11-24 01:40:55.390  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ✅ Попытка запуска USB камеры (ТЕСТ БЕЗ ПРОВЕРКИ)
+2025-11-24 01:40:55.390  8319-8319  USBScannerController    com.example.acepoker                 D  🔄 USB Scanner сброшен
+2025-11-24 01:40:55.390  8319-8319  POKER_DEBUG             com.example.acepoker                 D     📺 cameraContainer FORCED VISIBLE
+2025-11-24 01:40:55.390  8319-8319  POKER_DEBUG             com.example.acepoker                 D     📺 cameraContainer size: 0x0
+2025-11-24 01:40:55.390  8319-8319  USBScannerController    com.example.acepoker                 D  🎬 USBScannerController.start() вызван
+2025-11-24 01:40:55.390  8319-8319  USBScannerController    com.example.acepoker                 D     TextureView available: false
+2025-11-24 01:40:55.390  8319-8319  USBScannerController    com.example.acepoker                 D     TextureView size: 0x0
+2025-11-24 01:40:55.390  8319-8319  USBScannerController    com.example.acepoker                 D     Rotation: 90
+2025-11-24 01:40:55.396  8319-8319  xample.acepoker         com.example.acepoker                 W  Accessing hidden method Landroid/app/ActivityThread;->currentActivityThread()Landroid/app/ActivityThread; (unsupported, reflection, allowed)
+2025-11-24 01:40:55.396  8319-8319  xample.acepoker         com.example.acepoker                 W  Accessing hidden method Landroid/app/ActivityThread;->getApplication()Landroid/app/Application; (unsupported, reflection, allowed)
+2025-11-24 01:40:55.414  8319-8319  USBScannerController    com.example.acepoker                 D     🎬 CameraHelper создан впервые
+2025-11-24 01:40:55.477  8319-8410  TransportR...oScheduler com.example.acepoker                 D  Upload for context TransportContext(cct, DEFAULT, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+2025-11-24 01:40:55.480  8319-8410  TransportR...oScheduler com.example.acepoker                 D  Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+2025-11-24 01:40:55.487  8319-8413  DynamiteModule          com.example.acepoker                 I  Considering local module com.google.mlkit.dynamite.barcode:10000 and remote module com.google.mlkit.dynamite.barcode:0
+2025-11-24 01:40:55.487  8319-8413  DynamiteModule          com.example.acepoker                 I  Selected local version of com.google.mlkit.dynamite.barcode
+2025-11-24 01:40:55.542  8319-8319  RenderScri...Adaptation com.example.acepoker                 D  IRenderScriptDevice::getService()
+2025-11-24 01:40:55.555  8319-8319  RenderScri...Adaptation com.example.acepoker                 D  IRenderScriptDevice::getService() returned 0xb4000072f18d0420
+2025-11-24 01:40:55.556  8319-8319  RenderScri...Adaptation com.example.acepoker                 D  HIDL successfully loaded.
+2025-11-24 01:40:55.559  8319-8415  RenderScript            com.example.acepoker                 E  Failed to find hal setup entry points: undefined symbol: rsdHalAbort
+2025-11-24 01:40:55.560  8319-8415  RenderScript            com.example.acepoker                 E  Failed to load runtime , loading default
+2025-11-24 01:40:55.572  8319-8319  xample.acepoker         com.example.acepoker                 D  Successfully queried cache dir: /data/user_de/0/com.example.acepoker/code_cache
+2025-11-24 01:40:55.572  8319-8319  RenderScript            com.example.acepoker                 D  Setting cache dir: /data/user_de/0/com.example.acepoker/code_cache
+2025-11-24 01:40:55.575  8319-8319  USBScannerController    com.example.acepoker                 D  ⏸️ TextureView НЕ готов (size=0x0) - ОТКЛАДЫВАЕМ запуск камеры
+2025-11-24 01:40:55.575  8319-8319  USBScannerController    com.example.acepoker                 D     Камера запустится автоматически в onSurfaceTextureAvailable
+2025-11-24 01:40:55.575  8319-8319  POKER_DEBUG             com.example.acepoker                 D     ▶️ USB камера запускается (ждём onCameraReady)...
+2025-11-24 01:40:55.583  8319-8319  POKER_DEBUG             com.example.acepoker                 D  animateDealHoleCards: Показываем карты для 3 игроков.
+2025-11-24 01:40:55.609  8319-8319  USBScannerController    com.example.acepoker                 D  ✅ TextureView стал доступен: 266x200
+2025-11-24 01:40:55.610  8319-8319  USBScannerController    com.example.acepoker                 D  🚀 TextureView готов! Запускаем отложенную камеру...
+2025-11-24 01:40:55.610  8319-8319  USBScannerController    com.example.acepoker                 D  🚀 startCameraInternal() - РЕАЛЬНЫЙ запуск камеры
+2025-11-24 01:40:55.611  8319-8319  USBScannerController    com.example.acepoker                 D     🎬 Первый запуск камеры: icspring camera
+2025-11-24 01:40:55.612  8319-8407  CameraConnectionService com.example.acepoker                 I  request permission
+2025-11-24 01:40:55.616  8319-8410  TransportR...EventStore com.example.acepoker                 D  Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+2025-11-24 01:40:55.618  8319-8319  USBScannerController    com.example.acepoker                 D  📷 USB Camera attached: icspring camera
+2025-11-24 01:40:55.629  8319-8407  CameraConnectionService com.example.acepoker                 I  wait for getting permission
+2025-11-24 01:40:55.633  8319-8410  TransportR...oScheduler com.example.acepoker                 D  Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+2025-11-24 01:40:55.662  8319-8410  TransportR...EventStore com.example.acepoker                 D  Storing event with priority=DEFAULT, name=FIREBASE_ML_SDK for destination cct
+2025-11-24 01:40:55.676  8319-8410  TransportR...oScheduler com.example.acepoker                 D  Upload for context TransportContext(cct, DEFAULT, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+2025-11-24 01:41:25.386  8319-8388  SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"activeSeat":0,"board":[],"canStart":true,"minRaise":50,"players":[{"bet":25,"cards":["ca","ct"],"folded":false,"name":"Murad","seat":0,"stack":975},{"bet":50,"cards":["da","cq"],"folded":false,"name":"Nicat","seat":1,"stack":900},{"bet":0,"cards":["dq","sk"],"folded":true,"name":"Asimsn","seat":2,"stack":1000}],"pot":75,"stage":"PREFLOP","toCall":50}
+2025-11-24 01:41:25.409  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ⏸️ Таймер НЕ запущен: НАШ ход, карты НЕ отсканированы (cards=0/2, scannedStage=null)
+2025-11-24 01:41:25.414  8319-8319  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-24 01:41:25.415  8319-8319  POKER_DEBUG             com.example.acepoker                 D  ⏳ Сканирование в background...
+2025-11-24 01:41:25.448  8319-8319  POKER_DEBUG             com.example.acepoker                 D  Raise amount updated: 25 (min=25, max=1000, mode: CALL/CHECK)
+2025-11-24 01:41:25.448  8319-8319  POKER_DEBUG             com.example.acepoker                 D  Action block shown: callAmount=25, min=25, max=1000, current=25
