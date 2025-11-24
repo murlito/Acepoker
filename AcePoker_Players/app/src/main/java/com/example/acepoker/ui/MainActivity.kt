@@ -452,7 +452,14 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 
                 // ПРОВЕРКА: Есть ли USB камера?
                 val hasUSBCamera = usbCameraService?.hasUSBCamera() ?: false
-                Log.d(DEBUG_TAG, "   usbCameraService=$usbCameraService, hasUSBCamera=$hasUSBCamera")
+                Log.d(DEBUG_TAG, "========================================")
+                Log.d(DEBUG_TAG, "📷 ДИАГНОСТИКА USB КАМЕРЫ:")
+                Log.d(DEBUG_TAG, "   usbCameraService=$usbCameraService")
+                Log.d(DEBUG_TAG, "   hasUSBCamera=$hasUSBCamera")
+                Log.d(DEBUG_TAG, "   usbScannerController=$usbScannerController")
+                Log.d(DEBUG_TAG, "   cameraContainer.visibility=${if(cameraContainer.visibility == View.VISIBLE) "VISIBLE" else "GONE"}")
+                Log.d(DEBUG_TAG, "   cameraPreview.isAvailable=${cameraPreview.isAvailable}")
+                Log.d(DEBUG_TAG, "========================================")
                 
                 if (hasUSBCamera) {
                     // ✅ Запускаем камеру для сканирования в background (silent)

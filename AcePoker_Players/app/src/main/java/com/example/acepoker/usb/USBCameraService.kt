@@ -19,16 +19,34 @@ class USBCameraService(private val context: Context) {
      * Check if any USB camera (UVC device) is connected
      */
     fun hasUSBCamera(): Boolean {
-        val deviceList = usbManager?.deviceList ?: return false
+        Log.d(TAG, "🔍 Проверка USB устройств...")
         
-        for (device in deviceList.values) {
+        val deviceList = usbManager?.deviceList
+        if (deviceList == null) {
+            Log.e(TAG, "❌ UsbManager.deviceList = null!")
+            return false
+        }
+        
+        Log.d(TAG, "📱 Найдено USB устройств: ${deviceList.size}")
+        
+        for ((index, device) in deviceList.values.withIndex()) {
+            Log.d(TAG, "  Устройство #$index:")
+            Log.d(TAG, "    Название: ${device.productName ?: "Unknown"}")
+            Log.d(TAG, "    VID: ${device.vendorId}, PID: ${device.productId}")
+            Log.d(TAG, "    Интерфейсов: ${device.interfaceCount}")
+            
+            for (i in 0 until device.interfaceCount) {
+                val intf = device.getInterface(i)
+                Log.d(TAG, "      Интерфейс #$i: класс=${intf.interfaceClass}, подкласс=${intf.interfaceSubclass}")
+            }
+            
             if (isUVCCamera(device)) {
-                Log.d(TAG, "✅ USB Camera found: ${device.productName ?: "Unknown"} (VID: ${device.vendorId}, PID: ${device.productId})")
+                Log.d(TAG, "✅ USB КАМЕРА НАЙДЕНА: ${device.productName}")
                 return true
             }
         }
         
-        Log.d(TAG, "❌ No USB Camera connected")
+        Log.w(TAG, "❌ USB камера не найдена среди ${deviceList.size} устройств")
         return false
     }
     

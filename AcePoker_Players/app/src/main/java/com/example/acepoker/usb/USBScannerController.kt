@@ -245,11 +245,18 @@ class USBScannerController(
     }
     
     fun start() {
+        Log.d(TAG, "🎬 USBScannerController.start() вызван")
+        Log.d(TAG, "   TextureView available: ${textureView.isAvailable}")
+        Log.d(TAG, "   TextureView size: ${textureView.width}x${textureView.height}")
+        Log.d(TAG, "   Rotation: $cameraRotation")
+        
         // Создаём CameraHelper только ОДИН РАЗ!
         if (cameraHelper == null) {
             cameraHelper = CameraHelper()
             cameraHelper?.setStateCallback(stateCallback)
-            Log.d(TAG, "🎬 CameraHelper создан впервые")
+            Log.d(TAG, "   🎬 CameraHelper создан впервые")
+        } else {
+            Log.d(TAG, "   ♻️ CameraHelper уже существует")
         }
         
         if (cardDetectorHelper == null) {
