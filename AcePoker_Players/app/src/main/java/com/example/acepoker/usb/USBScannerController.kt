@@ -299,13 +299,21 @@ class USBScannerController(
         
         // ПРИОРИТЕТ 1: Используем сохранённый currentDevice
         if (currentDevice != null) {
-            // selectDevice автоматически проверит разрешение:
-            // - Если разрешение уже есть → откроет камеру БЕЗ диалога
-            // - Если нет разрешения → покажет диалог (только первый раз)
             Log.d(TAG, "   🎬 Переоткрываем камеру (сохранённый device): ${currentDevice?.productName}")
-            Log.d(TAG, "   Calling selectDevice()...")
-            cameraHelper?.selectDevice(currentDevice)
-            Log.d(TAG, "   selectDevice() returned. Waiting for callbacks...")
+            
+            // ИСПРАВЛЕНИЕ: Явно запрашиваем разрешение ПЕРЕД selectDevice
+            val hasPermission = cameraHelper?.hasPermission(currentDevice) ?: false
+            Log.d(TAG, "   hasPermission=$hasPermission")
+            
+            if (!hasPermission) {
+                Log.d(TAG, "   📋 Запрашиваем USB разрешение (покажется диалог)...")
+                cameraHelper?.requestPermission(currentDevice)
+                Log.d(TAG, "   requestPermission() вызван. Ждём onDeviceOpen...")
+            } else {
+                Log.d(TAG, "   ✅ Разрешение уже есть, открываем камеру...")
+                cameraHelper?.selectDevice(currentDevice)
+                Log.d(TAG, "   selectDevice() returned. Waiting for callbacks...")
+            }
         } 
         // ПРИОРИТЕТ 2: Если device нет, берём из deviceList
         else {
@@ -315,9 +323,20 @@ class USBScannerController(
                 val freshDevice = deviceList[0]
                 currentDevice = freshDevice  // Сохраняем для будущих перезапусков
                 Log.d(TAG, "   🎬 Первый запуск камеры: ${freshDevice.productName}")
-                Log.d(TAG, "   Calling selectDevice()...")
-                cameraHelper?.selectDevice(freshDevice)
-                Log.d(TAG, "   selectDevice() returned. Waiting for callbacks...")
+                
+                // ИСПРАВЛЕНИЕ: Явно запрашиваем разрешение ПЕРЕД selectDevice
+                val hasPermission = cameraHelper?.hasPermission(freshDevice) ?: false
+                Log.d(TAG, "   hasPermission=$hasPermission")
+                
+                if (!hasPermission) {
+                    Log.d(TAG, "   📋 Запрашиваем USB разрешение (покажется диалог)...")
+                    cameraHelper?.requestPermission(freshDevice)
+                    Log.d(TAG, "   requestPermission() вызван. Ждём onDeviceOpen...")
+                } else {
+                    Log.d(TAG, "   ✅ Разрешение уже есть, открываем камеру...")
+                    cameraHelper?.selectDevice(freshDevice)
+                    Log.d(TAG, "   selectDevice() returned. Waiting for callbacks...")
+                }
             } else {
                 Log.e(TAG, "   ❌ USB камера не найдена в deviceList!")
             }
