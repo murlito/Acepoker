@@ -327,14 +327,16 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- CAMERA PREVIEW WINDOW (увеличенное для тестирования) -->
+    <!-- CAMERA PREVIEW WINDOW (маленькое окно для отладки) -->
     <FrameLayout
         android:id="@+id/cameraContainer"
-        android:layout_width="400dp"
-        android:layout_height="300dp"
-        android:layout_gravity="center"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="80dp"
+        android:layout_marginEnd="16dp"
         android:visibility="gone"
-        android:background="#FF0000"
+        android:background="#AA000000"
         android:elevation="10dp">
         
         <TextureView
