@@ -203,13 +203,14 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             listener = object : com.example.acepoker.usb.USBScannerController.Listener {
                 override fun onCardScanned(card: com.example.acepoker.game.GCard, totalScanned: Int) {
                     runOnUiThread {
-                        // Update state only - NO UI manipulation
-                        if (detectedPocket.size < totalScanned) {
+                        // КРИТИЧНО: Добавляем карту ТОЛЬКО если она ещё не в списке
+                        // Проверяем по индексу totalScanned, а не по размеру detectedPocket!
+                        if (totalScanned > detectedPocket.size && totalScanned <= 2) {
                             detectedPocket.add(card)
+                            Log.d(DEBUG_TAG, "📷 Background scan: карта $totalScanned/2 ДОБАВЛЕНА: ${card.short()}, всего в списке: ${detectedPocket.size}")
+                        } else {
+                            Log.d(DEBUG_TAG, "📷 Background scan: карта $totalScanned/2 ПРОПУЩЕНА: ${card.short()} (detectedPocket.size=${detectedPocket.size})")
                         }
-                        
-                        // Background scanning: silent operation, let safeUiUpdate handle UI
-                        Log.d(DEBUG_TAG, "📷 Background scan: карта $totalScanned/2: ${card.short()}")
                     }
                 }
                 
@@ -364,8 +365,18 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             return
         }
 
+        // КРИТИЧНО: Определяем началась ли НОВАЯ рука (stage изменился на новый или dealer сменился)
+        val isNewHandStarting = (lastState?.stage == "WAITING" || lastState?.stage.isNullOrBlank()) && 
+                                 (newState.stage != "WAITING" && !newState.stage.isNullOrBlank())
+        
         val oldBySeat = lastState?.players?.associateBy { it.seat } ?: emptyMap()
-        val myCardsToPreserve: List<String> = newHoleCards ?: oldBySeat[mySeat]?.cards ?: newState.players.firstOrNull { it.seat == mySeat }?.cards ?: emptyList()
+        
+        // ИСПРАВЛЕНИЕ: НЕ сохраняем старые карты при новой раздаче!
+        val myCardsToPreserve: List<String> = when {
+            newHoleCards != null -> newHoleCards  // Новые карты от сервера
+            isNewHandStarting -> emptyList()  // НОВАЯ РУКА - очищаем старые карты!
+            else -> oldBySeat[mySeat]?.cards ?: newState.players.firstOrNull { it.seat == mySeat }?.cards ?: emptyList()
+        }
         val mergedPlayers = newState.players.map { newP ->
             val oldP = oldBySeat[newP.seat]
             val cards = when {
