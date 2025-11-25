@@ -986,7 +986,7 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
 
     // --- approve/decline (без изменений) ---
     @Synchronized
-    fun approveRequest(req: JoinRequest) {
+    fun approveRequest(req: JoinRequest, approvedStack: Int = req.stack) {
         val writer = pending.remove(req.id)
         if (writer == null) {
             Log.w(TAG, "Не удалось одобрить '${req.name}', writer не найден.")
@@ -1006,8 +1006,8 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
             }
             return
         }
-        Log.i(TAG, "Игрок '${req.name}' одобрен. Садится на место $seat.")
-        val newPlayer = NetPlayer(seat, req.name, req.stack)
+        Log.i(TAG, "Игрок '${req.name}' одобрен с суммой $approvedStack. Садится на место $seat.")
+        val newPlayer = NetPlayer(seat, req.name, approvedStack)
         approved[seat] = writer
         writerToSeat[writer] = seat
         seatPlayers[seat] = newPlayer

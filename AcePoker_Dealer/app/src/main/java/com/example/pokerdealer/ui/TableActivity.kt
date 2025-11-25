@@ -49,10 +49,15 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     // join panel
     private lateinit var joinPanel: View
     private lateinit var tvRequestInfoView: TextView
+    private lateinit var etStackAmount: android.widget.EditText
     private lateinit var btnApproveView: Button
     private lateinit var btnRejectView: Button
     private val pendingQueue = ArrayDeque<JoinRequest>()  // ОЧЕРЕДЬ запросов вместо одного
     private var currentRequest: JoinRequest? = null  // Текущий отображаемый запрос
+    
+    // CSV logger
+    private var dealerLogin: String = ""  // Логин дилера (передаётся из SignUpActivity)
+    private lateinit var csvLogger: com.example.pokerdealer.util.CSVLogger
 
     // USB QR Scanner
     private lateinit var cameraContainer: View
@@ -118,6 +123,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         // join panel
         joinPanel         = findViewById(R.id.joinRequestPanel)
         tvRequestInfoView = findViewById(R.id.tvRequestInfo)
+        etStackAmount     = findViewById(R.id.etStackAmount)
         btnApproveView    = findViewById(R.id.btnApprove)
         btnRejectView     = findViewById(R.id.btnReject)
         joinPanel.visibility = View.GONE
@@ -137,11 +143,40 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         // Join request handlers
         btnApproveView.setOnClickListener {
             currentRequest?.let { req -> 
-                server?.approveRequest(req)
-                Log.d(TAG, "✅ Запрос от ${req.name} одобрен")
+                val stackAmountText = etStackAmount.text.toString().trim()
+                
+                if (stackAmountText.isEmpty()) {
+                    Toast.makeText(this, "⚠️ Please enter stack amount", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                
+                val approvedStack = stackAmountText.toIntOrNull()
+                if (approvedStack == null || approvedStack <= 0) {
+                    Toast.makeText(this, "⚠️ Invalid amount. Must be positive number", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                
+                server?.approveRequest(req, approvedStack)
+                
+                lifecycleScope.launch(Dispatchers.IO) {
+                    try {
+                        csvLogger.logApproval(
+                            dealerLogin = dealerLogin,
+                            playerLogin = req.name,
+                            amount = approvedStack
+                        )
+                    } catch (e: Exception) {
+                        launch(Dispatchers.Main) {
+                            Toast.makeText(this@TableActivity, "⚠️ Failed to log to CSV", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+                
+                Log.d(TAG, "✅ Запрос от ${req.name} одобрен с суммой $approvedStack (CSV logging in background)")
             }
             currentRequest = null
-            showNextRequest()  // Показываем следующий запрос из очереди
+            etStackAmount.text.clear()
+            showNextRequest()
         }
         btnRejectView.setOnClickListener {
             currentRequest?.let { req -> 
@@ -201,8 +236,12 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         seatsLayer.visibility = View.GONE
 
         // server
-        tvDealer.text = intent.getStringExtra("DEALER_NAME") ?: "Dealer"
+        dealerLogin = intent.getStringExtra("DEALER_NAME") ?: "Dealer"
+        tvDealer.text = dealerLogin
         val port = intent.getIntExtra("PORT", 49377)
+        
+        // CSV logger initialization
+        csvLogger = com.example.pokerdealer.util.CSVLogger(this)
 
         val ipToBroadcast = localIp()
         Log.i(TAG, "Мой локальный IP для трансляции: $ipToBroadcast")
@@ -248,12 +287,16 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             // Очередь пуста - скрываем панель
             joinPanel.visibility = View.GONE
             currentRequest = null
+            etStackAmount.text.clear()
             Log.d(TAG, "✅ Очередь запросов пуста")
         } else {
             // Берём следующий запрос из очереди
             currentRequest = pendingQueue.removeFirst()
-            tvRequestInfoView.text = "Player '${currentRequest?.name}' (${currentRequest?.stack}) wants to join... (${pendingQueue.size} more waiting)"
+            val requestedStack = currentRequest?.stack ?: 1000
+            tvRequestInfoView.text = "Player '${currentRequest?.name}' ($requestedStack) wants to join... (${pendingQueue.size} more waiting)"
+            etStackAmount.setText(requestedStack.toString())
             joinPanel.visibility = View.VISIBLE
+            Log.d(TAG, "👀 Показываем запрос от ${currentRequest?.name}, осталось в очереди: ${pendingQueue.size}")
             Log.d(TAG, "👀 Показываем запрос от ${currentRequest?.name}, осталось в очереди: ${pendingQueue.size}")
         }
     }
