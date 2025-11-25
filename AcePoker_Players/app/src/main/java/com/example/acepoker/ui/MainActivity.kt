@@ -1011,17 +1011,20 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     override fun onJoinDeclined(reason: String) {}
 
     override fun onStackApproved(newStack: Int) {
-        Log.d(DEBUG_TAG, "✅ Stack approved by dealer! New stack: $newStack")
+        Log.d(DEBUG_TAG, "✅ MainActivity.onStackApproved called with newStack: $newStack")
         
         // Defensive check: validate newStack
         if (newStack <= 0) {
-            Log.e(DEBUG_TAG, "❌ Invalid newStack received: $newStack (expected positive value)")
+            Log.e(DEBUG_TAG, "❌❌❌ CRITICAL ERROR: Invalid newStack received: $newStack (expected positive value)")
+            Log.e(DEBUG_TAG, "This means JSON parsing failed! Check PokerClient logs for RAW JSON.")
             runOnUiThread {
-                Toast.makeText(this, "⚠️ Error: Invalid stack value from server", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "⚠️ Error: Invalid stack value from server (parsing failed)", Toast.LENGTH_LONG).show()
             }
+            // DO NOT crash - just log and show error
             return
         }
         
+        Log.d(DEBUG_TAG, "✅ Stack validation passed, showing success toast")
         runOnUiThread {
             Toast.makeText(this, "✅ Stack approved! New stack: $newStack", Toast.LENGTH_LONG).show()
         }

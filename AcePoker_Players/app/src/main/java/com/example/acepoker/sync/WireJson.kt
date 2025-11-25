@@ -140,6 +140,7 @@ object WireJson {
 
     fun toAddStackApproval(json: JSONObject): AddStackApproval {
         val newStack = json.optInt("newStack", 0)
+        Log.d("WireJson", "🔍 Parsing add_stack_approval: has 'newStack'=${json.has("newStack")}, value=$newStack, approved=${json.optBoolean("approved", false)}")
         return AddStackApproval(newStack)
     }
 

@@ -75,8 +75,12 @@ class PokerClient(
                             callbacks?.onHoleCards(msg)
                         }
                         "add_stack_approval" -> {
+                            Log.d(TAG, "📥 RAW add_stack_approval JSON: $obj")
                             val msg = WireJson.toAddStackApproval(obj)
-                            Log.d(TAG, "✅ Stack approved! New stack: ${msg.newStack}")
+                            Log.d(TAG, "✅ Stack approved! Parsed newStack: ${msg.newStack}")
+                            if (msg.newStack <= 0) {
+                                Log.e(TAG, "❌ CRITICAL: newStack is ${msg.newStack}, this will fail defensive check!")
+                            }
                             callbacks?.onStackApproved(msg.newStack)
                         }
                         "add_stack_declined" -> {
