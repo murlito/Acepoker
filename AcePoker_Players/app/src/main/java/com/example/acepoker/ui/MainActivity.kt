@@ -158,6 +158,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private var lastScannedStage: String? = null  // Stage когда были отсканированы карты
     // ---------------------------------------------
     
+    // --- SWIPE BLOCKER ---
+    private lateinit var swipeBlocker: View
+    // ---------------------
+    
     // KIOSK MODE УДАЛЕН - все переменные и функции убраны
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -700,10 +704,38 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         raiseSlider = findViewById(R.id.raiseSlider)
         chipStackContainer = findViewById(R.id.chipStackContainer)
         raiseAmountText = findViewById(R.id.raiseAmountText)
+        
+        // Swipe blocker (invisible view at top)
+        swipeBlocker = findViewById(R.id.swipeBlocker)
     }
 
     @SuppressLint("ClickableViewAccessibility")
     private fun setupListeners() {
+
+        // ===============================================
+        // --- SWIPE BLOCKER: Block notification panel swipe ---
+        // ===============================================
+        swipeBlocker.setOnTouchListener { _, event ->
+            // Intercept ALL touch events at the top - block notification panel swipe
+            when (event.action) {
+                MotionEvent.ACTION_DOWN -> {
+                    Log.d(DEBUG_TAG, "🚫 Swipe blocked - touch intercepted at top")
+                    true // Consume the event - don't let it propagate
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    // Block swipe gesture
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    // Show subtle feedback (optional)
+                    Toast.makeText(this, "🔒 Свайп заблокирован", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                else -> true
+            }
+        }
+        Log.d(DEBUG_TAG, "🔒 Swipe blocker configured - notification panel swipe blocked")
+        // =================== END SWIPE BLOCKER ===================
 
         // ===============================================
         // --- ИСПРАВЛЕНИЕ: Логика кнопки "LEAVE" ---
