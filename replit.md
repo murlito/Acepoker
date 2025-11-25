@@ -5,7 +5,22 @@ Android poker application using external USB camera (icspring) to scan QR codes 
 
 ## Recent Changes (November 25, 2025)
 
-### ✅ Latest Update: Dealer Approval System with CSV Logging
+### ✅ Latest Update: Add Stack During Game Feature
+- **Player Feature**: Players can request stack additions between hands (button visible only when stage=WAITING)
+- **Dealer Approval**: Dealer approves/modifies stack requests via dialog (similar to join requests)
+- **CSV Logging**: All stack additions logged with dealer login, timestamp, player name, amount, and initiator type
+- **Real-time Sync**: All players notified of stack changes via broadcast messages
+- **Background Processing**: CSV writes on background thread to prevent UI lag
+
+#### Implementation Details:
+1. ✅ **Protocol**: AddStackRequest (player→dealer), AddStackApproval (dealer→player), StackUpdated (broadcast)
+2. ✅ **Player UI**: Green "ADD STACK" button (180x60dp, top-right corner) visible only during WAITING stage
+3. ✅ **Dealer UI**: Approval dialog with EditText, validation, CSV logging
+4. ✅ **PokerServer**: approveStackRequest(), declineStackRequest(), addStackManually(), broadcastStackUpdate()
+5. ✅ **CSV Format**: dealer_login, timestamp, player_name, amount, initiator_type (player_request/dealer_manual)
+6. ✅ **Sync**: seatPlayers updated → broadcast StackUpdated → broadcastTableState()
+
+### ✅ PREVIOUS: Dealer Approval System with CSV Logging
 - **Feature**: Dealer can now modify player stack amounts before approval
 - **CSV Logging**: All approvals logged with dealer login, timestamp, player login, and approved amount
 - **File Location**: `getExternalFilesDir(DOCUMENTS)/dealer_approvals.csv` (no permissions needed)
@@ -71,10 +86,11 @@ Android poker application using external USB camera (icspring) to scan QR codes 
 - `device_filter.xml` - USB device filter for icspring camera
 
 #### Dealer App (AcePoker_Dealer):
-- `TableActivity.kt` - Dealer table UI with approval dialog and EditText
-- `PokerServer.kt` - TCP server handling player connections and game state
-- `CSVLogger.kt` - Background CSV logging for dealer approvals
+- `TableActivity.kt` - Dealer table UI with join/stack approval dialogs
+- `PokerServer.kt` - TCP server handling player connections, game state, and stack management
+- `CSVLogger.kt` - Background CSV logging for approvals and stack additions
 - `WireJson.kt` - Protocol serialization (JSON-based)
+- `NetModels.kt` - Protocol data classes (AddStackRequest, AddStackApproval, StackUpdated)
 
 ## Configuration
 
@@ -94,12 +110,24 @@ Approval logs saved to:
 - Primary: `getExternalFilesDir(DIRECTORY_DOCUMENTS)/dealer_approvals.csv`
 - Fallback: `filesDir/dealer_approvals.csv`
 
-#### Approval Flow
+#### Join Approval Flow
 1. Player sends join request with stack amount
 2. Dealer sees dialog with EditText pre-filled
 3. Dealer can modify amount or approve as-is
 4. Validation ensures positive integer
 5. On approve: player receives approved amount + CSV logged in background
+
+#### Add Stack Flow (During Game)
+1. Player presses "ADD STACK" button (visible only between hands)
+2. Player enters amount in dialog → validation → request sent to dealer
+3. Dealer sees approval dialog with EditText pre-filled
+4. Dealer can modify amount or approve/decline
+5. On approve:
+   - Player's stack updated in seatPlayers
+   - StackUpdated broadcast to all players
+   - TableState broadcast with new stack
+   - CSV logged with initiator type (player_request)
+6. All players see updated stack immediately
 
 ## Next Steps
 1. Rebuild project in Android Studio
