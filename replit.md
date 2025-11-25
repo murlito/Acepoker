@@ -5,6 +5,20 @@ Android poker application using external USB camera (icspring) to scan QR codes 
 
 ## Recent Changes (November 25, 2025)
 
+### ✅ Latest Update: UI Improvements + Kiosk Security (November 25, 2025)
+- **UI Changes**:
+  - Removed yellow panel (topPanel) from main screen - cleaner look
+  - LEAVE button and game info moved to corners with transparent backgrounds
+  - ADD STACK button redesigned: centered, smaller (200x48dp), MaterialButton with rounded corners and 💰 icon
+- **Kiosk Security**:
+  - Immersive mode prevents swipe exit (system UI auto-hides)
+  - Back button requires PIN (1234) to exit
+  - App hidden from Recent Apps list (excludeFromRecents)
+  - ⚠️ **Home/Recent buttons NOT fully blocked** - requires Device Owner for complete lockdown
+  - USB permission dialog works perfectly (no blocking)
+
+## Recent Changes (November 25, 2025)
+
 ### ✅ Latest Update: Add Stack During Game Feature
 - **Player Feature**: Players can request stack additions between hands (button visible only when stage=WAITING)
 - **Dealer Approval**: Dealer approves/modifies stack requests via dialog (similar to join requests)

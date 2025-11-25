@@ -27,24 +27,61 @@
             app:layout_constraintTop_toTopOf="parent"
             android:contentDescription="@string/app_name"/>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/topPanel"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_panel_gold"
-            android:padding="8dp"
-            app:layout_constraintEnd_toEndOf="parent"
+        <!-- LEAVE button (moved to top-left corner, no yellow background) -->
+        <Button
+            android:id="@+id/btnLeave"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:backgroundTint="@color/btn_red"
+            android:paddingHorizontal="16dp"
+            android:text="LEAVE"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:layout_margin="12dp"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Game info (moved to top-right corner, transparent background) -->
+        <LinearLayout
+            android:id="@+id/textInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:orientation="vertical"
+            android:background="#CC000000"
+            android:padding="8dp"
+            android:layout_margin="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent">
-            <Button android:id="@+id/btnLeave" android:layout_width="wrap_content" android:layout_height="40dp" android:backgroundTint="@color/btn_red" android:paddingHorizontal="16dp" android:text="LEAVE" android:textAllCaps="false" android:textColor="@android:color/white" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-            <LinearLayout android:id="@+id/textInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="end" android:orientation="vertical" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
-                <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pot: 0 | Bet: 0 | Turn: —" android:textColor="@color/ivory" android:textSize="16sp" android:textStyle="bold" />
-                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
-                    <TextView android:id="@+id/tvPot" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="12dp" android:text="Pot 0" android:textColor="@color/ivory" android:textSize="14sp" />
-                    <TextView android:id="@+id/tvBlinds" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Blinds 25-50" android:textColor="@color/ivory" android:textSize="14sp" />
-                </LinearLayout>
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pot: 0 | Bet: 0 | Turn: —"
+                android:textColor="@color/ivory"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/tvPot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:text="Pot 0"
+                    android:textColor="@color/ivory"
+                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/tvBlinds"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Blinds 25-50"
+                    android:textColor="@color/ivory"
+                    android:textSize="14sp" />
             </LinearLayout>
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
 
         <include
             android:id="@+id/boardInclude"
@@ -303,22 +340,24 @@
 
         </LinearLayout>
 
-        <!-- Кнопка ADD STACK (видна только между раздачами) -->
-        <Button
+        <!-- ADD STACK button (centered, modern design) -->
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAddStack"
-            android:layout_width="180dp"
-            android:layout_height="60dp"
-            android:text="ADD STACK"
-            android:textSize="18sp"
+            android:layout_width="200dp"
+            android:layout_height="48dp"
+            android:text="💰 ADD STACK"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="@android:color/white"
-            android:background="#4CAF50"
+            android:backgroundTint="#43A047"
             android:visibility="gone"
             android:elevation="8dp"
+            app:cornerRadius="24dp"
+            app:strokeWidth="0dp"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:layout_marginEnd="24dp"
-            android:layout_marginTop="24dp"/>
+            android:layout_marginTop="16dp"/>
 
         <!-- Скрытый контейнер для chipStack и raiseAmountText (для обратной совместимости) -->
         <FrameLayout

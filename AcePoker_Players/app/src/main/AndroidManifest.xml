@@ -38,6 +38,7 @@
             android:name=".ui.MainActivity"
             android:exported="true"
             android:launchMode="singleInstance"
+            android:excludeFromRecents="true"
             android:showWhenLocked="true"
             android:turnScreenOn="true">
             <intent-filter>

@@ -59,6 +59,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     // Camera permission constants
     private val CAMERA_PERMISSION = Manifest.permission.CAMERA
     private val CAMERA_REQUEST_CODE = 100
+    
+    // Kiosk security flag
+    private var isExitingApp = false  // true when user entered correct PIN
 
     // --- КОНСТАНТЫ ДЛЯ ФИШЕК ---
     private val chipDrawables = mapOf(
@@ -188,6 +191,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         setupListeners()
         storeInitialCardPositions()
         setupActionBlock() // <-- Вызываем настройку анимации
+        
+        // Setup kiosk security (prevent exit via Home/Recent Apps)
+        setupKioskSecurity()
         
         // Initialize USB Camera Service
         usbCameraService = com.example.acepoker.usb.USBCameraService(this)
@@ -1665,6 +1671,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
     }
     
+    private fun setupKioskSecurity() {
+        Log.d(DEBUG_TAG, "🔒 Kiosk security initialized")
+        Log.d(DEBUG_TAG, "   - Immersive mode: ON (hides system UI)")
+        Log.d(DEBUG_TAG, "   - Back button: Password protected (PIN: 1234)")
+        Log.d(DEBUG_TAG, "   - Recent apps: Hidden (excludeFromRecents)")
+        Log.d(DEBUG_TAG, "   ⚠️  Home/Recent buttons cannot be fully blocked without Device Owner")
+        Log.d(DEBUG_TAG, "   ℹ️  For full kiosk mode, configure Device Owner via ADB")
+    }
+    
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         // Intercept Back button - show password dialog instead of exiting
@@ -1694,6 +1709,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             if (enteredPin == CORRECT_PIN) {
                 Log.d(DEBUG_TAG, "✅ Correct PIN - allowing exit")
                 Toast.makeText(this, "✅ Выход разрешен", Toast.LENGTH_SHORT).show()
+                
+                // Set flag to allow app exit
+                isExitingApp = true
                 
                 // Disconnect from server and return to SignUp
                 client?.disconnect()
