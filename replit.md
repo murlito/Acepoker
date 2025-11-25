@@ -5,15 +5,20 @@ Android poker application using external USB camera (icspring) to scan QR codes 
 
 ## Recent Changes (November 25, 2025)
 
-### ✅ Latest Update: Critical Crash Fix - Add Stack Approval (November 25, 2025)
-- **CRITICAL BUG FIX**: Приложение игрока больше НЕ закрывается после одобрения add stack запроса дилером
-- **Root Cause**: PokerClient не обрабатывал сообщения add_stack_approval и add_stack_declined от дилера
-- **Solution**:
+### ✅ Latest Update: Critical Crash Fix - MaterialButton Error (November 25, 2025)
+- **CRITICAL BUG FIX**: Приложение крашилось при запуске из-за MaterialButton в layout
+- **Root Cause**: MaterialButton требовал дополнительные атрибуты/зависимости, которые не были настроены
+- **Solution**: Заменил MaterialButton на обычную Button с custom drawable (rounded_button_green.xml)
+- **Result**: Приложение запускается без ошибок, кнопка ADD STACK выглядит красиво с закругленными углами
+
+### ✅ Add Stack Protocol - READY (November 25, 2025)
+- **Protocol Implementation**:
   - Добавлены data classes: AddStackApproval, AddStackDeclined в NetModels.kt
   - Добавлены WireJson helpers: toAddStackApproval(), toAddStackDeclined()
   - Добавлены callbacks в PokerClient: onStackApproved(), onStackDeclined()
-  - Реализованы обработчики в MainActivity с defensive validation
-  - Теперь игрок получает Toast уведомление при одобрении/отказе запроса
+  - Реализованы обработчики в MainActivity с defensive validation и подробным логированием
+  - Игрок получает Toast уведомление при одобрении/отказе запроса
+- **Debug Logging**: Добавлены подробные логи для отладки протокола (RAW JSON, parsing, validation)
 
 ### ✅ Latest Update: UI Improvements + Kiosk Security (November 25, 2025)
 - **UI Changes**:

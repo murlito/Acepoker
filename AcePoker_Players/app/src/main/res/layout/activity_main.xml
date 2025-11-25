@@ -341,7 +341,7 @@
         </LinearLayout>
 
         <!-- ADD STACK button (centered, modern design) -->
-        <com.google.android.material.button.MaterialButton
+        <Button
             android:id="@+id/btnAddStack"
             android:layout_width="200dp"
             android:layout_height="48dp"
@@ -349,11 +349,9 @@
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="@android:color/white"
-            android:backgroundTint="#43A047"
+            android:background="@drawable/rounded_button_green"
             android:visibility="gone"
             android:elevation="8dp"
-            app:cornerRadius="24dp"
-            app:strokeWidth="0dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"

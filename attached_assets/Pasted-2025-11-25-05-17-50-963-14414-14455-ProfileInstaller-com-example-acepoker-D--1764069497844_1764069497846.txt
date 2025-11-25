@@ -1,0 +1,216 @@
+2025-11-25 05:17:50.963 14414-14455 ProfileInstaller        com.example.acepoker                 D  Installing profile for com.example.acepoker
+2025-11-25 05:17:54.821 14414-14414 OnlinePlayerActivity    com.example.acepoker                 D  Начинаем поиск дилера (таймаут увеличен до 20 сек)...
+2025-11-25 05:17:54.821 14414-14414 OnlinePlayerActivity    com.example.acepoker                 D  🔄 Попытка 1 из 2...
+2025-11-25 05:17:54.863 14414-14463 mali_gralloc            com.example.acepoker                 D  register: id=3af000004eb, handle=0xb40000708460fdd0, importpid=14414
+2025-11-25 05:17:54.864 14414-14463 mali_gralloc            com.example.acepoker                 D  register: id=3af000004ec, handle=0xb400007084610910, importpid=14414
+2025-11-25 05:17:54.865 14414-14463 mali_gralloc            com.example.acepoker                 D  register: id=3af000004ed, handle=0xb400007084610130, importpid=14414
+2025-11-25 05:17:54.887 14414-14414 Choreographer           com.example.acepoker                 W  Already have a pending vsync event.  There should only be one at a time.
+2025-11-25 05:17:55.050 14414-14414 VRI[SignUpActivity]     com.example.acepoker                 D  visibilityChanged oldVisibility=true newVisibility=false
+2025-11-25 05:17:55.074 14414-14430 mali_gralloc            com.example.acepoker                 D  unregister: id=3af000004e9, handle=0xb400007084605990, base=0x0, importpid=14414, clone_count=0
+2025-11-25 05:17:55.079 14414-14458 mali_gralloc            com.example.acepoker                 D  unregister: id=3af000004e8, handle=0xb400007084603e90, base=0x0, importpid=14414, clone_count=0
+2025-11-25 05:17:55.080 14414-14458 mali_gralloc            com.example.acepoker                 D  unregister: id=3af000004ea, handle=0xb400007084609770, base=0x0, importpid=14414, clone_count=0
+2025-11-25 05:17:56.406 14414-14459 Discovery               com.example.acepoker                 D  RX 'ACE_POKER;192.168.1.195;49377' from 192.168.1.195
+2025-11-25 05:17:56.406 14414-14459 Discovery               com.example.acepoker                 D  dealer found: 192.168.1.195:49377
+2025-11-25 05:17:56.408 14414-14414 OnlinePlayerActivity    com.example.acepoker                 D  ✅ Дилер найден после 1 попыток: 192.168.1.195:49377
+2025-11-25 05:17:56.410 14414-14414 OnlinePlayerActivity    com.example.acepoker                 D  Создаем PokerClient для игрока 'Murad'
+2025-11-25 05:17:56.414 14414-14414 ConnectionHolder        com.example.acepoker                 D  Client ATTACHED
+2025-11-25 05:17:56.414 14414-14414 OnlinePlayerActivity    com.example.acepoker                 D  Клиент создан и слушает ответы. Ждем ответа от сервера.
+2025-11-25 05:17:56.438 14414-14414 OnlinePlayerActivity    com.example.acepoker                 D  onConnected: Соединение установлено. Отправлен запрос. Ждем одобрения дилера...
+2025-11-25 05:17:56.440 14414-14414 OnlinePlayerActivity    com.example.acepoker                 D  ⏱️ Запущен таймер retry (15 сек)
+2025-11-25 05:17:58.956 14414-14459 SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"seat":1,"tableState":{"activeSeat":-1,"bigBlind":50,"board":[],"canStart":true,"minRaise":50,"players":[{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Asimsn","seat":0,"stack":3605},{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Murad","seat":1,"stack":1000},{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Gc GG","seat":2,"stack":1514},{"allIn":false,"bet":0,"cards":[],"folded":true,"name":"Nicat","seat":3,"stack":1000}],"pot":0,"smallBlind":25,"stage":"WAITING","toCall":0}}
+2025-11-25 05:17:58.962 14414-14414 OnlinePlayerActivity    com.example.acepoker                 D  !!! ПОЛУЧЕН ОТВЕТ 'onJoinApproved' !!! Место: 1. Переходим на стол...
+2025-11-25 05:17:58.963 14414-14414 OnlinePlayerActivity    com.example.acepoker                 D  ⏱️ Таймер retry отменён
+2025-11-25 05:17:58.965 14414-14459 SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"activeSeat":-1,"bigBlind":50,"board":[],"canStart":true,"minRaise":50,"players":[{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Asimsn","seat":0,"stack":3605},{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Murad","seat":1,"stack":1000},{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Gc GG","seat":2,"stack":1514},{"allIn":false,"bet":0,"cards":[],"folded":true,"name":"Nicat","seat":3,"stack":1000}],"pot":0,"smallBlind":25,"stage":"WAITING","toCall":0}
+2025-11-25 05:17:58.966 14414-14414 OnlinePlayerActivity    com.example.acepoker                 D  Создаем Intent для перехода на MainActivity.
+2025-11-25 05:17:59.083 14414-14414 POKER_DEBUG             com.example.acepoker                 D  --- MainActivity.kt ЗАПУЩЕНА (ВЕРСИЯ БЕЗ КАМЕРЫ, ИСПРАВЛЕНА ОШИBKА ДИЛЕРА) ---
+2025-11-25 05:17:59.340 14414-14414 TransactionExecutor     com.example.acepoker                 E  Failed to execute the transaction: tId:-1973878014 ClientTransaction{
+                                                                                                    tId:-1973878014   transactionItems=[
+                                                                                                    tId:-1973878014     LaunchActivityItem{activityToken=android.os.BinderProxy@259d9cf,intent=Intent { flg=0x34800000 cmp=com.example.acepoker/.ui.MainActivity (has extras) },ident=62031168,info=ActivityInfo{70f190a com.example.acepoker.ui.MainActivity},curConfig={1.0 ?mcc0mnc [en_US] ldltr sw601dp w962dp h553dp 213dpi lrg land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 800) mAppBounds=Rect(0, 0 - 1280, 736) mMaxBounds=Rect(0, 0 - 1280, 800) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.8 fontWeightAdjustment=0},overrideConfig={1.0 ?mcc0mnc [en_US] ldltr sw601dp w962dp h553dp 213dpi lrg land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 800) mAppBounds=Rect(0, 0 - 1280, 736) mMaxBounds=Rect(0, 0 - 1280, 800) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90} s.2 fontWeightAdjustment=0},deviceId=0,referrer=com.example.acepoker,procState=2,state=null,persistentState=null,pendingResults=null,pendingNewIntents=null,sceneTransitionInfo=null,profilerInfo=null,assistToken=android.os.BinderProxy@16825f,shareableActivityToken=android.os.BinderProxy@9c8a4ac,activityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1280, 800), taskFragmentBounds=Rect(0, 0 - 1280, 800)}}
+                                                                                                    tId:-1973878014     ResumeActivityItem{mActivityToken=android.os.BinderProxy@259d9cf,procState=-1,updateProcState=false,isForward=true,shouldSendCompatFakeFocus=false}
+                                                                                                    tId:-1973878014     Target activity: com.example.acepoker.ui.MainActivity
+                                                                                                    tId:-1973878014   ]
+                                                                                                    tId:-1973878014 }
+2025-11-25 05:17:59.340 14414-14414 AndroidRuntime          com.example.acepoker                 D  Shutting down VM
+2025-11-25 05:17:59.348 14414-14414 AndroidRuntime          com.example.acepoker                 E  FATAL EXCEPTION: main (Ask Gemini)
+                                                                                                    Process: com.example.acepoker, PID: 14414
+                                                                                                    java.lang.RuntimeException: Unable to start activity ComponentInfo{com.example.acepoker/com.example.acepoker.ui.MainActivity}: android.view.InflateException: Binary XML file line #360 in com.example.acepoker:layout/activity_main: Binary XML file line #360 in com.example.acepoker:layout/activity_main: Error inflating class com.google.android.material.button.MaterialButton
+                                                                                                    	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4119)
+                                                                                                    	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4306)
+                                                                                                    	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+                                                                                                    	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2695)
+                                                                                                    	at android.os.Handler.dispatchMessage(Handler.java:107)
+                                                                                                    	at android.os.Looper.loopOnce(Looper.java:232)
+                                                                                                    	at android.os.Looper.loop(Looper.java:317)
+                                                                                                    	at android.app.ActivityThread.main(ActivityThread.java:8842)
+                                                                                                    	at java.lang.reflect.Method.invoke(Native Method)
+                                                                                                    	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:681)
+                                                                                                    	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:902)
+                                                                                                    Caused by: android.view.InflateException: Binary XML file line #360 in com.example.acepoker:layout/activity_main: Binary XML file line #360 in com.example.acepoker:layout/activity_main: Error inflating class com.google.android.material.button.MaterialButton
+                                                                                                    Caused by: android.view.InflateException: Binary XML file line #360 in com.example.acepoker:layout/activity_main: Error inflating class com.google.android.material.button.MaterialButton
+                                                                                                    Caused by: java.lang.reflect.InvocationTargetException
+                                                                                                    	at java.lang.reflect.Constructor.newInstance0(Native Method)
+                                                                                                    	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+                                                                                                    	at android.view.LayoutInflater.createView(LayoutInflater.java:742)
+                                                                                                    	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:894)
+                                                                                                    	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:849)
+                                                                                                    	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1011)
+                                                                                                    	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:972)
+                                                                                                    	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1014)
+                                                                                                    	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:972)
+                                                                                                    	at android.view.LayoutInflater.inflate(LayoutInflater.java:570)
+                                                                                                    	at android.view.LayoutInflater.inflate(LayoutInflater.java:462)
+                                                                                                    	at android.view.LayoutInflater.inflate(LayoutInflater.java:413)
+                                                                                                    	at androidx.appcompat.app.AppCompatDelegateImpl.setContentView(AppCompatDelegateImpl.java:751)
+                                                                                                    	at androidx.appcompat.app.AppCompatActivity.setContentView(AppCompatActivity.java:197)
+                                                                                                    	at com.example.acepoker.ui.MainActivity.onCreate(MainActivity.kt:174)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9064)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9042)
+                                                                                                    	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+                                                                                                    	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4100)
+                                                                                                    	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4306)
+                                                                                                    	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+                                                                                                    	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2695)
+                                                                                                    	at android.os.Handler.dispatchMessage(Handler.java:107)
+                                                                                                    	at android.os.Looper.loopOnce(Looper.java:232)
+2025-11-25 05:17:59.350 14414-14414 AndroidRuntime          com.example.acepoker                 E  	at android.os.Looper.loop(Looper.java:317) (Ask Gemini)
+                                                                                                    	at android.app.ActivityThread.main(ActivityThread.java:8842)
+                                                                                                    	at java.lang.reflect.Method.invoke(Native Method)
+                                                                                                    	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:681)
+                                                                                                    	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:902)
+                                                                                                    Caused by: java.lang.IllegalArgumentException: The style on this component requires your app theme to be Theme.MaterialComponents (or a descendant).
+                                                                                                    	at com.google.android.material.internal.ThemeEnforcement.checkTheme(ThemeEnforcement.java:247)
+                                                                                                    	at com.google.android.material.internal.ThemeEnforcement.checkMaterialTheme(ThemeEnforcement.java:216)
+                                                                                                    	at com.google.android.material.internal.ThemeEnforcement.checkCompatibleTheme(ThemeEnforcement.java:144)
+                                                                                                    	at com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(ThemeEnforcement.java:76)
+                                                                                                    	at com.google.android.material.button.MaterialButton.<init>(MaterialButton.java:239)
+                                                                                                    	at com.google.android.material.button.MaterialButton.<init>(MaterialButton.java:230)
+                                                                                                    	... 32 more
+2025-11-25 05:17:59.372 14414-14414 Process                 com.example.acepoker                 I  Sending signal. PID: 14414 SIG: 9
+---------------------------- PROCESS ENDED (14414) for package com.example.acepoker ----------------------------
+---------------------------- PROCESS STARTED (14466) for package com.example.acepoker ----------------------------
+2025-11-25 05:17:59.776 14466-14466 CompatChangeReporter    com.example.acepoker                 D  Compat change id reported: 242716250; UID 10224; state: ENABLED
+2025-11-25 05:18:00.136 14466-14466 nativeloader            com.example.acepoker                 D  Configuring clns-7 for other apk /data/app/~~x7dFZCq5ZW8FeHe7dc9FSg==/com.example.acepoker-QNTCQxxWCBCYhAbuHloA4A==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~x7dFZCq5ZW8FeHe7dc9FSg==/com.example.acepoker-QNTCQxxWCBCYhAbuHloA4A==/lib/arm64:/data/app/~~x7dFZCq5ZW8FeHe7dc9FSg==/com.example.acepoker-QNTCQxxWCBCYhAbuHloA4A==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.example.acepoker
+2025-11-25 05:18:00.152 14466-14466 GraphicsEnvironment     com.example.acepoker                 V  Currently set values for:
+2025-11-25 05:18:00.152 14466-14466 GraphicsEnvironment     com.example.acepoker                 V    angle_gl_driver_selection_pkgs=[]
+2025-11-25 05:18:00.152 14466-14466 GraphicsEnvironment     com.example.acepoker                 V    angle_gl_driver_selection_values=[]
+2025-11-25 05:18:00.152 14466-14466 GraphicsEnvironment     com.example.acepoker                 V  Global.Settings values are invalid: number of packages: 0, number of values: 0
+2025-11-25 05:18:00.152 14466-14466 GraphicsEnvironment     com.example.acepoker                 V  Neither updatable production driver nor prerelease driver is supported.
+2025-11-25 05:18:00.200 14466-14466 nativeloader            com.example.acepoker                 D  Load libunipnp_jni.so using system ns (caller=/system_ext/framework/unipnp-framework.jar): ok
+2025-11-25 05:18:00.231 14466-14487 UniResources            com.example.acepoker                 D  cache res/drawable-nodpi-v4/bg_signup.png for com.example.acepoker
+2025-11-25 05:18:00.231 14466-14487 ActivityThread          com.example.acepoker                 D  success preload drawable 2131165326 for com.example.acepoker
+2025-11-25 05:18:00.246 14466-14488 vulkan                  com.example.acepoker                 D  searching for layers in '/data/app/~~x7dFZCq5ZW8FeHe7dc9FSg==/com.example.acepoker-QNTCQxxWCBCYhAbuHloA4A==/lib/arm64'
+2025-11-25 05:18:00.247 14466-14488 vulkan                  com.example.acepoker                 D  searching for layers in '/data/app/~~x7dFZCq5ZW8FeHe7dc9FSg==/com.example.acepoker-QNTCQxxWCBCYhAbuHloA4A==/base.apk!/lib/arm64-v8a'
+2025-11-25 05:18:00.243 14466-14466 RenderThread            com.example.acepoker                 W  type=1400 audit(0.0:1210): avc:  denied  { read } for  name="large_page_conf" dev="sysfs" ino=52059 scontext=u:r:untrusted_app:s0:c224,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=0 app=com.example.acepoker
+2025-11-25 05:18:00.317 14466-14466 AppCompatDelegate       com.example.acepoker                 D  Checking for metadata for AppLocalesMetadataHolderService : Service not found
+2025-11-25 05:18:00.390 14466-14466 xample.acepoker         com.example.acepoker                 I  hiddenapi: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+2025-11-25 05:18:00.479 14466-14466 POKER_DEBUG             com.example.acepoker                 D  ✅ SignUpActivity started - KIOSK MODE DISABLED
+2025-11-25 05:18:00.533 14466-14466 HWUI                    com.example.acepoker                 W  Unknown dataspace 0
+2025-11-25 05:18:00.611 14466-14466 xample.acepoker         com.example.acepoker                 I  hook_module_init libgui_unisoc_utils.so over, map size:3, library handle:0x86ac3d0464b23bcf
+2025-11-25 05:18:00.611 14466-14466 UnisocBufferQueueHelper com.example.acepoker                 I  Unisoc-Graphics: UnisocBufferQueueHelper create, this:0xb4000071445e74e0, size:88
+2025-11-25 05:18:00.611 14466-14466 xample.acepoker         com.example.acepoker                 I  createUnisocBufferQueueHelperFactory success, get instance 0xb4000071445e74e0
+2025-11-25 05:18:00.611 14466-14466 xample.acepoker         com.example.acepoker                 I  Unisoc-Graphics: UnisocFrameRecord create, this:0xb4000071b461a1b0, size:296, enable:0
+2025-11-25 05:18:00.611 14466-14466 xample.acepoker         com.example.acepoker                 I  createUnisocFrameRecordFactory success, get instance 0xb4000071b461a1b0
+2025-11-25 05:18:00.622 14466-14507 mali_gralloc            com.example.acepoker                 D  register: id=3af000004f6, handle=0xb400007084609bf0, importpid=14466
+2025-11-25 05:18:00.624 14466-14507 mali_gralloc            com.example.acepoker                 D  register: id=3af000004f7, handle=0xb4000070846090b0, importpid=14466
+2025-11-25 05:18:00.625 14466-14507 mali_gralloc            com.example.acepoker                 D  register: id=3af000004f8, handle=0xb400007084608690, importpid=14466
+2025-11-25 05:18:00.669 14466-14466 Choreographer           com.example.acepoker                 W  Already have a pending vsync event.  There should only be one at a time.
+2025-11-25 05:18:00.808 14466-14471 xample.acepoker         com.example.acepoker                 I  Compiler allocated 4134KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+2025-11-25 05:18:01.303 14466-14471 xample.acepoker         com.example.acepoker                 I  Compiler allocated 6495KB to compile void android.view.ViewRootImpl.performTraversals()
+2025-11-25 05:18:02.213 14466-14466 OnlinePlayerActivity    com.example.acepoker                 D  Начинаем поиск дилера (таймаут увеличен до 20 сек)...
+2025-11-25 05:18:02.213 14466-14466 OnlinePlayerActivity    com.example.acepoker                 D  🔄 Попытка 1 из 2...
+2025-11-25 05:18:02.256 14466-14517 mali_gralloc            com.example.acepoker                 D  register: id=3af000004f9, handle=0xb40000708460e510, importpid=14466
+2025-11-25 05:18:02.258 14466-14517 mali_gralloc            com.example.acepoker                 D  register: id=3af000004fa, handle=0xb40000708460f050, importpid=14466
+2025-11-25 05:18:02.259 14466-14517 mali_gralloc            com.example.acepoker                 D  register: id=3af000004fb, handle=0xb400007084610b50, importpid=14466
+2025-11-25 05:18:02.279 14466-14466 Choreographer           com.example.acepoker                 W  Already have a pending vsync event.  There should only be one at a time.
+2025-11-25 05:18:02.437 14466-14466 VRI[SignUpActivity]     com.example.acepoker                 D  visibilityChanged oldVisibility=true newVisibility=false
+2025-11-25 05:18:02.450 14466-14478 mali_gralloc            com.example.acepoker                 D  unregister: id=3af000004f7, handle=0xb4000070846090b0, base=0x0, importpid=14466, clone_count=0
+2025-11-25 05:18:02.469 14466-14477 mali_gralloc            com.example.acepoker                 D  unregister: id=3af000004f6, handle=0xb400007084609bf0, base=0x0, importpid=14466, clone_count=0
+2025-11-25 05:18:02.470 14466-14477 mali_gralloc            com.example.acepoker                 D  unregister: id=3af000004f8, handle=0xb400007084608690, base=0x0, importpid=14466, clone_count=0
+2025-11-25 05:18:02.598 14466-14514 Discovery               com.example.acepoker                 D  RX 'ACE_POKER;192.168.1.195;49377' from 192.168.1.195
+2025-11-25 05:18:02.599 14466-14514 Discovery               com.example.acepoker                 D  dealer found: 192.168.1.195:49377
+2025-11-25 05:18:02.600 14466-14466 OnlinePlayerActivity    com.example.acepoker                 D  ✅ Дилер найден после 1 попыток: 192.168.1.195:49377
+2025-11-25 05:18:02.603 14466-14466 OnlinePlayerActivity    com.example.acepoker                 D  Создаем PokerClient для игрока 'Murad'
+2025-11-25 05:18:02.605 14466-14466 ConnectionHolder        com.example.acepoker                 D  Client ATTACHED
+2025-11-25 05:18:02.605 14466-14466 OnlinePlayerActivity    com.example.acepoker                 D  Клиент создан и слушает ответы. Ждем ответа от сервера.
+2025-11-25 05:18:02.627 14466-14466 OnlinePlayerActivity    com.example.acepoker                 D  onConnected: Соединение установлено. Отправлен запрос. Ждем одобрения дилера...
+2025-11-25 05:18:02.628 14466-14466 OnlinePlayerActivity    com.example.acepoker                 D  ⏱️ Запущен таймер retry (15 сек)
+2025-11-25 05:18:03.828 14466-14514 SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"seat":1,"tableState":{"activeSeat":-1,"bigBlind":50,"board":[],"canStart":true,"minRaise":50,"players":[{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Asimsn","seat":0,"stack":3605},{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Murad","seat":1,"stack":1000},{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Gc GG","seat":2,"stack":1514},{"allIn":false,"bet":0,"cards":[],"folded":true,"name":"Nicat","seat":3,"stack":1000}],"pot":0,"smallBlind":25,"stage":"WAITING","toCall":0}}
+2025-11-25 05:18:03.835 14466-14466 OnlinePlayerActivity    com.example.acepoker                 D  !!! ПОЛУЧЕН ОТВЕТ 'onJoinApproved' !!! Место: 1. Переходим на стол...
+2025-11-25 05:18:03.835 14466-14466 OnlinePlayerActivity    com.example.acepoker                 D  ⏱️ Таймер retry отменён
+2025-11-25 05:18:03.837 14466-14466 OnlinePlayerActivity    com.example.acepoker                 D  Создаем Intent для перехода на MainActivity.
+2025-11-25 05:18:03.878 14466-14514 SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"activeSeat":-1,"bigBlind":50,"board":[],"canStart":true,"minRaise":50,"players":[{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Asimsn","seat":0,"stack":3605},{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Murad","seat":1,"stack":1000},{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Gc GG","seat":2,"stack":1514},{"allIn":false,"bet":0,"cards":[],"folded":true,"name":"Nicat","seat":3,"stack":1000}],"pot":0,"smallBlind":25,"stage":"WAITING","toCall":0}
+2025-11-25 05:18:03.968 14466-14466 POKER_DEBUG             com.example.acepoker                 D  --- MainActivity.kt ЗАПУЩЕНА (ВЕРСИЯ БЕЗ КАМЕРЫ, ИСПРАВЛЕНА ОШИBKА ДИЛЕРА) ---
+2025-11-25 05:18:04.225 14466-14466 TransactionExecutor     com.example.acepoker                 E  Failed to execute the transaction: tId:684207793 ClientTransaction{
+                                                                                                    tId:684207793   transactionItems=[
+                                                                                                    tId:684207793     LaunchActivityItem{activityToken=android.os.BinderProxy@97b1030,intent=Intent { flg=0x34800000 cmp=com.example.acepoker/.ui.MainActivity (has extras) },ident=169390448,info=ActivityInfo{16825f com.example.acepoker.ui.MainActivity},curConfig={1.0 ?mcc0mnc [en_US] ldltr sw601dp w962dp h553dp 213dpi lrg land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 800) mAppBounds=Rect(0, 0 - 1280, 736) mMaxBounds=Rect(0, 0 - 1280, 800) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.8 fontWeightAdjustment=0},overrideConfig={1.0 ?mcc0mnc [en_US] ldltr sw601dp w962dp h553dp 213dpi lrg land finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1280, 800) mAppBounds=Rect(0, 0 - 1280, 736) mMaxBounds=Rect(0, 0 - 1280, 800) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90} s.2 fontWeightAdjustment=0},deviceId=0,referrer=com.example.acepoker,procState=2,state=null,persistentState=null,pendingResults=null,pendingNewIntents=null,sceneTransitionInfo=null,profilerInfo=null,assistToken=android.os.BinderProxy@5e40080,shareableActivityToken=android.os.BinderProxy@d3b66b9,activityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1280, 800), taskFragmentBounds=Rect(0, 0 - 1280, 800)}}
+                                                                                                    tId:684207793     ResumeActivityItem{mActivityToken=android.os.BinderProxy@97b1030,procState=-1,updateProcState=false,isForward=true,shouldSendCompatFakeFocus=false}
+                                                                                                    tId:684207793     Target activity: com.example.acepoker.ui.MainActivity
+                                                                                                    tId:684207793   ]
+                                                                                                    tId:684207793 }
+2025-11-25 05:18:04.226 14466-14466 AndroidRuntime          com.example.acepoker                 D  Shutting down VM
+2025-11-25 05:18:04.233 14466-14466 AndroidRuntime          com.example.acepoker                 E  FATAL EXCEPTION: main (Ask Gemini)
+                                                                                                    Process: com.example.acepoker, PID: 14466
+                                                                                                    java.lang.RuntimeException: Unable to start activity ComponentInfo{com.example.acepoker/com.example.acepoker.ui.MainActivity}: android.view.InflateException: Binary XML file line #360 in com.example.acepoker:layout/activity_main: Binary XML file line #360 in com.example.acepoker:layout/activity_main: Error inflating class com.google.android.material.button.MaterialButton
+                                                                                                    	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4119)
+                                                                                                    	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4306)
+                                                                                                    	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+                                                                                                    	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2695)
+                                                                                                    	at android.os.Handler.dispatchMessage(Handler.java:107)
+                                                                                                    	at android.os.Looper.loopOnce(Looper.java:232)
+                                                                                                    	at android.os.Looper.loop(Looper.java:317)
+                                                                                                    	at android.app.ActivityThread.main(ActivityThread.java:8842)
+                                                                                                    	at java.lang.reflect.Method.invoke(Native Method)
+                                                                                                    	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:681)
+                                                                                                    	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:902)
+                                                                                                    Caused by: android.view.InflateException: Binary XML file line #360 in com.example.acepoker:layout/activity_main: Binary XML file line #360 in com.example.acepoker:layout/activity_main: Error inflating class com.google.android.material.button.MaterialButton
+                                                                                                    Caused by: android.view.InflateException: Binary XML file line #360 in com.example.acepoker:layout/activity_main: Error inflating class com.google.android.material.button.MaterialButton
+                                                                                                    Caused by: java.lang.reflect.InvocationTargetException
+                                                                                                    	at java.lang.reflect.Constructor.newInstance0(Native Method)
+                                                                                                    	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+                                                                                                    	at android.view.LayoutInflater.createView(LayoutInflater.java:742)
+                                                                                                    	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:894)
+                                                                                                    	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:849)
+                                                                                                    	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1011)
+                                                                                                    	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:972)
+                                                                                                    	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1014)
+                                                                                                    	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:972)
+                                                                                                    	at android.view.LayoutInflater.inflate(LayoutInflater.java:570)
+                                                                                                    	at android.view.LayoutInflater.inflate(LayoutInflater.java:462)
+                                                                                                    	at android.view.LayoutInflater.inflate(LayoutInflater.java:413)
+                                                                                                    	at androidx.appcompat.app.AppCompatDelegateImpl.setContentView(AppCompatDelegateImpl.java:751)
+                                                                                                    	at androidx.appcompat.app.AppCompatActivity.setContentView(AppCompatActivity.java:197)
+                                                                                                    	at com.example.acepoker.ui.MainActivity.onCreate(MainActivity.kt:174)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9064)
+                                                                                                    	at android.app.Activity.performCreate(Activity.java:9042)
+                                                                                                    	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+                                                                                                    	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4100)
+                                                                                                    	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4306)
+                                                                                                    	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+                                                                                                    	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+                                                                                                    	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2695)
+                                                                                                    	at android.os.Handler.dispatchMessage(Handler.java:107)
+                                                                                                    	at android.os.Looper.loopOnce(Looper.java:232)
+2025-11-25 05:18:04.236 14466-14466 AndroidRuntime          com.example.acepoker                 E  	at android.os.Looper.loop(Looper.java:317) (Ask Gemini)
+                                                                                                    	at android.app.ActivityThread.main(ActivityThread.java:8842)
+                                                                                                    	at java.lang.reflect.Method.invoke(Native Method)
+                                                                                                    	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:681)
+                                                                                                    	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:902)
+                                                                                                    Caused by: java.lang.IllegalArgumentException: The style on this component requires your app theme to be Theme.MaterialComponents (or a descendant).
+                                                                                                    	at com.google.android.material.internal.ThemeEnforcement.checkTheme(ThemeEnforcement.java:247)
+                                                                                                    	at com.google.android.material.internal.ThemeEnforcement.checkMaterialTheme(ThemeEnforcement.java:216)
+                                                                                                    	at com.google.android.material.internal.ThemeEnforcement.checkCompatibleTheme(ThemeEnforcement.java:144)
+                                                                                                    	at com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(ThemeEnforcement.java:76)
+                                                                                                    	at com.google.android.material.button.MaterialButton.<init>(MaterialButton.java:239)
+                                                                                                    	at com.google.android.material.button.MaterialButton.<init>(MaterialButton.java:230)
+                                                                                                    	... 32 more
