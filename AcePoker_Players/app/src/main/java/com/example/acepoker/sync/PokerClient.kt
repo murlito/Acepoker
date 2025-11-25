@@ -91,9 +91,9 @@ class PokerClient(
                 writer?.let {
                     val msg = json.toString()
                     it.write(msg)
-                    it.newLine() // <-- Это очень важно для readLine() на сервере
+                    it.newLine()
                     it.flush()
-                    Log.d(TAG, "Sent: $msg") // Этот лог покажет, что мы ОТПРАВИЛИ
+                    Log.d(TAG, "Sent: $msg")
                 } ?: Log.w(TAG, "Cannot send, writer is null.")
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to send message: ${json.optString("type")}", e)
@@ -102,13 +102,9 @@ class PokerClient(
         }
     }
 
-    // =================== ГЛАВНОЕ ИСПРАВЛЕНИЕ ЗДЕСЬ ===================
-    //
-    //    Мы меняем "action" на "type", чтобы сервер нас понял
-    //
     fun fold() {
         Log.d(TAG, "--- INSIDE PokerClient.fold() ---")
-        val json = JSONObject().put("type", "fold") // <-- ИСПРАВЛЕНО
+        val json = JSONObject().put("type", "fold")
         sendJson(json)
     }
 
@@ -126,11 +122,9 @@ class PokerClient(
 
     fun raise(amount: Int) {
         Log.d(TAG, "--- INSIDE PokerClient.raise() ---")
-        val json = JSONObject().put("type", "raise").put("amount", amount) // <-- ИСПРАВЛЕНО
+        val json = JSONObject().put("type", "raise").put("amount", amount)
         sendJson(json)
     }
-    // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
-
 
     fun leaveGame() {
         scope.launch {
@@ -138,8 +132,6 @@ class PokerClient(
             sendJson(json)
         }
     }
-
-    fun disconnect() {
 
     fun requestAddStack(amount: Int) {
         Log.d(TAG, "--- INSIDE PokerClient.requestAddStack(amount=$amount) ---")

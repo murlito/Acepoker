@@ -34,15 +34,19 @@ Android poker application using external USB camera (icspring) to scan QR codes 
 4. ✅ **CSVLogger** - Lifecycle-aware background logging with fallback to filesDir
 5. ✅ **Protocol** - Approved stack sent to player via NetPlayer constructor
 
-### ✅ PREVIOUS: Immersive Mode + Password Lock
+### ✅ PREVIOUS: Immersive Mode + Password Lock (ENHANCED)
 - **PROBLEM**: KIOSK mode blocked USB permission dialogs, preventing camera from working
-- **SOLUTION**: Replaced KIOSK mode with Immersive Mode + PIN password protection
-- **RESULT**: USB camera works perfectly, game is still locked from accidental exits
+- **SOLUTION**: Replaced KIOSK mode with enhanced Immersive Mode + PIN password protection
+- **RESULT**: USB camera works perfectly, game is fully locked (swipe protection)
 
 #### Security Features:
-1. **Immersive Mode**: Hides all system UI (navigation bar, status bar) - game is fullscreen
+1. **Enhanced Immersive Mode**: 
+   - Android 11+: Uses WindowInsetsController API with BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+   - Android 10-: Uses legacy IMMERSIVE_STICKY flags
+   - Auto-restore on focus loss (onWindowFocusChanged + onResume)
+   - Prevents exit via swipe gestures
 2. **Back Button**: Shows password dialog instead of exiting
-3. **System UI Swipe**: Automatically hidden again (sticky mode)
+3. **Swipe Protection**: System UI briefly appears then auto-hides, cannot exit
 4. **PIN Code**: Required to exit (default: `1234` - можно изменить в коде)
 5. **NO Device Owner**: Works as regular app, no special permissions needed
 
