@@ -36,3 +36,8 @@ data class HandStarted(val handId: String, val dealerSeat: Int)
 data class HoleCards(val handId: String, val cards: List<String>)
 // --- НОВОЕ: Нужно для PokerClient ---
 data class CommunityCards(val handId: String, val stage: String, val cards: List<String>)
+
+// --- ADD STACK PROTOCOL ---
+data class AddStackRequest(val amount: Int)
+data class AddStackApproval(val newStack: Int)
+data class AddStackDeclined(val reason: String)

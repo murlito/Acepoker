@@ -137,4 +137,14 @@ object WireJson {
         val arr = json.optJSONArray("cards") ?: JSONArray()
         return HoleCards(json.optString("handId", ""), List(arr.length()) { arr.getString(it) })
     }
+
+    fun toAddStackApproval(json: JSONObject): AddStackApproval {
+        val newStack = json.optInt("newStack", 0)
+        return AddStackApproval(newStack)
+    }
+
+    fun toAddStackDeclined(json: JSONObject): AddStackDeclined {
+        val reason = json.optString("reason", "Request declined")
+        return AddStackDeclined(reason)
+    }
 }

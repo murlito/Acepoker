@@ -1010,6 +1010,31 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     override fun onConnected() {}
     override fun onJoinDeclined(reason: String) {}
 
+    override fun onStackApproved(newStack: Int) {
+        Log.d(DEBUG_TAG, "✅ Stack approved by dealer! New stack: $newStack")
+        
+        // Defensive check: validate newStack
+        if (newStack <= 0) {
+            Log.e(DEBUG_TAG, "❌ Invalid newStack received: $newStack (expected positive value)")
+            runOnUiThread {
+                Toast.makeText(this, "⚠️ Error: Invalid stack value from server", Toast.LENGTH_LONG).show()
+            }
+            return
+        }
+        
+        runOnUiThread {
+            Toast.makeText(this, "✅ Stack approved! New stack: $newStack", Toast.LENGTH_LONG).show()
+        }
+        // Table state will be updated via broadcast, no need to manually update UI here
+    }
+
+    override fun onStackDeclined(reason: String) {
+        Log.w(DEBUG_TAG, "❌ Stack request declined: $reason")
+        runOnUiThread {
+            Toast.makeText(this, "❌ Stack request declined: $reason", Toast.LENGTH_LONG).show()
+        }
+    }
+
     // ===============================================
     // --- ИСПРАВЛЕНИЕ: onDisconnected ---
     // ===============================================

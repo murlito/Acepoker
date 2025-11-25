@@ -25,6 +25,8 @@ class PokerClient(
         fun onTableState(state: NetState) {}
         fun onHandStarted(msg: HandStarted) {}
         fun onHoleCards(msg: HoleCards) {}
+        fun onStackApproved(newStack: Int) {}
+        fun onStackDeclined(reason: String) {}
         fun onDisconnected() {}
         fun onError(t: Throwable) {}
     }
@@ -71,6 +73,16 @@ class PokerClient(
                         "hole_cards" -> {
                             val msg = WireJson.toHoleCards(obj)
                             callbacks?.onHoleCards(msg)
+                        }
+                        "add_stack_approval" -> {
+                            val msg = WireJson.toAddStackApproval(obj)
+                            Log.d(TAG, "✅ Stack approved! New stack: ${msg.newStack}")
+                            callbacks?.onStackApproved(msg.newStack)
+                        }
+                        "add_stack_declined" -> {
+                            val msg = WireJson.toAddStackDeclined(obj)
+                            Log.w(TAG, "❌ Stack declined: ${msg.reason}")
+                            callbacks?.onStackDeclined(msg.reason)
                         }
                     }
                 }

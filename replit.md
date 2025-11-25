@@ -5,6 +5,16 @@ Android poker application using external USB camera (icspring) to scan QR codes 
 
 ## Recent Changes (November 25, 2025)
 
+### ✅ Latest Update: Critical Crash Fix - Add Stack Approval (November 25, 2025)
+- **CRITICAL BUG FIX**: Приложение игрока больше НЕ закрывается после одобрения add stack запроса дилером
+- **Root Cause**: PokerClient не обрабатывал сообщения add_stack_approval и add_stack_declined от дилера
+- **Solution**:
+  - Добавлены data classes: AddStackApproval, AddStackDeclined в NetModels.kt
+  - Добавлены WireJson helpers: toAddStackApproval(), toAddStackDeclined()
+  - Добавлены callbacks в PokerClient: onStackApproved(), onStackDeclined()
+  - Реализованы обработчики в MainActivity с defensive validation
+  - Теперь игрок получает Toast уведомление при одобрении/отказе запроса
+
 ### ✅ Latest Update: UI Improvements + Kiosk Security (November 25, 2025)
 - **UI Changes**:
   - Removed yellow panel (topPanel) from main screen - cleaner look
