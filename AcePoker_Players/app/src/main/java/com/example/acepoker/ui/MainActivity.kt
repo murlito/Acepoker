@@ -869,12 +869,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             updateRaiseAmount(currentRaiseAmount * 5)
         }
 
-        // Старые кнопки (скрыты, для обратной совместимости)
+        // КНОПКА FOLD - отдельная красная кнопка для фолда
         btnAdd.setOnClickListener {
-            Log.d(DEBUG_TAG, "--- ADD BIG BLIND (OLD) ---")
-            val state = lastState
-            val bigBlind = state?.bigBlind ?: 50
-            updateRaiseAmount(currentRaiseAmount + bigBlind)
+            Log.d(DEBUG_TAG, "--- FOLD BUTTON PRESSED ---")
+            client?.fold() ?: Log.e(DEBUG_TAG, "Client is null!")
         }
 
         btn3x.setOnClickListener {
@@ -888,8 +886,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     val range = maxBetAmount - minBetAmount
                     currentRaiseAmount = minBetAmount + ((range * progress) / 100)
                     currentRaiseAmount = currentRaiseAmount.coerceIn(minBetAmount, maxBetAmount)
-                    raiseAmountText.text = currentRaiseAmount.toString()
-                    updateChipStack(currentRaiseAmount)
+                    
+                    // ИСПРАВЛЕНИЕ: Обновляем текст на кнопке (CALL/CHECK/RAISE)
+                    updateRaiseAmount(currentRaiseAmount)
+                    
+                    Log.d(DEBUG_TAG, "Slider moved: progress=$progress, amount=$currentRaiseAmount")
                 }
             }
             override fun onStartTrackingTouch(seekBar: SeekBar?) {}

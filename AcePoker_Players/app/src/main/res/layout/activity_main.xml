@@ -254,28 +254,52 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- ПРАВАЯ КОЛОНКА: Большая круглая зелёная кнопка ACTION -->
-            <FrameLayout
-                android:id="@+id/button_action"
-                android:layout_width="120dp"
-                android:layout_height="120dp"
+            <!-- ПРАВАЯ КОЛОНКА: Кнопка FOLD сверху, большая круглая зелёная кнопка ACTION снизу -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
                 android:layout_marginStart="16dp"
-                android:layout_gravity="center_vertical"
-                android:background="@drawable/bg_action_button_green"
-                android:elevation="6dp">
+                android:layout_gravity="center_vertical">
                 
-                <TextView
-                    android:id="@+id/tv_action_label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-                    android:text="CALL\n15"
-                    android:textColor="@android:color/white"
-                    android:textSize="28sp"
+                <!-- Кнопка FOLD (красная, меньше чем ACTION) -->
+                <Button
+                    android:id="@+id/btn_add"
+                    android:layout_width="100dp"
+                    android:layout_height="46dp"
+                    android:layout_marginBottom="8dp"
+                    android:layout_gravity="center_horizontal"
+                    android:text="FOLD"
+                    android:textSize="18sp"
                     android:textStyle="bold"
-                    android:lineSpacingExtra="2dp"/>
-            </FrameLayout>
+                    android:textColor="@android:color/white"
+                    android:background="#D32F2F"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:elevation="6dp"/>
+                
+                <!-- Большая круглая зелёная кнопка ACTION -->
+                <FrameLayout
+                    android:id="@+id/button_action"
+                    android:layout_width="120dp"
+                    android:layout_height="120dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@drawable/bg_action_button_green"
+                    android:elevation="6dp">
+                    
+                    <TextView
+                        android:id="@+id/tv_action_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="CALL\n15"
+                        android:textColor="@android:color/white"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:lineSpacingExtra="2dp"/>
+                </FrameLayout>
+            </LinearLayout>
 
         </LinearLayout>
 
@@ -303,7 +327,7 @@
             app:layout_constraintStart_toStartOf="@+id/raiseSlider"
             app:layout_constraintEnd_toEndOf="@+id/raiseSlider"/>
 
-        <!-- Контейнер для быстрых кнопок (скрыт, старый дизайн) -->
+        <!-- Скрытый контейнер raiseContainer (для обратной совместимости в коде) -->
         <LinearLayout
             android:id="@+id/raiseContainer"
             android:layout_width="1dp"
@@ -311,12 +335,6 @@
             android:visibility="gone"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
-
-            <Button
-                android:id="@+id/btn_add"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:visibility="gone"/>
 
             <Button
                 android:id="@+id/btn_3x"
