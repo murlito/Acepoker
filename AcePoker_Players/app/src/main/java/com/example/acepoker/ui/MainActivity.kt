@@ -41,7 +41,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.core.view.setPadding
 import com.example.acepoker.R
-import com.example.acepoker.admin.KioskAdminReceiver
 import com.example.acepoker.sync.*
 import com.google.gson.Gson
 import kotlin.math.min
@@ -283,6 +282,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 }
             }
         }
+        
+        // 🔒 ENABLE IMMERSIVE MODE (Hide system UI, request password to exit)
+        setupImmersiveMode()
+        Log.d(DEBUG_TAG, "🔒 Immersive mode enabled - Password required to exit")
     } // Конец onCreate
 
     // =================== Callbacks ===================
@@ -1494,6 +1497,88 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 Log.w(DEBUG_TAG, "❌ Camera permission denied")
                 Toast.makeText(this, "Camera permission denied - scanning won't work", Toast.LENGTH_LONG).show()
             }
+        }
+    }
+
+    // ===================================================================
+    // IMMERSIVE MODE + PASSWORD LOCK (NO DEVICE OWNER REQUIRED)
+    // ===================================================================
+    
+    private fun setupImmersiveMode() {
+        // Enable immersive sticky mode - hides system UI (navigation bar, status bar)
+        window.decorView.systemUiVisibility = (
+            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            or View.SYSTEM_UI_FLAG_FULLSCREEN
+            or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+            or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+            or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+            or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+        )
+        
+        Log.d(DEBUG_TAG, "🔒 Immersive mode activated - System UI hidden")
+    }
+    
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        // Restore immersive mode if user swipes to show system UI
+        if (hasFocus) {
+            setupImmersiveMode()
+        }
+    }
+    
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        // Intercept Back button - show password dialog instead of exiting
+        Log.d(DEBUG_TAG, "⚠️ Back button pressed - showing exit password dialog")
+        showExitPasswordDialog()
+    }
+    
+    private fun showExitPasswordDialog() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("🔒 Выход из игры")
+        builder.setMessage("Введите PIN код для выхода:")
+        builder.setCancelable(true) // Allow dismissal by touching outside or Back
+        
+        // Create PIN input field
+        val input = android.widget.EditText(this)
+        input.inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD
+        input.hint = "PIN код"
+        builder.setView(input)
+        
+        // EXIT button - check PIN
+        builder.setPositiveButton("ВЫЙТИ") { dialog, _ ->
+            val enteredPin = input.text.toString()
+            
+            // PIN CODE (можно изменить на свой)
+            val CORRECT_PIN = "1234"
+            
+            if (enteredPin == CORRECT_PIN) {
+                Log.d(DEBUG_TAG, "✅ Correct PIN - allowing exit")
+                Toast.makeText(this, "✅ Выход разрешен", Toast.LENGTH_SHORT).show()
+                
+                // Disconnect from server and return to SignUp
+                client?.disconnect()
+                goToSignUp()
+            } else {
+                Log.w(DEBUG_TAG, "❌ Incorrect PIN: $enteredPin")
+                Toast.makeText(this, "❌ Неверный PIN код!", Toast.LENGTH_SHORT).show()
+            }
+            dialog.dismiss()
+        }
+        
+        // CANCEL button
+        builder.setNegativeButton("ОТМЕНА") { dialog, _ ->
+            Log.d(DEBUG_TAG, "🔒 Exit cancelled - staying in game")
+            dialog.dismiss()
+        }
+        
+        try {
+            val dialog = builder.create()
+            dialog.show()
+            Log.d(DEBUG_TAG, "✅ Exit password dialog shown")
+        } catch (e: Exception) {
+            Log.e(DEBUG_TAG, "❌ Failed to show exit dialog: ${e.message}", e)
+            Toast.makeText(this, "Ошибка показа диалога: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
 }

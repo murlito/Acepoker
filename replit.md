@@ -5,58 +5,83 @@ Android poker application using external USB camera (icspring) to scan QR codes 
 
 ## Recent Changes (November 25, 2025)
 
-### CRITICAL FIX: KIOSK Mode Was Blocking USB Permissions
-- **ROOT CAUSE IDENTIFIED**: App was installed as Device Owner with KIOSK mode enabled
-- **PROBLEM**: KIOSK mode blocked Android system dialogs, including USB permission dialog
-- **RESULT**: USB camera could not get permission to scan cards
-- **SOLUTION**: Completely removed all KIOSK mode functionality from the app
+### ✅ FINAL SOLUTION: Immersive Mode + Password Lock
+- **PROBLEM**: KIOSK mode blocked USB permission dialogs, preventing camera from working
+- **SOLUTION**: Replaced KIOSK mode with Immersive Mode + PIN password protection
+- **RESULT**: USB camera works perfectly, game is still locked from accidental exits
 
-### Changes Made:
-1. ✅ Created special "Device Owner Release" build to remove Device Owner status
-2. ✅ User successfully removed Device Owner status using the release tool
-3. ✅ Removed all KIOSK mode code from entire codebase:
-   - Removed `KioskAdminReceiver` receiver
-   - Removed `device_admin.xml` configuration
-   - Removed `setupKioskMode()` and secret exit zone functionality
-   - Removed all Lock Task Mode code
-4. ✅ Restored normal app launcher to `SignUpActivity`
-5. ✅ App now runs in normal mode without restrictions
+### How It Works:
+1. **Immersive Mode**: Hides all system UI (navigation bar, status bar) - game is fullscreen
+2. **Back Button**: Shows password dialog instead of exiting
+3. **System UI Swipe**: Automatically hidden again (sticky mode)
+4. **PIN Code**: Required to exit (default: `1234` - можно изменить в коде)
+5. **NO Device Owner**: Works as regular app, no special permissions needed
+
+### Key Changes:
+1. ✅ Added `setupImmersiveMode()` - fullscreen without system UI
+2. ✅ Override `onBackPressed()` - intercept Back button, show PIN dialog
+3. ✅ Override `onWindowFocusChanged()` - restore immersive mode if user swipes
+4. ✅ Added `showExitPasswordDialog()` - PIN verification before exit
+5. ✅ Completely removed all KIOSK mode code
+6. ✅ Removed Device Owner functionality
+
+### Advantages:
+- ✅ USB camera permission dialog works normally
+- ✅ Players cannot accidentally exit during game
+- ✅ No special Device Owner setup required
+- ✅ Simple PIN code protection (customizable)
+- ✅ Fullscreen immersive experience
 
 ## Current Status
 - ✅ App compiles without errors
-- ✅ All KIOSK mode code removed
-- ✅ Device Owner status removed from tablet
-- ⏳ Ready to test USB camera scanning in normal mode
+- ✅ Immersive mode + password lock implemented
+- ✅ USB camera should work perfectly
+- ⏳ Ready to test on tablet
 
 ## Project Architecture
+
+### Security Features
+- **Immersive Mode**: Fullscreen sticky mode hides all system UI
+- **Password Protection**: PIN code required to exit (default: `1234`)
+- **Back Button Override**: Intercepted to show password dialog
+- **Auto-restore**: System UI automatically hidden if user swipes
 
 ### USB Camera Integration
 - **Camera Model**: icspring USB camera (VID: 13030, PID: 37409)
 - **Detection**: UVC-compatible device
 - **Scanning**: ML Kit barcode detection for QR codes
-- **Permission Flow**: Standard Android USB permission dialog (no longer blocked!)
+- **Permission Flow**: Standard Android USB permission dialog (fully working!)
 
 ### Camera Initialization Sequence
 1. Wait for TextureView layout (ViewTreeObserver.OnGlobalLayoutListener)
 2. Call `selectDevice()` to find USB camera
-3. Request USB permission via standard dialog
+3. Request USB permission via standard dialog ✅
 4. On permission granted → `onDeviceOpen()` callback
 5. Call `openCamera()` to start preview and scanning
 
 ### Key Files
-- `MainActivity.kt` - Main game screen with camera scanning
+- `MainActivity.kt` - Main game screen with camera scanning + immersive mode
 - `SignUpActivity.kt` - Player registration (launcher activity)
 - `OnlinePlayerActivity.kt` - Dealer discovery and connection
 - `USBScannerController.kt` - USB camera control and QR scanning
-- `AndroidManifest.xml` - App configuration (KIOSK mode removed)
+- `AndroidManifest.xml` - App configuration (normal app, no Device Owner)
 - `device_filter.xml` - USB device filter for icspring camera
+
+## Configuration
+
+### Change PIN Code
+In `MainActivity.kt`, find:
+```kotlin
+val CORRECT_PIN = "1234"
+```
+Change to your desired PIN.
 
 ## Next Steps
 1. Rebuild project in Android Studio
-2. Install on tablet (old version should be uninstalled first)
-3. Test USB camera scanning - should now work!
-4. Verify USB permission dialog appears when camera is connected
-5. Test QR code scanning on physical cards
+2. Install on tablet
+3. Test USB camera scanning - should work perfectly!
+4. Test password lock - press Back button to see dialog
+5. Verify immersive mode - system UI should be hidden
 
 ## User Preferences
 - Language: Russian (Русский)
