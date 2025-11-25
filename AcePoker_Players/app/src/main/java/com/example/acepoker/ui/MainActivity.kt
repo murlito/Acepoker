@@ -98,6 +98,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var btnAction: View
     private lateinit var tvActionLabel: TextView
     private lateinit var btnAdd: Button
+    private lateinit var btnAddStack: Button
     private lateinit var btn2x: Button
     private lateinit var btn3x: Button
     private lateinit var btn5x: Button
@@ -415,6 +416,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             Log.d(DEBUG_TAG, "🔄 СБРОС КАРТ И STAGE: isNewHandStarting=$isNewHandStarting, handJustEnded=$handJustEnded")
         }
         
+        // Управление видимостью кнопки ADD STACK
+        if (!isHandInProgress) {
+            // Между раздачами (stage=WAITING) - показываем кнопку
+            btnAddStack.visibility = View.VISIBLE
+        } else {
+            // Во время раздачи - скрываем кнопку
+            btnAddStack.visibility = View.GONE
+        }
+        
         // ВАЖНО: Если карты отсканированы НО stage ещё не установлен - устанавливаем ТЕКУЩИЙ stage
         // Это гарантирует что lastScannedStage соответствует АКТУАЛЬНОЙ раздаче
         if (detectedPocket.size >= 2 && lastScannedStage == null && isHandInProgress) {
@@ -706,6 +716,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         btnAction = findViewById(R.id.button_action)
         tvActionLabel = findViewById(R.id.tv_action_label)
         btnAdd = findViewById(R.id.btn_add)
+        btnAddStack = findViewById(R.id.btnAddStack)
         btn2x = findViewById(R.id.btn_2x)
         btn3x = findViewById(R.id.btn_3x)
         btn5x = findViewById(R.id.btn_5x)
@@ -873,6 +884,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         btnAdd.setOnClickListener {
             Log.d(DEBUG_TAG, "--- FOLD BUTTON PRESSED ---")
             client?.fold() ?: Log.e(DEBUG_TAG, "Client is null!")
+        }
+
+        // КНОПКА ADD STACK - запрос на пополнение стека (видна только когда stage=WAITING)
+        btnAddStack.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- ADD STACK BUTTON PRESSED ---")
+            showAddStackDialog()
         }
 
         btn3x.setOnClickListener {
@@ -1544,6 +1561,67 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
     }
 
+    // ===================================================================
+    // ADD STACK FUNCTIONALITY
+    // ===================================================================
+    
+    private fun showAddStackDialog() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("💰 Add Stack")
+        builder.setMessage("Enter amount to add:")
+        builder.setCancelable(true)
+        
+        val input = android.widget.EditText(this)
+        input.inputType = android.text.InputType.TYPE_CLASS_NUMBER
+        input.hint = "Amount (e.g. 1000)"
+        builder.setView(input)
+        
+        builder.setPositiveButton("SEND REQUEST") { dialog, _ ->
+            val amountText = input.text.toString().trim()
+            if (amountText.isEmpty()) {
+                Toast.makeText(this, "⚠️ Please enter amount", Toast.LENGTH_SHORT).show()
+                return@setPositiveButton
+            }
+            
+            val amount = amountText.toIntOrNull()
+            if (amount == null || amount <= 0) {
+                Toast.makeText(this, "⚠️ Invalid amount. Must be positive number", Toast.LENGTH_SHORT).show()
+                return@setPositiveButton
+            }
+            
+            sendAddStackRequest(amount)
+            dialog.dismiss()
+        }
+        
+        builder.setNegativeButton("CANCEL") { dialog, _ ->
+            dialog.dismiss()
+        }
+        
+        try {
+            val dialog = builder.create()
+            dialog.show()
+        } catch (e: Exception) {
+            Log.e(DEBUG_TAG, "❌ Failed to show add stack dialog: ${e.message}", e)
+            Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+        }
+    }
+    
+    private fun sendAddStackRequest(amount: Int) {
+        Log.d(DEBUG_TAG, "📤 Sending add stack request: $amount")
+        
+        try {
+            val json = org.json.JSONObject()
+            json.put("type", "add_stack_request")
+            json.put("amount", amount)
+            
+            client?.sendRaw(json.toString())
+            Toast.makeText(this, "✅ Request sent! Waiting for dealer approval...", Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            Log.e(DEBUG_TAG, "❌ Failed to send add stack request", e)
+            Toast.makeText(this, "❌ Failed to send request", Toast.LENGTH_SHORT).show()
+        }
+    }
+    
     // ===================================================================
     // IMMERSIVE MODE + PASSWORD LOCK (NO DEVICE OWNER REQUIRED)
     // ===================================================================

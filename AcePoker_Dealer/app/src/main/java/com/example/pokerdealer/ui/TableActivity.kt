@@ -280,6 +280,13 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             }
         }
     }
+
+    override fun onAddStackRequest(req: AddStackRequest, playerSeat: Int, playerName: String) {
+        Log.d(TAG, "💰 [CALLBACK] Add stack request from '$playerName' (seat $playerSeat): ${req.amount}")
+        runOnUiThread {
+            showAddStackApprovalDialog(req, playerSeat, playerName)
+        }
+    }
     
     // Показать следующий запрос из очереди
     private fun showNextRequest() {
@@ -808,6 +815,74 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         } catch (e: Exception) {
             Log.e(TAG, "❌ Failed to show dialog: ${e.message}", e)
             Toast.makeText(this, "Ошибка показа диалога: ${e.message}", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun showAddStackApprovalDialog(req: AddStackRequest, playerSeat: Int, playerName: String) {
+        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
+        builder.setTitle("💰 Add Stack Request")
+        builder.setMessage("Player '$playerName' (seat $playerSeat) requests to add ${req.amount} to their stack.\n\nYou can modify the amount:")
+        builder.setCancelable(false)
+
+        val input = android.widget.EditText(this)
+        input.inputType = android.text.InputType.TYPE_CLASS_NUMBER
+        input.setText(req.amount.toString())
+        input.selectAll()
+        builder.setView(input)
+
+        builder.setPositiveButton("APPROVE") { dialog, _ ->
+            val amountText = input.text.toString().trim()
+            if (amountText.isEmpty()) {
+                Toast.makeText(this, "⚠️ Please enter amount", Toast.LENGTH_SHORT).show()
+                return@setPositiveButton
+            }
+
+            val approvedAmount = amountText.toIntOrNull()
+            if (approvedAmount == null || approvedAmount <= 0) {
+                Toast.makeText(this, "⚠️ Invalid amount. Must be positive number", Toast.LENGTH_SHORT).show()
+                return@setPositiveButton
+            }
+
+            val success = server?.approveStackRequest(req.id, approvedAmount) ?: false
+            if (success) {
+                lifecycleScope.launch(Dispatchers.IO) {
+                    try {
+                        csvLogger.logApproval(
+                            dealerLogin = dealerLogin,
+                            playerLogin = playerName,
+                            amount = approvedAmount
+                        )
+                    } catch (e: Exception) {
+                        launch(Dispatchers.Main) {
+                            Toast.makeText(this@TableActivity, "⚠️ Failed to log to CSV", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+                Toast.makeText(this, "✅ Stack added: +$approvedAmount to $playerName", Toast.LENGTH_SHORT).show()
+                Log.d(TAG, "✅ Stack request approved: +$approvedAmount to $playerName")
+            } else {
+                Toast.makeText(this, "❌ Failed to approve stack request", Toast.LENGTH_SHORT).show()
+                Log.e(TAG, "❌ Failed to approve stack request for $playerName")
+            }
+            dialog.dismiss()
+        }
+
+        builder.setNegativeButton("DECLINE") { dialog, _ ->
+            val success = server?.declineStackRequest(req.id) ?: false
+            if (success) {
+                Toast.makeText(this, "❌ Stack request declined", Toast.LENGTH_SHORT).show()
+                Log.d(TAG, "❌ Stack request declined for $playerName")
+            }
+            dialog.dismiss()
+        }
+
+        try {
+            val dialog = builder.create()
+            dialog.show()
+            Log.d(TAG, "💰 Showing add stack approval dialog for $playerName")
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ Failed to show add stack dialog: ${e.message}", e)
+            Toast.makeText(this, "Error showing dialog: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
     

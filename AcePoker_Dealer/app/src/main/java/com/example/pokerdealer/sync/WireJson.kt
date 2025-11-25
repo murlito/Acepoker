@@ -54,6 +54,25 @@ object WireJson {
         return json.toString()
     }
 
+    fun addStackApproval(approved: Boolean, newStack: Int): String {
+        val json = JSONObject()
+            .put("type", "add_stack_approval")
+            .put("approved", approved)
+            .put("newStack", newStack)
+        return json.toString()
+    }
+
+    fun stackUpdated(seat: Int, playerName: String, newStack: Int, addedAmount: Int, initiator: String): String {
+        val json = JSONObject()
+            .put("type", "stack_updated")
+            .put("seat", seat)
+            .put("playerName", playerName)
+            .put("newStack", newStack)
+            .put("addedAmount", addedAmount)
+            .put("initiator", initiator)
+        return json.toString()
+    }
+
     // --- УДАЛЕНА НЕНУЖНАЯ ФУНКЦИЯ ---
     // fun communityCards(...)
 

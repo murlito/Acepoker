@@ -303,6 +303,23 @@
 
         </LinearLayout>
 
+        <!-- Кнопка ADD STACK (видна только между раздачами) -->
+        <Button
+            android:id="@+id/btnAddStack"
+            android:layout_width="180dp"
+            android:layout_height="60dp"
+            android:text="ADD STACK"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:background="#4CAF50"
+            android:visibility="gone"
+            android:elevation="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginEnd="24dp"
+            android:layout_marginTop="24dp"/>
+
         <!-- Скрытый контейнер для chipStack и raiseAmountText (для обратной совместимости) -->
         <FrameLayout
             android:id="@+id/chipStackContainer"

@@ -19,6 +19,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
 
     interface DealerCallbacks {
         fun onJoinRequest(req: JoinRequest)
+        fun onAddStackRequest(req: AddStackRequest, playerSeat: Int, playerName: String)
         fun onTableState(state: NetState)
     }
 
@@ -31,6 +32,9 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     private val approved = ConcurrentHashMap<Int, BufferedWriter>()
     private val writerToSeat = ConcurrentHashMap<BufferedWriter, Int>()
     private val seatPlayers = ConcurrentHashMap<Int, NetPlayer>()
+    
+    data class StackRequest(val request: AddStackRequest, val seat: Int, val playerName: String)
+    private val pendingStackRequests = ConcurrentHashMap<String, StackRequest>()
 
     // --- Управляем состоянием сами ---
     private var currentStage: String = "WAITING"
@@ -133,6 +137,21 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                             clientId = decodedMsg.id
                             pending[decodedMsg.id] = writer // Добавляем в ожидание
                             callbacks?.onJoinRequest(decodedMsg) // Отправляем в UI для подтверждения
+                        }
+                        is AddStackRequest -> {
+                            val playerSeat = writerToSeat[writer]
+                            if (playerSeat != null) {
+                                val player = seatPlayers[playerSeat]
+                                if (player != null) {
+                                    Log.d(TAG, "[$clientAddress] AddStackRequest от '${player.name}' на сумму ${decodedMsg.amount}")
+                                    pendingStackRequests[decodedMsg.id] = StackRequest(decodedMsg, playerSeat, player.name)
+                                    callbacks?.onAddStackRequest(decodedMsg, playerSeat, player.name)
+                                } else {
+                                    Log.w(TAG, "[$clientAddress] AddStackRequest, но игрок не найден")
+                                }
+                            } else {
+                                Log.w(TAG, "[$clientAddress] AddStackRequest от неизвестного игрока")
+                            }
                         }
                         is PlayerAction -> {
                             Log.d(TAG, "[$clientAddress] Сообщение распознано как PlayerAction")
@@ -1049,6 +1068,70 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
             }
         }
         return null
+    }
+
+    @Synchronized
+    fun approveStackRequest(requestId: String, approvedAmount: Int): Boolean {
+        val stackReq = pendingStackRequests.remove(requestId) ?: return false
+        val player = seatPlayers[stackReq.seat] ?: return false
+        
+        val newStack = player.stack + approvedAmount
+        seatPlayers[stackReq.seat] = player.copy(stack = newStack)
+        
+        Log.i(TAG, "✅ Запрос на пополнение от '${stackReq.playerName}' одобрен. +${approvedAmount}, новый стек: $newStack")
+        
+        scope.launch {
+            val writer = approved[stackReq.seat]
+            if (writer != null) {
+                sendMessage(writer, WireJson.addStackApproval(true, newStack))
+            }
+            
+            broadcastStackUpdate(stackReq.seat, stackReq.playerName, newStack, approvedAmount, "dealer")
+            delay(100)
+            broadcastTableState()
+        }
+        
+        return true
+    }
+    
+    @Synchronized
+    fun declineStackRequest(requestId: String): Boolean {
+        val stackReq = pendingStackRequests.remove(requestId) ?: return false
+        val player = seatPlayers[stackReq.seat] ?: return false
+        
+        Log.i(TAG, "❌ Запрос на пополнение от '${stackReq.playerName}' отклонён")
+        
+        val writer = approved[stackReq.seat]
+        if (writer != null) {
+            scope.launch {
+                sendMessage(writer, WireJson.addStackApproval(false, player.stack))
+            }
+        }
+        
+        return true
+    }
+    
+    @Synchronized
+    fun addStackManually(seat: Int, amount: Int): Boolean {
+        val player = seatPlayers[seat] ?: return false
+        
+        val newStack = player.stack + amount
+        seatPlayers[seat] = player.copy(stack = newStack)
+        
+        Log.i(TAG, "💰 Дилер добавил стек игроку '${player.name}': +${amount}, новый стек: $newStack")
+        
+        scope.launch {
+            broadcastStackUpdate(seat, player.name, newStack, amount, "dealer_manual")
+            delay(100)
+            broadcastTableState()
+        }
+        
+        return true
+    }
+    
+    private fun broadcastStackUpdate(seat: Int, playerName: String, newStack: Int, addedAmount: Int, initiator: String) {
+        val msg = WireJson.stackUpdated(seat, playerName, newStack, addedAmount, initiator)
+        broadcastMessage(msg)
     }
 
     private suspend fun sendMessage(w: BufferedWriter, msg: String): Boolean = try { w.write(msg); w.write("\n"); w.flush(); true } catch (_: Exception) { false }

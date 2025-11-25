@@ -39,6 +39,10 @@ data class HoleCards(val handId: String, val cards: List<String>)
 data class CommunityCards(val handId: String, val stage: String, val cards: List<String>)
 data class PlayerAction(val actionType: String, val amount: Int = 0)
 
+data class AddStackRequest(val id: String, val amount: Int)
+data class AddStackApproval(val approved: Boolean, val newStack: Int)
+data class StackUpdated(val seat: Int, val playerName: String, val newStack: Int, val addedAmount: Int, val initiator: String)
+
 
 // --- Объект для декодирования/кодирования сообщений ---
 object NetModels {
@@ -66,6 +70,11 @@ object NetModels {
                         // Мы сами генерируем ID на сервере, раз клиент его не шлет
                         val newId = UUID.randomUUID().toString()
                         JoinRequest(id = newId, name = name, stack = stack)
+
+                    } else if (type == "add_stack_request") {
+                        val amount = obj.get("amount").asInt
+                        val requestId = UUID.randomUUID().toString()
+                        AddStackRequest(id = requestId, amount = amount)
 
                     } else if (type == "fold" || type == "call" || type == "raise" || type == "check") {
                         // --- ЭТО ИСПРАВЛЕНИЕ ---
