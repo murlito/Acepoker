@@ -204,14 +204,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             listener = object : com.example.acepoker.usb.USBScannerController.Listener {
                 override fun onCardScanned(card: com.example.acepoker.game.GCard, totalScanned: Int) {
                     runOnUiThread {
-                        // КРИТИЧНО: Добавляем карту ТОЛЬКО если она ещё не в списке
-                        // Проверяем по индексу totalScanned, а не по размеру detectedPocket!
-                        if (totalScanned > detectedPocket.size && totalScanned <= 2) {
-                            detectedPocket.add(card)
-                            Log.d(DEBUG_TAG, "📷 Background scan: карта $totalScanned/2 ДОБАВЛЕНА: ${card.short()}, всего в списке: ${detectedPocket.size}")
-                        } else {
-                            Log.d(DEBUG_TAG, "📷 Background scan: карта $totalScanned/2 ПРОПУЩЕНА: ${card.short()} (detectedPocket.size=${detectedPocket.size})")
-                        }
+                        // ВАЖНО: Не используем этот callback! Используем только onCardsDetected
+                        // Этот callback может сработать МЕЖДУ clear() и новой раздачей (race condition)
+                        Log.d(DEBUG_TAG, "📷 Background scan: карта $totalScanned/2 отсканирована: ${card.short()} (игнорируем, ждём onCardsDetected)")
                     }
                 }
                 
@@ -408,12 +403,21 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
         // КРИТИЧНО: БЕЗУСЛОВНО сбрасываем карты и stage при ЛЮБОЙ новой руке или окончании руки
         // Это гарантирует что старые карты НЕ будут считаться актуальными
-        if (isNewHandStarting || handJustEnded) {
+        // ВАЖНО: НЕ сбрасываем detectedPocket здесь! Только при handJustEnded (конец раздачи)
+        // Иначе возникает race condition когда камера уже начала сканирование новой раздачи
+        if (handJustEnded) {
             detectedPocket.clear()
             lastScannedStage = null
             shouldScan = false
             pocketShown = false
-            Log.d(DEBUG_TAG, "🔄 СБРОС КАРТ И STAGE: isNewHandStarting=$isNewHandStarting, handJustEnded=$handJustEnded")
+            Log.d(DEBUG_TAG, "🔄 СБРОС КАРТ И STAGE: handJustEnded=$handJustEnded")
+        } else if (isNewHandStarting) {
+            // При начале новой раздачи НЕ очищаем detectedPocket!
+            // Камера могла уже начать сканирование
+            lastScannedStage = null
+            shouldScan = false
+            pocketShown = false
+            Log.d(DEBUG_TAG, "🔄 НОВАЯ РАЗДАЧА: isNewHandStarting=true (detectedPocket НЕ очищен)")
         }
         
         // Управление видимостью кнопки ADD STACK

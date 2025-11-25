@@ -49,10 +49,20 @@ Android poker application using external USB camera (icspring) to scan QR codes 
 ## Current Status
 - ✅ App compiles without errors
 - ✅ Immersive mode + password lock working
-- ✅ USB camera QR scanning functional
+- ✅ USB camera QR scanning functional (race condition fixed)
 - ✅ Dealer approval system with CSV logging implemented
 - ✅ Stack amount validation and background thread logging
+- ✅ Add stack during game feature fully implemented
 - ⏳ Ready for production testing on tablets
+
+## Known Issues (FIXED)
+### ✅ FIXED: Camera Scanning Race Condition
+- **Problem**: From second hand onwards, camera detected only ONE card instead of two
+- **Root Cause**: Race condition - `detectedPocket.clear()` was called while camera was already scanning new cards, erasing the first scanned card
+- **Solution**: 
+  - Only clear `detectedPocket` when hand ENDS (`handJustEnded`), not when new hand STARTS
+  - Ignore `onCardScanned` callback, use only `onCardsDetected` (which provides both cards atomically)
+  - This prevents partial state during scanning
 
 ## Project Architecture
 
