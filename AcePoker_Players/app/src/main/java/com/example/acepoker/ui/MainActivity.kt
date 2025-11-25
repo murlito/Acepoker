@@ -409,21 +409,34 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
         // КРИТИЧНО: БЕЗУСЛОВНО сбрасываем карты и stage при ЛЮБОЙ новой руке или окончании руки
         // Это гарантирует что старые карты НЕ будут считаться актуальными
-        // ВАЖНО: НЕ сбрасываем detectedPocket здесь! Только при handJustEnded (конец раздачи)
-        // Иначе возникает race condition когда камера уже начала сканирование новой раздачи
         if (handJustEnded) {
+            // КРИТИЧНО: Сбрасываем камеру ПЕРЕД очисткой detectedPocket!
+            // Это гарантирует что isResultSent=false и камера готова к новому сканированию
+            usbScannerController?.reset()
+            Log.d(DEBUG_TAG, "🔄 КАМЕРА СБРОШЕНА (handJustEnded) - isResultSent теперь false")
+            
             detectedPocket.clear()
             lastScannedStage = null
             shouldScan = false
             pocketShown = false
             Log.d(DEBUG_TAG, "🔄 СБРОС КАРТ И STAGE: handJustEnded=$handJustEnded")
         } else if (isNewHandStarting) {
-            // При начале новой раздачи НЕ очищаем detectedPocket!
-            // Камера могла уже начать сканирование
+            // КРИТИЧНО: Сбрасываем камеру ПЕРЕД началом новой раздачи!
+            // Это гарантирует что isResultSent=false и камера готова к сканированию
+            usbScannerController?.reset()
+            Log.d(DEBUG_TAG, "🔄 КАМЕРА СБРОШЕНА (isNewHandStarting) - isResultSent теперь false")
+            
+            // При начале новой раздачи НЕ очищаем detectedPocket если камера уже начала сканирование
+            // НО если это вторая+ раздача, мы должны очистить старые карты
+            if (detectedPocket.isNotEmpty()) {
+                Log.d(DEBUG_TAG, "🔄 Очищаем старые карты из detectedPocket: ${detectedPocket.size} cards")
+                detectedPocket.clear()
+            }
+            
             lastScannedStage = null
             shouldScan = false
             pocketShown = false
-            Log.d(DEBUG_TAG, "🔄 НОВАЯ РАЗДАЧА: isNewHandStarting=true (detectedPocket НЕ очищен)")
+            Log.d(DEBUG_TAG, "🔄 НОВАЯ РАЗДАЧА: isNewHandStarting=true")
         }
         
         // Управление видимостью кнопки ADD STACK
@@ -497,8 +510,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     Log.d(DEBUG_TAG, "   ⏹️ Камера была активна - остановлена")
                 }
                 
-                // Сброс состояния детектора
-                usbScannerController?.reset()
+                // ПРИМЕЧАНИЕ: reset() УЖЕ вызван в начале safeUiUpdate (handJustEnded или isNewHandStarting)
+                // Не нужно вызывать дважды!
                 
                 // Запуск камеры: ПРИНУДИТЕЛЬНО показываем контейнер
                 shouldScan = true
