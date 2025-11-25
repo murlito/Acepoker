@@ -621,6 +621,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     override fun onResume() {
         super.onResume()
         
+        // КРИТИЧНО: Восстанавливаем immersive mode при возврате в приложение
+        setupImmersiveMode()
         
         // Only start scanner if USB camera is connected and shouldScan is true
         if (shouldScan && usbCameraService?.hasUSBCamera() == true) {
@@ -1661,12 +1663,6 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         if (hasFocus) {
             setupImmersiveMode()
         }
-    }
-    
-    override fun onResume() {
-        super.onResume()
-        // КРИТИЧНО: Восстанавливаем immersive mode при возврате в приложение
-        setupImmersiveMode()
     }
     
     @Deprecated("Deprecated in Java")
