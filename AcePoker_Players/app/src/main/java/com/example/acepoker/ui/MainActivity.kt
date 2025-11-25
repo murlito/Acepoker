@@ -697,9 +697,6 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         raiseSlider = findViewById(R.id.raiseSlider)
         chipStackContainer = findViewById(R.id.chipStackContainer)
         raiseAmountText = findViewById(R.id.raiseAmountText)
-        
-        // Secret exit zone
-        secretExitZone = findViewById(R.id.secretExitZone)
     }
 
     @SuppressLint("ClickableViewAccessibility")
