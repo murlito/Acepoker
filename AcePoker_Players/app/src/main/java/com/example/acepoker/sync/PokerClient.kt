@@ -140,6 +140,20 @@ class PokerClient(
     }
 
     fun disconnect() {
+
+    fun requestAddStack(amount: Int) {
+        Log.d(TAG, "--- INSIDE PokerClient.requestAddStack(amount=$amount) ---")
+        if (amount <= 0) {
+            Log.w(TAG, "Invalid amount: $amount. Must be positive.")
+            return
+        }
+        val json = JSONObject()
+            .put("type", "add_stack_request")
+            .put("amount", amount)
+        sendJson(json)
+    }
+
+    fun disconnect() {
         try { socket?.close() } catch (_: Throwable) {}
         job?.cancel()
         writer = null

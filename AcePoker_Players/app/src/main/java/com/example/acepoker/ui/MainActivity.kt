@@ -1610,11 +1610,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         Log.d(DEBUG_TAG, "📤 Sending add stack request: $amount")
         
         try {
-            val json = org.json.JSONObject()
-            json.put("type", "add_stack_request")
-            json.put("amount", amount)
-            
-            client?.sendRaw(json.toString())
+            client?.requestAddStack(amount)
             Toast.makeText(this, "✅ Request sent! Waiting for dealer approval...", Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
             Log.e(DEBUG_TAG, "❌ Failed to send add stack request", e)
