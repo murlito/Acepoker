@@ -28,18 +28,11 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var tvStatus: TextView
     private lateinit var progressBar: ProgressBar
     private lateinit var btnRetry: Button
-    private lateinit var secretExitZone: View
     private val TAG = "OnlinePlayerActivity"
     
     // Таймер для показа retry кнопки если approval не пришёл
     private val retryHandler = android.os.Handler(android.os.Looper.getMainLooper())
     private var retryRunnable: Runnable? = null
-    
-    // Secret exit zone tap tracking
-    private var tapCount = 0
-    private var lastTapTime = 0L
-    private val TAP_TIMEOUT = 3000L
-    private val REQUIRED_TAPS = 5
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,11 +42,7 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
         tvStatus = findViewById(R.id.tvStatus)
         progressBar = findViewById(R.id.progressBar)
         btnRetry = findViewById(R.id.btnRetry)
-        secretExitZone = findViewById(R.id.secretExitZone)
         val logoImageView = findViewById<ImageView>(R.id.logoImageView)
-        
-        // Setup secret exit zone (tap 5 times quickly)
-        setupSecretExitZone()
 
         AnimatorInflater.loadAnimator(this, R.animator.rotator_x).apply {
             setTarget(logoImageView)
@@ -209,93 +198,5 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
     override fun onDestroy() {
         super.onDestroy()
         cancelRetryTimer()  // Очистка при уничтожении Activity
-    }
-    
-    // ===================================================================
-    // SECRET EXIT ZONE - Admin exit via hidden tap zone
-    // ===================================================================
-    
-    private fun setupSecretExitZone() {
-        secretExitZone.setOnClickListener {
-            val currentTime = System.currentTimeMillis()
-            
-            // Reset counter if too much time passed since last tap
-            if (currentTime - lastTapTime > TAP_TIMEOUT) {
-                tapCount = 0
-                android.util.Log.d(TAG, "🔄 Tap counter reset (timeout)")
-            }
-            
-            tapCount++
-            lastTapTime = currentTime
-            
-            android.util.Log.d(TAG, "👆 Secret zone tapped: $tapCount/$REQUIRED_TAPS")
-            
-            if (tapCount >= REQUIRED_TAPS) {
-                // 5 taps detected - show admin password dialog
-                android.util.Log.d(TAG, "🔓 5 taps detected - showing admin dialog")
-                tapCount = 0 // Reset counter
-                showAdminPasswordDialog()
-            } else {
-                // Show subtle feedback (optional - can comment out)
-                Toast.makeText(
-                    this, 
-                    "👆 ${tapCount}/${REQUIRED_TAPS}", 
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-        }
-        
-        android.util.Log.d(TAG, "✅ Secret exit zone configured (top-right corner)")
-    }
-    
-    private fun showAdminPasswordDialog() {
-        android.util.Log.d(TAG, "🔐 showAdminPasswordDialog() called")
-        
-        val builder = android.app.AlertDialog.Builder(this)
-        builder.setTitle("Выход из приложения")
-        builder.setMessage("Введите пароль администратора:")
-        builder.setCancelable(false) // Prevent dismissal by touching outside
-        
-        // Create password input field
-        val input = android.widget.EditText(this)
-        input.inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
-        input.hint = "Пароль"
-        builder.setView(input)
-        
-        // OK button - check password
-        builder.setPositiveButton("OK") { dialog, _ ->
-            val enteredPassword = input.text.toString()
-            
-            // Admin password (можно изменить на свой)
-            val ADMIN_PASSWORD = "admin123"
-            
-            if (enteredPassword == ADMIN_PASSWORD) {
-                android.util.Log.d(TAG, "✅ Correct admin password - returning to SignUp")
-                Toast.makeText(this, "✅ Возврат к регистрации", Toast.LENGTH_SHORT).show()
-                
-                // Return to SignUpActivity (which is in Lock Task Mode)
-                // User can exit from there using the secret zone
-                finish()
-            } else {
-                android.util.Log.w(TAG, "❌ Incorrect admin password")
-                Toast.makeText(this, "❌ Неверный пароль!", Toast.LENGTH_SHORT).show()
-            }
-            dialog.dismiss()
-        }
-        
-        // Cancel button
-        builder.setNegativeButton("Отмена") { dialog, _ ->
-            android.util.Log.d(TAG, "🔒 Admin exit cancelled")
-            dialog.dismiss()
-        }
-        
-        try {
-            val dialog = builder.create()
-            dialog.show()
-            android.util.Log.d(TAG, "✅ Admin password dialog shown")
-        } catch (e: Exception) {
-            android.util.Log.e(TAG, "❌ Failed to show dialog: ${e.message}", e)
-            Toast.makeText(this, "Ошибка показа диалога: ${e.message}", Toast.LENGTH_LONG).show()
-        }
     }
 }
