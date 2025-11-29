@@ -531,8 +531,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 // Сброс позиций анимации и изображений
                 hidePocketFan()
                 ivPocketA.animate().cancel(); ivPocketB.animate().cancel()
-                ivPocketA.x = 0f; ivPocketA.y = 0f
-                ivPocketB.x = 0f; ivPocketB.y = 0f
+                // ИСПРАВЛЕНО: Используем translationX/Y чтобы сбросить ТОЛЬКО анимационные смещения
+                // НЕ трогаем x/y - они перезаписывают layout margins!
+                ivPocketA.translationX = 0f; ivPocketA.translationY = 0f
+                ivPocketB.translationX = 0f; ivPocketB.translationY = 0f
                 ivPocketA_image.setImageDrawable(null)
                 ivPocketA_image.visibility = View.INVISIBLE
                 ivPocketB_image.setImageDrawable(null)
