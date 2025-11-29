@@ -832,8 +832,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         val betChipIds = arrayOf(R.id.betChip1, R.id.betChip2, R.id.betChip3, R.id.betChip4, R.id.betChip5, R.id.betChip6, R.id.betChip7)
         for (i in 0 until 7) {
             betChipContainers[i] = try { findViewById(betChipIds[i]) } catch (e: Exception) { null }
+            Log.d(DEBUG_TAG, "💰 betChipContainers[$i] = ${if (betChipContainers[i] != null) "OK" else "NULL"}")
         }
         potChipsTarget = try { findViewById(R.id.potChipsTarget) } catch (e: Exception) { null }
+        Log.d(DEBUG_TAG, "💰 Инициализация bet chips: ${betChipContainers.count { it != null }}/7 контейнеров найдено")
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -1340,6 +1342,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             }
                         } else {
                             if (player.bet > 0 && isHandInProgress && !player.folded) {
+                                Log.d(DEBUG_TAG, "💰 Вызов showBetChips: viewSeat=$viewSeat, bet=${player.bet}, player=${player.name}")
                                 showBetChips(viewSeat, player.bet, badgeView)
                             } else if (!isHandInProgress || player.folded) {
                                 clearBetChips(viewSeat)
