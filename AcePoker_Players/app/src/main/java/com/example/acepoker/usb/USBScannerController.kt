@@ -52,6 +52,10 @@ class USBScannerController(
     private var frameCounter = 0
     private var pendingStart = false  // Флаг: камера должна запуститься когда TextureView готов
     
+    // КРИТИЧНО: После reset() игнорируем первые кадры чтобы избежать захвата старых карт
+    private var resetTimestamp = 0L
+    private val RESET_DELAY_MS = 500L  // Игнорируем результаты 500ms после reset()
+    
     // НАСТРОЙКА: Угол поворота изображения камеры (0, 90, 180, 270)
     // Попробуйте разные значения если QR коды не распознаются
     var cameraRotation = 90  // ← Измените на 0, 180, 270 если не работает
@@ -177,6 +181,13 @@ class USBScannerController(
         
         override fun onResults(results: List<GCard>, imageWidth: Int, imageHeight: Int) {
             if (isResultSent) return
+            
+            // КРИТИЧНО: Игнорируем результаты сразу после reset() чтобы избежать захвата старых карт
+            val timeSinceReset = System.currentTimeMillis() - resetTimestamp
+            if (timeSinceReset < RESET_DELAY_MS) {
+                Log.d(TAG, "⏳ Игнорируем результат (${timeSinceReset}ms после reset, нужно ${RESET_DELAY_MS}ms)")
+                return
+            }
             
             val currentCards = results.map { it.short().uppercase() }.sorted()
             
@@ -334,7 +345,12 @@ class USBScannerController(
         isResultSent = false
         isProcessing = false
         frameCounter = 0
-        Log.d(TAG, "🔄 USB Scanner сброшен")
+        
+        // КРИТИЧНО: Устанавливаем timestamp для игнорирования результатов после reset()
+        // Это предотвращает захват старых карт которые могут быть видны камере
+        resetTimestamp = System.currentTimeMillis()
+        
+        Log.d(TAG, "🔄 USB Scanner сброшен (игнорируем результаты ${RESET_DELAY_MS}ms)")
     }
     
     fun shutdown() {

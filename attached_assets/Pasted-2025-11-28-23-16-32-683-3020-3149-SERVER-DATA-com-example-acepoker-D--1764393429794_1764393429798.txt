@@ -1,0 +1,769 @@
+2025-11-28 23:16:32.683  3020-3149  SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"cards":["h8","c7"],"handId":"68794821-2723-4046-a0c6-959ec914686b"}
+2025-11-28 23:16:32.686  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📊 STATE CHECK: stage=WAITING, oldStage=WAITING, isNewHandStarting=false, isPreflopStart=false, handJustEnded=false
+2025-11-28 23:16:32.689  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-28 23:16:32.689  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Camera preview остановлен (device сохранён)
+2025-11-28 23:16:32.689  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📴 Камера остановлена, карты скрыты
+2025-11-28 23:16:32.785  3020-3149  SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"activeSeat":1,"bigBlind":50,"board":[],"canStart":true,"minRaise":50,"players":[{"allIn":false,"bet":50,"cards":["dk","s2"],"folded":false,"name":"Murad","seat":0,"stack":925},{"allIn":false,"bet":25,"cards":["h8","c7"],"folded":false,"name":"Mmmm","seat":1,"stack":1000}],"pot":0,"smallBlind":25,"stage":"PREFLOP","toCall":50}
+2025-11-28 23:16:32.787  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📊 STATE CHECK: stage=PREFLOP, oldStage=WAITING, isNewHandStarting=true, isPreflopStart=true, handJustEnded=false
+2025-11-28 23:16:32.787  3020-3020  USBScannerController    com.example.acepoker                 D  🔄 USB Scanner сброшен
+2025-11-28 23:16:32.787  3020-3020  POKER_DEBUG             com.example.acepoker                 D  🔄 КАМЕРА СБРОШЕНА (isNewHandStarting=true, isPreflopStart=true) - isResultSent теперь false
+2025-11-28 23:16:32.787  3020-3020  POKER_DEBUG             com.example.acepoker                 D  🔄 НОВАЯ РАЗДАЧА: isNewHandStarting=true, isPreflopStart=true
+2025-11-28 23:16:32.790  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ⏸️ Таймер НЕ запущен: НАШ ход, карты НЕ отсканированы (cards=0/2, scannedStage=null)
+2025-11-28 23:16:32.790  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-28 23:16:32.790  3020-3020  POKER_DEBUG             com.example.acepoker                 D  🎬 START HAND - запуск камеры для сканирования (isNewHandStarting=true, isPreflopStart=true)
+2025-11-28 23:16:32.791  3020-3020  USBCameraService        com.example.acepoker                 D  🔍 Проверка USB устройств...
+2025-11-28 23:16:32.792  3020-3020  USBCameraService        com.example.acepoker                 D  📱 Найдено USB устройств: 1
+2025-11-28 23:16:32.792  3020-3020  USBCameraService        com.example.acepoker                 D    Устройство #0:
+2025-11-28 23:16:32.792  3020-3020  USBCameraService        com.example.acepoker                 D      Название: icspring camera
+2025-11-28 23:16:32.792  3020-3020  USBCameraService        com.example.acepoker                 D      VID: 13030, PID: 37409
+2025-11-28 23:16:32.792  3020-3020  USBCameraService        com.example.acepoker                 D      Интерфейсов: 11
+2025-11-28 23:16:32.792  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #0: класс=14, подкласс=1
+2025-11-28 23:16:32.793  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #1: класс=14, подкласс=2
+2025-11-28 23:16:32.793  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #2: класс=14, подкласс=2
+2025-11-28 23:16:32.793  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #3: класс=14, подкласс=2
+2025-11-28 23:16:32.793  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #4: класс=14, подкласс=2
+2025-11-28 23:16:32.793  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #5: класс=14, подкласс=2
+2025-11-28 23:16:32.793  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #6: класс=14, подкласс=2
+2025-11-28 23:16:32.793  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #7: класс=14, подкласс=2
+2025-11-28 23:16:32.793  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #8: класс=1, подкласс=1
+2025-11-28 23:16:32.793  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #9: класс=1, подкласс=2
+2025-11-28 23:16:32.793  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #10: класс=1, подкласс=2
+2025-11-28 23:16:32.793  3020-3020  USBCameraService        com.example.acepoker                 D  ✅ USB КАМЕРА НАЙДЕНА: icspring camera
+2025-11-28 23:16:32.793  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ========================================
+2025-11-28 23:16:32.793  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📷 ДИАГНОСТИКА USB КАМЕРЫ:
+2025-11-28 23:16:32.793  3020-3020  POKER_DEBUG             com.example.acepoker                 D     usbCameraService=com.example.acepoker.usb.USBCameraService@698451e
+2025-11-28 23:16:32.793  3020-3020  POKER_DEBUG             com.example.acepoker                 D     hasUSBCamera=true
+2025-11-28 23:16:32.793  3020-3020  POKER_DEBUG             com.example.acepoker                 D     usbScannerController=com.example.acepoker.usb.USBScannerController@718c1ff
+2025-11-28 23:16:32.793  3020-3020  POKER_DEBUG             com.example.acepoker                 D     cameraContainer.visibility=GONE
+2025-11-28 23:16:32.793  3020-3020  POKER_DEBUG             com.example.acepoker                 D     cameraPreview.isAvailable=true
+2025-11-28 23:16:32.793  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ========================================
+2025-11-28 23:16:32.793  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Попытка запуска USB камеры (ТЕСТ БЕЗ ПРОВЕРКИ)
+2025-11-28 23:16:32.794  3020-3020  POKER_DEBUG             com.example.acepoker                 D     📺 cameraContainer FORCED VISIBLE
+2025-11-28 23:16:32.794  3020-3020  POKER_DEBUG             com.example.acepoker                 D     📺 cameraContainer size (before layout): 233x174
+2025-11-28 23:16:32.795  3020-3020  POKER_DEBUG             com.example.acepoker                 D  animateDealHoleCards: Показываем карты для 2 игроков.
+2025-11-28 23:16:32.803  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Raise amount updated: 25 (min=25, max=1025, mode: CALL/CHECK)
+2025-11-28 23:16:32.806  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Action block shown: callAmount=25, min=25, max=1025, current=25
+2025-11-28 23:16:32.823  3020-3020  POKER_DEBUG             com.example.acepoker                 D     ✅ Layout готов! cameraContainer size: 233x174
+2025-11-28 23:16:32.824  3020-3020  POKER_DEBUG             com.example.acepoker                 D     ▶️ USB камера запускается (ждём onCameraReady)...
+2025-11-28 23:16:32.824  3020-3020  USBScannerController    com.example.acepoker                 D  🎬 USBScannerController.start() вызван
+2025-11-28 23:16:32.824  3020-3020  USBScannerController    com.example.acepoker                 D     TextureView available: true
+2025-11-28 23:16:32.824  3020-3020  USBScannerController    com.example.acepoker                 D     TextureView size: 233x131
+2025-11-28 23:16:32.824  3020-3020  USBScannerController    com.example.acepoker                 D     Rotation: 90
+2025-11-28 23:16:32.824  3020-3020  USBScannerController    com.example.acepoker                 D     ♻️ CameraHelper уже существует
+2025-11-28 23:16:32.824  3020-3020  USBScannerController    com.example.acepoker                 D  ✅ TextureView готов - запускаем камеру сразу
+2025-11-28 23:16:32.824  3020-3020  USBScannerController    com.example.acepoker                 D  🚀 startCameraInternal() - РЕАЛЬНЫЙ запуск камеры
+2025-11-28 23:16:32.824  3020-3020  USBScannerController    com.example.acepoker                 D     🎬 Переоткрываем камеру (сохранённый device): icspring camera
+2025-11-28 23:16:32.824  3020-3020  USBScannerController    com.example.acepoker                 D     Calling selectDevice()...
+2025-11-28 23:16:32.824  3020-3020  USBScannerController    com.example.acepoker                 D     selectDevice() returned. Waiting for onDeviceOpen callback...
+2025-11-28 23:16:32.825  3020-3172  CameraConnectionService com.example.acepoker                 I  request permission
+2025-11-28 23:16:32.838  3020-3172  UsbDeviceConnectionJNI  com.example.acepoker                 D  close
+2025-11-28 23:16:32.839  3020-3172  CameraConnectionService com.example.acepoker                 I  wait for getting permission
+2025-11-28 23:16:32.842  3020-3173  EGLBase14               com.example.acepoker                 D  EGLContext created, client version 3
+2025-11-28 23:16:32.845  3020-3172  CameraConnectionService com.example.acepoker                 I  check CameraInternal again
+2025-11-28 23:16:32.846  3020-3172  CameraConnectionService com.example.acepoker                 I  success to get service:serviceId=1002
+2025-11-28 23:16:32.858  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Camera permission granted (callback fired)
+2025-11-28 23:16:32.858  3020-3020  USBScannerController    com.example.acepoker                 D     Device: icspring camera, isFirstOpen=true
+2025-11-28 23:16:32.858  3020-3020  USBScannerController    com.example.acepoker                 D     Opening camera...
+2025-11-28 23:16:32.860  3020-3689  EGLBase14               com.example.acepoker                 D  EGLContext created, client version 3
+2025-11-28 23:16:32.877  3020-3020  CameraHelper            com.example.acepoker                 W  type=1400 audit(0.0:650): avc:  denied  { read } for  name="usb" dev="tmpfs" ino=895 scontext=u:r:untrusted_app:s0:c165,c256,c512,c768 tcontext=u:object_r:usb_device:s0 tclass=dir permissive=0 app=com.example.acepoker
+2025-11-28 23:16:32.877  3020-3020  CameraHelper            com.example.acepoker                 W  type=1400 audit(0.0:651): avc:  denied  { read } for  name="/" dev="tmpfs" ino=1 scontext=u:r:untrusted_app:s0:c165,c256,c512,c768 tcontext=u:object_r:device:s0 tclass=dir permissive=0 app=com.example.acepoker
+2025-11-28 23:16:32.880  3020-3172  UsbDeviceConnectionJNI  com.example.acepoker                 D  close
+2025-11-28 23:16:32.923  3020-3172  MediaCodecList          com.example.acepoker                 D  codecHandlesFormat: no format, so no extra checks
+2025-11-28 23:16:32.924  3020-3172  MediaCodecList          com.example.acepoker                 D  codecHandlesFormat: no format, so no extra checks
+2025-11-28 23:16:32.927  3020-3695  CCodec                  com.example.acepoker                 D  allocate(c2.rk.avc.encoder)
+2025-11-28 23:16:32.929  3020-3695  CCodec                  com.example.acepoker                 I  setting up 'default' as default (vendor) store
+2025-11-28 23:16:32.939  3020-3695  CCodec                  com.example.acepoker                 I  Created component [c2.rk.avc.encoder]
+2025-11-28 23:16:32.940  3020-3695  CCodecConfig            com.example.acepoker                 D  read media type: video/avc
+2025-11-28 23:16:32.945  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.max-count.values
+2025-11-28 23:16:32.946  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.subscribed-indices.values
+2025-11-28 23:16:32.946  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: input.buffers.allocator-ids.values
+2025-11-28 23:16:32.946  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.allocator-ids.values
+2025-11-28 23:16:32.946  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.allocator-ids.values
+2025-11-28 23:16:32.946  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.pool-ids.values
+2025-11-28 23:16:32.946  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.pool-ids.values
+2025-11-28 23:16:32.948  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  ignored struct field coding.gop.values
+2025-11-28 23:16:32.949  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  ignored struct field coding.qp.values
+2025-11-28 23:16:32.951  3020-3695  CCodecConfig            com.example.acepoker                 D  ignoring local param raw.color (0xc2001809) as it is already supported
+2025-11-28 23:16:32.953  3020-3695  CCodecConfig            com.example.acepoker                 I  query failed after returning 16 values (BAD_INDEX)
+2025-11-28 23:16:32.954  3020-3695  CCodecConfig            com.example.acepoker                 D  c2 config diff is Dict {
+                                                                                                      c2::u32 algo.bitrate-mode.value = 3
+                                                                                                      c2::i32 coded.average-qp.value = 0
+                                                                                                      c2::u32 coded.bitrate.value = 64000
+                                                                                                      c2::float coded.frame-rate.value = 1
+                                                                                                      c2::u32 coded.picture-type.value = 0
+                                                                                                      c2::u32 coded.pl.level = 20489
+                                                                                                      c2::u32 coded.pl.profile = 20480
+                                                                                                      c2::u32 coded.vui.color.matrix = 0
+                                                                                                      c2::u32 coded.vui.color.primaries = 0
+                                                                                                      c2::u32 coded.vui.color.range = 0
+                                                                                                      c2::u32 coded.vui.color.transfer = 0
+                                                                                                      c2::u32 coding.intra-refresh.mode = 0
+                                                                                                      c2::float coding.intra-refresh.period = 0
+                                                                                                      c2::u32 coding.request-sync-frame.value = 0
+                                                                                                      c2::i64 coding.sync-frame-interval.value = 1000000
+                                                                                                      Buffer coding.temporal-layering = {
+                                                                                                        00000000:  10 00 00 00 07 20 01 52  00 00 00 00 00 00 00 00  ..... .R........
+                                                                                                      }
+                                                                                                      c2::u32 input.delay.value = 0
+                                                                                                      string input.media-type.value = "video/raw"
+                                                                                                      c2::u32 output.buffers.prepend-header.value = 0
+                                                                                                      string output.media-type.value = "video/avc"
+                                                                                                      c2::u32 raw.color.matrix = 0
+                                                                                                      c2::u32 raw.color.primaries = 0
+                                                                                                      c2::u32 raw.color.range = 0
+                                                                                                      c2::u32 
+2025-11-28 23:16:32.954  3020-3695  ColorUtils              com.example.acepoker                 W  expected specified color aspects (0:0:0:0)
+2025-11-28 23:16:32.961  3020-3172  MediaCodecList          com.example.acepoker                 D  codecHandlesFormat: no format, so no extra checks
+2025-11-28 23:16:32.963  3020-3697  CCodec                  com.example.acepoker                 D  allocate(c2.android.aac.encoder)
+2025-11-28 23:16:32.964  3020-3697  CCodec                  com.example.acepoker                 I  setting up 'default' as default (vendor) store
+2025-11-28 23:16:32.973  3020-3697  CCodec                  com.example.acepoker                 I  Created component [c2.android.aac.encoder]
+2025-11-28 23:16:32.974  3020-3697  CCodecConfig            com.example.acepoker                 D  read media type: audio/mp4a-latm
+2025-11-28 23:16:32.977  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.max-count.values
+2025-11-28 23:16:32.977  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.subscribed-indices.values
+2025-11-28 23:16:32.978  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: input.buffers.allocator-ids.values
+2025-11-28 23:16:32.978  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.allocator-ids.values
+2025-11-28 23:16:32.978  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.allocator-ids.values
+2025-11-28 23:16:32.978  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.pool-ids.values
+2025-11-28 23:16:32.978  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.pool-ids.values
+2025-11-28 23:16:32.980  3020-3697  CCodecConfig            com.example.acepoker                 I  query failed after returning 10 values (BAD_INDEX)
+2025-11-28 23:16:32.981  3020-3697  CCodecConfig            com.example.acepoker                 D  c2 config diff is Dict {
+                                                                                                      c2::u32 coded.bitrate.value = 64000
+                                                                                                      c2::u32 coded.pl.level = 0
+                                                                                                      c2::u32 coded.pl.profile = 8192
+                                                                                                      c2::u32 coding.aac-sbr-mode.value = 3
+                                                                                                      c2::u32 input.buffers.max-size.value = 2048
+                                                                                                      c2::u32 input.delay.value = 0
+                                                                                                      string input.media-type.value = "audio/raw"
+                                                                                                      c2::u32 output.large-frame.max-size = 0
+                                                                                                      c2::u32 output.large-frame.threshold-size = 0
+                                                                                                      string output.media-type.value = "audio/mp4a-latm"
+                                                                                                      c2::u32 raw.channel-count.value = 1
+                                                                                                      c2::u32 raw.sample-rate.value = 44100
+                                                                                                    }
+2025-11-28 23:16:32.989  3020-3699  hw-BpHwBinder           com.example.acepoker                 I  onLastStrongRef automatically unlinking death recipients
+2025-11-28 23:16:32.992  3020-3695  CCodec                  com.example.acepoker                 D  allocate(c2.rk.avc.encoder)
+2025-11-28 23:16:32.995  3020-3695  CCodec                  com.example.acepoker                 I  setting up 'default' as default (vendor) store
+2025-11-28 23:16:33.003  3020-3695  CCodec                  com.example.acepoker                 I  Created component [c2.rk.avc.encoder]
+2025-11-28 23:16:33.004  3020-3695  CCodecConfig            com.example.acepoker                 D  read media type: video/avc
+2025-11-28 23:16:33.008  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.max-count.values
+2025-11-28 23:16:33.009  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.subscribed-indices.values
+2025-11-28 23:16:33.010  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: input.buffers.allocator-ids.values
+2025-11-28 23:16:33.010  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.allocator-ids.values
+2025-11-28 23:16:33.011  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.allocator-ids.values
+2025-11-28 23:16:33.011  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.pool-ids.values
+2025-11-28 23:16:33.011  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.pool-ids.values
+2025-11-28 23:16:33.013  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  ignored struct field coding.gop.values
+2025-11-28 23:16:33.013  3020-3695  ReflectedParamUpdater   com.example.acepoker                 D  ignored struct field coding.qp.values
+2025-11-28 23:16:33.015  3020-3695  CCodecConfig            com.example.acepoker                 D  ignoring local param raw.color (0xc2001809) as it is already supported
+2025-11-28 23:16:33.016  3020-3695  CCodecConfig            com.example.acepoker                 I  query failed after returning 16 values (BAD_INDEX)
+2025-11-28 23:16:33.017  3020-3695  CCodecConfig            com.example.acepoker                 D  c2 config diff is Dict {
+                                                                                                      c2::u32 algo.bitrate-mode.value = 3
+                                                                                                      c2::i32 coded.average-qp.value = 0
+                                                                                                      c2::u32 coded.bitrate.value = 64000
+                                                                                                      c2::float coded.frame-rate.value = 1
+                                                                                                      c2::u32 coded.picture-type.value = 0
+                                                                                                      c2::u32 coded.pl.level = 20489
+                                                                                                      c2::u32 coded.pl.profile = 20480
+                                                                                                      c2::u32 coded.vui.color.matrix = 0
+                                                                                                      c2::u32 coded.vui.color.primaries = 0
+                                                                                                      c2::u32 coded.vui.color.range = 0
+                                                                                                      c2::u32 coded.vui.color.transfer = 0
+                                                                                                      c2::u32 coding.intra-refresh.mode = 0
+                                                                                                      c2::float coding.intra-refresh.period = 0
+                                                                                                      c2::u32 coding.request-sync-frame.value = 0
+                                                                                                      c2::i64 coding.sync-frame-interval.value = 1000000
+                                                                                                      Buffer coding.temporal-layering = {
+                                                                                                        00000000:  10 00 00 00 07 20 01 52  00 00 00 00 00 00 00 00  ..... .R........
+                                                                                                      }
+                                                                                                      c2::u32 input.delay.value = 0
+                                                                                                      string input.media-type.value = "video/raw"
+                                                                                                      c2::u32 output.buffers.prepend-header.value = 0
+                                                                                                      string output.media-type.value = "video/avc"
+                                                                                                      c2::u32 raw.color.matrix = 0
+                                                                                                      c2::u32 raw.color.primaries = 0
+                                                                                                      c2::u32 raw.color.range = 0
+                                                                                                      c2::u32 
+2025-11-28 23:16:33.018  3020-3695  ColorUtils              com.example.acepoker                 W  expected specified color aspects (0:0:0:0)
+2025-11-28 23:16:33.023  3020-3172  MediaCodec              com.example.acepoker                 D  shapeMediaFormat: deltas(1): AMessage(what = 0x00000000) = {
+                                                                                                        int32_t android._encoding-quality-level = 0
+                                                                                                      }
+2025-11-28 23:16:33.024  3020-3695  CCodec                  com.example.acepoker                 D  [c2.rk.avc.encoder] buffers are bound to CCodec for this session
+2025-11-28 23:16:33.024  3020-3695  CCodecConfig            com.example.acepoker                 D  no c2 equivalents for color-format
+2025-11-28 23:16:33.024  3020-3695  CCodecConfig            com.example.acepoker                 D  no c2 equivalents for flags
+2025-11-28 23:16:33.024  3020-3695  CCodecConfig            com.example.acepoker                 D  no c2 equivalents for encoder
+2025-11-28 23:16:33.026  3020-3695  CCodecConfig            com.example.acepoker                 D  c2 config diff is   c2::u32 coded.bitrate.value = 16588800
+                                                                                                      c2::float coded.frame-rate.value = 30
+                                                                                                      c2::u32 raw.size.height = 1080
+                                                                                                      c2::u32 raw.size.width = 1920
+2025-11-28 23:16:33.026  3020-3695  ColorUtils              com.example.acepoker                 W  expected specified color aspects (0:0:0:0)
+2025-11-28 23:16:33.027  3020-3695  Codec2Client            com.example.acepoker                 W  query -- param skipped: index = 3254781982.
+2025-11-28 23:16:33.027  3020-3695  CCodec                  com.example.acepoker                 D  encoding statistics level = 0
+2025-11-28 23:16:33.027  3020-3695  CCodec                  com.example.acepoker                 D  setup formats input: AMessage(what = 0x00000000) = {
+                                                                                                      Rect crop(0, 0, 1919, 1079)
+                                                                                                      int32_t color-standard = 0
+                                                                                                      int32_t color-range = 0
+                                                                                                      int32_t color-transfer = 0
+                                                                                                      int32_t frame-rate = 30
+                                                                                                      int32_t height = 1080
+                                                                                                      int32_t intra-refresh-period = 0
+                                                                                                      string mime = "video/raw"
+                                                                                                      int32_t prepend-sps-pps-to-idr-frames = 0
+                                                                                                      int32_t rotation-degrees = 0
+                                                                                                      int32_t video-qp-average = 0
+                                                                                                      int32_t width = 1920
+                                                                                                      int32_t android._dataspace = 0
+                                                                                                      int64_t android._C2MemoryUsage = 0
+                                                                                                      int32_t color-format = 2130708361
+                                                                                                      int32_t android._color-format = 2130708361
+                                                                                                    }
+2025-11-28 23:16:33.027  3020-3695  CCodec                  com.example.acepoker                 D  setup formats output: AMessage(what = 0x00000000) = {
+                                                                                                      int32_t bitrate = 16588800
+                                                                                                      int32_t bitrate-mode = 1
+                                                                                                      Rect crop(0, 0, 1919, 1079)
+                                                                                                      int32_t width = 1920
+                                                                                                      int32_t color-standard = 0
+                                                                                                      int32_t color-range = 0
+                                                                                                      int32_t color-transfer = 0
+                                                                                                      int32_t frame-rate = 30
+                                                                                                      int32_t height = 1080
+                                                                                                      int32_t intra-refresh-period = 0
+                                                                                                      int32_t level = 512
+                                                                                                      int32_t max-bitrate = 16588800
+                                                                                                      string mime = "video/avc"
+                                                                                                      int32_t prepend-sps-pps-to-idr-frames = 0
+                                                                                                      int32_t profile = 1
+                                                                                                      int32_t video-qp-average = 0
+                                                                                                    }
+2025-11-28 23:16:33.028  3020-3695  CCodecConfig            com.example.acepoker                 I  query failed after returning 17 values (BAD_INDEX)
+2025-11-28 23:16:33.028  3020-3695  CCodecConfig            com.example.acepoker                 D  c2 config diff is   c2::u32 coded.pl.level = 20491
+2025-11-28 23:16:33.029  3020-3695  ColorUtils              com.example.acepoker                 W  expected specified color aspects (0:0:0:0)
+2025-11-28 23:16:33.030  3020-3695  CCodec                  com.example.acepoker                 D  hidl based PersistentSurface created
+2025-11-28 23:16:33.031  3020-3695  CCodec                  com.example.acepoker                 D  input format changed to AMessage(what = 0x00000000) = {
+                                                                                                      Rect crop(0, 0, 1919, 1079)
+                                                                                                      int32_t color-standard = 1
+                                                                                                      int32_t color-range = 2
+                                                                                                      int32_t color-transfer = 3
+                                                                                                      int32_t frame-rate = 30
+                                                                                                      int32_t height = 1080
+                                                                                                      int32_t intra-refresh-period = 0
+                                                                                                      string mime = "video/raw"
+                                                                                                      int32_t prepend-sps-pps-to-idr-frames = 0
+                                                                                                      int32_t rotation-degrees = 0
+                                                                                                      int32_t video-qp-average = 0
+                                                                                                      int32_t width = 1920
+                                                                                                      int32_t android._dataspace = 260
+                                                                                                      int64_t android._C2MemoryUsage = 0
+                                                                                                      int32_t color-format = 2130708361
+                                                                                                      int32_t android._color-format = 2130708361
+                                                                                                    }
+2025-11-28 23:16:33.031  3020-3695  GraphicBufferSource     com.example.acepoker                 D  setting dataspace: 0x104, acquired=0
+2025-11-28 23:16:33.032  3020-3695  CCodec                  com.example.acepoker                 D  ISConfig not changed
+2025-11-28 23:16:33.034  3020-3697  hw-BpHwBinder           com.example.acepoker                 I  onLastStrongRef automatically unlinking death recipients
+2025-11-28 23:16:33.037  3020-3697  CCodec                  com.example.acepoker                 D  allocate(c2.android.aac.encoder)
+2025-11-28 23:16:33.039  3020-3697  CCodec                  com.example.acepoker                 I  setting up 'default' as default (vendor) store
+2025-11-28 23:16:33.045  3020-3697  CCodec                  com.example.acepoker                 I  Created component [c2.android.aac.encoder]
+2025-11-28 23:16:33.045  3020-3697  CCodecConfig            com.example.acepoker                 D  read media type: audio/mp4a-latm
+2025-11-28 23:16:33.048  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.max-count.values
+2025-11-28 23:16:33.049  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.subscribed-indices.values
+2025-11-28 23:16:33.050  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: input.buffers.allocator-ids.values
+2025-11-28 23:16:33.050  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.allocator-ids.values
+2025-11-28 23:16:33.051  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.allocator-ids.values
+2025-11-28 23:16:33.051  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.pool-ids.values
+2025-11-28 23:16:33.052  3020-3697  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.pool-ids.values
+2025-11-28 23:16:33.055  3020-3697  CCodecConfig            com.example.acepoker                 I  query failed after returning 10 values (BAD_INDEX)
+2025-11-28 23:16:33.055  3020-3697  CCodecConfig            com.example.acepoker                 D  c2 config diff is Dict {
+                                                                                                      c2::u32 coded.bitrate.value = 64000
+                                                                                                      c2::u32 coded.pl.level = 0
+                                                                                                      c2::u32 coded.pl.profile = 8192
+                                                                                                      c2::u32 coding.aac-sbr-mode.value = 3
+                                                                                                      c2::u32 input.buffers.max-size.value = 2048
+                                                                                                      c2::u32 input.delay.value = 0
+                                                                                                      string input.media-type.value = "audio/raw"
+                                                                                                      c2::u32 output.large-frame.max-size = 0
+                                                                                                      c2::u32 output.large-frame.threshold-size = 0
+                                                                                                      string output.media-type.value = "audio/mp4a-latm"
+                                                                                                      c2::u32 raw.channel-count.value = 1
+                                                                                                      c2::u32 raw.sample-rate.value = 44100
+                                                                                                    }
+2025-11-28 23:16:33.060  3020-3172  MediaCodec              com.example.acepoker                 D  shapeMediaFormat: deltas(0): AMessage(what = 0x00000000) = {
+                                                                                                      }
+2025-11-28 23:16:33.060  3020-3697  CCodec                  com.example.acepoker                 D  [c2.android.aac.encoder] buffers are bound to CCodec for this session
+2025-11-28 23:16:33.060  3020-3697  CCodecConfig            com.example.acepoker                 D  no c2 equivalents for flags
+2025-11-28 23:16:33.060  3020-3697  CCodecConfig            com.example.acepoker                 D  no c2 equivalents for encoder
+2025-11-28 23:16:33.061  3020-3697  CCodecConfig            com.example.acepoker                 D  c2 config diff is   c2::u32 raw.sample-rate.value = 8000
+2025-11-28 23:16:33.062  3020-3697  Codec2Client            com.example.acepoker                 W  query -- param skipped: index = 1107298332.
+2025-11-28 23:16:33.062  3020-3697  CCodec                  com.example.acepoker                 D  encoding statistics level = 0
+2025-11-28 23:16:33.062  3020-3697  CCodec                  com.example.acepoker                 D  setup formats input: AMessage(what = 0x00000000) = {
+                                                                                                      int32_t sample-rate = 8000
+                                                                                                      int32_t channel-count = 1
+                                                                                                      int32_t max-input-size = 2048
+                                                                                                      string mime = "audio/raw"
+                                                                                                      int32_t android._config-pcm-encoding = 2
+                                                                                                    }
+2025-11-28 23:16:33.062  3020-3697  CCodec                  com.example.acepoker                 D  setup formats output: AMessage(what = 0x00000000) = {
+                                                                                                      int32_t sample-rate = 8000
+                                                                                                      int32_t bitrate = 64000
+                                                                                                      int32_t buffer-batch-max-output-size = 0
+                                                                                                      int32_t buffer-batch-threshold-output-size = 0
+                                                                                                      int32_t channel-count = 1
+                                                                                                      int32_t level = 0
+                                                                                                      int32_t max-bitrate = 64000
+                                                                                                      string mime = "audio/mp4a-latm"
+                                                                                                      int32_t profile = 2
+                                                                                                    }
+2025-11-28 23:16:33.062  3020-3697  CCodecConfig            com.example.acepoker                 I  query failed after returning 10 values (BAD_INDEX)
+2025-11-28 23:16:33.068   570-841   AudioPolic...erfaceImpl audioserver                          E  getInputForAttr permission denied: recording not allowed for AttributionSourceState{pid: 3020, uid: 10165, deviceId: 0, packageName: com.example.acepoker, attributionTag: (null), token: binder:0xb400006f5252c3d0, renouncedPermissions: [], next: []}
+2025-11-28 23:16:33.068  3020-3172  AudioRecord             com.example.acepoker                 E  createRecord_l(0): AudioFlinger could not create record track, status: -1
+2025-11-28 23:16:33.069  3020-3172  AudioRecord-JNI         com.example.acepoker                 E  Error creating AudioRecord instance: initialization check failed with status -1.
+2025-11-28 23:16:33.070  3020-3172  android.me...udioRecord com.example.acepoker                 E  Error code -20 when initializing native AudioRecord object.
+2025-11-28 23:16:33.071  3020-3172  VideoCapture            com.example.acepoker                 E  AudioRecord object cannot initialized correctly!
+2025-11-28 23:16:33.085  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Camera opened successfully (callback fired)
+2025-11-28 23:16:33.085  3020-3020  USBScannerController    com.example.acepoker                 D     Device: icspring camera
+2025-11-28 23:16:33.086  3020-3020  USBScannerController    com.example.acepoker                 D  📐 Preview size: 1920x1080
+2025-11-28 23:16:33.086  3020-3020  USBScannerController    com.example.acepoker                 D  ✅ USB Camera ready for scanning
+2025-11-28 23:16:33.086  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Камера РЕАЛЬНО включена (background mode)
+2025-11-28 23:16:33.090  3020-3172  libUVCCamera            com.example.acepoker                 I  [3172*UVCPreview.cpp:297:callbackPixelFormatChanged]:PIXEL_FORMAT_NV21:
+2025-11-28 23:16:33.091  3020-3705  libUVCCamera            com.example.acepoker                 I  [3705*UVCPreview.cpp:534:prepare_preview]:frameSize=(1920,1080)@MJPEG
+2025-11-28 23:16:33.094  3020-3689  EGLBase14               com.example.acepoker                 D  EGLContext created, client version 3
+2025-11-28 23:16:33.100  3020-3707  libUVCCamera            com.example.acepoker                 I  [3707*UVCPreview.cpp:297:callbackPixelFormatChanged]:PIXEL_FORMAT_NV21:
+2025-11-28 23:16:33.413  3020-3706  libUVCCamera            com.example.acepoker                 I  [3706*UVCPreview.cpp:115:get_frame]:allocate new frame
+2025-11-28 23:16:33.413  3020-3705  libUVCCamera            com.example.acepoker                 I  [3705*UVCPreview.cpp:115:get_frame]:allocate new frame
+2025-11-28 23:16:33.481  3020-3706  libUVCCamera            com.example.acepoker                 I  [3706*UVCPreview.cpp:115:get_frame]:allocate new frame
+2025-11-28 23:16:33.485  3020-3705  libUVCCamera            com.example.acepoker                 I  [3705*UVCPreview.cpp:115:get_frame]:allocate new frame
+2025-11-28 23:16:33.615  3020-3706  libUVCCamera            com.example.acepoker                 I  [3706*UVCPreview.cpp:115:get_frame]:allocate new frame
+2025-11-28 23:16:33.677  3020-3027  xample.acepoker         com.example.acepoker                 I  NativeAlloc concurrent mark compact GC freed 2692KB AllocSpace bytes, 1(3040KB) LOS objects, 49% free, 11MB/23MB, paused 1.733ms,12.159ms total 180.009ms
+2025-11-28 23:16:33.687  3020-3176  TransportR...EventStore com.example.acepoker                 D  Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+2025-11-28 23:16:33.688  3020-3029  System                  com.example.acepoker                 W  A resource failed to call UsbDeviceConnection.close. 
+2025-11-28 23:16:33.691  3020-3029  System                  com.example.acepoker                 W  A resource failed to call destroy. 
+2025-11-28 23:16:33.691  3020-3029  System                  com.example.acepoker                 W  A resource failed to call destroy. 
+2025-11-28 23:16:33.733  3020-3176  TransportR...oScheduler com.example.acepoker                 D  Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+2025-11-28 23:16:33.802  3020-3707  QRBarcodeDecoder        com.example.acepoker                 D  ✅ QR-код распознан: 2H → 2♥
+2025-11-28 23:16:33.802  3020-3176  TransportR...EventStore com.example.acepoker                 D  Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+2025-11-28 23:16:33.803  3020-3707  QRBarcodeDecoder        com.example.acepoker                 D  ✅ QR-код распознан: 9H → 9♥
+2025-11-28 23:16:33.803  3020-3707  QRBarcodeDecoder        com.example.acepoker                 D  🎴 Найдено карт: 2
+2025-11-28 23:16:33.804  3020-3707  CardDetectorHelper      com.example.acepoker                 D  ✅ Карта распознана: 2♥ (2H) → 2h
+2025-11-28 23:16:33.804  3020-3707  CardDetectorHelper      com.example.acepoker                 D  ✅ Карта распознана: 9♥ (9H) → 9h
+2025-11-28 23:16:33.805  3020-3707  USBScannerController    com.example.acepoker                 D  📷 Отсканирована 2 карта: 9H
+2025-11-28 23:16:33.819  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📷 Background scan: карта 2/2 отсканирована: 9h (игнорируем, ждём onCardsDetected)
+2025-11-28 23:16:33.837  3020-3176  TransportR...oScheduler com.example.acepoker                 D  Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+2025-11-28 23:16:33.876  3020-3176  TransportR...EventStore com.example.acepoker                 D  Storing event with priority=VERY_LOW, name=FIREBASE_ML_SDK for destination cct
+2025-11-28 23:16:33.912  3020-3176  TransportR...oScheduler com.example.acepoker                 D  Upload for context TransportContext(cct, VERY_LOW, MSRodHRwczovL2ZpcmViYXNlbG9nZ2luZy5nb29nbGVhcGlzLmNvbS92MGNjL2xvZy9iYXRjaD9mb3JtYXQ9anNvbl9wcm90bzNc) is already scheduled. Returning...
+2025-11-28 23:16:34.034  3020-3707  QRBarcodeDecoder        com.example.acepoker                 D  ✅ QR-код распознан: 2H → 2♥
+2025-11-28 23:16:34.035  3020-3707  QRBarcodeDecoder        com.example.acepoker                 D  ✅ QR-код распознан: 9H → 9♥
+2025-11-28 23:16:34.035  3020-3707  QRBarcodeDecoder        com.example.acepoker                 D  🎴 Найдено карт: 2
+2025-11-28 23:16:34.035  3020-3707  CardDetectorHelper      com.example.acepoker                 D  ✅ Карта распознана: 2♥ (2H) → 2h
+2025-11-28 23:16:34.035  3020-3707  CardDetectorHelper      com.example.acepoker                 D  ✅ Карта распознана: 9♥ (9H) → 9h
+2025-11-28 23:16:34.036  3020-3707  USBScannerController    com.example.acepoker                 D  ✅ Обнаружено 2 стабильных карт: [2H, 9H]
+2025-11-28 23:16:34.051  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Background scan: обе карты 2h, 9h
+2025-11-28 23:16:34.055  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📊 STATE CHECK: stage=PREFLOP, oldStage=PREFLOP, isNewHandStarting=false, isPreflopStart=false, handJustEnded=false
+2025-11-28 23:16:34.055  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Stage установлен после сканирования: PREFLOP
+2025-11-28 23:16:34.063  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ⏱️ Таймер: НАШ ход, карты отсканированы (cards=2, scannedStage=PREFLOP)
+2025-11-28 23:16:34.064  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-28 23:16:34.065  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Карты отсканированы (рубашки): 2h, 9h
+2025-11-28 23:16:34.066  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Обе карты отсканированы - показываем РУБАШКИ, скрываем камеру
+2025-11-28 23:16:34.070  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Raise amount updated: 25 (min=25, max=1025, mode: CALL/CHECK)
+2025-11-28 23:16:34.071  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Action block shown: callAmount=25, min=25, max=1025, current=25
+2025-11-28 23:16:35.311  3020-3020  CardRenderer            com.example.acepoker                 D  ✅ Card drawable found: '2h' → 'h2' (id=2131165401)
+2025-11-28 23:16:35.312  3020-3020  CardRenderer            com.example.acepoker                 D  ✅ Card drawable found: '9h' → 'h9' (id=2131165408)
+2025-11-28 23:16:36.317  3020-3020  POKER_DEBUG             com.example.acepoker                 D  🙈 Карты закрыты (рубашки)
+2025-11-28 23:16:37.940  3020-3020  POKER_DEBUG             com.example.acepoker                 D  --- FOLD BUTTON PRESSED ---
+2025-11-28 23:16:37.940  3020-3020  PokerClient             com.example.acepoker                 D  --- INSIDE PokerClient.fold() ---
+2025-11-28 23:16:37.945  3020-3150  PokerClient             com.example.acepoker                 D  Sent: {"type":"fold"}
+2025-11-28 23:16:37.987  3020-3149  SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"activeSeat":-1,"bigBlind":50,"board":[],"canStart":true,"minRaise":50,"players":[{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Murad","seat":0,"stack":1000},{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Mmmm","seat":1,"stack":1000}],"pot":0,"smallBlind":25,"stage":"WAITING","toCall":0}
+2025-11-28 23:16:38.010  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📊 STATE CHECK: stage=WAITING, oldStage=PREFLOP, isNewHandStarting=false, isPreflopStart=false, handJustEnded=true
+2025-11-28 23:16:38.010  3020-3020  USBScannerController    com.example.acepoker                 D  🔄 USB Scanner сброшен
+2025-11-28 23:16:38.010  3020-3020  POKER_DEBUG             com.example.acepoker                 D  🔄 КАМЕРА СБРОШЕНА (handJustEnded) - isResultSent теперь false
+2025-11-28 23:16:38.010  3020-3020  POKER_DEBUG             com.example.acepoker                 D  🔄 СБРОС КАРТ И STAGE: handJustEnded=true
+2025-11-28 23:16:38.023  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-28 23:16:38.024  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Camera preview остановлен (device сохранён)
+2025-11-28 23:16:38.024  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📴 Камера остановлена, карты скрыты
+2025-11-28 23:16:38.149  3020-3027  xample.acepoker         com.example.acepoker                 I  NativeAlloc concurrent mark compact GC freed 864KB AllocSpace bytes, 5(14MB) LOS objects, 49% free, 8668KB/16MB, paused 996us,8.852ms total 128.275ms
+2025-11-28 23:16:38.153  3020-3029  System                  com.example.acepoker                 W  A resource failed to call destroy. 
+2025-11-28 23:16:38.153  3020-3029  System                  com.example.acepoker                 W  A resource failed to call destroy. 
+2025-11-28 23:16:38.153  3020-3029  System                  com.example.acepoker                 W  A resource failed to call destroy. 
+2025-11-28 23:16:38.153  3020-3029  System                  com.example.acepoker                 W  A resource failed to call destroy. 
+2025-11-28 23:16:38.183  3020-3707  QRBarcodeDecoder        com.example.acepoker                 D  ✅ QR-код распознан: 2H → 2♥
+2025-11-28 23:16:38.184  3020-3707  QRBarcodeDecoder        com.example.acepoker                 D  ✅ QR-код распознан: 9H → 9♥
+2025-11-28 23:16:38.184  3020-3707  QRBarcodeDecoder        com.example.acepoker                 D  🎴 Найдено карт: 2
+2025-11-28 23:16:38.184  3020-3707  CardDetectorHelper      com.example.acepoker                 D  ✅ Карта распознана: 2♥ (2H) → 2h
+2025-11-28 23:16:38.184  3020-3707  CardDetectorHelper      com.example.acepoker                 D  ✅ Карта распознана: 9♥ (9H) → 9h
+2025-11-28 23:16:38.185  3020-3707  USBScannerController    com.example.acepoker                 D  📷 Отсканирована 2 карта: 9H
+2025-11-28 23:16:38.185  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📷 Background scan: карта 2/2 отсканирована: 9h (игнорируем, ждём onCardsDetected)
+2025-11-28 23:16:38.191  3020-3172  VideoCapture            com.example.acepoker                 I  stopRecording
+2025-11-28 23:16:38.216  3020-3172  UsbDeviceConnectionJNI  com.example.acepoker                 D  close
+2025-11-28 23:16:38.219  3020-3172  VideoCapture            com.example.acepoker                 I  stopRecording
+2025-11-28 23:16:38.219  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Camera closed
+2025-11-28 23:16:38.220  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Device closed
+2025-11-28 23:16:38.222  3020-3714  hw-BpHwBinder           com.example.acepoker                 I  onLastStrongRef automatically unlinking death recipients
+2025-11-28 23:16:38.231  3020-3715  hw-BpHwBinder           com.example.acepoker                 I  onLastStrongRef automatically unlinking death recipients
+2025-11-28 23:16:41.244  3020-3149  SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"cards":["ct","st"],"handId":"443ef81e-366c-4c47-93bf-6cdaccf92639"}
+2025-11-28 23:16:41.246  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📊 STATE CHECK: stage=WAITING, oldStage=WAITING, isNewHandStarting=false, isPreflopStart=false, handJustEnded=false
+2025-11-28 23:16:41.257  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-28 23:16:41.257  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Camera preview остановлен (device сохранён)
+2025-11-28 23:16:41.257  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📴 Камера остановлена, карты скрыты
+2025-11-28 23:16:41.345  3020-3149  SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"activeSeat":0,"bigBlind":50,"board":[],"canStart":true,"minRaise":50,"players":[{"allIn":false,"bet":25,"cards":["s7","d5"],"folded":false,"name":"Murad","seat":0,"stack":975},{"allIn":false,"bet":50,"cards":["ct","st"],"folded":false,"name":"Mmmm","seat":1,"stack":950}],"pot":0,"smallBlind":25,"stage":"PREFLOP","toCall":50}
+2025-11-28 23:16:41.347  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📊 STATE CHECK: stage=PREFLOP, oldStage=WAITING, isNewHandStarting=true, isPreflopStart=true, handJustEnded=false
+2025-11-28 23:16:41.347  3020-3020  USBScannerController    com.example.acepoker                 D  🔄 USB Scanner сброшен
+2025-11-28 23:16:41.347  3020-3020  POKER_DEBUG             com.example.acepoker                 D  🔄 КАМЕРА СБРОШЕНА (isNewHandStarting=true, isPreflopStart=true) - isResultSent теперь false
+2025-11-28 23:16:41.347  3020-3020  POKER_DEBUG             com.example.acepoker                 D  🔄 НОВАЯ РАЗДАЧА: isNewHandStarting=true, isPreflopStart=true
+2025-11-28 23:16:41.350  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ⏱️ Таймер: ход игрока seat=0 (НЕ наш ход)
+2025-11-28 23:16:41.351  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-28 23:16:41.352  3020-3020  POKER_DEBUG             com.example.acepoker                 D  🎬 START HAND - запуск камеры для сканирования (isNewHandStarting=true, isPreflopStart=true)
+2025-11-28 23:16:41.352  3020-3020  USBCameraService        com.example.acepoker                 D  🔍 Проверка USB устройств...
+2025-11-28 23:16:41.353  3020-3020  USBCameraService        com.example.acepoker                 D  📱 Найдено USB устройств: 1
+2025-11-28 23:16:41.353  3020-3020  USBCameraService        com.example.acepoker                 D    Устройство #0:
+2025-11-28 23:16:41.353  3020-3020  USBCameraService        com.example.acepoker                 D      Название: icspring camera
+2025-11-28 23:16:41.353  3020-3020  USBCameraService        com.example.acepoker                 D      VID: 13030, PID: 37409
+2025-11-28 23:16:41.353  3020-3020  USBCameraService        com.example.acepoker                 D      Интерфейсов: 11
+2025-11-28 23:16:41.353  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #0: класс=14, подкласс=1
+2025-11-28 23:16:41.353  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #1: класс=14, подкласс=2
+2025-11-28 23:16:41.354  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #2: класс=14, подкласс=2
+2025-11-28 23:16:41.354  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #3: класс=14, подкласс=2
+2025-11-28 23:16:41.354  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #4: класс=14, подкласс=2
+2025-11-28 23:16:41.354  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #5: класс=14, подкласс=2
+2025-11-28 23:16:41.355  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #6: класс=14, подкласс=2
+2025-11-28 23:16:41.355  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #7: класс=14, подкласс=2
+2025-11-28 23:16:41.355  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #8: класс=1, подкласс=1
+2025-11-28 23:16:41.355  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #9: класс=1, подкласс=2
+2025-11-28 23:16:41.355  3020-3020  USBCameraService        com.example.acepoker                 D        Интерфейс #10: класс=1, подкласс=2
+2025-11-28 23:16:41.355  3020-3020  USBCameraService        com.example.acepoker                 D  ✅ USB КАМЕРА НАЙДЕНА: icspring camera
+2025-11-28 23:16:41.355  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ========================================
+2025-11-28 23:16:41.355  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📷 ДИАГНОСТИКА USB КАМЕРЫ:
+2025-11-28 23:16:41.356  3020-3020  POKER_DEBUG             com.example.acepoker                 D     usbCameraService=com.example.acepoker.usb.USBCameraService@698451e
+2025-11-28 23:16:41.356  3020-3020  POKER_DEBUG             com.example.acepoker                 D     hasUSBCamera=true
+2025-11-28 23:16:41.356  3020-3020  POKER_DEBUG             com.example.acepoker                 D     usbScannerController=com.example.acepoker.usb.USBScannerController@718c1ff
+2025-11-28 23:16:41.356  3020-3020  POKER_DEBUG             com.example.acepoker                 D     cameraContainer.visibility=GONE
+2025-11-28 23:16:41.357  3020-3020  POKER_DEBUG             com.example.acepoker                 D     cameraPreview.isAvailable=true
+2025-11-28 23:16:41.357  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ========================================
+2025-11-28 23:16:41.357  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Попытка запуска USB камеры (ТЕСТ БЕЗ ПРОВЕРКИ)
+2025-11-28 23:16:41.357  3020-3020  POKER_DEBUG             com.example.acepoker                 D     📺 cameraContainer FORCED VISIBLE
+2025-11-28 23:16:41.357  3020-3020  POKER_DEBUG             com.example.acepoker                 D     📺 cameraContainer size (before layout): 233x174
+2025-11-28 23:16:41.358  3020-3020  POKER_DEBUG             com.example.acepoker                 D  animateDealHoleCards: Показываем карты для 2 игроков.
+2025-11-28 23:16:41.371  3020-3020  POKER_DEBUG             com.example.acepoker                 D     ✅ Layout готов! cameraContainer size: 233x174
+2025-11-28 23:16:41.371  3020-3020  POKER_DEBUG             com.example.acepoker                 D     ▶️ USB камера запускается (ждём onCameraReady)...
+2025-11-28 23:16:41.371  3020-3020  USBScannerController    com.example.acepoker                 D  🎬 USBScannerController.start() вызван
+2025-11-28 23:16:41.371  3020-3020  USBScannerController    com.example.acepoker                 D     TextureView available: true
+2025-11-28 23:16:41.371  3020-3020  USBScannerController    com.example.acepoker                 D     TextureView size: 233x131
+2025-11-28 23:16:41.371  3020-3020  USBScannerController    com.example.acepoker                 D     Rotation: 90
+2025-11-28 23:16:41.371  3020-3020  USBScannerController    com.example.acepoker                 D     ♻️ CameraHelper уже существует
+2025-11-28 23:16:41.372  3020-3020  USBScannerController    com.example.acepoker                 D  ✅ TextureView готов - запускаем камеру сразу
+2025-11-28 23:16:41.372  3020-3020  USBScannerController    com.example.acepoker                 D  🚀 startCameraInternal() - РЕАЛЬНЫЙ запуск камеры
+2025-11-28 23:16:41.372  3020-3020  USBScannerController    com.example.acepoker                 D     🎬 Переоткрываем камеру (сохранённый device): icspring camera
+2025-11-28 23:16:41.372  3020-3020  USBScannerController    com.example.acepoker                 D     Calling selectDevice()...
+2025-11-28 23:16:41.372  3020-3020  USBScannerController    com.example.acepoker                 D     selectDevice() returned. Waiting for onDeviceOpen callback...
+2025-11-28 23:16:41.372  3020-3172  CameraConnectionService com.example.acepoker                 I  request permission
+2025-11-28 23:16:41.383  3020-3172  UsbDeviceConnectionJNI  com.example.acepoker                 D  close
+2025-11-28 23:16:41.384  3020-3172  CameraConnectionService com.example.acepoker                 I  wait for getting permission
+2025-11-28 23:16:41.389  3020-3173  EGLBase14               com.example.acepoker                 D  EGLContext created, client version 3
+2025-11-28 23:16:41.395  3020-3172  CameraConnectionService com.example.acepoker                 I  check CameraInternal again
+2025-11-28 23:16:41.396  3020-3172  CameraConnectionService com.example.acepoker                 I  success to get service:serviceId=1002
+2025-11-28 23:16:41.401  3020-3735  EGLBase14               com.example.acepoker                 D  EGLContext created, client version 3
+2025-11-28 23:16:41.407  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Camera permission granted (callback fired)
+2025-11-28 23:16:41.407  3020-3020  USBScannerController    com.example.acepoker                 D     Device: icspring camera, isFirstOpen=true
+2025-11-28 23:16:41.407  3020-3020  USBScannerController    com.example.acepoker                 D     Opening camera...
+2025-11-28 23:16:41.420  3020-3172  UsbDeviceConnectionJNI  com.example.acepoker                 D  close
+2025-11-28 23:16:41.417  3020-3020  CameraHelper            com.example.acepoker                 W  type=1400 audit(0.0:653): avc:  denied  { read } for  name="usb" dev="tmpfs" ino=895 scontext=u:r:untrusted_app:s0:c165,c256,c512,c768 tcontext=u:object_r:usb_device:s0 tclass=dir permissive=0 app=com.example.acepoker
+2025-11-28 23:16:41.421  3020-3020  CameraHelper            com.example.acepoker                 W  type=1400 audit(0.0:654): avc:  denied  { read } for  name="/" dev="tmpfs" ino=1 scontext=u:r:untrusted_app:s0:c165,c256,c512,c768 tcontext=u:object_r:device:s0 tclass=dir permissive=0 app=com.example.acepoker
+2025-11-28 23:16:41.497  3020-3172  MediaCodecList          com.example.acepoker                 D  codecHandlesFormat: no format, so no extra checks
+2025-11-28 23:16:41.498  3020-3172  MediaCodecList          com.example.acepoker                 D  codecHandlesFormat: no format, so no extra checks
+2025-11-28 23:16:41.500  3020-3741  CCodec                  com.example.acepoker                 D  allocate(c2.rk.avc.encoder)
+2025-11-28 23:16:41.502  3020-3741  CCodec                  com.example.acepoker                 I  setting up 'default' as default (vendor) store
+2025-11-28 23:16:41.512  3020-3741  CCodec                  com.example.acepoker                 I  Created component [c2.rk.avc.encoder]
+2025-11-28 23:16:41.513  3020-3741  CCodecConfig            com.example.acepoker                 D  read media type: video/avc
+2025-11-28 23:16:41.517  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.max-count.values
+2025-11-28 23:16:41.517  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.subscribed-indices.values
+2025-11-28 23:16:41.518  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: input.buffers.allocator-ids.values
+2025-11-28 23:16:41.518  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.allocator-ids.values
+2025-11-28 23:16:41.519  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.allocator-ids.values
+2025-11-28 23:16:41.519  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.pool-ids.values
+2025-11-28 23:16:41.519  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.pool-ids.values
+2025-11-28 23:16:41.521  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  ignored struct field coding.gop.values
+2025-11-28 23:16:41.523  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  ignored struct field coding.qp.values
+2025-11-28 23:16:41.527  3020-3741  CCodecConfig            com.example.acepoker                 D  ignoring local param raw.color (0xc2001809) as it is already supported
+2025-11-28 23:16:41.529  3020-3741  CCodecConfig            com.example.acepoker                 I  query failed after returning 16 values (BAD_INDEX)
+2025-11-28 23:16:41.530  3020-3741  CCodecConfig            com.example.acepoker                 D  c2 config diff is Dict {
+                                                                                                      c2::u32 algo.bitrate-mode.value = 3
+                                                                                                      c2::i32 coded.average-qp.value = 0
+                                                                                                      c2::u32 coded.bitrate.value = 64000
+                                                                                                      c2::float coded.frame-rate.value = 1
+                                                                                                      c2::u32 coded.picture-type.value = 0
+                                                                                                      c2::u32 coded.pl.level = 20489
+                                                                                                      c2::u32 coded.pl.profile = 20480
+                                                                                                      c2::u32 coded.vui.color.matrix = 0
+                                                                                                      c2::u32 coded.vui.color.primaries = 0
+                                                                                                      c2::u32 coded.vui.color.range = 0
+                                                                                                      c2::u32 coded.vui.color.transfer = 0
+                                                                                                      c2::u32 coding.intra-refresh.mode = 0
+                                                                                                      c2::float coding.intra-refresh.period = 0
+                                                                                                      c2::u32 coding.request-sync-frame.value = 0
+                                                                                                      c2::i64 coding.sync-frame-interval.value = 1000000
+                                                                                                      Buffer coding.temporal-layering = {
+                                                                                                        00000000:  10 00 00 00 07 20 01 52  00 00 00 00 00 00 00 00  ..... .R........
+                                                                                                      }
+                                                                                                      c2::u32 input.delay.value = 0
+                                                                                                      string input.media-type.value = "video/raw"
+                                                                                                      c2::u32 output.buffers.prepend-header.value = 0
+                                                                                                      string output.media-type.value = "video/avc"
+                                                                                                      c2::u32 raw.color.matrix = 0
+                                                                                                      c2::u32 raw.color.primaries = 0
+                                                                                                      c2::u32 raw.color.range = 0
+                                                                                                      c2::u32 
+2025-11-28 23:16:41.531  3020-3741  ColorUtils              com.example.acepoker                 W  expected specified color aspects (0:0:0:0)
+2025-11-28 23:16:41.534  3020-3172  MediaCodecList          com.example.acepoker                 D  codecHandlesFormat: no format, so no extra checks
+2025-11-28 23:16:41.535  3020-3743  CCodec                  com.example.acepoker                 D  allocate(c2.android.aac.encoder)
+2025-11-28 23:16:41.537  3020-3743  CCodec                  com.example.acepoker                 I  setting up 'default' as default (vendor) store
+2025-11-28 23:16:41.546  3020-3743  CCodec                  com.example.acepoker                 I  Created component [c2.android.aac.encoder]
+2025-11-28 23:16:41.547  3020-3743  CCodecConfig            com.example.acepoker                 D  read media type: audio/mp4a-latm
+2025-11-28 23:16:41.550  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.max-count.values
+2025-11-28 23:16:41.550  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.subscribed-indices.values
+2025-11-28 23:16:41.550  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: input.buffers.allocator-ids.values
+2025-11-28 23:16:41.551  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.allocator-ids.values
+2025-11-28 23:16:41.551  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.allocator-ids.values
+2025-11-28 23:16:41.551  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.pool-ids.values
+2025-11-28 23:16:41.551  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.pool-ids.values
+2025-11-28 23:16:41.553  3020-3743  CCodecConfig            com.example.acepoker                 I  query failed after returning 10 values (BAD_INDEX)
+2025-11-28 23:16:41.554  3020-3743  CCodecConfig            com.example.acepoker                 D  c2 config diff is Dict {
+                                                                                                      c2::u32 coded.bitrate.value = 64000
+                                                                                                      c2::u32 coded.pl.level = 0
+                                                                                                      c2::u32 coded.pl.profile = 8192
+                                                                                                      c2::u32 coding.aac-sbr-mode.value = 3
+                                                                                                      c2::u32 input.buffers.max-size.value = 2048
+                                                                                                      c2::u32 input.delay.value = 0
+                                                                                                      string input.media-type.value = "audio/raw"
+                                                                                                      c2::u32 output.large-frame.max-size = 0
+                                                                                                      c2::u32 output.large-frame.threshold-size = 0
+                                                                                                      string output.media-type.value = "audio/mp4a-latm"
+                                                                                                      c2::u32 raw.channel-count.value = 1
+                                                                                                      c2::u32 raw.sample-rate.value = 44100
+                                                                                                    }
+2025-11-28 23:16:41.562  3020-3745  hw-BpHwBinder           com.example.acepoker                 I  onLastStrongRef automatically unlinking death recipients
+2025-11-28 23:16:41.565  3020-3741  CCodec                  com.example.acepoker                 D  allocate(c2.rk.avc.encoder)
+2025-11-28 23:16:41.567  3020-3741  CCodec                  com.example.acepoker                 I  setting up 'default' as default (vendor) store
+2025-11-28 23:16:41.575  3020-3741  CCodec                  com.example.acepoker                 I  Created component [c2.rk.avc.encoder]
+2025-11-28 23:16:41.576  3020-3741  CCodecConfig            com.example.acepoker                 D  read media type: video/avc
+2025-11-28 23:16:41.580  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.max-count.values
+2025-11-28 23:16:41.580  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.subscribed-indices.values
+2025-11-28 23:16:41.580  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: input.buffers.allocator-ids.values
+2025-11-28 23:16:41.580  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.allocator-ids.values
+2025-11-28 23:16:41.581  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.allocator-ids.values
+2025-11-28 23:16:41.581  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.pool-ids.values
+2025-11-28 23:16:41.581  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.pool-ids.values
+2025-11-28 23:16:41.583  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  ignored struct field coding.gop.values
+2025-11-28 23:16:41.583  3020-3741  ReflectedParamUpdater   com.example.acepoker                 D  ignored struct field coding.qp.values
+2025-11-28 23:16:41.585  3020-3741  CCodecConfig            com.example.acepoker                 D  ignoring local param raw.color (0xc2001809) as it is already supported
+2025-11-28 23:16:41.585  3020-3741  CCodecConfig            com.example.acepoker                 I  query failed after returning 16 values (BAD_INDEX)
+2025-11-28 23:16:41.586  3020-3741  CCodecConfig            com.example.acepoker                 D  c2 config diff is Dict {
+                                                                                                      c2::u32 algo.bitrate-mode.value = 3
+                                                                                                      c2::i32 coded.average-qp.value = 0
+                                                                                                      c2::u32 coded.bitrate.value = 64000
+                                                                                                      c2::float coded.frame-rate.value = 1
+                                                                                                      c2::u32 coded.picture-type.value = 0
+                                                                                                      c2::u32 coded.pl.level = 20489
+                                                                                                      c2::u32 coded.pl.profile = 20480
+                                                                                                      c2::u32 coded.vui.color.matrix = 0
+                                                                                                      c2::u32 coded.vui.color.primaries = 0
+                                                                                                      c2::u32 coded.vui.color.range = 0
+                                                                                                      c2::u32 coded.vui.color.transfer = 0
+                                                                                                      c2::u32 coding.intra-refresh.mode = 0
+                                                                                                      c2::float coding.intra-refresh.period = 0
+                                                                                                      c2::u32 coding.request-sync-frame.value = 0
+                                                                                                      c2::i64 coding.sync-frame-interval.value = 1000000
+                                                                                                      Buffer coding.temporal-layering = {
+                                                                                                        00000000:  10 00 00 00 07 20 01 52  00 00 00 00 00 00 00 00  ..... .R........
+                                                                                                      }
+                                                                                                      c2::u32 input.delay.value = 0
+                                                                                                      string input.media-type.value = "video/raw"
+                                                                                                      c2::u32 output.buffers.prepend-header.value = 0
+                                                                                                      string output.media-type.value = "video/avc"
+                                                                                                      c2::u32 raw.color.matrix = 0
+                                                                                                      c2::u32 raw.color.primaries = 0
+                                                                                                      c2::u32 raw.color.range = 0
+                                                                                                      c2::u32 
+2025-11-28 23:16:41.586  3020-3741  ColorUtils              com.example.acepoker                 W  expected specified color aspects (0:0:0:0)
+2025-11-28 23:16:41.590  3020-3172  MediaCodec              com.example.acepoker                 D  shapeMediaFormat: deltas(1): AMessage(what = 0x00000000) = {
+                                                                                                        int32_t android._encoding-quality-level = 0
+                                                                                                      }
+2025-11-28 23:16:41.591  3020-3741  CCodec                  com.example.acepoker                 D  [c2.rk.avc.encoder] buffers are bound to CCodec for this session
+2025-11-28 23:16:41.592  3020-3741  CCodecConfig            com.example.acepoker                 D  no c2 equivalents for color-format
+2025-11-28 23:16:41.592  3020-3741  CCodecConfig            com.example.acepoker                 D  no c2 equivalents for flags
+2025-11-28 23:16:41.592  3020-3741  CCodecConfig            com.example.acepoker                 D  no c2 equivalents for encoder
+2025-11-28 23:16:41.594  3020-3741  CCodecConfig            com.example.acepoker                 D  c2 config diff is   c2::u32 coded.bitrate.value = 16588800
+                                                                                                      c2::float coded.frame-rate.value = 30
+                                                                                                      c2::u32 raw.size.height = 1080
+                                                                                                      c2::u32 raw.size.width = 1920
+2025-11-28 23:16:41.594  3020-3741  ColorUtils              com.example.acepoker                 W  expected specified color aspects (0:0:0:0)
+2025-11-28 23:16:41.595  3020-3741  Codec2Client            com.example.acepoker                 W  query -- param skipped: index = 3254781982.
+2025-11-28 23:16:41.595  3020-3741  CCodec                  com.example.acepoker                 D  encoding statistics level = 0
+2025-11-28 23:16:41.596  3020-3741  CCodec                  com.example.acepoker                 D  setup formats input: AMessage(what = 0x00000000) = {
+                                                                                                      Rect crop(0, 0, 1919, 1079)
+                                                                                                      int32_t color-standard = 0
+                                                                                                      int32_t color-range = 0
+                                                                                                      int32_t color-transfer = 0
+                                                                                                      int32_t frame-rate = 30
+                                                                                                      int32_t height = 1080
+                                                                                                      int32_t intra-refresh-period = 0
+                                                                                                      string mime = "video/raw"
+                                                                                                      int32_t prepend-sps-pps-to-idr-frames = 0
+                                                                                                      int32_t rotation-degrees = 0
+                                                                                                      int32_t video-qp-average = 0
+                                                                                                      int32_t width = 1920
+                                                                                                      int32_t android._dataspace = 0
+                                                                                                      int64_t android._C2MemoryUsage = 0
+                                                                                                      int32_t color-format = 2130708361
+                                                                                                      int32_t android._color-format = 2130708361
+                                                                                                    }
+2025-11-28 23:16:41.596  3020-3741  CCodec                  com.example.acepoker                 D  setup formats output: AMessage(what = 0x00000000) = {
+                                                                                                      int32_t bitrate = 16588800
+                                                                                                      int32_t bitrate-mode = 1
+                                                                                                      Rect crop(0, 0, 1919, 1079)
+                                                                                                      int32_t width = 1920
+                                                                                                      int32_t color-standard = 0
+                                                                                                      int32_t color-range = 0
+                                                                                                      int32_t color-transfer = 0
+                                                                                                      int32_t frame-rate = 30
+                                                                                                      int32_t height = 1080
+                                                                                                      int32_t intra-refresh-period = 0
+                                                                                                      int32_t level = 512
+                                                                                                      int32_t max-bitrate = 16588800
+                                                                                                      string mime = "video/avc"
+                                                                                                      int32_t prepend-sps-pps-to-idr-frames = 0
+                                                                                                      int32_t profile = 1
+                                                                                                      int32_t video-qp-average = 0
+                                                                                                    }
+2025-11-28 23:16:41.596  3020-3741  CCodecConfig            com.example.acepoker                 I  query failed after returning 17 values (BAD_INDEX)
+2025-11-28 23:16:41.597  3020-3741  CCodecConfig            com.example.acepoker                 D  c2 config diff is   c2::u32 coded.pl.level = 20491
+2025-11-28 23:16:41.597  3020-3741  ColorUtils              com.example.acepoker                 W  expected specified color aspects (0:0:0:0)
+2025-11-28 23:16:41.598  3020-3741  CCodec                  com.example.acepoker                 D  hidl based PersistentSurface created
+2025-11-28 23:16:41.599  3020-3741  CCodec                  com.example.acepoker                 D  input format changed to AMessage(what = 0x00000000) = {
+                                                                                                      Rect crop(0, 0, 1919, 1079)
+                                                                                                      int32_t color-standard = 1
+                                                                                                      int32_t color-range = 2
+                                                                                                      int32_t color-transfer = 3
+                                                                                                      int32_t frame-rate = 30
+                                                                                                      int32_t height = 1080
+                                                                                                      int32_t intra-refresh-period = 0
+                                                                                                      string mime = "video/raw"
+                                                                                                      int32_t prepend-sps-pps-to-idr-frames = 0
+                                                                                                      int32_t rotation-degrees = 0
+                                                                                                      int32_t video-qp-average = 0
+                                                                                                      int32_t width = 1920
+                                                                                                      int32_t android._dataspace = 260
+                                                                                                      int64_t android._C2MemoryUsage = 0
+                                                                                                      int32_t color-format = 2130708361
+                                                                                                      int32_t android._color-format = 2130708361
+                                                                                                    }
+2025-11-28 23:16:41.599  3020-3741  GraphicBufferSource     com.example.acepoker                 D  setting dataspace: 0x104, acquired=0
+2025-11-28 23:16:41.600  3020-3741  CCodec                  com.example.acepoker                 D  ISConfig not changed
+2025-11-28 23:16:41.601  3020-3743  hw-BpHwBinder           com.example.acepoker                 I  onLastStrongRef automatically unlinking death recipients
+2025-11-28 23:16:41.603  3020-3743  CCodec                  com.example.acepoker                 D  allocate(c2.android.aac.encoder)
+2025-11-28 23:16:41.605  3020-3743  CCodec                  com.example.acepoker                 I  setting up 'default' as default (vendor) store
+2025-11-28 23:16:41.613  3020-3743  CCodec                  com.example.acepoker                 I  Created component [c2.android.aac.encoder]
+2025-11-28 23:16:41.613  3020-3743  CCodecConfig            com.example.acepoker                 D  read media type: audio/mp4a-latm
+2025-11-28 23:16:41.615  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.max-count.values
+2025-11-28 23:16:41.615  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.subscribed-indices.values
+2025-11-28 23:16:41.616  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: input.buffers.allocator-ids.values
+2025-11-28 23:16:41.616  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.allocator-ids.values
+2025-11-28 23:16:41.616  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.allocator-ids.values
+2025-11-28 23:16:41.616  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: output.buffers.pool-ids.values
+2025-11-28 23:16:41.616  3020-3743  ReflectedParamUpdater   com.example.acepoker                 D  extent() != 1 for single value type: algo.buffers.pool-ids.values
+2025-11-28 23:16:41.618  3020-3743  CCodecConfig            com.example.acepoker                 I  query failed after returning 10 values (BAD_INDEX)
+2025-11-28 23:16:41.619  3020-3743  CCodecConfig            com.example.acepoker                 D  c2 config diff is Dict {
+                                                                                                      c2::u32 coded.bitrate.value = 64000
+                                                                                                      c2::u32 coded.pl.level = 0
+                                                                                                      c2::u32 coded.pl.profile = 8192
+                                                                                                      c2::u32 coding.aac-sbr-mode.value = 3
+                                                                                                      c2::u32 input.buffers.max-size.value = 2048
+                                                                                                      c2::u32 input.delay.value = 0
+                                                                                                      string input.media-type.value = "audio/raw"
+                                                                                                      c2::u32 output.large-frame.max-size = 0
+                                                                                                      c2::u32 output.large-frame.threshold-size = 0
+                                                                                                      string output.media-type.value = "audio/mp4a-latm"
+                                                                                                      c2::u32 raw.channel-count.value = 1
+                                                                                                      c2::u32 raw.sample-rate.value = 44100
+                                                                                                    }
+2025-11-28 23:16:41.621  3020-3172  MediaCodec              com.example.acepoker                 D  shapeMediaFormat: deltas(0): AMessage(what = 0x00000000) = {
+                                                                                                      }
+2025-11-28 23:16:41.622  3020-3743  CCodec                  com.example.acepoker                 D  [c2.android.aac.encoder] buffers are bound to CCodec for this session
+2025-11-28 23:16:41.622  3020-3743  CCodecConfig            com.example.acepoker                 D  no c2 equivalents for flags
+2025-11-28 23:16:41.622  3020-3743  CCodecConfig            com.example.acepoker                 D  no c2 equivalents for encoder
+2025-11-28 23:16:41.625  3020-3743  CCodecConfig            com.example.acepoker                 D  c2 config diff is   c2::u32 raw.sample-rate.value = 8000
+2025-11-28 23:16:41.627  3020-3743  Codec2Client            com.example.acepoker                 W  query -- param skipped: index = 1107298332.
+2025-11-28 23:16:41.627  3020-3743  CCodec                  com.example.acepoker                 D  encoding statistics level = 0
+2025-11-28 23:16:41.627  3020-3743  CCodec                  com.example.acepoker                 D  setup formats input: AMessage(what = 0x00000000) = {
+                                                                                                      int32_t sample-rate = 8000
+                                                                                                      int32_t channel-count = 1
+                                                                                                      int32_t max-input-size = 2048
+                                                                                                      string mime = "audio/raw"
+                                                                                                      int32_t android._config-pcm-encoding = 2
+                                                                                                    }
+2025-11-28 23:16:41.627  3020-3743  CCodec                  com.example.acepoker                 D  setup formats output: AMessage(what = 0x00000000) = {
+                                                                                                      int32_t sample-rate = 8000
+                                                                                                      int32_t bitrate = 64000
+                                                                                                      int32_t buffer-batch-max-output-size = 0
+                                                                                                      int32_t buffer-batch-threshold-output-size = 0
+                                                                                                      int32_t channel-count = 1
+                                                                                                      int32_t level = 0
+                                                                                                      int32_t max-bitrate = 64000
+                                                                                                      string mime = "audio/mp4a-latm"
+                                                                                                      int32_t profile = 2
+                                                                                                    }
+2025-11-28 23:16:41.628  3020-3743  CCodecConfig            com.example.acepoker                 I  query failed after returning 10 values (BAD_INDEX)
+2025-11-28 23:16:41.633   570-570   AudioPolic...erfaceImpl audioserver                          E  getInputForAttr permission denied: recording not allowed for AttributionSourceState{pid: 3020, uid: 10165, deviceId: 0, packageName: com.example.acepoker, attributionTag: (null), token: binder:0xb400006f5252d240, renouncedPermissions: [], next: []}
+2025-11-28 23:16:41.633  3020-3172  AudioRecord             com.example.acepoker                 E  createRecord_l(0): AudioFlinger could not create record track, status: -1
+2025-11-28 23:16:41.634  3020-3172  AudioRecord-JNI         com.example.acepoker                 E  Error creating AudioRecord instance: initialization check failed with status -1.
+2025-11-28 23:16:41.634  3020-3172  android.me...udioRecord com.example.acepoker                 E  Error code -20 when initializing native AudioRecord object.
+2025-11-28 23:16:41.634  3020-3172  VideoCapture            com.example.acepoker                 E  AudioRecord object cannot initialized correctly!
+2025-11-28 23:16:41.640  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Camera opened successfully (callback fired)
+2025-11-28 23:16:41.640  3020-3020  USBScannerController    com.example.acepoker                 D     Device: icspring camera
+2025-11-28 23:16:41.640  3020-3020  USBScannerController    com.example.acepoker                 D  📐 Preview size: 1920x1080
+2025-11-28 23:16:41.641  3020-3020  USBScannerController    com.example.acepoker                 D  ✅ USB Camera ready for scanning
+2025-11-28 23:16:41.641  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Камера РЕАЛЬНО включена (background mode)
+2025-11-28 23:16:41.646  3020-3172  libUVCCamera            com.example.acepoker                 I  [3172*UVCPreview.cpp:297:callbackPixelFormatChanged]:PIXEL_FORMAT_NV21:
+2025-11-28 23:16:41.646  3020-3751  libUVCCamera            com.example.acepoker                 I  [3751*UVCPreview.cpp:534:prepare_preview]:frameSize=(1920,1080)@MJPEG
+2025-11-28 23:16:41.649  3020-3735  EGLBase14               com.example.acepoker                 D  EGLContext created, client version 3
+2025-11-28 23:16:41.654  3020-3753  libUVCCamera            com.example.acepoker                 I  [3753*UVCPreview.cpp:297:callbackPixelFormatChanged]:PIXEL_FORMAT_NV21:
+2025-11-28 23:16:41.968  3020-3752  libUVCCamera            com.example.acepoker                 I  [3752*UVCPreview.cpp:115:get_frame]:allocate new frame
+2025-11-28 23:16:41.969  3020-3751  libUVCCamera            com.example.acepoker                 I  [3751*UVCPreview.cpp:115:get_frame]:allocate new frame
+2025-11-28 23:16:42.036  3020-3752  libUVCCamera            com.example.acepoker                 I  [3752*UVCPreview.cpp:115:get_frame]:allocate new frame
+2025-11-28 23:16:42.037  3020-3751  libUVCCamera            com.example.acepoker                 I  [3751*UVCPreview.cpp:115:get_frame]:allocate new frame
+2025-11-28 23:16:42.168  3020-3752  libUVCCamera            com.example.acepoker                 I  [3752*UVCPreview.cpp:115:get_frame]:allocate new frame
+2025-11-28 23:16:42.217  3020-3027  xample.acepoker         com.example.acepoker                 I  NativeAlloc concurrent mark compact GC freed 864KB AllocSpace bytes, 1(3040KB) LOS objects, 49% free, 11MB/22MB, paused 1.770ms,12.979ms total 156.687ms
+2025-11-28 23:16:42.219  3020-3029  System                  com.example.acepoker                 W  A resource failed to call UsbDeviceConnection.close. 
+2025-11-28 23:16:42.220  3020-3029  System                  com.example.acepoker                 W  A resource failed to call destroy. 
+2025-11-28 23:16:42.220  3020-3029  System                  com.example.acepoker                 W  A resource failed to call destroy. 
+2025-11-28 23:16:42.236  3020-3752  libUVCCamera            com.example.acepoker                 I  [3752*UVCPreview.cpp:115:get_frame]:allocate new frame
+2025-11-28 23:16:42.277  3020-3753  QRBarcodeDecoder        com.example.acepoker                 D  ✅ QR-код распознан: 2H → 2♥
+2025-11-28 23:16:42.277  3020-3753  QRBarcodeDecoder        com.example.acepoker                 D  ✅ QR-код распознан: 9H → 9♥
+2025-11-28 23:16:42.278  3020-3753  QRBarcodeDecoder        com.example.acepoker                 D  🎴 Найдено карт: 2
+2025-11-28 23:16:42.281  3020-3753  CardDetectorHelper      com.example.acepoker                 D  ✅ Карта распознана: 2♥ (2H) → 2h
+2025-11-28 23:16:42.281  3020-3753  CardDetectorHelper      com.example.acepoker                 D  ✅ Карта распознана: 9♥ (9H) → 9h
+2025-11-28 23:16:42.282  3020-3753  USBScannerController    com.example.acepoker                 D  📷 Отсканирована 2 карта: 9H
+2025-11-28 23:16:42.291  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📷 Background scan: карта 2/2 отсканирована: 9h (игнорируем, ждём onCardsDetected)
+2025-11-28 23:16:42.523  3020-3753  QRBarcodeDecoder        com.example.acepoker                 D  ✅ QR-код распознан: 2H → 2♥
+2025-11-28 23:16:42.524  3020-3753  QRBarcodeDecoder        com.example.acepoker                 D  ✅ QR-код распознан: 9H → 9♥
+2025-11-28 23:16:42.525  3020-3753  QRBarcodeDecoder        com.example.acepoker                 D  🎴 Найдено карт: 2
+2025-11-28 23:16:42.525  3020-3753  CardDetectorHelper      com.example.acepoker                 D  ✅ Карта распознана: 2♥ (2H) → 2h
+2025-11-28 23:16:42.525  3020-3753  CardDetectorHelper      com.example.acepoker                 D  ✅ Карта распознана: 9♥ (9H) → 9h
+2025-11-28 23:16:42.527  3020-3753  USBScannerController    com.example.acepoker                 D  ✅ Обнаружено 2 стабильных карт: [2H, 9H]
+2025-11-28 23:16:42.541  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Background scan: обе карты 2h, 9h
+2025-11-28 23:16:42.551  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📊 STATE CHECK: stage=PREFLOP, oldStage=PREFLOP, isNewHandStarting=false, isPreflopStart=false, handJustEnded=false
+2025-11-28 23:16:42.551  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Stage установлен после сканирования: PREFLOP
+2025-11-28 23:16:42.557  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ⏱️ Таймер: ход игрока seat=0 (НЕ наш ход)
+2025-11-28 23:16:42.562  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-28 23:16:42.563  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Карты отсканированы (рубашки): 2h, 9h
+2025-11-28 23:16:42.563  3020-3020  POKER_DEBUG             com.example.acepoker                 D  ✅ Обе карты отсканированы - показываем РУБАШКИ, скрываем камеру
+2025-11-28 23:16:46.482  3020-3149  SERVER_DATA             com.example.acepoker                 D  Получено от сервера: {"activeSeat":-1,"bigBlind":50,"board":[],"canStart":true,"minRaise":50,"players":[{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Murad","seat":0,"stack":975},{"allIn":false,"bet":0,"cards":[],"folded":false,"name":"Mmmm","seat":1,"stack":1025}],"pot":0,"smallBlind":25,"stage":"WAITING","toCall":0}
+2025-11-28 23:16:46.501  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📊 STATE CHECK: stage=WAITING, oldStage=PREFLOP, isNewHandStarting=false, isPreflopStart=false, handJustEnded=true
+2025-11-28 23:16:46.501  3020-3020  USBScannerController    com.example.acepoker                 D  🔄 USB Scanner сброшен
+2025-11-28 23:16:46.501  3020-3020  POKER_DEBUG             com.example.acepoker                 D  🔄 КАМЕРА СБРОШЕНА (handJustEnded) - isResultSent теперь false
+2025-11-28 23:16:46.501  3020-3020  POKER_DEBUG             com.example.acepoker                 D  🔄 СБРОС КАРТ И STAGE: handJustEnded=true
+2025-11-28 23:16:46.509  3020-3020  POKER_DEBUG             com.example.acepoker                 D  Updating community cards: []
+2025-11-28 23:16:46.509  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Camera preview остановлен (device сохранён)
+2025-11-28 23:16:46.509  3020-3020  POKER_DEBUG             com.example.acepoker                 D  📴 Камера остановлена, карты скрыты
+2025-11-28 23:16:46.560  3020-3172  VideoCapture            com.example.acepoker                 I  stopRecording
+2025-11-28 23:16:46.589  3020-3172  UsbDeviceConnectionJNI  com.example.acepoker                 D  close
+2025-11-28 23:16:46.590  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Camera closed
+2025-11-28 23:16:46.590  3020-3020  USBScannerController    com.example.acepoker                 D  📷 USB Device closed
+2025-11-28 23:16:46.591  3020-3172  VideoCapture            com.example.acepoker                 I  stopRecording
+2025-11-28 23:16:46.597  3020-3743  hw-BpHwBinder           com.example.acepoker                 I  onLastStrongRef automatically unlinking death recipients
+2025-11-28 23:16:46.603  3020-3762  hw-BpHwBinder           com.example.acepoker                 I  onLastStrongRef automatically unlinking death recipients
