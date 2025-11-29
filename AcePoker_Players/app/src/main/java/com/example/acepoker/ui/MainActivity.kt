@@ -1794,6 +1794,57 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
     }
     
+    /**
+     * Снимает Device Owner статус и полностью разблокирует планшет.
+     * Используется при вводе ADMIN PIN (0000).
+     * После этого приложение можно удалить обычным способом.
+     */
+    private fun clearDeviceOwnerAndExit() {
+        try {
+            val devicePolicyManager = getSystemService(Context.DEVICE_POLICY_SERVICE) as android.app.admin.DevicePolicyManager
+            
+            // Проверяем что мы Device Owner
+            if (devicePolicyManager.isDeviceOwnerApp(packageName)) {
+                Log.d(DEBUG_TAG, "🔓 Clearing Device Owner status...")
+                
+                // Сначала останавливаем Lock Task
+                stopLockTaskIfActive()
+                
+                // Снимаем Lock Task packages
+                val componentName = android.content.ComponentName(this, com.example.acepoker.admin.AcePokerDeviceAdmin::class.java)
+                try {
+                    devicePolicyManager.setLockTaskPackages(componentName, arrayOf())
+                    Log.d(DEBUG_TAG, "   ✅ Lock Task packages cleared")
+                } catch (e: Exception) {
+                    Log.w(DEBUG_TAG, "   ⚠️ Could not clear Lock Task packages: ${e.message}")
+                }
+                
+                // Снимаем Device Owner статус
+                devicePolicyManager.clearDeviceOwnerApp(packageName)
+                
+                Log.d(DEBUG_TAG, "✅ DEVICE OWNER CLEARED! Tablet is now unlocked.")
+                Toast.makeText(this, "✅ Планшет разблокирован!\nТеперь можно удалить приложение.", Toast.LENGTH_LONG).show()
+                
+                // Выходим из приложения
+                isExitingApp = true
+                client?.disconnect()
+                finishAffinity()
+            } else {
+                Log.d(DEBUG_TAG, "ℹ️ App is not Device Owner - just exiting normally")
+                Toast.makeText(this, "ℹ️ Приложение не является Device Owner", Toast.LENGTH_SHORT).show()
+                
+                // Обычный выход
+                isExitingApp = true
+                stopLockTaskIfActive()
+                client?.disconnect()
+                goToSignUp()
+            }
+        } catch (e: Exception) {
+            Log.e(DEBUG_TAG, "❌ Failed to clear Device Owner: ${e.message}", e)
+            Toast.makeText(this, "❌ Ошибка снятия Device Owner: ${e.message}", Toast.LENGTH_LONG).show()
+        }
+    }
+    
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         // Intercept Back button - show password dialog instead of exiting
@@ -1819,8 +1870,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             
             // PIN CODE (можно изменить на свой)
             val CORRECT_PIN = "1234"
+            val ADMIN_PIN = "0000"  // Специальный PIN для снятия Device Owner
             
-            if (enteredPin == CORRECT_PIN) {
+            if (enteredPin == ADMIN_PIN) {
+                // ADMIN PIN - снимаем Device Owner и разблокируем планшет полностью
+                Log.d(DEBUG_TAG, "🔓 ADMIN PIN entered - clearing Device Owner!")
+                clearDeviceOwnerAndExit()
+            } else if (enteredPin == CORRECT_PIN) {
                 Log.d(DEBUG_TAG, "✅ Correct PIN - allowing exit")
                 Toast.makeText(this, "✅ Выход разрешен", Toast.LENGTH_SHORT).show()
                 
