@@ -5,7 +5,22 @@ Android poker application using external USB camera (icspring) to scan QR codes 
 
 ## Recent Changes (November 29, 2025)
 
-### ✅ Latest Update: Two Cards Display Fix + USB "Always" Button (November 29, 2025)
+### ✅ Latest Update: Bet Chips Visualization (November 29, 2025)
+- **Feature**: Visual poker chips appear when players place bets
+- **Animation**: Chips animate to pot center when betting rounds end (PREFLOP→FLOP→TURN→RIVER→SHOWDOWN)
+- **UI Components**:
+  - `view_bet_chip.xml` - chip image + bet amount text overlay
+  - `betChip1-7` FrameLayout containers positioned near each player badge
+  - `potChipsTarget` center point for animation target
+- **Implementation**:
+  - `showBetChips(viewSeat, amount, badgeView)` - displays chip with correct image based on amount
+  - `clearBetChips(viewSeat)` / `clearAllBetChips()` - clears bet chips
+  - `animateChipsToPot()` - animates all visible chips to center with fade out
+  - Deferred animation (waits for layout completion)
+  - Duplicate animation guard (`lastAnimatedStageTransition`)
+- **Chip Selection**: chip_1 (<5), chip_5 (<25), chip_25 (<100), chip_100 (≥100)
+
+### ✅ Previous: Two Cards Display Fix + USB "Always" Button (November 29, 2025)
 - **BUG FIX #1**: Камера сканировала 2 карты, но UI показывал только 1
   - **Root Cause**: `ivPocketA.x = 0f; ivPocketB.x = 0f` перезаписывали layout margins, обе карты оказывались в точке (0,0)
   - **Solution**: Заменил на `translationX/Y = 0f` - сбрасывает только анимационные смещения, сохраняя layout margins
