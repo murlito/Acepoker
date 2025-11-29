@@ -102,10 +102,47 @@ Android poker application using external USB camera (icspring) to scan QR codes 
 ## Project Architecture
 
 ### Security Features
+
+#### Device Owner Mode (Full Kiosk) - РЕКОМЕНДУЕТСЯ
+- **Complete Lockdown**: Home и Recent Apps кнопки ПОЛНОСТЬЮ заблокированы
+- **USB Dialogs Work**: SystemUI в whitelist - USB камера получает разрешения
+- **PIN Exit**: Выход только через PIN (1234)
+- **Setup Required**: Одноразовая настройка через ADB на каждом планшете
+
+#### Basic Mode (without Device Owner)
 - **Immersive Mode**: Fullscreen sticky mode hides all system UI
 - **Password Protection**: PIN code required to exit (default: `1234`)
 - **Back Button Override**: Intercepted to show password dialog
 - **Auto-restore**: System UI automatically hidden if user swipes
+- **⚠️ Limitation**: Home/Recent Apps buttons still work
+
+### Device Owner Setup (One-time per tablet)
+
+#### Prerequisites
+1. Remove all Google accounts from tablet (Settings → Accounts → Remove)
+2. Factory reset OR ensure no accounts are linked
+3. Install AcePoker app via ADB or APK
+
+#### Setup Command
+```bash
+# Connect tablet via USB, enable USB debugging
+adb shell dpm set-device-owner com.example.acepoker/.admin.AcePokerDeviceAdmin
+```
+
+#### Verification
+After setup, app will log:
+```
+🔒 DEVICE OWNER KIOSK MODE ACTIVATED!
+   ✅ Home button: BLOCKED
+   ✅ Recent Apps: BLOCKED
+   ✅ USB dialogs: ALLOWED (SystemUI whitelisted)
+   ✅ Exit: Only via PIN (1234)
+```
+
+#### Remove Device Owner (if needed)
+```bash
+adb shell dpm remove-active-admin com.example.acepoker/.admin.AcePokerDeviceAdmin
+```
 
 ### USB Camera Integration
 - **Camera Model**: icspring USB camera (VID: 13030, PID: 37409)

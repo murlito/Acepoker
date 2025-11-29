@@ -41,6 +41,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.core.view.setPadding
 import com.example.acepoker.R
+import com.example.acepoker.admin.AcePokerDeviceAdmin
 import com.example.acepoker.sync.*
 import com.google.gson.Gson
 import kotlin.math.min
@@ -62,6 +63,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     
     // Kiosk security flag
     private var isExitingApp = false  // true when user entered correct PIN
+    private var isLockTaskActive = false  // true when Lock Task Mode is active
+    private var devicePolicyManager: DevicePolicyManager? = null
+    private var adminComponentName: ComponentName? = null
 
     // --- КОНСТАНТЫ ДЛЯ ФИШЕК ---
     private val chipDrawables = mapOf(
@@ -1713,12 +1717,75 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     }
     
     private fun setupKioskSecurity() {
-        Log.d(DEBUG_TAG, "🔒 Kiosk security initialized")
-        Log.d(DEBUG_TAG, "   - Immersive mode: ON (hides system UI)")
-        Log.d(DEBUG_TAG, "   - Back button: Password protected (PIN: 1234)")
-        Log.d(DEBUG_TAG, "   - Recent apps: Hidden (excludeFromRecents)")
-        Log.d(DEBUG_TAG, "   ⚠️  Home/Recent buttons cannot be fully blocked without Device Owner")
-        Log.d(DEBUG_TAG, "   ℹ️  For full kiosk mode, configure Device Owner via ADB")
+        Log.d(DEBUG_TAG, "🔒 Setting up Kiosk security...")
+        
+        devicePolicyManager = getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager
+        adminComponentName = AcePokerDeviceAdmin.getComponentName(this)
+        
+        val isDeviceOwner = devicePolicyManager?.isDeviceOwnerApp(packageName) ?: false
+        Log.d(DEBUG_TAG, "   📱 Is Device Owner: $isDeviceOwner")
+        
+        if (isDeviceOwner) {
+            setupDeviceOwnerLockTask()
+        } else {
+            Log.d(DEBUG_TAG, "   - Immersive mode: ON (hides system UI)")
+            Log.d(DEBUG_TAG, "   - Back button: Password protected (PIN: 1234)")
+            Log.d(DEBUG_TAG, "   - Recent apps: Hidden (excludeFromRecents)")
+            Log.d(DEBUG_TAG, "   ⚠️  Home/Recent buttons cannot be fully blocked without Device Owner")
+            Log.d(DEBUG_TAG, "   ℹ️  For full kiosk mode, run: adb shell dpm set-device-owner com.example.acepoker/.admin.AcePokerDeviceAdmin")
+        }
+    }
+    
+    private fun setupDeviceOwnerLockTask() {
+        val dpm = devicePolicyManager ?: return
+        val admin = adminComponentName ?: return
+        
+        try {
+            // КРИТИЧНО: Whitelist наше приложение И SystemUI для USB диалогов!
+            val packagesToWhitelist = arrayOf(
+                packageName,                    // Наше приложение
+                "com.android.systemui"          // Разрешает USB permission диалоги!
+            )
+            
+            dpm.setLockTaskPackages(admin, packagesToWhitelist)
+            Log.d(DEBUG_TAG, "✅ Lock Task packages whitelisted: ${packagesToWhitelist.joinToString()}")
+            
+            // Отключаем ограничение на создание окон (чтобы USB диалог работал)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                try {
+                    dpm.clearUserRestriction(admin, android.os.UserManager.DISALLOW_CREATE_WINDOWS)
+                    Log.d(DEBUG_TAG, "✅ DISALLOW_CREATE_WINDOWS cleared - USB dialogs allowed")
+                } catch (e: Exception) {
+                    Log.w(DEBUG_TAG, "⚠️ Could not clear DISALLOW_CREATE_WINDOWS: ${e.message}")
+                }
+            }
+            
+            // Запускаем Lock Task Mode
+            startLockTask()
+            isLockTaskActive = true
+            
+            Log.d(DEBUG_TAG, "🔒 DEVICE OWNER KIOSK MODE ACTIVATED!")
+            Log.d(DEBUG_TAG, "   ✅ Home button: BLOCKED")
+            Log.d(DEBUG_TAG, "   ✅ Recent Apps: BLOCKED")
+            Log.d(DEBUG_TAG, "   ✅ USB dialogs: ALLOWED (SystemUI whitelisted)")
+            Log.d(DEBUG_TAG, "   ✅ Exit: Only via PIN (1234)")
+            
+        } catch (e: Exception) {
+            Log.e(DEBUG_TAG, "❌ Failed to setup Lock Task Mode: ${e.message}", e)
+            Toast.makeText(this, "❌ Ошибка Lock Task: ${e.message}", Toast.LENGTH_LONG).show()
+        }
+    }
+    
+    private fun stopLockTaskIfActive() {
+        if (isLockTaskActive) {
+            try {
+                stopLockTask()
+                isLockTaskActive = false
+                Log.d(DEBUG_TAG, "🔓 Lock Task Mode stopped")
+            } catch (e: Exception) {
+                Log.e(DEBUG_TAG, "❌ Failed to stop Lock Task: ${e.message}", e)
+            }
+        }
     }
     
     @Deprecated("Deprecated in Java")
@@ -1753,6 +1820,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 
                 // Set flag to allow app exit
                 isExitingApp = true
+                
+                // Stop Lock Task Mode if active
+                stopLockTaskIfActive()
                 
                 // Disconnect from server and return to SignUp
                 client?.disconnect()
