@@ -116,6 +116,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private var mySeat: Int = -1
     private var myName: String? = null
     private var lastState: NetState? = null
+    private var lastAnimatedStageTransition: String? = null  // Prevents duplicate chip animations
     private val gson = Gson()
     private var pocketShown = false // <-- Остается для логики flipCard
     private var initialARotation = 0f
@@ -501,7 +502,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             Log.d(DEBUG_TAG, "✅ Stage установлен после сканирования: ${lastScannedStage}")
         }
 
-        if (isNewHandStarting || isPreflopStart) { clearAllBetChips() }
+        if (isNewHandStarting || isPreflopStart) { 
+            clearAllBetChips()
+            lastAnimatedStageTransition = null  // Reset for new hand
+        }
         
         // 🎰 АНИМАЦИЯ ФИШЕК К ПОТУ: При смене stage (раунд ставок закончился)
         val stageChanged = state.stage != null && oldState?.stage != null && state.stage != oldState.stage
@@ -509,8 +513,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             (oldState.stage in listOf("PREFLOP", "FLOP", "TURN", "RIVER")) &&
             (state.stage in listOf("FLOP", "TURN", "RIVER", "SHOWDOWN"))
         
-        if (isStreetTransition) {
-            Log.d(DEBUG_TAG, "🎰 Смена улицы: ${oldState.stage} → ${state.stage} - анимируем фишки к поту!")
+        // Guard против повторных анимаций для того же перехода
+        val transitionKey = "${oldState?.stage}->${state.stage}"
+        if (isStreetTransition && lastAnimatedStageTransition != transitionKey) {
+            lastAnimatedStageTransition = transitionKey
+            Log.d(DEBUG_TAG, "🎰 Смена улицы: ${oldState?.stage} → ${state.stage} - анимируем фишки к поту!")
             animateChipsToPot()
         }
 
@@ -1664,22 +1671,39 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         Log.d(DEBUG_TAG, "🧹 Все фишки ставок очищены")
     }
     private fun animateChipsToPot() {
-        // Анимируем все видимые фишки к центру стола (под карты флопа)
         val targetView = potChipsTarget ?: communityContainer
+        
+        // Defer animation until layout is complete (communityContainer has dimensions)
+        if (targetView.width == 0 || targetView.height == 0) {
+            Log.d(DEBUG_TAG, "🎰 communityContainer не имеет размеров, откладываем анимацию")
+            targetView.post { animateChipsToPotInternal(targetView) }
+        } else {
+            animateChipsToPotInternal(targetView)
+        }
+    }
+    
+    private fun animateChipsToPotInternal(targetView: View) {
         val targetX = targetView.x + targetView.width / 2f
         val targetY = targetView.y + targetView.height / 2f
         
-        val seatsWithChips = currentBetChipViews.keys.toList()
-        if (seatsWithChips.isEmpty()) {
-            Log.d(DEBUG_TAG, "🎰 Нет фишек для анимации к поту")
+        // Собираем все видимые фишки ставок
+        val visibleChipSeats = mutableListOf<Int>()
+        for (i in 0 until 7) {
+            val container = betChipContainers.getOrNull(i)
+            if (container?.visibility == View.VISIBLE) {
+                visibleChipSeats.add(i)
+            }
+        }
+        
+        if (visibleChipSeats.isEmpty()) {
+            Log.d(DEBUG_TAG, "🎰 Нет видимых фишек для анимации к поту")
             return
         }
         
-        Log.d(DEBUG_TAG, "🎰 Анимация фишек к поту: seats=$seatsWithChips")
+        Log.d(DEBUG_TAG, "🎰 Анимация фишек к поту: seats=$visibleChipSeats, target=($targetX, $targetY)")
         
-        seatsWithChips.forEach { viewSeat ->
-            val container = betChipContainers.getOrNull(viewSeat) ?: return@forEach
-            if (container.visibility != View.VISIBLE) return@forEach
+        visibleChipSeats.forEachIndexed { index, viewSeat ->
+            val container = betChipContainers[viewSeat] ?: return@forEachIndexed
             
             // Вычисляем относительное смещение от текущей позиции к центру
             val startX = container.x
@@ -1694,7 +1718,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 .scaleX(0.5f)
                 .scaleY(0.5f)
                 .setDuration(400)
-                .setStartDelay(viewSeat * 30L)
+                .setStartDelay(index * 30L)
                 .setListener(object : AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: Animator) {
                         container.visibility = View.GONE
