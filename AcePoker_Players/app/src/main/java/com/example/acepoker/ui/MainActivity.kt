@@ -587,9 +587,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 // Запуск камеры: показываем только надпись SCANNING, камера работает в background
                 shouldScan = true
                 tvScanningOverlay.visibility = View.VISIBLE  // ← Показываем "SCANNING..."
-                cameraContainer.visibility = View.GONE       // ← Камера работает в background (без preview)
+                cameraContainer.visibility = View.INVISIBLE  // ← INVISIBLE сохраняет размеры, но скрывает preview
                 
-                Log.d(DEBUG_TAG, "   📺 Камера в background режиме (без preview)")
+                Log.d(DEBUG_TAG, "   📺 Камера в background режиме (INVISIBLE - размеры сохранены)")
                 
                 // КРИТИЧНО! Дожидаемся когда cameraContainer получит реальные размеры после layout
                 cameraContainer.viewTreeObserver.addOnGlobalLayoutListener(object : android.view.ViewTreeObserver.OnGlobalLayoutListener {
@@ -629,13 +629,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 // ✅ ОДНА КАРТА - продолжаем сканирование (показываем только SCANNING...)
                 shouldScan = true
                 tvScanningOverlay.visibility = View.VISIBLE  // ← Продолжаем показывать "SCANNING..."
-                cameraContainer.visibility = View.GONE       // ← Камера в background (без preview)
+                cameraContainer.visibility = View.INVISIBLE  // ← INVISIBLE сохраняет размеры камеры
                 pocketContainer.visibility = View.GONE  // Прячем пока обе не отсканированы
                 Log.d(DEBUG_TAG, "📷 Одна карта отсканирована - ждём вторую")
                 
             } else {
                 // ⏳ НЕТ ОТСКАНИРОВАННЫХ КАРТ - камера работает в background
-                cameraContainer.visibility = View.GONE  // ← BACKGROUND MODE!
+                cameraContainer.visibility = View.INVISIBLE  // ← INVISIBLE сохраняет размеры для камеры
                 pocketContainer.visibility = View.GONE
                 Log.d(DEBUG_TAG, "⏳ Сканирование в background...")
             }
