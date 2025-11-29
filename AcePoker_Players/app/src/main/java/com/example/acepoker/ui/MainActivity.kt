@@ -587,9 +587,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 // Запуск камеры: показываем только надпись SCANNING, камера работает в background
                 shouldScan = true
                 tvScanningOverlay.visibility = View.VISIBLE  // ← Показываем "SCANNING..."
-                cameraContainer.visibility = View.INVISIBLE  // ← INVISIBLE сохраняет размеры, но скрывает preview
+                cameraContainer.visibility = View.VISIBLE    // ← VISIBLE нужен для TextureView!
+                cameraContainer.alpha = 0f                   // ← alpha=0 скрывает preview но камера работает
                 
-                Log.d(DEBUG_TAG, "   📺 Камера в background режиме (INVISIBLE - размеры сохранены)")
+                Log.d(DEBUG_TAG, "   📺 Камера VISIBLE с alpha=0 (preview скрыт, но TextureView работает)")
                 
                 // КРИТИЧНО! Дожидаемся когда cameraContainer получит реальные размеры после layout
                 cameraContainer.viewTreeObserver.addOnGlobalLayoutListener(object : android.view.ViewTreeObserver.OnGlobalLayoutListener {
@@ -629,13 +630,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 // ✅ ОДНА КАРТА - продолжаем сканирование (показываем только SCANNING...)
                 shouldScan = true
                 tvScanningOverlay.visibility = View.VISIBLE  // ← Продолжаем показывать "SCANNING..."
-                cameraContainer.visibility = View.INVISIBLE  // ← INVISIBLE сохраняет размеры камеры
+                cameraContainer.visibility = View.VISIBLE    // ← VISIBLE для TextureView
+                cameraContainer.alpha = 0f                   // ← alpha=0 скрывает preview
                 pocketContainer.visibility = View.GONE  // Прячем пока обе не отсканированы
                 Log.d(DEBUG_TAG, "📷 Одна карта отсканирована - ждём вторую")
                 
             } else {
                 // ⏳ НЕТ ОТСКАНИРОВАННЫХ КАРТ - камера работает в background
-                cameraContainer.visibility = View.INVISIBLE  // ← INVISIBLE сохраняет размеры для камеры
+                cameraContainer.visibility = View.VISIBLE    // ← VISIBLE для TextureView
+                cameraContainer.alpha = 0f                   // ← alpha=0 скрывает preview
                 pocketContainer.visibility = View.GONE
                 Log.d(DEBUG_TAG, "⏳ Сканирование в background...")
             }
