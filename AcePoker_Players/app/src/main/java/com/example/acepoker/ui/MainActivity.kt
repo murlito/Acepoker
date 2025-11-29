@@ -812,26 +812,41 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         // ===============================================
         // --- SWIPE BLOCKER: Block notification panel swipe ---
         // ===============================================
-        swipeBlocker.setOnTouchListener { _, event ->
-            // Intercept ALL touch events at the top - block notification panel swipe
-            when (event.action) {
-                MotionEvent.ACTION_DOWN -> {
-                    Log.d(DEBUG_TAG, "🚫 Swipe blocked - touch intercepted at top")
-                    true // Consume the event - don't let it propagate
+        // ИСПРАВЛЕНИЕ: В режиме Device Owner swipeBlocker НЕ НУЖЕН!
+        // Lock Task Mode уже блокирует notification panel на системном уровне.
+        // swipeBlocker только мешает кнопкам LEAVE и ADD STACK.
+        val isDeviceOwner = (getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager)
+            ?.isDeviceOwnerApp(packageName) ?: false
+        
+        if (isDeviceOwner) {
+            // Device Owner - отключаем swipeBlocker, Lock Task Mode уже блокирует свайпы
+            swipeBlocker.visibility = View.GONE
+            swipeBlocker.isClickable = false
+            swipeBlocker.isFocusable = false
+            Log.d(DEBUG_TAG, "🔓 Swipe blocker DISABLED - Device Owner Lock Task handles it")
+        } else {
+            // Не Device Owner - используем swipeBlocker для блокировки notification panel
+            swipeBlocker.setOnTouchListener { _, event ->
+                // Intercept ALL touch events at the top - block notification panel swipe
+                when (event.action) {
+                    MotionEvent.ACTION_DOWN -> {
+                        Log.d(DEBUG_TAG, "🚫 Swipe blocked - touch intercepted at top")
+                        true // Consume the event - don't let it propagate
+                    }
+                    MotionEvent.ACTION_MOVE -> {
+                        // Block swipe gesture
+                        true
+                    }
+                    MotionEvent.ACTION_UP -> {
+                        // Show subtle feedback (optional)
+                        Toast.makeText(this, "🔒 Свайп заблокирован", Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    else -> true
                 }
-                MotionEvent.ACTION_MOVE -> {
-                    // Block swipe gesture
-                    true
-                }
-                MotionEvent.ACTION_UP -> {
-                    // Show subtle feedback (optional)
-                    Toast.makeText(this, "🔒 Свайп заблокирован", Toast.LENGTH_SHORT).show()
-                    true
-                }
-                else -> true
             }
+            Log.d(DEBUG_TAG, "🔒 Swipe blocker configured - notification panel swipe blocked")
         }
-        Log.d(DEBUG_TAG, "🔒 Swipe blocker configured - notification panel swipe blocked")
         // =================== END SWIPE BLOCKER ===================
 
         // ===============================================
