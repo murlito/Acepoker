@@ -444,11 +444,12 @@
         android:visibility="gone"
         android:elevation="15dp" />
 
-    <!-- SWIPE BLOCKER - Invisible view at top to block notification panel swipe -->
+    <!-- SWIPE BLOCKER - Narrow strip at top edge to block notification panel swipe -->
+    <!-- Height reduced to 30dp to avoid blocking LEAVE/ADD STACK buttons -->
     <View
         android:id="@+id/swipeBlocker"
         android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_height="30dp"
         android:layout_gravity="top"
         android:background="@android:color/transparent"
         android:elevation="25dp"
