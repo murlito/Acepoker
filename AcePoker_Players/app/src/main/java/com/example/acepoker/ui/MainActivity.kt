@@ -148,6 +148,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     // --- ПЕРЕМЕННАЯ ДЛЯ ОТОБРАЖЕНИЯ ДЕЙСТВИЙ И ФИШЕК СТАВОК ---
     private val stackRevertRunnables = mutableMapOf<TextView, Runnable>()
     private val currentBetChipViews = mutableMapOf<Int, MutableList<View>>() // Ключ = viewSeat
+    private val betChipContainers = arrayOfNulls<View>(7) // betChip1-7 containers
+    private var potChipsTarget: View? = null // anchor for chip animation to pot
+    private var previousStage: String? = null // для определения смены stage
     // ----------------------------------------
 
     // --- НОВАЯ ПЕРЕМЕННАЯ ДЛЯ ХРАНЕНИЯ МЕСТА ДИЛЕРА ---
@@ -499,6 +502,17 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
 
         if (isNewHandStarting || isPreflopStart) { clearAllBetChips() }
+        
+        // 🎰 АНИМАЦИЯ ФИШЕК К ПОТУ: При смене stage (раунд ставок закончился)
+        val stageChanged = state.stage != null && oldState?.stage != null && state.stage != oldState.stage
+        val isStreetTransition = stageChanged && 
+            (oldState.stage in listOf("PREFLOP", "FLOP", "TURN", "RIVER")) &&
+            (state.stage in listOf("FLOP", "TURN", "RIVER", "SHOWDOWN"))
+        
+        if (isStreetTransition) {
+            Log.d(DEBUG_TAG, "🎰 Смена улицы: ${oldState.stage} → ${state.stage} - анимируем фишки к поту!")
+            animateChipsToPot()
+        }
 
         tvPot.text = "Pot: ${state.pot}"
 
@@ -804,6 +818,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         
         // Swipe blocker (invisible view at top)
         swipeBlocker = findViewById(R.id.swipeBlocker)
+        
+        // Bet chip containers (for player bets animation)
+        val betChipIds = arrayOf(R.id.betChip1, R.id.betChip2, R.id.betChip3, R.id.betChip4, R.id.betChip5, R.id.betChip6, R.id.betChip7)
+        for (i in 0 until 7) {
+            betChipContainers[i] = try { findViewById(betChipIds[i]) } catch (e: Exception) { null }
+        }
+        potChipsTarget = try { findViewById(R.id.potChipsTarget) } catch (e: Exception) { null }
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -1592,39 +1613,102 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
     }
 
-    // --- ФУНКЦИИ ДЛЯ ФИШЕК СТАВКИ (БЕЗ ИЗМЕНЕНИЙ) ---
-    private fun showBetChips(viewSeat: Int, amount: Int, badgeView: View) { /* ... */ }
-    private fun clearBetChips(viewSeat: Int) { /* ... */ }
-    private fun clearAllBetChips() { /* ... */ }
-    private fun animateChipsToPot() {
-        // ... (код без изменений) ...
-        var targetX = communityContainer.x + communityContainer.width / 2f
-        var targetY = communityContainer.y + communityContainer.height / 2f
-        val chipSizePx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, BET_CHIP_SIZE_DP, resources.displayMetrics)
-        targetX -= (chipSizePx / 2f)
-        targetY -= (chipSizePx / 2f)
-        val seatsWithChips = currentBetChipViews.keys.toList()
-        if (seatsWithChips.isEmpty()) return
-        Log.d(DEBUG_TAG, "Animating chips to pot for seats: $seatsWithChips")
-        seatsWithChips.forEach { viewSeat ->
-            val chipViews = currentBetChipViews.remove(viewSeat) ?: return@forEach
-            chipViews.forEachIndexed { index, chipView ->
-                chipView.animate()
-                    .x(targetX)
-                    .y(targetY)
-                    .alpha(0.0f)
-                    .scaleX(0.5f)
-                    .scaleY(0.5f)
-                    .setDuration(400)
-                    .setStartDelay(index * 20L)
-                    .setListener(object : AnimatorListenerAdapter() {
-                        override fun onAnimationEnd(animation: Animator) {
-                            try { (chipView.parent as? ViewGroup)?.removeView(chipView) } catch (e: Exception) {}
-                        }
-                    })
-                    .start()
-            }
+    // --- ФУНКЦИИ ДЛЯ ФИШЕК СТАВКИ ---
+    private fun showBetChips(viewSeat: Int, amount: Int, badgeView: View) {
+        if (viewSeat < 0 || viewSeat >= 7) return
+        val container = betChipContainers[viewSeat] ?: return
+        
+        // Показываем контейнер
+        container.visibility = View.VISIBLE
+        container.alpha = 1f
+        container.scaleX = 1f
+        container.scaleY = 1f
+        container.translationX = 0f
+        container.translationY = 0f
+        
+        // Устанавливаем сумму ставки
+        val tvBetAmount = container.findViewById<TextView>(R.id.tvBetAmount)
+        tvBetAmount?.text = amount.toString()
+        
+        // Выбираем подходящую фишку по сумме
+        val ivChip = container.findViewById<ImageView>(R.id.ivChip)
+        val chipDrawable = when {
+            amount >= 100 -> R.drawable.chip_100
+            amount >= 25 -> R.drawable.chip_25
+            amount >= 5 -> R.drawable.chip_5
+            else -> R.drawable.chip_1
         }
+        ivChip?.setImageResource(chipDrawable)
+        
+        // Сохраняем для анимации
+        if (!currentBetChipViews.containsKey(viewSeat)) {
+            currentBetChipViews[viewSeat] = mutableListOf()
+        }
+        currentBetChipViews[viewSeat]?.clear()
+        currentBetChipViews[viewSeat]?.add(container)
+        
+        Log.d(DEBUG_TAG, "💰 Показана фишка ставки: seat=$viewSeat, amount=$amount")
+    }
+    
+    private fun clearBetChips(viewSeat: Int) {
+        if (viewSeat < 0 || viewSeat >= 7) return
+        val container = betChipContainers[viewSeat]
+        container?.visibility = View.GONE
+        currentBetChipViews.remove(viewSeat)
+    }
+    
+    private fun clearAllBetChips() {
+        for (i in 0 until 7) {
+            clearBetChips(i)
+        }
+        Log.d(DEBUG_TAG, "🧹 Все фишки ставок очищены")
+    }
+    private fun animateChipsToPot() {
+        // Анимируем все видимые фишки к центру стола (под карты флопа)
+        val targetView = potChipsTarget ?: communityContainer
+        val targetX = targetView.x + targetView.width / 2f
+        val targetY = targetView.y + targetView.height / 2f
+        
+        val seatsWithChips = currentBetChipViews.keys.toList()
+        if (seatsWithChips.isEmpty()) {
+            Log.d(DEBUG_TAG, "🎰 Нет фишек для анимации к поту")
+            return
+        }
+        
+        Log.d(DEBUG_TAG, "🎰 Анимация фишек к поту: seats=$seatsWithChips")
+        
+        seatsWithChips.forEach { viewSeat ->
+            val container = betChipContainers.getOrNull(viewSeat) ?: return@forEach
+            if (container.visibility != View.VISIBLE) return@forEach
+            
+            // Вычисляем относительное смещение от текущей позиции к центру
+            val startX = container.x
+            val startY = container.y
+            val deltaX = targetX - startX - container.width / 2f
+            val deltaY = targetY - startY - container.height / 2f
+            
+            container.animate()
+                .translationXBy(deltaX)
+                .translationYBy(deltaY)
+                .alpha(0.0f)
+                .scaleX(0.5f)
+                .scaleY(0.5f)
+                .setDuration(400)
+                .setStartDelay(viewSeat * 30L)
+                .setListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: Animator) {
+                        container.visibility = View.GONE
+                        container.alpha = 1f
+                        container.scaleX = 1f
+                        container.scaleY = 1f
+                        container.translationX = 0f
+                        container.translationY = 0f
+                    }
+                })
+                .start()
+        }
+        
+        currentBetChipViews.clear()
     }
 
     private fun updatePocketImages() {
