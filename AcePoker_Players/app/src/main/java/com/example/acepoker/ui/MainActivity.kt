@@ -410,6 +410,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         val isNewHandStarting = isHandInProgress && !wasHandInProgress
         val roundJustEnded = isHandInProgress && state.activeSeat == -1 && oldState?.activeSeat != -1
         val handJustEnded = !isHandInProgress && wasHandInProgress
+        
+        // ДОПОЛНИТЕЛЬНАЯ ПРОВЕРКА: Переход В PREFLOP = НОВАЯ РАЗДАЧА!
+        val isPreflopStart = state.stage == "PREFLOP" && oldState?.stage != "PREFLOP"
+        
+        Log.d(DEBUG_TAG, "📊 STATE CHECK: stage=${state.stage}, oldStage=${oldState?.stage}, " +
+            "isNewHandStarting=$isNewHandStarting, isPreflopStart=$isPreflopStart, handJustEnded=$handJustEnded")
 
         // КРИТИЧНО: БЕЗУСЛОВНО сбрасываем карты и stage при ЛЮБОЙ новой руке или окончании руки
         // Это гарантирует что старые карты НЕ будут считаться актуальными
@@ -424,11 +430,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             shouldScan = false
             pocketShown = false
             Log.d(DEBUG_TAG, "🔄 СБРОС КАРТ И STAGE: handJustEnded=$handJustEnded")
-        } else if (isNewHandStarting) {
+        } else if (isNewHandStarting || isPreflopStart) {
             // КРИТИЧНО: Сбрасываем камеру ПЕРЕД началом новой раздачи!
             // Это гарантирует что isResultSent=false и камера готова к сканированию
             usbScannerController?.reset()
-            Log.d(DEBUG_TAG, "🔄 КАМЕРА СБРОШЕНА (isNewHandStarting) - isResultSent теперь false")
+            Log.d(DEBUG_TAG, "🔄 КАМЕРА СБРОШЕНА (isNewHandStarting=$isNewHandStarting, isPreflopStart=$isPreflopStart) - isResultSent теперь false")
             
             // При начале новой раздачи НЕ очищаем detectedPocket если камера уже начала сканирование
             // НО если это вторая+ раздача, мы должны очистить старые карты
@@ -440,7 +446,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             lastScannedStage = null
             shouldScan = false
             pocketShown = false
-            Log.d(DEBUG_TAG, "🔄 НОВАЯ РАЗДАЧА: isNewHandStarting=true")
+            Log.d(DEBUG_TAG, "🔄 НОВАЯ РАЗДАЧА: isNewHandStarting=$isNewHandStarting, isPreflopStart=$isPreflopStart")
         }
         
         // Управление видимостью кнопки ADD STACK
@@ -459,7 +465,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             Log.d(DEBUG_TAG, "✅ Stage установлен после сканирования: ${lastScannedStage}")
         }
 
-        if (isNewHandStarting) { clearAllBetChips() }
+        if (isNewHandStarting || isPreflopStart) { clearAllBetChips() }
 
         tvPot.text = "Pot: ${state.pot}"
 
@@ -473,10 +479,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         // =========================================================
         // QR SCANNER LOGIC - КАРТЫ ТОЛЬКО ИЗ QR СКАНИРОВАНИЯ!
         // =========================================================
-        if (isNewHandStarting && me != null && !me.folded) {
+        if ((isNewHandStarting || isPreflopStart) && me != null && !me.folded) {
             // Начинается новая рука - запуск камеры для сканирования
             // detectedPocket, lastScannedStage, pocketShown, shouldScan уже сброшены в начале safeUiUpdate
-            Log.d(DEBUG_TAG, "🎬 START HAND - запуск камеры для сканирования")
+            Log.d(DEBUG_TAG, "🎬 START HAND - запуск камеры для сканирования (isNewHandStarting=$isNewHandStarting, isPreflopStart=$isPreflopStart)")
             
             try {
                 
@@ -597,7 +603,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         // --- ИСПРАВЛЕНИЕ: (Шаг 4) ---
         // ===============================================
         // Вызываем 'animate' или 'update' в зависимости от состояния
-        if (isNewHandStarting) {
+        if (isNewHandStarting || isPreflopStart) {
             animateDealHoleCards(state.players)
         } else {
             updatePlayerHoleCards(state.players, isHandInProgress)
