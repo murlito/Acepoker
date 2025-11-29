@@ -508,9 +508,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
         
         // 🎰 АНИМАЦИЯ ФИШЕК К ПОТУ: При смене stage (раунд ставок закончился)
-        val stageChanged = state.stage != null && oldState?.stage != null && state.stage != oldState.stage
+        val stageChanged = state.stage != null && oldState?.stage != null && state.stage != oldState?.stage
         val isStreetTransition = stageChanged && 
-            (oldState.stage in listOf("PREFLOP", "FLOP", "TURN", "RIVER")) &&
+            (oldState?.stage in listOf("PREFLOP", "FLOP", "TURN", "RIVER")) &&
             (state.stage in listOf("FLOP", "TURN", "RIVER", "SHOWDOWN"))
         
         // Guard против повторных анимаций для того же перехода
