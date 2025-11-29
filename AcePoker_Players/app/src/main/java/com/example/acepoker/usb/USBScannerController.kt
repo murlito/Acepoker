@@ -180,16 +180,28 @@ class USBScannerController(
         }
         
         override fun onResults(results: List<GCard>, imageWidth: Int, imageHeight: Int) {
-            if (isResultSent) return
+            val currentCards = results.map { it.short().uppercase() }.sorted()
+            
+            // ПОДРОБНОЕ ЛОГИРОВАНИЕ для отладки
+            if (currentCards.isNotEmpty()) {
+                Log.d(TAG, "📊 onResults: cards=${currentCards}, isResultSent=$isResultSent, lastDetected=$lastDetectedCards, stable=$stableFrameCounter")
+            }
+            
+            if (isResultSent) {
+                if (currentCards.isNotEmpty()) {
+                    Log.d(TAG, "⛔ БЛОКИРОВАНО isResultSent=true (cards=$currentCards)")
+                }
+                return
+            }
             
             // КРИТИЧНО: Игнорируем результаты сразу после reset() чтобы избежать захвата старых карт
             val timeSinceReset = System.currentTimeMillis() - resetTimestamp
             if (timeSinceReset < RESET_DELAY_MS) {
-                Log.d(TAG, "⏳ Игнорируем результат (${timeSinceReset}ms после reset, нужно ${RESET_DELAY_MS}ms)")
+                if (currentCards.isNotEmpty()) {
+                    Log.d(TAG, "⏳ Игнорируем результат (${timeSinceReset}ms после reset, нужно ${RESET_DELAY_MS}ms) cards=$currentCards")
+                }
                 return
             }
-            
-            val currentCards = results.map { it.short().uppercase() }.sorted()
             
             // Callback для промежуточного состояния (1 карта отсканирована)
             if (currentCards.size == 1 && lastDetectedCards != currentCards) {
@@ -201,8 +213,11 @@ class USBScannerController(
             
             // Финальная проверка (2 карты отсканированы)
             if (currentCards.size == REQUIRED_CARD_COUNT) {
+                Log.d(TAG, "📷 Видим 2 карты: $currentCards (lastDetected=$lastDetectedCards, stable=$stableFrameCounter)")
+                
                 if (currentCards == lastDetectedCards) {
                     stableFrameCounter++
+                    Log.d(TAG, "   ↳ Те же карты, stable=$stableFrameCounter/${STABLE_FRAMES_REQUIRED}")
                 } else {
                     stableFrameCounter = 1
                     lastDetectedCards = currentCards
@@ -214,11 +229,12 @@ class USBScannerController(
                 
                 if (stableFrameCounter >= STABLE_FRAMES_REQUIRED) {
                     isResultSent = true
-                    Log.d(TAG, "✅ Обнаружено ${results.size} стабильных карт: $currentCards")
+                    Log.d(TAG, "✅ ФИНАЛ! Обнаружено ${results.size} стабильных карт: $currentCards")
                     listener.onCardsDetected(results.take(2))
                 }
             } else if (currentCards.size > REQUIRED_CARD_COUNT) {
                 // Больше 2 карт - сбрасываем
+                Log.d(TAG, "⚠️ Слишком много карт (${currentCards.size}): $currentCards - сбрасываем")
                 stableFrameCounter = 0
                 lastDetectedCards = null
             }
