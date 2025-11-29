@@ -226,7 +226,9 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
                     setStatus("Retrying... (attempt $attemptCount)")
                 }
                 
-                dealerInfo = DiscoveryListener.listen(timeoutMs = 20000L)
+                // КРИТИЧНО: Передаём context для MulticastLock!
+                // Без этого некоторые планшеты не получают UDP broadcast.
+                dealerInfo = DiscoveryListener.listen(context = this@OnlinePlayerActivity, timeoutMs = 20000L)
                 
                 if (dealerInfo == null && attemptCount < maxAttempts) {
                     Log.d(TAG, "⚠️ Попытка $attemptCount не удалась, пробуем снова...")
