@@ -3,9 +3,22 @@
 ## Project Overview
 Android poker application using external USB camera (icspring) to scan QR codes on physical playing cards. Connects to dealer's tablet via WebSocket for multiplayer poker games.
 
+## Recent Changes (November 29, 2025)
+
+### ✅ Latest Update: Two Cards Display Fix + USB "Always" Button (November 29, 2025)
+- **BUG FIX #1**: Камера сканировала 2 карты, но UI показывал только 1
+  - **Root Cause**: `ivPocketA.x = 0f; ivPocketB.x = 0f` перезаписывали layout margins, обе карты оказывались в точке (0,0)
+  - **Solution**: Заменил на `translationX/Y = 0f` - сбрасывает только анимационные смещения, сохраняя layout margins
+  - **Result**: Обе карты отображаются веером как задумано
+  
+- **BUG FIX #2**: Кнопка "Always" в USB диалоге была неактивна (серая)
+  - **Root Cause**: USB intent-filter был в ДВУХ Activity (MainActivity + OnlinePlayerActivity) → Android показывал два AcePoker в диалоге
+  - **Solution**: Удалён USB intent-filter из OnlinePlayerActivity, оставлен только в MainActivity
+  - **Result**: Кнопка "Always" активна, можно запомнить выбор приложения для USB камеры
+
 ## Recent Changes (November 25, 2025)
 
-### ✅ Latest Update: Critical Crash Fix - MaterialButton Error (November 25, 2025)
+### ✅ Critical Crash Fix - MaterialButton Error (November 25, 2025)
 - **CRITICAL BUG FIX**: Приложение крашилось при запуске из-за MaterialButton в layout
 - **Root Cause**: MaterialButton требовал дополнительные атрибуты/зависимости, которые не были настроены
 - **Solution**: Заменил MaterialButton на обычную Button с custom drawable (rounded_button_green.xml)
