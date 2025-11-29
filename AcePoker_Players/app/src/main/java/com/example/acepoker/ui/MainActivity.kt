@@ -245,6 +245,17 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             pocketContainer.visibility = View.VISIBLE
                             pocketShown = false  // false = РУБАШКИ (можно открыть через hold)
                             
+                            // 🔍 ОТЛАДКА ВИДИМОСТИ КАРТ
+                            Log.d(DEBUG_TAG, "🃏 POCKET UI DEBUG:")
+                            Log.d(DEBUG_TAG, "   pocketContainer.visibility = ${if (pocketContainer.visibility == View.VISIBLE) "VISIBLE" else if (pocketContainer.visibility == View.GONE) "GONE" else "INVISIBLE"}")
+                            Log.d(DEBUG_TAG, "   pocketContainer size = ${pocketContainer.width}x${pocketContainer.height}")
+                            Log.d(DEBUG_TAG, "   ivPocketA.visibility = ${if (ivPocketA.visibility == View.VISIBLE) "VISIBLE" else if (ivPocketA.visibility == View.GONE) "GONE" else "INVISIBLE"}")
+                            Log.d(DEBUG_TAG, "   ivPocketA size = ${ivPocketA.width}x${ivPocketA.height}, pos = (${ivPocketA.x}, ${ivPocketA.y})")
+                            Log.d(DEBUG_TAG, "   ivPocketB.visibility = ${if (ivPocketB.visibility == View.VISIBLE) "VISIBLE" else if (ivPocketB.visibility == View.GONE) "GONE" else "INVISIBLE"}")
+                            Log.d(DEBUG_TAG, "   ivPocketB size = ${ivPocketB.width}x${ivPocketB.height}, pos = (${ivPocketB.x}, ${ivPocketB.y})")
+                            Log.d(DEBUG_TAG, "   ivPocketA_image.visibility = ${if (ivPocketA_image.visibility == View.VISIBLE) "VISIBLE" else if (ivPocketA_image.visibility == View.GONE) "GONE" else "INVISIBLE"}")
+                            Log.d(DEBUG_TAG, "   ivPocketB_image.visibility = ${if (ivPocketB_image.visibility == View.VISIBLE) "VISIBLE" else if (ivPocketB_image.visibility == View.GONE) "GONE" else "INVISIBLE"}")
+                            
                             // Обновляем badge игрока - показываем отсканированные карты
                             val currentPlayers = lastState?.players ?: emptyList()
                             val isHandInProgress = lastState?.stage != "WAITING" && !lastState?.stage.isNullOrBlank()
@@ -501,7 +512,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         // =========================================================
         // QR SCANNER LOGIC - КАРТЫ ТОЛЬКО ИЗ QR СКАНИРОВАНИЯ!
         // =========================================================
-        if ((isNewHandStarting || isPreflopStart) && me != null && !me.folded) {
+        // КРИТИЧНО: Если карты УЖЕ отсканированы - НЕ запускаем камеру снова!
+        val cardsAlreadyScanned = detectedPocket.size >= 2
+        if (cardsAlreadyScanned && (isNewHandStarting || isPreflopStart)) {
+            Log.d(DEBUG_TAG, "⏭️ ПРОПУСКАЕМ запуск камеры - карты УЖЕ отсканированы: ${detectedPocket.map { it.short() }}")
+        }
+        if ((isNewHandStarting || isPreflopStart) && me != null && !me.folded && !cardsAlreadyScanned) {
             // Начинается новая рука - запуск камеры для сканирования
             // detectedPocket, lastScannedStage, pocketShown, shouldScan уже сброшены в начале safeUiUpdate
             Log.d(DEBUG_TAG, "🎬 START HAND - запуск камеры для сканирования (isNewHandStarting=$isNewHandStarting, isPreflopStart=$isPreflopStart)")
