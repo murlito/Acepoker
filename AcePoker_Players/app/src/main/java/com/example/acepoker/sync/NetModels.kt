@@ -41,3 +41,7 @@ data class CommunityCards(val handId: String, val stage: String, val cards: List
 data class AddStackRequest(val amount: Int)
 data class AddStackApproval(val newStack: Int)
 data class AddStackDeclined(val reason: String)
+
+// --- TIP PROTOCOL ---
+data class TipRequest(val amount: Int)
+data class TipReceived(val playerName: String, val amount: Int, val totalTips: Int)

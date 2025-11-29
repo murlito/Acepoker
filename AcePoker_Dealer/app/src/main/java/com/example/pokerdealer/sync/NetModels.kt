@@ -43,6 +43,10 @@ data class AddStackRequest(val id: String, val amount: Int)
 data class AddStackApproval(val approved: Boolean, val newStack: Int)
 data class StackUpdated(val seat: Int, val playerName: String, val newStack: Int, val addedAmount: Int, val initiator: String)
 
+// --- TIP PROTOCOL ---
+data class TipRequest(val amount: Int)
+data class TipReceived(val playerName: String, val amount: Int, val totalTips: Int)
+
 
 // --- Объект для декодирования/кодирования сообщений ---
 object NetModels {
