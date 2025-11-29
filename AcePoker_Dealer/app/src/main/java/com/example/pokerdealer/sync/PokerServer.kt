@@ -38,7 +38,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     private val pendingStackRequests = ConcurrentHashMap<String, StackRequest>()
     
     // --- TIP SYSTEM ---
-    private var totalTips: Int = 0
+    private val totalTips = java.util.concurrent.atomic.AtomicInteger(0)
     data class TipEntry(val playerName: String, val amount: Int, val timestamp: Long)
 
     // --- Управляем состоянием сами ---
@@ -1167,13 +1167,13 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         val newStack = player.stack - amount
         seatPlayers[seat] = player.copy(stack = newStack)
         
-        // Добавляем к общей сумме tips
-        totalTips += amount
+        // Добавляем к общей сумме tips (AtomicInteger для потокобезопасности)
+        val newTotal = totalTips.addAndGet(amount)
         
-        Log.i(TAG, "🎁 TIP от '$playerName': $amount. Новый стек: $newStack. Общие tips: $totalTips")
+        Log.i(TAG, "🎁 TIP от '$playerName': $amount. Новый стек: $newStack. Общие tips: $newTotal")
         
         // Уведомляем UI дилера
-        callbacks?.onTipReceived(playerName, amount, totalTips)
+        callbacks?.onTipReceived(playerName, amount, newTotal)
         
         // Обновляем table state для всех
         scope.launch {
@@ -1181,10 +1181,10 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         }
     }
     
-    fun getTotalTips(): Int = totalTips
+    fun getTotalTips(): Int = totalTips.get()
     
     fun resetTips() {
-        totalTips = 0
+        totalTips.set(0)
         Log.d(TAG, "🎁 Tips сброшены")
     }
 
