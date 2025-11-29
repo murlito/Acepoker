@@ -1,18 +1,25 @@
 package com.example.acepoker.ui
 
 import android.animation.AnimatorInflater
+import android.app.admin.DevicePolicyManager
+import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.WindowManager
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.acepoker.R
+import com.example.acepoker.admin.AcePokerDeviceAdmin
 import com.example.acepoker.sync.ConnectionHolder
 import com.example.acepoker.sync.DiscoveryListener
 import com.example.acepoker.sync.NetState
@@ -30,15 +37,23 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var btnRetry: Button
     private val TAG = "OnlinePlayerActivity"
     
-    // Таймер для показа retry кнопки если approval не пришёл
+    private var isLockTaskActive = false
+    private var devicePolicyManager: DevicePolicyManager? = null
+    private var adminComponentName: ComponentName? = null
+    
     private val retryHandler = android.os.Handler(android.os.Looper.getMainLooper())
     private var retryRunnable: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        
         setContentView(R.layout.activity_online_player)
+        
+        setupImmersiveMode()
+        setupKioskSecurity()
 
-        // --- Привязываем все View ---
         tvStatus = findViewById(R.id.tvStatus)
         progressBar = findViewById(R.id.progressBar)
         btnRetry = findViewById(R.id.btnRetry)
@@ -52,16 +67,146 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
         val prefs = getSharedPreferences("acepoker", MODE_PRIVATE)
         playerName = intent.getStringExtra("PLAYER_NAME") ?: prefs.getString("player_name", "Player") ?: "Player"
 
-        // --- Устанавливаем слушатель для кнопки Retry ---
         btnRetry.setOnClickListener {
             btnRetry.visibility = View.GONE
             progressBar.visibility = View.VISIBLE
-            cancelRetryTimer()  // Отменяем старый таймер
+            cancelRetryTimer()
             startSearch()
         }
 
-        // --- Запускаем первый поиск ---
         startSearch()
+    }
+    
+    override fun onResume() {
+        super.onResume()
+        setupImmersiveMode()
+    }
+    
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            setupImmersiveMode()
+        }
+    }
+    
+    private fun setupImmersiveMode() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.setDecorFitsSystemWindows(false)
+            window.insetsController?.let { controller ->
+                controller.hide(
+                    android.view.WindowInsets.Type.statusBars() 
+                    or android.view.WindowInsets.Type.navigationBars()
+                )
+                controller.systemBarsBehavior = android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = (
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                or View.SYSTEM_UI_FLAG_FULLSCREEN
+                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+            )
+        }
+    }
+    
+    private fun setupKioskSecurity() {
+        Log.d(TAG, "🔒 Setting up Kiosk security in OnlinePlayerActivity...")
+        
+        devicePolicyManager = getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager
+        adminComponentName = AcePokerDeviceAdmin.getComponentName(this)
+        
+        val isDeviceOwner = devicePolicyManager?.isDeviceOwnerApp(packageName) ?: false
+        Log.d(TAG, "   📱 Is Device Owner: $isDeviceOwner")
+        
+        if (isDeviceOwner) {
+            setupDeviceOwnerLockTask()
+        }
+    }
+    
+    private fun setupDeviceOwnerLockTask() {
+        val dpm = devicePolicyManager ?: return
+        val admin = adminComponentName ?: return
+        
+        try {
+            val packagesToWhitelist = arrayOf(
+                packageName,
+                "com.android.systemui"
+            )
+            
+            dpm.setLockTaskPackages(admin, packagesToWhitelist)
+            
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                try {
+                    dpm.clearUserRestriction(admin, android.os.UserManager.DISALLOW_CREATE_WINDOWS)
+                } catch (e: Exception) {
+                    Log.w(TAG, "⚠️ Could not clear DISALLOW_CREATE_WINDOWS")
+                }
+            }
+            
+            startLockTask()
+            isLockTaskActive = true
+            
+            Log.d(TAG, "🔒 DEVICE OWNER KIOSK MODE ACTIVATED in OnlinePlayerActivity!")
+            
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ Failed to setup Lock Task Mode: ${e.message}", e)
+        }
+    }
+    
+    private fun stopLockTaskIfActive() {
+        if (isLockTaskActive) {
+            try {
+                stopLockTask()
+                isLockTaskActive = false
+            } catch (e: Exception) {
+                Log.e(TAG, "❌ Failed to stop Lock Task: ${e.message}", e)
+            }
+        }
+    }
+    
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        Log.d(TAG, "⚠️ Back button pressed in OnlinePlayerActivity")
+        showExitPasswordDialog()
+    }
+    
+    private fun showExitPasswordDialog() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("🔒 Выход из приложения")
+        builder.setMessage("Введите PIN код для выхода:")
+        builder.setCancelable(true)
+        
+        val input = android.widget.EditText(this)
+        input.inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD
+        input.hint = "PIN код"
+        builder.setView(input)
+        
+        builder.setPositiveButton("ВЫЙТИ") { dialog, _ ->
+            val enteredPin = input.text.toString()
+            val CORRECT_PIN = "1234"
+            
+            if (enteredPin == CORRECT_PIN) {
+                Toast.makeText(this, "✅ Выход разрешен", Toast.LENGTH_SHORT).show()
+                stopLockTaskIfActive()
+                finishAffinity()
+            } else {
+                Toast.makeText(this, "❌ Неверный PIN код!", Toast.LENGTH_SHORT).show()
+            }
+            dialog.dismiss()
+        }
+        
+        builder.setNegativeButton("ОТМЕНА") { dialog, _ ->
+            dialog.dismiss()
+        }
+        
+        try {
+            builder.create().show()
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ Failed to show exit dialog: ${e.message}", e)
+        }
     }
 
     private fun startSearch() {
@@ -69,7 +214,6 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
             setStatus("Searching for dealer...")
             Log.d(TAG, "Начинаем поиск дилера (таймаут увеличен до 20 сек)...")
             
-            // АВТОМАТИЧЕСКИЙ RETRY: 2 попытки по 20 секунд каждая
             var dealerInfo: Pair<String, Int>? = null
             var attemptCount = 0
             val maxAttempts = 2
@@ -82,7 +226,6 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
                     setStatus("Retrying... (attempt $attemptCount)")
                 }
                 
-                // Увеличен таймаут до 20 секунд (было 8)
                 dealerInfo = DiscoveryListener.listen(timeoutMs = 20000L)
                 
                 if (dealerInfo == null && attemptCount < maxAttempts) {
@@ -96,7 +239,6 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
                 Log.d(TAG, "✅ Дилер найден после $attemptCount попыток: $host:$port")
                 doConnect(host, port)
             } else {
-                // Если дилер не найден после всех попыток, показываем ошибку и кнопку Retry
                 Log.e(TAG, "❌ Дилер не найден после $maxAttempts попыток")
                 onConnectionFailed("Dealer not found after $attemptCount attempts. Please check WiFi and try again.")
             }
@@ -111,20 +253,18 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
         Log.d(TAG, "Клиент создан и слушает ответы. Ждем ответа от сервера.")
     }
 
-    // --- Функция, которая вызывается при любой ошибке подключения ---
     private fun onConnectionFailed(message: String) {
         runOnUiThread {
             Log.e(TAG, "Connection Failed: $message")
-            cancelRetryTimer()  // Отменяем таймер
+            cancelRetryTimer()
             progressBar.visibility = View.GONE
             btnRetry.visibility = View.VISIBLE
             setStatus(message)
         }
     }
     
-    // Запустить таймер для показа retry кнопки
     private fun startRetryTimer() {
-        cancelRetryTimer()  // Отменяем старый таймер если есть
+        cancelRetryTimer()
         
         retryRunnable = Runnable {
             if (!isFinishing) {
@@ -134,11 +274,10 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
                 setStatus("Still waiting for dealer... (You can retry if needed)")
             }
         }
-        retryHandler.postDelayed(retryRunnable!!, 15000) // 15 секунд
+        retryHandler.postDelayed(retryRunnable!!, 15000)
         Log.d(TAG, "⏱️ Запущен таймер retry (15 сек)")
     }
     
-    // Отменить таймер
     private fun cancelRetryTimer() {
         retryRunnable?.let {
             retryHandler.removeCallbacks(it)
@@ -150,7 +289,7 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
     override fun onJoinApproved(seat: Int, state: NetState) {
         runOnUiThread {
             Log.d(TAG, "!!! ПОЛУЧЕН ОТВЕТ 'onJoinApproved' !!! Место: $seat. Переходим на стол...")
-            cancelRetryTimer()  // Отменяем таймер - approval получен!
+            cancelRetryTimer()
             setStatus("Approved! Joining table...")
             navigateToTable(seat, state)
         }
@@ -177,7 +316,7 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
         runOnUiThread {
             Log.d(TAG, "onConnected: Соединение установлено. Отправлен запрос. Ждем одобрения дилера...")
             setStatus("Waiting for dealer approval...")
-            startRetryTimer()  // Запускаем таймер - если через 15 сек approval не придёт, покажем retry
+            startRetryTimer()
         }
     }
 
@@ -197,6 +336,6 @@ class OnlinePlayerActivity : AppCompatActivity(), PokerClient.Callbacks {
     
     override fun onDestroy() {
         super.onDestroy()
-        cancelRetryTimer()  // Очистка при уничтожении Activity
+        cancelRetryTimer()
     }
 }
