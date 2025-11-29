@@ -829,13 +829,17 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         swipeBlocker = findViewById(R.id.swipeBlocker)
         
         // Bet chip containers (for player bets animation)
+        // ВАЖНО: betChip1-7 находятся ВНУТРИ seatsLayer, нужно искать через него!
+        val seatsLayer = findViewById<androidx.constraintlayout.widget.ConstraintLayout>(R.id.seatsLayer)
         val betChipIds = arrayOf(R.id.betChip1, R.id.betChip2, R.id.betChip3, R.id.betChip4, R.id.betChip5, R.id.betChip6, R.id.betChip7)
         for (i in 0 until 7) {
-            betChipContainers[i] = try { findViewById(betChipIds[i]) } catch (e: Exception) { null }
+            betChipContainers[i] = try { 
+                seatsLayer?.findViewById(betChipIds[i]) ?: findViewById(betChipIds[i])
+            } catch (e: Exception) { null }
             Log.d(DEBUG_TAG, "💰 betChipContainers[$i] = ${if (betChipContainers[i] != null) "OK" else "NULL"}")
         }
-        potChipsTarget = try { findViewById(R.id.potChipsTarget) } catch (e: Exception) { null }
-        Log.d(DEBUG_TAG, "💰 Инициализация bet chips: ${betChipContainers.count { it != null }}/7 контейнеров найдено")
+        potChipsTarget = try { seatsLayer?.findViewById(R.id.potChipsTarget) ?: findViewById(R.id.potChipsTarget) } catch (e: Exception) { null }
+        Log.d(DEBUG_TAG, "💰 Инициализация bet chips: ${betChipContainers.count { it != null }}/7 контейнеров найдено, potChipsTarget=${if (potChipsTarget != null) "OK" else "NULL"}")
     }
 
     @SuppressLint("ClickableViewAccessibility")
