@@ -21,6 +21,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         fun onJoinRequest(req: JoinRequest)
         fun onAddStackRequest(req: AddStackRequest, playerSeat: Int, playerName: String)
         fun onTableState(state: NetState)
+        fun onTipReceived(playerName: String, amount: Int, totalTips: Int)
     }
 
     companion object { private const val TAG = "PokerServer" }
@@ -35,6 +36,10 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     
     data class StackRequest(val request: AddStackRequest, val seat: Int, val playerName: String)
     private val pendingStackRequests = ConcurrentHashMap<String, StackRequest>()
+    
+    // --- TIP SYSTEM ---
+    private var totalTips: Int = 0
+    data class TipEntry(val playerName: String, val amount: Int, val timestamp: Long)
 
     // --- Управляем состоянием сами ---
     private var currentStage: String = "WAITING"
@@ -160,6 +165,19 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                                 handlePlayerAction(playerSeat, decodedMsg)
                             } else {
                                 Log.w(TAG, "[$clientAddress] Получено PlayerAction, но игрок не сидит за столом (writer не найден).")
+                            }
+                        }
+                        is TipRequest -> {
+                            val playerSeat = writerToSeat[writer]
+                            if (playerSeat != null) {
+                                val player = seatPlayers[playerSeat]
+                                if (player != null && decodedMsg.amount > 0) {
+                                    handleTipFromPlayer(playerSeat, player.name, decodedMsg.amount)
+                                } else {
+                                    Log.w(TAG, "[$clientAddress] TipRequest: invalid player or amount")
+                                }
+                            } else {
+                                Log.w(TAG, "[$clientAddress] TipRequest от неизвестного игрока")
                             }
                         }
                         else -> {
@@ -1132,6 +1150,42 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
     private fun broadcastStackUpdate(seat: Int, playerName: String, newStack: Int, addedAmount: Int, initiator: String) {
         val msg = WireJson.stackUpdated(seat, playerName, newStack, addedAmount, initiator)
         broadcastMessage(msg)
+    }
+    
+    // --- TIP SYSTEM ---
+    @Synchronized
+    private fun handleTipFromPlayer(seat: Int, playerName: String, amount: Int) {
+        val player = seatPlayers[seat] ?: return
+        
+        // Проверяем что у игрока достаточно фишек
+        if (player.stack < amount) {
+            Log.w(TAG, "🎁 TIP отклонён: у игрока '$playerName' недостаточно фишек (stack=${player.stack}, tip=$amount)")
+            return
+        }
+        
+        // Вычитаем tip из стека игрока
+        val newStack = player.stack - amount
+        seatPlayers[seat] = player.copy(stack = newStack)
+        
+        // Добавляем к общей сумме tips
+        totalTips += amount
+        
+        Log.i(TAG, "🎁 TIP от '$playerName': $amount. Новый стек: $newStack. Общие tips: $totalTips")
+        
+        // Уведомляем UI дилера
+        callbacks?.onTipReceived(playerName, amount, totalTips)
+        
+        // Обновляем table state для всех
+        scope.launch {
+            broadcastTableState()
+        }
+    }
+    
+    fun getTotalTips(): Int = totalTips
+    
+    fun resetTips() {
+        totalTips = 0
+        Log.d(TAG, "🎁 Tips сброшены")
     }
 
     private suspend fun sendMessage(w: BufferedWriter, msg: String): Boolean = try { w.write(msg); w.write("\n"); w.flush(); true } catch (_: Exception) { false }

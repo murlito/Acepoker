@@ -355,16 +355,35 @@
         <!-- ADD STACK button (centered, modern design) -->
         <Button
             android:id="@+id/btnAddStack"
-            android:layout_width="200dp"
+            android:layout_width="160dp"
             android:layout_height="48dp"
             android:text="💰 ADD STACK"
-            android:textSize="16sp"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="@android:color/white"
             android:background="@drawable/rounded_button_green"
             android:visibility="gone"
             android:elevation="8dp"
+            app:layout_constraintEnd_toStartOf="@+id/btnTip"
+            app:layout_constraintHorizontal_chainStyle="packed"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="8dp"/>
+
+        <!-- TIP DEALER button -->
+        <Button
+            android:id="@+id/btnTip"
+            android:layout_width="120dp"
+            android:layout_height="48dp"
+            android:text="🎁 TIP"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:background="@drawable/rounded_button_orange"
+            android:visibility="gone"
+            android:elevation="8dp"
+            app:layout_constraintStart_toEndOf="@+id/btnAddStack"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             android:layout_marginTop="16dp"/>

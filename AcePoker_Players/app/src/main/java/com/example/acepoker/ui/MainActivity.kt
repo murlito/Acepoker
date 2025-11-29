@@ -106,6 +106,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var tvActionLabel: TextView
     private lateinit var btnAdd: Button
     private lateinit var btnAddStack: Button
+    private lateinit var btnTip: Button
     private lateinit var btn2x: Button
     private lateinit var btn3x: Button
     private lateinit var btn5x: Button
@@ -486,13 +487,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             Log.d(DEBUG_TAG, "🔄 НОВАЯ РАЗДАЧА: isNewHandStarting=$isNewHandStarting, isPreflopStart=$isPreflopStart")
         }
         
-        // Управление видимостью кнопки ADD STACK
+        // Управление видимостью кнопок ADD STACK и TIP
         if (!isHandInProgress) {
-            // Между раздачами (stage=WAITING) - показываем кнопку
+            // Между раздачами (stage=WAITING) - показываем кнопки
             btnAddStack.visibility = View.VISIBLE
+            btnTip.visibility = View.VISIBLE
         } else {
-            // Во время раздачи - скрываем кнопку
+            // Во время раздачи - скрываем кнопки
             btnAddStack.visibility = View.GONE
+            btnTip.visibility = View.GONE
         }
         
         // ВАЖНО: Если карты отсканированы НО stage ещё не установлен - устанавливаем ТЕКУЩИЙ stage
@@ -815,6 +818,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         tvActionLabel = findViewById(R.id.tv_action_label)
         btnAdd = findViewById(R.id.btn_add)
         btnAddStack = findViewById(R.id.btnAddStack)
+        btnTip = findViewById(R.id.btnTip)
         btn2x = findViewById(R.id.btn_2x)
         btn3x = findViewById(R.id.btn_3x)
         btn5x = findViewById(R.id.btn_5x)
@@ -1016,6 +1020,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         btnAddStack.setOnClickListener {
             Log.d(DEBUG_TAG, "--- ADD STACK BUTTON PRESSED ---")
             showAddStackDialog()
+        }
+
+        // КНОПКА TIP - чаевые дилеру (видна только когда stage=WAITING)
+        btnTip.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- TIP BUTTON PRESSED ---")
+            showTipDialog()
         }
 
         btn3x.setOnClickListener {
@@ -1839,6 +1849,61 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             Log.e(DEBUG_TAG, "❌ Failed to show add stack dialog: ${e.message}", e)
             Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
         }
+    }
+
+    private fun showTipDialog() {
+        val myStack = lastState?.players?.find { it.seat == mySeat }?.stack ?: 0
+        
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("🎁 Tip Dealer")
+        builder.setMessage("Your stack: $myStack\nEnter tip amount:")
+        builder.setCancelable(true)
+        
+        val input = android.widget.EditText(this)
+        input.inputType = android.text.InputType.TYPE_CLASS_NUMBER
+        input.hint = "Amount (e.g. 5, 10, 25)"
+        builder.setView(input)
+        
+        builder.setPositiveButton("SEND TIP") { dialog, _ ->
+            val amountText = input.text.toString().trim()
+            if (amountText.isEmpty()) {
+                Toast.makeText(this, "⚠️ Please enter amount", Toast.LENGTH_SHORT).show()
+                return@setPositiveButton
+            }
+            
+            val amount = amountText.toIntOrNull()
+            if (amount == null || amount <= 0) {
+                Toast.makeText(this, "⚠️ Invalid amount. Must be positive number", Toast.LENGTH_SHORT).show()
+                return@setPositiveButton
+            }
+            
+            if (amount > myStack) {
+                Toast.makeText(this, "⚠️ Not enough chips! Your stack: $myStack", Toast.LENGTH_SHORT).show()
+                return@setPositiveButton
+            }
+            
+            sendTipRequest(amount)
+            dialog.dismiss()
+        }
+        
+        builder.setNegativeButton("CANCEL") { dialog, _ ->
+            dialog.dismiss()
+        }
+        
+        try {
+            val dialog = builder.create()
+            dialog.show()
+        } catch (e: Exception) {
+            Log.e(DEBUG_TAG, "❌ Failed to show tip dialog: ${e.message}", e)
+            Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun sendTipRequest(amount: Int) {
+        Log.d(DEBUG_TAG, "🎁 Sending TIP request: amount=$amount")
+        val json = """{"type":"tip","amount":$amount}"""
+        client?.sendRaw(json)
+        Toast.makeText(this, "🎁 Tip $amount sent to dealer!", Toast.LENGTH_SHORT).show()
     }
     
     private fun sendAddStackRequest(amount: Int) {

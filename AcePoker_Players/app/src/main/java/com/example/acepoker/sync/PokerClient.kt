@@ -124,6 +124,16 @@ class PokerClient(
         sendJson(json)
     }
 
+    fun sendRaw(jsonString: String) {
+        Log.d(TAG, "--- SENDING RAW JSON: $jsonString ---")
+        try {
+            val json = JSONObject(jsonString)
+            sendJson(json)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to parse raw JSON: $jsonString", e)
+        }
+    }
+
     fun check() {
         Log.d(TAG, "--- INSIDE PokerClient.check() ---")
         val json = JSONObject().put("type", "check")

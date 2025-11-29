@@ -80,6 +80,10 @@ object NetModels {
                         val requestId = UUID.randomUUID().toString()
                         AddStackRequest(id = requestId, amount = amount)
 
+                    } else if (type == "tip") {
+                        val amount = obj.get("amount").asInt
+                        TipRequest(amount = amount)
+
                     } else if (type == "fold" || type == "call" || type == "raise" || type == "check") {
                         // --- ЭТО ИСПРАВЛЕНИЕ ---
                         // Клиент прислал {"type":"fold"} или {"type":"raise", "amount":50}
