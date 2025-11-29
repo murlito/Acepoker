@@ -584,13 +584,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 // ПРИМЕЧАНИЕ: reset() УЖЕ вызван в начале safeUiUpdate (handJustEnded или isNewHandStarting)
                 // Не нужно вызывать дважды!
                 
-                // Запуск камеры: ПРИНУДИТЕЛЬНО показываем контейнер
+                // Запуск камеры: показываем только надпись SCANNING, камера работает в background
                 shouldScan = true
                 tvScanningOverlay.visibility = View.VISIBLE  // ← Показываем "SCANNING..."
-                cameraContainer.visibility = View.VISIBLE    // ← ПРИНУДИТЕЛЬНО показываем (красный фон для теста)
+                cameraContainer.visibility = View.GONE       // ← Камера работает в background (без preview)
                 
-                Log.d(DEBUG_TAG, "   📺 cameraContainer FORCED VISIBLE")
-                Log.d(DEBUG_TAG, "   📺 cameraContainer size (before layout): ${cameraContainer.width}x${cameraContainer.height}")
+                Log.d(DEBUG_TAG, "   📺 Камера в background режиме (без preview)")
                 
                 // КРИТИЧНО! Дожидаемся когда cameraContainer получит реальные размеры после layout
                 cameraContainer.viewTreeObserver.addOnGlobalLayoutListener(object : android.view.ViewTreeObserver.OnGlobalLayoutListener {
@@ -627,10 +626,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 Log.d(DEBUG_TAG, "✅ Обе карты отсканированы - показываем РУБАШКИ, скрываем камеру")
                 
             } else if (detectedPocket.size == 1) {
-                // ✅ ОДНА КАРТА - продолжаем сканирование (показываем SCANNING...)
+                // ✅ ОДНА КАРТА - продолжаем сканирование (показываем только SCANNING...)
                 shouldScan = true
                 tvScanningOverlay.visibility = View.VISIBLE  // ← Продолжаем показывать "SCANNING..."
-                cameraContainer.visibility = View.VISIBLE    // ← Камера продолжает работать
+                cameraContainer.visibility = View.GONE       // ← Камера в background (без preview)
                 pocketContainer.visibility = View.GONE  // Прячем пока обе не отсканированы
                 Log.d(DEBUG_TAG, "📷 Одна карта отсканирована - ждём вторую")
                 
