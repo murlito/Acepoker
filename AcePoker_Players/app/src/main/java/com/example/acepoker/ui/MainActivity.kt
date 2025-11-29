@@ -164,6 +164,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private val detectedPocket = mutableListOf<com.example.acepoker.game.GCard>()
     private var shouldScan = false
     private var lastScannedStage: String? = null  // Stage когда были отсканированы карты
+    private var currentHandId: String? = null  // КРИТИЧНО: Для определения новой раздачи по handId
     // ---------------------------------------------
     
     // --- SWIPE BLOCKER ---
@@ -303,6 +304,27 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     override fun onTableState(newState: NetState) { processStateUpdate(newState) }
     override fun onHoleCards(msg: HoleCards) {
         val currentState = lastState ?: return
+        
+        // КРИТИЧНО: Проверяем изменение handId - это ГАРАНТИРОВАННЫЙ признак новой раздачи!
+        val isNewHand = currentHandId != null && currentHandId != msg.handId
+        if (isNewHand) {
+            Log.d(DEBUG_TAG, "🆕 НОВЫЙ HAND ID ОБНАРУЖЕН: ${currentHandId} → ${msg.handId}")
+            Log.d(DEBUG_TAG, "🔄 ПРИНУДИТЕЛЬНЫЙ СБРОС КАМЕРЫ ПО HANDID!")
+            
+            // Сбрасываем камеру
+            usbScannerController?.reset()
+            
+            // Очищаем старые карты
+            detectedPocket.clear()
+            lastScannedStage = null
+            shouldScan = false
+            pocketShown = false
+        }
+        
+        // Обновляем текущий handId
+        currentHandId = msg.handId
+        Log.d(DEBUG_TAG, "📋 Current handId: $currentHandId")
+        
         processStateUpdate(currentState, newHoleCards = msg.cards)
     }
     override fun onJoinApproved(seat: Int, state: NetState) {
