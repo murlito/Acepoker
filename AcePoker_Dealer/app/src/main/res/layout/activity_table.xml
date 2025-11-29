@@ -34,6 +34,22 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"/>
 
+    <TextView
+        android:id="@+id/tvTotalTips"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🎁 Tips: 0"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:textColor="#FFD700"
+        android:background="#80000000"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginStart="16dp"
+        app:layout_constraintTop_toBottomOf="@id/tvDealer"
+        app:layout_constraintStart_toStartOf="parent"/>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/communityLayer"
         android:layout_width="0dp"

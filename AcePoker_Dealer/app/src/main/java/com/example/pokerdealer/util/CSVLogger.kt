@@ -13,6 +13,7 @@ class CSVLogger(private val context: Context) {
     companion object {
         private const val TAG = "CSVLogger"
         private const val FILENAME = "AcePoker_Dealer_Log.csv"
+        private const val TIPS_FILENAME = "AcePoker_Tips_Log.csv"
     }
 
     fun logApproval(dealerLogin: String, playerLogin: String, amount: Int) {
@@ -38,6 +39,30 @@ class CSVLogger(private val context: Context) {
             Log.e(TAG, "❌ Failed to log to CSV", e)
         }
     }
+    
+    fun logTip(dealerLogin: String, playerName: String, amount: Int, totalTips: Int) {
+        try {
+            val file = getTipsLogFile()
+            val isNewFile = !file.exists()
+
+            FileWriter(file, true).use { writer ->
+                if (isNewFile) {
+                    writer.append("Dealer Login,Date & Time,Player Name,Tip Amount,Total Tips\n")
+                }
+
+                val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+                val timestamp = dateFormat.format(Date())
+
+                writer.append("$dealerLogin,$timestamp,$playerName,$amount,$totalTips\n")
+            }
+
+            Log.i(TAG, "🎁 Tip logged: $playerName gave $amount to $dealerLogin (total: $totalTips)")
+            Log.i(TAG, "   File location: ${file.absolutePath}")
+
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ Failed to log tip to CSV", e)
+        }
+    }
 
     private fun getLogFile(): File {
         val directory = context.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS)
@@ -45,5 +70,13 @@ class CSVLogger(private val context: Context) {
         
         directory.mkdirs()
         return File(directory, FILENAME)
+    }
+    
+    private fun getTipsLogFile(): File {
+        val directory = context.getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS)
+            ?: context.filesDir
+        
+        directory.mkdirs()
+        return File(directory, TIPS_FILENAME)
     }
 }

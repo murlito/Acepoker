@@ -29,6 +29,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     // --- ОБЪЯВЛЕНИЕ ПЕРЕМЕННЫХ ---
     private lateinit var rootLayout: ConstraintLayout
     private lateinit var tvDealer: TextView
+    private lateinit var tvTotalTips: TextView
     private lateinit var btnPrimary: Button
     private lateinit var tableImage: View // tableImageBackground
 
@@ -105,6 +106,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         // --- findViewById ---
         rootLayout = findViewById(R.id.rootTableLayout)
         tvDealer   = findViewById(R.id.tvDealer)
+        tvTotalTips = findViewById(R.id.tvTotalTips)
         btnPrimary = findViewById(R.id.btnPrimary)
         tableImage = findViewById(R.id.tableImageBackground)
 
@@ -285,6 +287,17 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         Log.d(TAG, "💰 [CALLBACK] Add stack request from '$playerName' (seat $playerSeat): ${req.amount}")
         runOnUiThread {
             showAddStackApprovalDialog(req, playerSeat, playerName)
+        }
+    }
+    
+    override fun onTipReceived(playerName: String, amount: Int, totalTips: Int) {
+        Log.d(TAG, "🎁 [CALLBACK] Tip from '$playerName': $amount. Total: $totalTips")
+        runOnUiThread {
+            tvTotalTips.text = "🎁 Tips: $totalTips"
+            Toast.makeText(this, "🎁 $playerName оставил чаевые: $amount", Toast.LENGTH_SHORT).show()
+            
+            // Log to CSV
+            csvLogger.logTip(dealerLogin, playerName, amount, totalTips)
         }
     }
     
