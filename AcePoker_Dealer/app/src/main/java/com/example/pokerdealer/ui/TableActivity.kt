@@ -912,42 +912,10 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         builder.setMessage("Player '$playerName' (seat $playerSeat) wants to tip you ${req.amount}")
         builder.setCancelable(false)
 
-        val container = android.widget.LinearLayout(this)
-        container.orientation = android.widget.LinearLayout.VERTICAL
-        container.setPadding(60, 30, 60, 10)
-
-        val label = android.widget.TextView(this)
-        label.text = "Tip amount (you can modify):"
-        label.textSize = 16f
-        container.addView(label)
-
-        val input = android.widget.EditText(this)
-        input.inputType = android.text.InputType.TYPE_CLASS_NUMBER
-        input.setText(req.amount.toString())
-        input.textSize = 22f
-        input.setBackgroundResource(android.R.drawable.edit_text)
-        input.setPadding(20, 15, 20, 15)
-        input.selectAll()
-        container.addView(input)
-
-        builder.setView(container)
-
         builder.setPositiveButton("ACCEPT") { dialog, _ ->
-            val amountText = input.text.toString().trim()
-            if (amountText.isEmpty()) {
-                Toast.makeText(this, "⚠️ Please enter amount", Toast.LENGTH_SHORT).show()
-                return@setPositiveButton
-            }
-
-            val approvedAmount = amountText.toIntOrNull()
-            if (approvedAmount == null || approvedAmount <= 0) {
-                Toast.makeText(this, "⚠️ Invalid amount. Must be positive number", Toast.LENGTH_SHORT).show()
-                return@setPositiveButton
-            }
-
-            val success = server?.approveTipRequest(req.id, approvedAmount) ?: false
+            val success = server?.approveTipRequest(req.id, req.amount) ?: false
             if (success) {
-                Log.d(TAG, "✅ Tip accepted: $approvedAmount from $playerName")
+                Log.d(TAG, "✅ Tip accepted: ${req.amount} from $playerName")
             } else {
                 Toast.makeText(this, "❌ Failed to accept tip", Toast.LENGTH_SHORT).show()
                 Log.e(TAG, "❌ Failed to accept tip from $playerName")
