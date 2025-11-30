@@ -909,14 +909,28 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     private fun showTipApprovalDialog(req: TipRequest, playerSeat: Int, playerName: String) {
         val builder = androidx.appcompat.app.AlertDialog.Builder(this)
         builder.setTitle("🎁 Tip Request")
-        builder.setMessage("Player '$playerName' (seat $playerSeat) wants to tip you ${req.amount}\n\nYou can modify the amount:")
+        builder.setMessage("Player '$playerName' (seat $playerSeat) wants to tip you ${req.amount}")
         builder.setCancelable(false)
+
+        val container = android.widget.LinearLayout(this)
+        container.orientation = android.widget.LinearLayout.VERTICAL
+        container.setPadding(60, 30, 60, 10)
+
+        val label = android.widget.TextView(this)
+        label.text = "Tip amount (you can modify):"
+        label.textSize = 16f
+        container.addView(label)
 
         val input = android.widget.EditText(this)
         input.inputType = android.text.InputType.TYPE_CLASS_NUMBER
         input.setText(req.amount.toString())
+        input.textSize = 22f
+        input.setBackgroundResource(android.R.drawable.edit_text)
+        input.setPadding(20, 15, 20, 15)
         input.selectAll()
-        builder.setView(input)
+        container.addView(input)
+
+        builder.setView(container)
 
         builder.setPositiveButton("ACCEPT") { dialog, _ ->
             val amountText = input.text.toString().trim()
