@@ -402,10 +402,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
 
         if (newState.stage == "WAITING" || newState.stage.isNullOrBlank()) {
-            val waitingPlayers = newState.players.map { it.copy(cards = emptyList()) }
-            val finalState = newState.copy(players = waitingPlayers, board = emptyList())
+            val waitingPlayers = newState.players.map { it.copy(cards = emptyList(), bet = 0) }
+            val finalState = newState.copy(players = waitingPlayers, board = emptyList(), pot = 0)
             val oldState = lastState; lastState = finalState
-            runOnUiThread { safeUiUpdate(finalState, oldState) }
+            runOnUiThread { 
+                clearAllBetChips()  // Принудительно очищаем все фишки ставок в режиме WAITING
+                safeUiUpdate(finalState, oldState) 
+            }
             return
         }
 
