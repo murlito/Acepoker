@@ -528,6 +528,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
 
         tvPot.text = "Pot: ${state.pot}"
+        
+        // Обновляем tvTitle с актуальными данными
+        val activeName = if (state.activeSeat >= 0) {
+            state.players.find { it.seat == state.activeSeat }?.name ?: "—"
+        } else "—"
+        tvTitle.text = "Pot: ${state.pot} | Bet: ${state.toCall} | Turn: $activeName"
 
         updatePlayerBadges(state.players, state.activeSeat, oldState)
         updateCommunityCards(state)
@@ -1383,10 +1389,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                                 clearBetChips(viewSeat)
                             }
                         } else {
+                            Log.d(DEBUG_TAG, "💰 Проверка фишек: player=${player.name}, bet=${player.bet}, isHandInProgress=$isHandInProgress, folded=${player.folded}, viewSeat=$viewSeat")
                             if (player.bet > 0 && isHandInProgress && !player.folded) {
                                 Log.d(DEBUG_TAG, "💰 Вызов showBetChips: viewSeat=$viewSeat, bet=${player.bet}, player=${player.name}")
                                 showBetChips(viewSeat, player.bet, badgeView)
                             } else if (!isHandInProgress || player.folded) {
+                                Log.d(DEBUG_TAG, "💰 Очистка фишек: viewSeat=$viewSeat (isHandInProgress=$isHandInProgress, folded=${player.folded})")
                                 clearBetChips(viewSeat)
                             }
                             it.text = player.stack.toString()
