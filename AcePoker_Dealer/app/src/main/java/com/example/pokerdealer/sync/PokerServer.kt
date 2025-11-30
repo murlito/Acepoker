@@ -94,6 +94,9 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
 
     private var autoActionJob: Job? = null
     private var lastAggressorSeat: Int = -1 // Место игрока, который ПОСЛЕДНИМ сделал Bet/Raise
+    
+    // --- TRACKING: Кто уже походил в текущем раунде ---
+    private val playerHasActed = mutableMapOf<Int, Boolean>()
 
     fun start() {
         Log.d(TAG, "Пытаюсь запустить сервер на порту $port...")
@@ -341,6 +344,16 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         currentPot = 0
         currentToCall = actualBB
 
+        // --- Инициализация трекинга "кто походил" ---
+        playerHasActed.clear()
+        players.filter { !it.folded && it.stack > 0 }.forEach { 
+            playerHasActed[it.seat] = false 
+        }
+        // BB и SB уже "походили" в смысле ставки, но BB получает опцию!
+        // SB отмечаем как "не походил" - он должен будет действовать
+        // BB тоже "не походил" - у него опция
+        Log.d(TAG, "playerHasActed инициализирован: $playerHasActed")
+
         // Используем новые функции для определения порядка ходов
         currentActiveSeat = findFirstPlayerToAct(players)
         defaultRoundClosingPlayer = findLastPlayerToAct(players)
@@ -488,6 +501,20 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             }
         }
 
+        // --- ВАЖНО: Отмечаем что игрок походил ---
+        if (action.actionType != "noop") {
+            playerHasActed[seat] = true
+            Log.d(TAG, "Игрок $seat походил. playerHasActed: $playerHasActed")
+        }
+        
+        // Если был рейз - все остальные должны походить снова!
+        if (playerMadeAggressiveAction) {
+            seatPlayers.values.filter { !it.folded && it.stack > 0 && it.seat != seat }.forEach {
+                playerHasActed[it.seat] = false
+            }
+            Log.d(TAG, "Рейз! Все (кроме $seat) должны походить снова: $playerHasActed")
+        }
+
         // 3. --- ПРОВЕРКА: ОСТАЛСЯ ЛИ ТОЛЬКО ОДИН АКТИВНЫЙ ИГРОК? ---
         val activePlayers = seatPlayers.values.toList()
             .filter { !it.folded } // Все, кто не сфолдил
@@ -530,9 +557,9 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
 
     /**
      * Проверяет, завершен ли раунд торгов.
-     * Раунд завершен, когда все активные игроки (не folded):
-     * - Либо уравняли ставку (bet == currentToCall)
-     * - Либо пошли all-in (stack == 0)
+     * Раунд завершен, когда ВСЕ активные игроки (не folded):
+     * 1. Уравняли ставку (bet == currentToCall) ИЛИ all-in
+     * 2. Походили хотя бы раз в этом раунде (playerHasActed[seat] == true)
      */
     private fun isRoundComplete(): Boolean {
         val activePlayers = seatPlayers.values.filter { !it.folded }
@@ -540,12 +567,23 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         // Если остался 1 или меньше игроков - раунд точно завершен
         if (activePlayers.size <= 1) return true
         
-        // Все ли уравняли ставку или all-in?
-        val allMatched = activePlayers.all { player ->
-            player.bet == currentToCall || player.stack == 0
+        // Проверяем каждого активного игрока
+        for (player in activePlayers) {
+            // All-in игроки всегда "готовы"
+            if (player.stack == 0) continue
+            
+            // Проверяем: уравнял ли ставку И походил ли?
+            val hasMatched = player.bet == currentToCall
+            val hasActed = playerHasActed[player.seat] == true
+            
+            if (!hasMatched || !hasActed) {
+                Log.d(TAG, "isRoundComplete: Игрок ${player.seat} НЕ готов (matched=$hasMatched, acted=$hasActed)")
+                return false
+            }
         }
         
-        return allMatched
+        Log.d(TAG, "isRoundComplete: ВСЕ игроки готовы! Раунд завершен.")
+        return true
     }
 
     /**
@@ -989,9 +1027,16 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         currentToCall = 0
         aggressiveActionOccurredThisRound = false
         
+        // --- Сброс трекинга "кто походил" для нового раунда ---
+        playerHasActed.clear()
+        
         val activePlayers = seatPlayers.values.toList()
             .filter { !it.folded && it.stack > 0 }
             .sortedBy { it.seat }
+        
+        // Инициализируем для всех активных игроков
+        activePlayers.forEach { playerHasActed[it.seat] = false }
+        Log.d(TAG, "startBettingRound: playerHasActed сброшен: $playerHasActed")
         
         currentActiveSeat = findFirstPlayerToAct(activePlayers)
         if (currentActiveSeat == -1) {
@@ -1020,6 +1065,7 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         lastAggressorSeat = -1
         defaultRoundClosingPlayer = -1
         aggressiveActionOccurredThisRound = false
+        playerHasActed.clear() // Сброс трекинга
         currentBoard.clear() // Очищаем доску
         currentDeck.clear() // Очищаем старую колоду
         currentDeck.addAll(createShuffledDeck()) // Создаем и тасуем новую
