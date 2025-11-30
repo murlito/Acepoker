@@ -1172,6 +1172,20 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             }
         }
     }
+    
+    override fun onKicked(reason: String) {
+        Log.w(DEBUG_TAG, "👢 Kicked by dealer: $reason")
+        client?.callbacks = null
+        client = null
+        ConnectionHolder.clearClient()
+        
+        usbScannerController?.shutdown()
+        usbScannerController = null
+        runOnUiThread {
+            Toast.makeText(this, "👢 $reason", Toast.LENGTH_LONG).show()
+            goToSignUp()
+        }
+    }
 
     // ===============================================
     // --- ИСПРАВЛЕНИЕ: onDisconnected ---

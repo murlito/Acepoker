@@ -42,6 +42,10 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     private val totalTips = java.util.concurrent.atomic.AtomicInteger(0)
     data class PendingTip(val request: TipRequest, val seat: Int, val playerName: String)
     private val pendingTipRequests = ConcurrentHashMap<String, PendingTip>()
+    
+    // --- PLAYER INFO (for dealer info dialog) ---
+    data class PlayerInfo(val initialStack: Int, val joinTimeMillis: Long)
+    private val playerInfoMap = ConcurrentHashMap<Int, PlayerInfo>()
 
     // --- Управляем состоянием сами ---
     private var currentStage: String = "WAITING"
@@ -1052,6 +1056,7 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         approved[seat] = writer
         writerToSeat[writer] = seat
         seatPlayers[seat] = newPlayer
+        playerInfoMap[seat] = PlayerInfo(initialStack = approvedStack, joinTimeMillis = System.currentTimeMillis())
         val state = currentState()
         val approvalMsg = JoinApproved(seat, state)
         val response = NetModels.encode(approvalMsg)
@@ -1254,6 +1259,42 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         totalTips.set(0)
         pendingTipRequests.clear()
         Log.d(TAG, "🎁 Tips сброшены")
+    }
+    
+    // --- PLAYER INFO & KICK ---
+    fun getPlayerInfo(seat: Int): PlayerInfo? = playerInfoMap[seat]
+    
+    fun getPlayerBySeat(seat: Int): NetPlayer? = seatPlayers[seat]
+    
+    @Synchronized
+    fun kickPlayer(seat: Int): Boolean {
+        val player = seatPlayers.remove(seat) ?: run {
+            Log.w(TAG, "👢 Игрок на месте $seat не найден для удаления")
+            return false
+        }
+        
+        Log.i(TAG, "👢 Игрок '${player.name}' (seat $seat) удалён дилером")
+        
+        // Удаляем из всех структур
+        playerInfoMap.remove(seat)
+        
+        val writer = approved.remove(seat)
+        if (writer != null) {
+            writerToSeat.remove(writer)
+            // Отправляем сообщение игроку что его кикнули
+            scope.launch {
+                val msg = """{"type":"kicked","reason":"Dealer removed you from the table"}"""
+                sendMessage(writer, msg)
+                try { writer.close() } catch (_: Exception) {}
+            }
+        }
+        
+        // Обновляем состояние для всех
+        scope.launch {
+            broadcastTableState()
+        }
+        
+        return true
     }
 
     private suspend fun sendMessage(w: BufferedWriter, msg: String): Boolean = try { w.write(msg); w.write("\n"); w.flush(); true } catch (_: Exception) { false }

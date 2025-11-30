@@ -620,6 +620,13 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             holeA[4] = findViewById(R.id.hole5_a); holeB[4] = findViewById(R.id.hole5_b)
             holeA[5] = findViewById(R.id.hole6_a); holeB[5] = findViewById(R.id.hole6_b)
             holeA[6] = findViewById(R.id.hole7_a); holeB[6] = findViewById(R.id.hole7_b)
+            
+            // Add click listeners for player info dialog
+            seatBadges.forEachIndexed { seat, badge ->
+                badge?.setOnClickListener {
+                    showPlayerInfoDialog(seat)
+                }
+            }
         } catch (e: Exception) {
             Log.e(TAG, "Ошибка привязки view_player_badge", e)
         }
@@ -939,6 +946,89 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         } catch (e: Exception) {
             Log.e(TAG, "❌ Failed to show tip dialog: ${e.message}", e)
             Toast.makeText(this, "Error showing dialog: ${e.message}", Toast.LENGTH_LONG).show()
+        }
+    }
+    
+    private fun showPlayerInfoDialog(seat: Int) {
+        val player = server?.getPlayerBySeat(seat)
+        if (player == null) {
+            Log.d(TAG, "👤 No player at seat $seat")
+            return
+        }
+        
+        val info = server?.getPlayerInfo(seat)
+        val initialStack = info?.initialStack ?: player.stack
+        val joinTime = info?.joinTimeMillis ?: System.currentTimeMillis()
+        
+        // Calculate play time
+        val playTimeMs = System.currentTimeMillis() - joinTime
+        val minutes = (playTimeMs / 60000).toInt()
+        val hours = minutes / 60
+        val mins = minutes % 60
+        val playTimeStr = if (hours > 0) "${hours}h ${mins}m" else "${mins}m"
+        
+        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
+        builder.setTitle("👤 ${player.name}")
+        
+        val message = """
+            |Seat: $seat
+            |
+            |Initial Stack: $initialStack
+            |Current Stack: ${player.stack}
+            |Profit/Loss: ${player.stack - initialStack}
+            |
+            |Playing Time: $playTimeStr
+        """.trimMargin()
+        
+        builder.setMessage(message)
+        builder.setCancelable(true)
+        
+        builder.setPositiveButton("CLOSE") { dialog, _ ->
+            dialog.dismiss()
+        }
+        
+        builder.setNegativeButton("👢 KICK OUT") { dialog, _ ->
+            // Show confirmation dialog
+            showKickConfirmDialog(seat, player.name)
+            dialog.dismiss()
+        }
+        
+        try {
+            val dialog = builder.create()
+            dialog.show()
+            Log.d(TAG, "👤 Showing player info dialog for ${player.name} (seat $seat)")
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ Failed to show player info dialog: ${e.message}", e)
+        }
+    }
+    
+    private fun showKickConfirmDialog(seat: Int, playerName: String) {
+        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
+        builder.setTitle("⚠️ Confirm Kick")
+        builder.setMessage("Are you sure you want to remove '$playerName' from the table?")
+        builder.setCancelable(true)
+        
+        builder.setPositiveButton("YES, KICK") { dialog, _ ->
+            val success = server?.kickPlayer(seat) ?: false
+            if (success) {
+                Toast.makeText(this, "👢 $playerName has been removed", Toast.LENGTH_SHORT).show()
+                Log.d(TAG, "👢 Player $playerName kicked from seat $seat")
+            } else {
+                Toast.makeText(this, "❌ Failed to kick player", Toast.LENGTH_SHORT).show()
+                Log.e(TAG, "❌ Failed to kick player $playerName")
+            }
+            dialog.dismiss()
+        }
+        
+        builder.setNegativeButton("CANCEL") { dialog, _ ->
+            dialog.dismiss()
+        }
+        
+        try {
+            val dialog = builder.create()
+            dialog.show()
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ Failed to show kick confirm dialog: ${e.message}", e)
         }
     }
     

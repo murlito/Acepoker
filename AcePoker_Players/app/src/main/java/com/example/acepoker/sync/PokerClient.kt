@@ -28,6 +28,7 @@ class PokerClient(
         fun onStackApproved(newStack: Int) {}
         fun onStackDeclined(reason: String) {}
         fun onTipApproved(approved: Boolean, amount: Int) {}
+        fun onKicked(reason: String) {}
         fun onDisconnected() {}
         fun onError(t: Throwable) {}
     }
@@ -94,6 +95,11 @@ class PokerClient(
                             val amount = obj.optInt("amount", 0)
                             Log.d(TAG, "🎁 Tip response: approved=$approved, amount=$amount")
                             callbacks?.onTipApproved(approved, amount)
+                        }
+                        "kicked" -> {
+                            val reason = obj.optString("reason", "You were removed from the table")
+                            Log.w(TAG, "👢 Kicked by dealer: $reason")
+                            callbacks?.onKicked(reason)
                         }
                     }
                 }
