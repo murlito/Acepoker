@@ -94,6 +94,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
 
     private var autoActionJob: Job? = null
     private var lastAggressorSeat: Int = -1 // Место игрока, который ПОСЛЕДНИМ сделал Bet/Raise
+    private var lastRaiseSize: Int = 0 // Размер последнего рейза (для расчёта minRaise)
     
     // --- TRACKING: Кто уже походил в текущем раунде ---
     private val playerHasActed = mutableMapOf<Int, Boolean>()
@@ -250,6 +251,10 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
 
     private fun currentState(): NetState {
         val playersList = seatPlayers.values.toList()
+        
+        // minRaise = currentToCall + размер последнего рейза (или bigBlind если рейза не было)
+        val effectiveRaiseSize = if (lastRaiseSize > 0) lastRaiseSize else bigBlind
+        val calculatedMinRaise = currentToCall + effectiveRaiseSize
 
         return NetState(
             players = playersList,
@@ -258,7 +263,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             board = currentBoard.toList(),
             pot = currentPot,
             toCall = currentToCall,
-            minRaise = bigBlind, // TODO: Правильно считать minRaise
+            minRaise = calculatedMinRaise,
             activeSeat = currentActiveSeat,
             smallBlind = smallBlind,
             bigBlind = bigBlind
@@ -451,8 +456,9 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             "raise" -> {
                 val raiseAmount = action.amount // Полная сумма ставки игрока
                 
-                // ВАЛИДАЦИЯ 1: Минимальный рейз
-                val minRaise = currentToCall + bigBlind
+                // ВАЛИДАЦИЯ 1: Минимальный рейз (currentToCall + размер последнего рейза или bigBlind)
+                val effectiveRaiseSize = if (lastRaiseSize > 0) lastRaiseSize else bigBlind
+                val minRaise = currentToCall + effectiveRaiseSize
                 if (raiseAmount < minRaise && raiseAmount < player.stack + player.bet) {
                     Log.w(TAG, "Игрок $seat: RAISE недопустим (сумма $raiseAmount < минимум $minRaise). Требуется минимум $minRaise или All-In.")
                     return // Игнорируем недопустимое действие
@@ -489,9 +495,23 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                     allIn = isAllIn
                 )
 
-                // --- ВАЖНО: Обновляем агрессора и флаг ---
+                // --- ВАЖНО: Обновляем агрессора, размер рейза и флаг ---
                 lastAggressorSeat = seat
                 aggressiveActionOccurredThisRound = true
+                
+                // Рассчитываем размер текущего рейза
+                val raiseIncrement = finalRaiseAmount - currentToCall
+                val previousRaiseSize = if (lastRaiseSize > 0) lastRaiseSize else bigBlind
+                
+                // ВАЖНО: lastRaiseSize обновляется ТОЛЬКО если рейз >= предыдущего
+                // Short all-in не уменьшает minRaise для следующего игрока!
+                if (raiseIncrement >= previousRaiseSize) {
+                    lastRaiseSize = raiseIncrement
+                    Log.d(TAG, "lastRaiseSize обновлен: $raiseIncrement (был $previousRaiseSize)")
+                } else {
+                    Log.d(TAG, "Short all-in: lastRaiseSize остается $lastRaiseSize (рейз $raiseIncrement < $previousRaiseSize)")
+                }
+                
                 currentToCall = finalRaiseAmount // Новая сумма для колла
                 playerMadeAggressiveAction = true
             }
@@ -628,6 +648,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         currentToCall = 0
         currentActiveSeat = -1
         lastAggressorSeat = -1
+        lastRaiseSize = 0 // Сброс размера последнего рейза
         defaultRoundClosingPlayer = -1
         aggressiveActionOccurredThisRound = false
         currentBoard.clear()
@@ -660,6 +681,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         // 2. Сбрасываем переменные для СЛЕДУЮЩЕГО раунда
         currentToCall = 0
         lastAggressorSeat = -1
+        lastRaiseSize = 0 // Сброс размера последнего рейза
         aggressiveActionOccurredThisRound = false // <-- СБРОС ФЛАГА
         defaultRoundClosingPlayer = -1 // Будет установлен в dealFlop/Turn/River
 
@@ -1025,6 +1047,7 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
      */
     private fun startBettingRound() {
         currentToCall = 0
+        lastRaiseSize = 0 // Сброс размера последнего рейза
         aggressiveActionOccurredThisRound = false
         
         // --- Сброс трекинга "кто походил" для нового раунда ---
@@ -1063,6 +1086,7 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         currentToCall = 0
         currentActiveSeat = -1
         lastAggressorSeat = -1
+        lastRaiseSize = 0 // Сброс размера последнего рейза
         defaultRoundClosingPlayer = -1
         aggressiveActionOccurredThisRound = false
         playerHasActed.clear() // Сброс трекинга
