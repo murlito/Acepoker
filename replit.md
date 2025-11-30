@@ -36,7 +36,7 @@ Web-based online multiplayer poker where players can play with each other over t
     - Application is hidden from Recent Apps list (`excludeFromRecents`).
     - Optional Device Owner mode (via ADB setup) offers complete lockdown, blocking Home and Recent Apps buttons.
 - **Add Stack Feature**: Players can request stack additions during the WAITING stage, which dealers approve or modify through a dedicated dialog.
-- **Tipping System**: Players can send tips to the dealer during the WAITING stage, with amounts deducted from their stack and logged.
+- **Tipping System with Dealer Approval**: Players can send tips to the dealer during the WAITING stage. The dealer receives a dialog to Accept/Decline the tip (with option to modify amount). Upon approval, the tip is deducted from player's stack, added to total tips counter, and logged to CSV. Both dealer and player receive real-time feedback.
 
 ### Feature Specifications
 - **Player App (AcePoker_Players)**: Handles camera scanning, player registration, dealer discovery, and game UI.
