@@ -1,7 +1,17 @@
-# AcePoker Player - Android Poker Application
+# AcePoker - Poker Application Suite
 
 ## Overview
-AcePoker is an Android poker application designed for multiplayer poker games using physical playing cards. It utilizes an external USB camera (icspring) to scan QR codes on these cards, connecting players to a dealer's tablet via WebSocket. The project aims to provide a secure and immersive poker experience, with features like in-game tipping, dynamic chip visualization, and robust security measures for kiosk environments. The application supports real-time stack management, dealer approvals for player actions, and comprehensive logging for game integrity.
+AcePoker is a comprehensive poker platform with two versions:
+
+### 1. AcePoker Android (Physical Cards)
+Android poker application designed for multiplayer poker games using physical playing cards. It utilizes an external USB camera (icspring) to scan QR codes on these cards, connecting players to a dealer's tablet via WebSocket. The project aims to provide a secure and immersive poker experience, with features like in-game tipping, dynamic chip visualization, and robust security measures for kiosk environments.
+
+### 2. AcePoker Online (NEW - Virtual Cards)
+Web-based online multiplayer poker where players can play with each other over the internet. Features:
+- **Technology**: Node.js/TypeScript backend with Fastify + WebSocket, React frontend
+- **Location**: `AcePoker_Online/` directory
+- **Features**: Create/join rooms, virtual card dealing, real-time gameplay
+- **Run**: `cd AcePoker_Online/server && npm run dev`
 
 ## User Preferences
 - Language: Russian (Русский)

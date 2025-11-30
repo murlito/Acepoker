@@ -1,0 +1,27 @@
+{
+  "name": "acepoker-online-server",
+  "version": "1.0.0",
+  "description": "Online multiplayer poker server",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "fastify": "^4.24.3",
+    "@fastify/cors": "^8.4.1",
+    "@fastify/websocket": "^8.3.1",
+    "@fastify/static": "^7.0.0",
+    "ws": "^8.14.2",
+    "zod": "^3.22.4",
+    "nanoid": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.9.0",
+    "@types/ws": "^8.5.9",
+    "tsx": "^4.1.2",
+    "typescript": "^5.2.2"
+  }
+}
