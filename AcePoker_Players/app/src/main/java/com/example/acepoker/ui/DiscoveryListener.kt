@@ -8,6 +8,7 @@ import kotlinx.coroutines.withContext
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetSocketAddress
+import java.net.Socket
 import java.net.SocketTimeoutException
 
 /**
@@ -17,11 +18,15 @@ import java.net.SocketTimeoutException
  * 
  * ВАЖНО: Используется MulticastLock чтобы некоторые OEM (производители) не фильтровали
  * UDP broadcast пакеты для экономии батареи!
+ * 
+ * HOTSPOT FALLBACK: Если UDP broadcast не работает (Android Hotspot блокирует broadcast),
+ * пробуем подключиться напрямую к gateway IP - это всегда IP дилера в режиме hotspot.
  */
 object DiscoveryListener {
 
     private const val TAG = "Discovery"
     private const val PORT = 49378
+    private const val DEALER_TCP_PORT = 49377  // Стандартный TCP порт дилера
 
     /**
      * @param context Android Context для получения WifiManager (ОБЯЗАТЕЛЬНО для надёжной работы!)
@@ -79,7 +84,7 @@ object DiscoveryListener {
                         val port = parts[2].toIntOrNull() ?: continue
                         if (!ip.startsWith("127.")) {
                             val elapsed = System.currentTimeMillis() - start
-                            Log.d(TAG, "✅ Dealer found: $ip:$port (took ${elapsed}ms)")
+                            Log.d(TAG, "✅ Dealer found via UDP: $ip:$port (took ${elapsed}ms)")
                             return@withContext ip to port
                         }
                     }
@@ -89,7 +94,16 @@ object DiscoveryListener {
                 }
             }
 
-            Log.d(TAG, "❌ Dealer not found in ${timeoutMs}ms")
+            Log.d(TAG, "❌ UDP broadcast failed - trying hotspot gateway fallback...")
+            
+            // HOTSPOT FALLBACK: Попробуем подключиться к gateway IP
+            // В режиме Android Hotspot, gateway = IP дилера
+            val gatewayResult = tryGatewayFallback(context)
+            if (gatewayResult != null) {
+                return@withContext gatewayResult
+            }
+            
+            Log.d(TAG, "❌ Dealer not found (UDP + gateway fallback failed)")
             null
         } catch (t: Throwable) {
             Log.e(TAG, "listen error", t)
@@ -111,5 +125,62 @@ object DiscoveryListener {
                 }
             } catch (_: Throwable) {}
         }
+    }
+    
+    /**
+     * HOTSPOT FALLBACK: Пробуем подключиться к gateway IP.
+     * В режиме Android Hotspot, планшет дилера = DHCP gateway для всех клиентов.
+     * Поэтому gateway IP = IP дилера.
+     */
+    private fun tryGatewayFallback(context: Context?): Pair<String, Int>? {
+        if (context == null) {
+            Log.w(TAG, "⚠️ Gateway fallback: context is null")
+            return null
+        }
+        
+        try {
+            val wifiManager = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
+            if (wifiManager == null) {
+                Log.w(TAG, "⚠️ Gateway fallback: WifiManager is null")
+                return null
+            }
+            
+            @Suppress("DEPRECATION")
+            val dhcpInfo = wifiManager.dhcpInfo
+            if (dhcpInfo == null || dhcpInfo.gateway == 0) {
+                Log.w(TAG, "⚠️ Gateway fallback: No DHCP info or gateway=0")
+                return null
+            }
+            
+            // Конвертируем int gateway в IP адрес
+            val gatewayIp = intToIp(dhcpInfo.gateway)
+            Log.d(TAG, "🔍 Gateway fallback: trying $gatewayIp:$DEALER_TCP_PORT...")
+            
+            // Пробуем TCP подключение к gateway
+            var testSocket: Socket? = null
+            try {
+                testSocket = Socket()
+                testSocket.connect(InetSocketAddress(gatewayIp, DEALER_TCP_PORT), 3000)
+                testSocket.close()
+                
+                Log.d(TAG, "✅ Dealer found via gateway fallback: $gatewayIp:$DEALER_TCP_PORT")
+                return gatewayIp to DEALER_TCP_PORT
+            } catch (e: Exception) {
+                Log.w(TAG, "⚠️ Gateway fallback failed: ${e.message}")
+                try { testSocket?.close() } catch (_: Throwable) {}
+            }
+            
+        } catch (t: Throwable) {
+            Log.e(TAG, "Gateway fallback error", t)
+        }
+        
+        return null
+    }
+    
+    /**
+     * Конвертирует int IP адрес (little-endian) в строку формата "x.x.x.x"
+     */
+    private fun intToIp(ip: Int): String {
+        return "${ip and 0xFF}.${(ip shr 8) and 0xFF}.${(ip shr 16) and 0xFF}.${(ip shr 24) and 0xFF}"
     }
 }
