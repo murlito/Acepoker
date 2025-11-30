@@ -349,9 +349,14 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         currentPot = 0
         currentToCall = actualBB
 
+        // --- ВАЖНО: Получаем ОБНОВЛЁННЫЙ список игроков после вычитания блайндов ---
+        val updatedPlayers = seatPlayers.values.toList()
+            .filter { !it.folded && it.stack > 0 }
+            .sortedBy { it.seat }
+        
         // --- Инициализация трекинга "кто походил" ---
         playerHasActed.clear()
-        players.filter { !it.folded && it.stack > 0 }.forEach { 
+        updatedPlayers.forEach { 
             playerHasActed[it.seat] = false 
         }
         // BB и SB уже "походили" в смысле ставки, но BB получает опцию!
@@ -359,9 +364,9 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         // BB тоже "не походил" - у него опция
         Log.d(TAG, "playerHasActed инициализирован: $playerHasActed")
 
-        // Используем новые функции для определения порядка ходов
-        currentActiveSeat = findFirstPlayerToAct(players)
-        defaultRoundClosingPlayer = findLastPlayerToAct(players)
+        // Используем новые функции для определения порядка ходов (с обновлёнными данными)
+        currentActiveSeat = findFirstPlayerToAct(updatedPlayers)
+        defaultRoundClosingPlayer = findLastPlayerToAct(updatedPlayers)
         lastAggressorSeat = bbSeat
         aggressiveActionOccurredThisRound = true
 
@@ -1022,11 +1027,19 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         Log.i(TAG, "✅ Stage transition: $targetStage")
         
         currentToCall = 0
+        lastRaiseSize = 0 // Сброс размера последнего рейза
         aggressiveActionOccurredThisRound = false
+        
+        // --- ВАЖНО: Сброс трекинга "кто походил" для нового раунда ---
+        playerHasActed.clear()
         
         val activePlayers = seatPlayers.values.toList()
             .filter { !it.folded && it.stack > 0 }
             .sortedBy { it.seat }
+        
+        // Инициализируем для всех активных игроков
+        activePlayers.forEach { playerHasActed[it.seat] = false }
+        Log.d(TAG, "applyStageTransition: playerHasActed сброшен: $playerHasActed")
         
         currentActiveSeat = findFirstPlayerToAct(activePlayers)
         if (currentActiveSeat == -1) {
