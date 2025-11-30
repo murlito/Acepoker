@@ -17,7 +17,7 @@ class ChipStackView @JvmOverloads constructor(
 
     private val chipContainer: LinearLayout
     private val amountLabel: TextView
-    private var currentAmount = 0
+    private var currentAmount = -1  // Initialize to -1 so first setAmount(0) triggers visibility update
 
     companion object {
         private val DENOMINATIONS = listOf(5000, 1000, 500, 100, 25)

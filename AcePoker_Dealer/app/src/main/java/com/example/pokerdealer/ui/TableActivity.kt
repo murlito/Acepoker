@@ -31,6 +31,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     private lateinit var tvDealer: TextView
     private lateinit var tvTotalTips: TextView
     private lateinit var tvPot: TextView
+    private lateinit var potChipStack: ChipStackView
     private lateinit var btnPrimary: Button
     private lateinit var tableImage: View // tableImageBackground
 
@@ -39,6 +40,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     private val seatBadges = arrayOfNulls<View>(7)
     private val holeA = arrayOfNulls<ImageView>(7)
     private val holeB = arrayOfNulls<ImageView>(7)
+    private val chipStacks = arrayOfNulls<ChipStackView>(7)
 
     // community
     private lateinit var communityLayer: View
@@ -109,6 +111,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         tvDealer   = findViewById(R.id.tvDealer)
         tvTotalTips = findViewById(R.id.tvTotalTips)
         tvPot = findViewById(R.id.tvPot)
+        potChipStack = findViewById(R.id.potChipStack)
         btnPrimary = findViewById(R.id.btnPrimary)
         tableImage = findViewById(R.id.tableImageBackground)
 
@@ -393,14 +396,12 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                 badgeView.findViewById<TextView>(R.id.tvName)?.text = player.name
                 badgeView.findViewById<TextView>(R.id.tvStack)?.text = player.stack.toString()
                 
-                // Show bet if player has bet in current round
-                val tvBet: TextView? = try { badgeView.findViewById<TextView>(R.id.tvBet) } catch (e: Exception) { null }
-                if (tvBet != null) {
+                // Show chip stacks for bets
+                chipStacks[seat]?.let { chipStack ->
                     if (isHandInProgress && player.bet > 0) {
-                        tvBet.text = player.bet.toString()
-                        tvBet.visibility = View.VISIBLE
+                        chipStack.setAmount(player.bet)
                     } else {
-                        tvBet.visibility = View.GONE
+                        chipStack.setAmount(0)
                     }
                 }
 
@@ -427,9 +428,11 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     
     private fun updatePotDisplay(pot: Int, isHandInProgress: Boolean) {
         if (isHandInProgress && pot > 0) {
+            potChipStack.setAmount(pot)
             tvPot.text = "POT: $pot"
             tvPot.visibility = View.VISIBLE
         } else {
+            potChipStack.setAmount(0)
             tvPot.visibility = View.GONE
         }
     }
@@ -643,6 +646,13 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             holeA[4] = findViewById(R.id.hole5_a); holeB[4] = findViewById(R.id.hole5_b)
             holeA[5] = findViewById(R.id.hole6_a); holeB[5] = findViewById(R.id.hole6_b)
             holeA[6] = findViewById(R.id.hole7_a); holeB[6] = findViewById(R.id.hole7_b)
+            chipStacks[0] = findViewById(R.id.chipStack1)
+            chipStacks[1] = findViewById(R.id.chipStack2)
+            chipStacks[2] = findViewById(R.id.chipStack3)
+            chipStacks[3] = findViewById(R.id.chipStack4)
+            chipStacks[4] = findViewById(R.id.chipStack5)
+            chipStacks[5] = findViewById(R.id.chipStack6)
+            chipStacks[6] = findViewById(R.id.chipStack7)
             
             // Add click listeners for player info dialog
             seatBadges.forEachIndexed { seat, badge ->

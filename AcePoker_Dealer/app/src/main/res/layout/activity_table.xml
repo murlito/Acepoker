@@ -50,25 +50,36 @@
         app:layout_constraintTop_toBottomOf="@id/tvDealer"
         app:layout_constraintStart_toStartOf="parent"/>
 
+    <com.example.pokerdealer.ui.ChipStackView
+        android:id="@+id/potChipStack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:visibility="visible"
+        app:layout_constraintBottom_toTopOf="@id/communityLayer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="16dp"/>
+    
     <TextView
         android:id="@+id/tvPot"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="POT: 0"
         android:textStyle="bold"
-        android:textSize="22sp"
+        android:textSize="18sp"
         android:textColor="#FFD700"
         android:background="@drawable/chip_bet_bg"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
         android:visibility="gone"
         tools:visibility="visible"
-        app:layout_constraintBottom_toTopOf="@id/communityLayer"
+        app:layout_constraintTop_toBottomOf="@id/potChipStack"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginBottom="8dp"/>
+        android:layout_marginTop="4dp"/>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/communityLayer"
@@ -187,6 +198,89 @@
             android:elevation="8dp"
             android:background="@drawable/rounded_card_shape"
             android:clipToOutline="true"/>
+
+        <!-- Chip stacks for bets -->
+        <com.example.pokerdealer.ui.ChipStackView
+            android:id="@+id/chipStack1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:translationX="80dp"
+            android:translationY="40dp"
+            app:layout_constraintTop_toTopOf="@id/toggle1"
+            app:layout_constraintBottom_toBottomOf="@id/toggle1"
+            app:layout_constraintStart_toStartOf="@id/toggle1"
+            app:layout_constraintEnd_toEndOf="@id/toggle1"/>
+
+        <com.example.pokerdealer.ui.ChipStackView
+            android:id="@+id/chipStack2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:translationY="50dp"
+            app:layout_constraintTop_toTopOf="@id/toggle2"
+            app:layout_constraintBottom_toBottomOf="@id/toggle2"
+            app:layout_constraintStart_toStartOf="@id/toggle2"
+            app:layout_constraintEnd_toEndOf="@id/toggle2"/>
+
+        <com.example.pokerdealer.ui.ChipStackView
+            android:id="@+id/chipStack3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:translationX="-80dp"
+            android:translationY="40dp"
+            app:layout_constraintTop_toTopOf="@id/toggle3"
+            app:layout_constraintBottom_toBottomOf="@id/toggle3"
+            app:layout_constraintStart_toStartOf="@id/toggle3"
+            app:layout_constraintEnd_toEndOf="@id/toggle3"/>
+
+        <com.example.pokerdealer.ui.ChipStackView
+            android:id="@+id/chipStack4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:translationX="-100dp"
+            app:layout_constraintTop_toTopOf="@id/toggle4"
+            app:layout_constraintBottom_toBottomOf="@id/toggle4"
+            app:layout_constraintStart_toStartOf="@id/toggle4"
+            app:layout_constraintEnd_toEndOf="@id/toggle4"/>
+
+        <com.example.pokerdealer.ui.ChipStackView
+            android:id="@+id/chipStack5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:translationX="100dp"
+            app:layout_constraintTop_toTopOf="@id/toggle5"
+            app:layout_constraintBottom_toBottomOf="@id/toggle5"
+            app:layout_constraintStart_toStartOf="@id/toggle5"
+            app:layout_constraintEnd_toEndOf="@id/toggle5"/>
+
+        <com.example.pokerdealer.ui.ChipStackView
+            android:id="@+id/chipStack6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:translationX="-80dp"
+            android:translationY="-40dp"
+            app:layout_constraintTop_toTopOf="@id/toggle6"
+            app:layout_constraintBottom_toBottomOf="@id/toggle6"
+            app:layout_constraintStart_toStartOf="@id/toggle6"
+            app:layout_constraintEnd_toEndOf="@id/toggle6"/>
+
+        <com.example.pokerdealer.ui.ChipStackView
+            android:id="@+id/chipStack7"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:translationX="80dp"
+            android:translationY="-40dp"
+            app:layout_constraintTop_toTopOf="@id/toggle7"
+            app:layout_constraintBottom_toBottomOf="@id/toggle7"
+            app:layout_constraintStart_toStartOf="@id/toggle7"
+            app:layout_constraintEnd_toEndOf="@id/toggle7"/>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <Button
