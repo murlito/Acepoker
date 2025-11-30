@@ -50,6 +50,26 @@
         app:layout_constraintTop_toBottomOf="@id/tvDealer"
         app:layout_constraintStart_toStartOf="parent"/>
 
+    <TextView
+        android:id="@+id/tvPot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="POT: 0"
+        android:textStyle="bold"
+        android:textSize="22sp"
+        android:textColor="#FFD700"
+        android:background="@drawable/chip_bet_bg"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone"
+        tools:visibility="visible"
+        app:layout_constraintBottom_toTopOf="@id/communityLayer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="8dp"/>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/communityLayer"
         android:layout_width="0dp"

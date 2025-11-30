@@ -30,6 +30,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     private lateinit var rootLayout: ConstraintLayout
     private lateinit var tvDealer: TextView
     private lateinit var tvTotalTips: TextView
+    private lateinit var tvPot: TextView
     private lateinit var btnPrimary: Button
     private lateinit var tableImage: View // tableImageBackground
 
@@ -107,6 +108,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         rootLayout = findViewById(R.id.rootTableLayout)
         tvDealer   = findViewById(R.id.tvDealer)
         tvTotalTips = findViewById(R.id.tvTotalTips)
+        tvPot = findViewById(R.id.tvPot)
         btnPrimary = findViewById(R.id.btnPrimary)
         tableImage = findViewById(R.id.tableImageBackground)
 
@@ -335,6 +337,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             val isHandInProgress = state.stage != "WAITING" && !state.stage.isNullOrBlank()
 
             updatePlayerBadges(state.players, state.activeSeat, isHandInProgress)
+            updatePotDisplay(state.pot, isHandInProgress)
 
             val isNewHand = (state.stage == "DEALING" && oldState?.stage == "WAITING")
 
@@ -389,6 +392,17 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                 badgeView.visibility = View.VISIBLE
                 badgeView.findViewById<TextView>(R.id.tvName)?.text = player.name
                 badgeView.findViewById<TextView>(R.id.tvStack)?.text = player.stack.toString()
+                
+                // Show bet if player has bet in current round
+                val tvBet: TextView? = try { badgeView.findViewById<TextView>(R.id.tvBet) } catch (e: Exception) { null }
+                if (tvBet != null) {
+                    if (isHandInProgress && player.bet > 0) {
+                        tvBet.text = player.bet.toString()
+                        tvBet.visibility = View.VISIBLE
+                    } else {
+                        tvBet.visibility = View.GONE
+                    }
+                }
 
                 val timerText: TextView? = try { badgeView.findViewById<TextView>(R.id.tvTimer) } catch (e: Exception) { null }
 
@@ -408,6 +422,15 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                 if (badgeView.alpha != targetAlpha) badgeView.animate().alpha(targetAlpha).setDuration(150).start()
                 else badgeView.alpha = targetAlpha
             }
+        }
+    }
+    
+    private fun updatePotDisplay(pot: Int, isHandInProgress: Boolean) {
+        if (isHandInProgress && pot > 0) {
+            tvPot.text = "POT: $pot"
+            tvPot.visibility = View.VISIBLE
+        } else {
+            tvPot.visibility = View.GONE
         }
     }
 
