@@ -21,7 +21,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         fun onJoinRequest(req: JoinRequest)
         fun onAddStackRequest(req: AddStackRequest, playerSeat: Int, playerName: String)
         fun onTableState(state: NetState)
-        fun onTipReceived(playerName: String, amount: Int, totalTips: Int)
+        fun onTipRequest(req: TipRequest, playerSeat: Int, playerName: String)
+        fun onTipApproved(playerName: String, amount: Int, totalTips: Int)
     }
 
     companion object { private const val TAG = "PokerServer" }
@@ -39,7 +40,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     
     // --- TIP SYSTEM ---
     private val totalTips = java.util.concurrent.atomic.AtomicInteger(0)
-    data class TipEntry(val playerName: String, val amount: Int, val timestamp: Long)
+    data class PendingTip(val request: TipRequest, val seat: Int, val playerName: String)
+    private val pendingTipRequests = ConcurrentHashMap<String, PendingTip>()
 
     // --- Управляем состоянием сами ---
     private var currentStage: String = "WAITING"
@@ -172,7 +174,9 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                             if (playerSeat != null) {
                                 val player = seatPlayers[playerSeat]
                                 if (player != null && decodedMsg.amount > 0) {
-                                    handleTipFromPlayer(playerSeat, player.name, decodedMsg.amount)
+                                    Log.d(TAG, "[$clientAddress] TipRequest от '${player.name}' на сумму ${decodedMsg.amount}")
+                                    pendingTipRequests[decodedMsg.id] = PendingTip(decodedMsg, playerSeat, player.name)
+                                    callbacks?.onTipRequest(decodedMsg, playerSeat, player.name)
                                 } else {
                                     Log.w(TAG, "[$clientAddress] TipRequest: invalid player or amount")
                                 }
@@ -1154,14 +1158,45 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
     
     // --- TIP SYSTEM ---
     @Synchronized
-    private fun handleTipFromPlayer(seat: Int, playerName: String, amount: Int) {
-        val player = seatPlayers[seat] ?: return
+    fun approveTipRequest(tipId: String, approvedAmount: Int? = null): Boolean {
+        val pendingTip = pendingTipRequests[tipId] ?: run {
+            Log.w(TAG, "🎁 Tip request $tipId не найден")
+            return false
+        }
+        
+        val seat = pendingTip.seat
+        val playerName = pendingTip.playerName
+        val amount = approvedAmount ?: pendingTip.request.amount
+        
+        val player = seatPlayers[seat] ?: run {
+            Log.w(TAG, "🎁 Игрок на месте $seat не найден")
+            pendingTipRequests.remove(tipId)
+            // Notify player about failure
+            approved[seat]?.let { writer ->
+                scope.launch {
+                    val msg = """{"type":"tip_approved","approved":false,"amount":0,"reason":"player_not_found"}"""
+                    sendMessage(writer, msg)
+                }
+            }
+            return false
+        }
         
         // Проверяем что у игрока достаточно фишек
         if (player.stack < amount) {
             Log.w(TAG, "🎁 TIP отклонён: у игрока '$playerName' недостаточно фишек (stack=${player.stack}, tip=$amount)")
-            return
+            pendingTipRequests.remove(tipId)
+            // Notify player about insufficient funds
+            approved[seat]?.let { writer ->
+                scope.launch {
+                    val msg = """{"type":"tip_approved","approved":false,"amount":0,"reason":"insufficient_funds"}"""
+                    sendMessage(writer, msg)
+                }
+            }
+            return false
         }
+        
+        // Validation passed - now remove from pending
+        pendingTipRequests.remove(tipId)
         
         // Вычитаем tip из стека игрока
         val newStack = player.stack - amount
@@ -1170,21 +1205,54 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         // Добавляем к общей сумме tips (AtomicInteger для потокобезопасности)
         val newTotal = totalTips.addAndGet(amount)
         
-        Log.i(TAG, "🎁 TIP от '$playerName': $amount. Новый стек: $newStack. Общие tips: $newTotal")
+        Log.i(TAG, "🎁 TIP принят от '$playerName': $amount. Новый стек: $newStack. Общие tips: $newTotal")
         
         // Уведомляем UI дилера
-        callbacks?.onTipReceived(playerName, amount, newTotal)
+        callbacks?.onTipApproved(playerName, amount, newTotal)
+        
+        // Отправляем подтверждение игроку
+        val writer = approved[seat]
+        if (writer != null) {
+            scope.launch {
+                val msg = """{"type":"tip_approved","approved":true,"amount":$amount,"totalTips":$newTotal}"""
+                sendMessage(writer, msg)
+            }
+        }
         
         // Обновляем table state для всех
         scope.launch {
             broadcastTableState()
         }
+        
+        return true
+    }
+    
+    @Synchronized
+    fun declineTipRequest(tipId: String): Boolean {
+        val pendingTip = pendingTipRequests.remove(tipId) ?: run {
+            Log.w(TAG, "🎁 Tip request $tipId не найден для отклонения")
+            return false
+        }
+        
+        Log.d(TAG, "🎁 Tip request от '${pendingTip.playerName}' отклонён")
+        
+        // Отправляем отказ игроку
+        val writer = approved[pendingTip.seat]
+        if (writer != null) {
+            scope.launch {
+                val msg = """{"type":"tip_approved","approved":false,"amount":0}"""
+                sendMessage(writer, msg)
+            }
+        }
+        
+        return true
     }
     
     fun getTotalTips(): Int = totalTips.get()
     
     fun resetTips() {
         totalTips.set(0)
+        pendingTipRequests.clear()
         Log.d(TAG, "🎁 Tips сброшены")
     }
 

@@ -1161,6 +1161,17 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             Toast.makeText(this, "❌ Stack request declined: $reason", Toast.LENGTH_LONG).show()
         }
     }
+    
+    override fun onTipApproved(approved: Boolean, amount: Int) {
+        Log.d(DEBUG_TAG, "🎁 Tip response: approved=$approved, amount=$amount")
+        runOnUiThread {
+            if (approved) {
+                Toast.makeText(this, "🎁 Tip $amount accepted by dealer!", Toast.LENGTH_LONG).show()
+            } else {
+                Toast.makeText(this, "❌ Tip was declined by dealer", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 
     // ===============================================
     // --- ИСПРАВЛЕНИЕ: onDisconnected ---

@@ -44,7 +44,8 @@ data class AddStackApproval(val approved: Boolean, val newStack: Int)
 data class StackUpdated(val seat: Int, val playerName: String, val newStack: Int, val addedAmount: Int, val initiator: String)
 
 // --- TIP PROTOCOL ---
-data class TipRequest(val amount: Int)
+data class TipRequest(val id: String, val amount: Int)
+data class TipApproval(val approved: Boolean, val amount: Int)
 data class TipReceived(val playerName: String, val amount: Int, val totalTips: Int)
 
 
@@ -82,7 +83,8 @@ object NetModels {
 
                     } else if (type == "tip") {
                         val amount = obj.get("amount").asInt
-                        TipRequest(amount = amount)
+                        val tipId = UUID.randomUUID().toString()
+                        TipRequest(id = tipId, amount = amount)
 
                     } else if (type == "fold" || type == "call" || type == "raise" || type == "check") {
                         // --- ЭТО ИСПРАВЛЕНИЕ ---

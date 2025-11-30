@@ -27,6 +27,7 @@ class PokerClient(
         fun onHoleCards(msg: HoleCards) {}
         fun onStackApproved(newStack: Int) {}
         fun onStackDeclined(reason: String) {}
+        fun onTipApproved(approved: Boolean, amount: Int) {}
         fun onDisconnected() {}
         fun onError(t: Throwable) {}
     }
@@ -87,6 +88,12 @@ class PokerClient(
                             val msg = WireJson.toAddStackDeclined(obj)
                             Log.w(TAG, "❌ Stack declined: ${msg.reason}")
                             callbacks?.onStackDeclined(msg.reason)
+                        }
+                        "tip_approved" -> {
+                            val approved = obj.optBoolean("approved", false)
+                            val amount = obj.optInt("amount", 0)
+                            Log.d(TAG, "🎁 Tip response: approved=$approved, amount=$amount")
+                            callbacks?.onTipApproved(approved, amount)
                         }
                     }
                 }

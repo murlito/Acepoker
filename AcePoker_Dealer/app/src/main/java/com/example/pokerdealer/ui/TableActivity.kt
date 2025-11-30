@@ -290,8 +290,15 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         }
     }
     
-    override fun onTipReceived(playerName: String, amount: Int, totalTips: Int) {
-        Log.d(TAG, "🎁 [CALLBACK] Tip from '$playerName': $amount. Total: $totalTips")
+    override fun onTipRequest(req: TipRequest, playerSeat: Int, playerName: String) {
+        Log.d(TAG, "🎁 [CALLBACK] Tip request from '$playerName' (seat $playerSeat): ${req.amount}")
+        runOnUiThread {
+            showTipApprovalDialog(req, playerSeat, playerName)
+        }
+    }
+    
+    override fun onTipApproved(playerName: String, amount: Int, totalTips: Int) {
+        Log.d(TAG, "🎁 [CALLBACK] Tip approved from '$playerName': $amount. Total: $totalTips")
         runOnUiThread {
             tvTotalTips.text = "🎁 Tips: $totalTips"
             Toast.makeText(this, "🎁 $playerName оставил чаевые: $amount", Toast.LENGTH_SHORT).show()
@@ -895,6 +902,60 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             Log.d(TAG, "💰 Showing add stack approval dialog for $playerName")
         } catch (e: Exception) {
             Log.e(TAG, "❌ Failed to show add stack dialog: ${e.message}", e)
+            Toast.makeText(this, "Error showing dialog: ${e.message}", Toast.LENGTH_LONG).show()
+        }
+    }
+    
+    private fun showTipApprovalDialog(req: TipRequest, playerSeat: Int, playerName: String) {
+        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
+        builder.setTitle("🎁 Tip Request")
+        builder.setMessage("Player '$playerName' (seat $playerSeat) wants to tip you ${req.amount}\n\nYou can modify the amount:")
+        builder.setCancelable(false)
+
+        val input = android.widget.EditText(this)
+        input.inputType = android.text.InputType.TYPE_CLASS_NUMBER
+        input.setText(req.amount.toString())
+        input.selectAll()
+        builder.setView(input)
+
+        builder.setPositiveButton("ACCEPT") { dialog, _ ->
+            val amountText = input.text.toString().trim()
+            if (amountText.isEmpty()) {
+                Toast.makeText(this, "⚠️ Please enter amount", Toast.LENGTH_SHORT).show()
+                return@setPositiveButton
+            }
+
+            val approvedAmount = amountText.toIntOrNull()
+            if (approvedAmount == null || approvedAmount <= 0) {
+                Toast.makeText(this, "⚠️ Invalid amount. Must be positive number", Toast.LENGTH_SHORT).show()
+                return@setPositiveButton
+            }
+
+            val success = server?.approveTipRequest(req.id, approvedAmount) ?: false
+            if (success) {
+                Log.d(TAG, "✅ Tip accepted: $approvedAmount from $playerName")
+            } else {
+                Toast.makeText(this, "❌ Failed to accept tip", Toast.LENGTH_SHORT).show()
+                Log.e(TAG, "❌ Failed to accept tip from $playerName")
+            }
+            dialog.dismiss()
+        }
+
+        builder.setNegativeButton("DECLINE") { dialog, _ ->
+            val success = server?.declineTipRequest(req.id) ?: false
+            if (success) {
+                Toast.makeText(this, "❌ Tip declined", Toast.LENGTH_SHORT).show()
+                Log.d(TAG, "❌ Tip declined from $playerName")
+            }
+            dialog.dismiss()
+        }
+
+        try {
+            val dialog = builder.create()
+            dialog.show()
+            Log.d(TAG, "🎁 Showing tip approval dialog for $playerName")
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ Failed to show tip dialog: ${e.message}", e)
             Toast.makeText(this, "Error showing dialog: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }

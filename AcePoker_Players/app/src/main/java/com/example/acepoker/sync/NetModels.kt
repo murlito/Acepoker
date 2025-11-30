@@ -44,4 +44,5 @@ data class AddStackDeclined(val reason: String)
 
 // --- TIP PROTOCOL ---
 data class TipRequest(val amount: Int)
+data class TipApproval(val approved: Boolean, val amount: Int, val totalTips: Int = 0)
 data class TipReceived(val playerName: String, val amount: Int, val totalTips: Int)
