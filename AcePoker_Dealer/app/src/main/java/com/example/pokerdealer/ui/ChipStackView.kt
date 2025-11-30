@@ -28,8 +28,8 @@ class ChipStackView @JvmOverloads constructor(
             1000 to R.drawable.chip_1000,
             5000 to R.drawable.chip_5000
         )
-        private const val CHIP_SIZE_DP = 28
-        private const val CHIP_OVERLAP_DP = 4
+        private const val CHIP_SIZE_DP = 36  // Увеличенный размер для лучшей видимости
+        private const val CHIP_OVERLAP_DP = 5
         private const val MAX_CHIPS_PER_STACK = 5
     }
 

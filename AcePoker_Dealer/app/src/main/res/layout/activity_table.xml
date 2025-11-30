@@ -50,43 +50,15 @@
         app:layout_constraintTop_toBottomOf="@id/tvDealer"
         app:layout_constraintStart_toStartOf="parent"/>
 
-    <com.example.pokerdealer.ui.ChipStackView
-        android:id="@+id/potChipStack"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        tools:visibility="visible"
-        app:layout_constraintBottom_toTopOf="@id/communityLayer"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginBottom="16dp"/>
-    
-    <TextView
-        android:id="@+id/tvPot"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="POT: 0"
-        android:textStyle="bold"
-        android:textSize="18sp"
-        android:textColor="#FFD700"
-        android:background="@drawable/chip_bet_bg"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="4dp"
-        android:paddingBottom="4dp"
-        android:visibility="gone"
-        tools:visibility="visible"
-        app:layout_constraintTop_toBottomOf="@id/potChipStack"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="4dp"/>
-
+    <!-- Community Cards Layer - ВЫШЕ центра (bias 0.32) -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/communityLayer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintWidth_percent="0.55" app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.55"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0.32"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:clipChildren="false"
@@ -115,6 +87,39 @@
             android:background="@drawable/rounded_card_shape"
             android:clipToOutline="true"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Pot Chip Stack - ПОД картами -->
+    <com.example.pokerdealer.ui.ChipStackView
+        android:id="@+id/potChipStack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:visibility="visible"
+        app:layout_constraintTop_toBottomOf="@id/communityLayer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"/>
+    
+    <!-- Pot Amount Text - под фишками -->
+    <TextView
+        android:id="@+id/tvPot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="POT: 0"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:textColor="#FFD700"
+        android:background="@drawable/chip_bet_bg"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:visibility="gone"
+        tools:visibility="visible"
+        app:layout_constraintTop_toBottomOf="@id/potChipStack"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="4dp"/>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/seatsLayer"

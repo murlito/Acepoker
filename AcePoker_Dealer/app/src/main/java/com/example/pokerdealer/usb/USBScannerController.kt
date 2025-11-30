@@ -253,14 +253,28 @@ class USBScannerController(
     /**
      * Запуск background сканирования (камера работает непрерывно, карты показываются по мере детектирования)
      * @param targetCount Количество карт после которого произойдет автопауза (Flop=3, Turn=1, River=1)
+     * @param existingBoardCards Карты уже на борде (для дедупликации между FLOP/TURN/RIVER)
+     *        Формат борда: "sa" (suit+rank), формат GCard.short(): "as" (rank+suit)
      */
-    fun startBackgroundScanning(targetCount: Int) {
+    fun startBackgroundScanning(targetCount: Int, existingBoardCards: List<String> = emptyList()) {
         scanningPaused = false
         emittedCards.clear()
         emittedGCards.clear()
         cardStability.clear()
         targetCardCount = targetCount
-        Log.d(TAG, "🎬 Background scanning started, target: $targetCount cards")
+        
+        // Добавляем существующие карты борда в emittedCards для дедупликации
+        existingBoardCards.forEach { cardCode ->
+            val normalized = normalizeCardCode(cardCode)
+            if (normalized.isNotEmpty()) {
+                emittedCards.add(normalized)
+                Log.d(TAG, "🚫 Карта $cardCode -> $normalized уже на борде - исключена из сканирования")
+            } else {
+                Log.w(TAG, "⚠️ Невалидный формат карты борда: '$cardCode' - пропущена")
+            }
+        }
+        
+        Log.d(TAG, "🎬 Background scanning started, target: $targetCount cards, excluded: ${existingBoardCards.size}")
         start()  // Ensure camera is running
     }
     
@@ -361,6 +375,44 @@ class USBScannerController(
         yuvToRgbConverter = null
         
         Log.d(TAG, "🛑 USB Scanner выключен")
+    }
+    
+    /**
+     * Нормализует код карты к формату GCard.short().uppercase(): "AS", "KH", "TS" и т.д.
+     * Поддерживает оба формата входных данных:
+     * - suit+rank: "sa", "s10", "hk" 
+     * - rank+suit: "as", "10s", "kh"
+     * Выход: rank+suit uppercase ("AS", "TS", "KH")
+     */
+    private fun normalizeCardCode(cardCode: String): String {
+        val code = cardCode.trim().replace(" ", "").lowercase()
+        if (code.length < 2) return ""
+        
+        val validSuits = setOf('s', 'h', 'd', 'c')
+        val validRanks = setOf("a", "k", "q", "j", "t", "10", "2", "3", "4", "5", "6", "7", "8", "9")
+        
+        // Определяем формат и извлекаем rank/suit
+        val (rank, suit) = when {
+            // Формат suit+rank ("sa", "s10", "hk"): первый символ - масть
+            code[0] in validSuits -> {
+                var r = code.substring(1)
+                if (r !in validRanks) return ""  // Невалидный rank
+                if (r == "10") r = "t"  // Нормализуем десятку
+                r to code[0]
+            }
+            
+            // Формат rank+suit ("as", "10s", "kh"): последний символ - масть
+            code.last() in validSuits -> {
+                var r = code.dropLast(1)
+                if (r !in validRanks) return ""  // Невалидный rank
+                if (r == "10") r = "t"  // Нормализуем десятку
+                r to code.last()
+            }
+            
+            else -> return ""  // Неизвестный формат
+        }
+        
+        return "$rank$suit".uppercase()
     }
     
     companion object {

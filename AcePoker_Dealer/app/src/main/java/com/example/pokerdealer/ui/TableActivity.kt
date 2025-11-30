@@ -509,7 +509,8 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                     requiredScanCount = 3
                     scannedCommunityCards.clear()
                     runOnUiThread { 
-                        usbScannerController?.startBackgroundScanning(3)
+                        // FLOP: нет существующих карт на борде
+                        usbScannerController?.startBackgroundScanning(3, emptyList())
                         btnPrimary.isEnabled = false  // Отключаем кнопку пока не отсканируем
                     }
                 }
@@ -519,8 +520,10 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                     Log.d(TAG, "Запуск background сканирования TURN (1 карта)...")
                     requiredScanCount = 1
                     scannedCommunityCards.clear()
+                    val existingBoard = state.board ?: emptyList()
                     runOnUiThread { 
-                        usbScannerController?.startBackgroundScanning(1)
+                        // TURN: передаём 3 карты флопа для дедупликации
+                        usbScannerController?.startBackgroundScanning(1, existingBoard)
                         btnPrimary.isEnabled = false
                     }
                 }
@@ -530,8 +533,10 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                     Log.d(TAG, "Запуск background сканирования RIVER (1 карта)...")
                     requiredScanCount = 1
                     scannedCommunityCards.clear()
+                    val existingBoard = state.board ?: emptyList()
                     runOnUiThread { 
-                        usbScannerController?.startBackgroundScanning(1)
+                        // RIVER: передаём 4 карты (флоп + терн) для дедупликации
+                        usbScannerController?.startBackgroundScanning(1, existingBoard)
                         btnPrimary.isEnabled = false
                     }
                 }
