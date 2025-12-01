@@ -18,11 +18,18 @@ Web-based online multiplayer poker where players can play with each other over t
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
+- **Hand Evaluator & Showdown**: Automatic winner determination with side pot distribution
+  - HandEvaluator.kt evaluates all 10 poker hand rankings
+  - handleShowdown() automatically determines winner(s) after RIVER
+  - Side pots correctly distributed among eligible players
+  - 3-second showdown display before new hand
+- **Visual Timer Timeline**: Replaced numeric timer with animated progress bar
+  - Gradient animation (green → yellow → red) over 30 seconds
+  - Smooth 100ms update interval
 - **Texas Hold'em Logic Alignment**: Complete poker betting logic aligned with official rules
   - BET action only when currentBet = 0, RAISE only when currentBet > 0
   - betThisRound (player.bet) correctly resets on FLOP/TURN/RIVER transitions
   - totalPutInPot tracks cumulative contributions for side pot calculations
-  - buildSidePots() function ready (awaiting hand evaluator for showdown integration)
 
 ## System Architecture
 
