@@ -1153,16 +1153,82 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private fun storePlayerHoleCardPositions() { /* ... код без изменений ... */ }
 
     // ===============================================
-    // --- ИСПРАВЛЕНИЕ: (Шаг 4) ---
+    // --- АНИМАЦИЯ РАЗДАЧИ КАРТ ---
     // ===============================================
     private fun animateDealHoleCards(players: List<NetPlayer>) {
-        // Так как код анимации сложный и его нет,
-        // мы просто вызовем 'updatePlayerHoleCards',
-        // чтобы карты оппонентов сразу появились.
-        Log.d(DEBUG_TAG, "animateDealHoleCards: Показываем карты для ${players.size} игроков.")
-        updatePlayerHoleCards(players, true) // true = 'isHandInProgress'
+        if (dealAnimationInProgress) {
+            Log.d(DEBUG_TAG, "animateDealHoleCards: Анимация уже в процессе, пропускаем")
+            return
+        }
+        
+        val activePlayers = players.filter { !it.folded }.sortedBy { it.seat }
+        if (activePlayers.isEmpty()) {
+            Log.d(DEBUG_TAG, "animateDealHoleCards: Нет активных игроков")
+            return
+        }
+        
+        dealAnimationInProgress = true
+        Log.d(DEBUG_TAG, "🎴 animateDealHoleCards: Раздаем карты ${activePlayers.size} игрокам")
+        
+        // Сначала скрываем все hole cards
+        hideAllHoleCards()
+        
+        // Получаем центр стола (от куда летят карты)
+        val centerX = communityContainer.x + communityContainer.width / 2
+        val centerY = communityContainer.y + communityContainer.height / 2
+        
+        // Раздаем по 2 карты каждому игроку с задержкой
+        var cardIndex = 0
+        for (round in 0..1) {  // 2 раунда раздачи (по 1 карте)
+            for (player in activePlayers) {
+                val viewSeat = mapServerSeatToViewSeat(player.seat, mySeat)
+                val holeCard = if (round == 0) holeA.getOrNull(viewSeat) else holeB.getOrNull(viewSeat)
+                
+                if (holeCard != null) {
+                    val delayMs = cardIndex * 80L  // 80ms между картами
+                    animateSingleCardDeal(holeCard, centerX, centerY, delayMs)
+                    cardIndex++
+                }
+            }
+        }
+        
+        // После всех анимаций сбрасываем флаг
+        val totalAnimationTime = cardIndex * 80L + 400L  // время анимации + буфер
+        rootLayout.postDelayed({
+            dealAnimationInProgress = false
+            Log.d(DEBUG_TAG, "🎴 Анимация раздачи завершена")
+        }, totalAnimationTime)
     }
-    // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
+    
+    private fun animateSingleCardDeal(cardView: ImageView, startX: Float, startY: Float, delayMs: Long) {
+        // Сохраняем конечную позицию
+        val endX = cardView.x
+        val endY = cardView.y
+        
+        // Устанавливаем начальное положение (центр стола)
+        cardView.x = startX
+        cardView.y = startY
+        cardView.alpha = 0f
+        cardView.scaleX = 0.3f
+        cardView.scaleY = 0.3f
+        cardView.rotation = -15f + (Math.random() * 30).toFloat()  // Случайный наклон
+        cardView.setImageResource(R.drawable.card_back)
+        cardView.visibility = View.VISIBLE
+        
+        // Анимация полёта карты к игроку
+        cardView.animate()
+            .x(endX)
+            .y(endY)
+            .alpha(1f)
+            .scaleX(1f)
+            .scaleY(1f)
+            .rotation(0f)
+            .setDuration(250)
+            .setStartDelay(delayMs)
+            .setInterpolator(android.view.animation.DecelerateInterpolator())
+            .start()
+    }
+    // =================== КОНЕЦ АНИМАЦИИ РАЗДАЧИ ===================
 
 
     private fun showPocketFan() {
