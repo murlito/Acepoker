@@ -531,6 +531,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             (oldState?.stage in listOf("PREFLOP", "FLOP", "TURN", "RIVER")) &&
             (state.stage in listOf("FLOP", "TURN", "RIVER", "SHOWDOWN"))
         
+        // 🏆 SHOWDOWN: Логируем когда наступает SHOWDOWN
+        if (state.stage == "SHOWDOWN" && oldState?.stage != "SHOWDOWN") {
+            Log.i(DEBUG_TAG, "🏆🏆🏆 SHOWDOWN НАЧАЛСЯ! 🏆🏆🏆")
+            Log.i(DEBUG_TAG, "🃏 Мои карты (detectedPocket): ${detectedPocket.map { it.short() }}")
+            for (p in state.players) {
+                Log.i(DEBUG_TAG, "🃏 Игрок ${p.name} (seat ${p.seat}): cards=${p.cards}, folded=${p.folded}")
+            }
+        }
+        
         // Guard против повторных анимаций для того же перехода
         val transitionKey = "${oldState?.stage}->${state.stage}"
         if (isStreetTransition && lastAnimatedStageTransition != transitionKey) {
@@ -1630,19 +1639,21 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                         // Свои карты - из сканера
                         cardA = detectedPocket[0].short()
                         cardB = detectedPocket[1].short()
-                        Log.d(DEBUG_TAG, "SHOWDOWN: Свои карты из сканера: $cardA, $cardB")
+                        Log.d(DEBUG_TAG, "🃏 SHOWDOWN: Свои карты из сканера: $cardA, $cardB")
                     } else if (player.cards.size >= 2) {
-                        // Чужие карты - от сервера
+                        // Чужие карты - от сервера (отсканированные ими)
                         cardA = player.cards[0]
                         cardB = player.cards[1]
-                        Log.d(DEBUG_TAG, "SHOWDOWN: Карты игрока ${player.name} от сервера: $cardA, $cardB")
+                        Log.d(DEBUG_TAG, "🃏 SHOWDOWN: Карты игрока ${player.name} от сервера: $cardA, $cardB")
                     } else {
+                        // Карты не получены - показываем рубашки (игрок не отсканировал)
                         cardA = null
                         cardB = null
+                        Log.w(DEBUG_TAG, "⚠️ SHOWDOWN: Карты игрока ${player.name} НЕ ПОЛУЧЕНЫ (cards=${player.cards})")
                     }
                     
                     if (cardA != null && cardB != null) {
-                        // Анимация переворота только если сейчас показана рубашка
+                        // Анимация переворота карт
                         if (a.tag != cardA) {
                             flipHoleCard(a, cardA)
                             a.tag = cardA
@@ -1651,7 +1662,17 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             flipHoleCard(b, cardB)
                             b.tag = cardB
                         }
+                    } else {
+                        // Fallback: показываем рубашки если карты не получены
+                        a.setImageResource(R.drawable.card_back)
+                        b.setImageResource(R.drawable.card_back)
+                        a.tag = null
+                        b.tag = null
                     }
+                    
+                    // Карты всегда видны при SHOWDOWN
+                    a.visibility = View.VISIBLE
+                    b.visibility = View.VISIBLE
                 } else {
                     // Обычный режим (не SHOWDOWN)
                     // Для СВОЕГО игрока показываем отсканированные карты
