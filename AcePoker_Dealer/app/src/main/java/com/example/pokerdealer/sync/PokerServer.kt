@@ -197,6 +197,25 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                                 Log.w(TAG, "[$clientAddress] TipRequest от неизвестного игрока")
                             }
                         }
+                        is ScannedCards -> {
+                            // Игрок отсканировал свои карты и отправил на сервер
+                            val playerSeat = writerToSeat[writer]
+                            if (playerSeat != null && decodedMsg.cards.size >= 2) {
+                                val player = seatPlayers[playerSeat]
+                                if (player != null) {
+                                    // Сохраняем отсканированные карты игрока
+                                    seatPlayers[playerSeat] = player.copy(cards = decodedMsg.cards.take(2))
+                                    Log.i(TAG, "[$clientAddress] SCANNED CARDS от '${player.name}': ${decodedMsg.cards}")
+                                    
+                                    // Broadcast обновленное состояние всем
+                                    broadcastTableState()
+                                } else {
+                                    Log.w(TAG, "[$clientAddress] ScannedCards: player not found")
+                                }
+                            } else {
+                                Log.w(TAG, "[$clientAddress] ScannedCards: invalid seat or cards count")
+                            }
+                        }
                         else -> {
                             Log.w(TAG, "[$clientAddress] Получено неизвестное, но корректное сообщение: ${decodedMsg?.javaClass?.simpleName}")
                         }
