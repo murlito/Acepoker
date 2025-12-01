@@ -1311,7 +1311,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             } else {
                 badgeView?.alpha = 1.0f
             }
-            try { badgeView?.findViewById<TextView>(R.id.tvTimer)?.visibility = View.GONE } catch (e: Exception) {}
+            try { badgeView?.findViewById<ProgressBar>(R.id.timerProgress)?.visibility = View.GONE } catch (e: Exception) {}
             try { badgeView?.findViewById<TextView>(R.id.tvRoleIndicator)?.visibility = View.GONE } catch (e: Exception) {}
         }
         val dealerSeatServer = currentDealerSeat
