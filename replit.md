@@ -18,6 +18,14 @@ Web-based online multiplayer poker where players can play with each other over t
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
+- **Check-Check Loop Fix**: Fixed infinite loop when players both CHECK
+  - Added safeguard in handlePlayerAction to detect when all players have acted
+  - When next player already acted + matched bet + no aggression → round ends
+  - Prevents check-check-check infinite cycling on FLOP/TURN/RIVER
+- **Bet Chip Display Improved**: Enhanced visibility of bet amounts
+  - Vertical layout: chip on top, amount below
+  - Gold text (#FFD700) on dark background for contrast
+  - Larger text (14sp) and chip size (40dp)
 - **Showdown Card Fix**: Own cards now display correctly from camera scanner
   - Uses detectedPocket (scanned cards) for local player instead of server virtual cards
   - Other players' cards still come from server as expected

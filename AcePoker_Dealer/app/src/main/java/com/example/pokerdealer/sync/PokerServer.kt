@@ -623,9 +623,21 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 Log.w(TAG, "Нет игроков для хода (все all-in или folded). Завершаем раунд.")
                 endBettingRound()
             } else {
-                currentActiveSeat = nextSeat
-                Log.i(TAG, "Ход переходит к месту $currentActiveSeat")
-                startAutoActionTimer(currentActiveSeat)
+                // ВАЖНО: Проверка на зацикливание - если следующий игрок уже походил
+                // и нет агрессивного действия (все чекают), раунд должен завершиться
+                val nextPlayerActed = playerHasActed[nextSeat] == true
+                val nextPlayer = seatPlayers[nextSeat]
+                val nextPlayerMatched = nextPlayer?.bet == currentToCall
+                
+                if (nextPlayerActed && nextPlayerMatched && !aggressiveActionOccurredThisRound) {
+                    // Все походили и чекнули - раунд завершен
+                    Log.i(TAG, "Все игроки походили (check-check), завершаем раунд торгов")
+                    endBettingRound()
+                } else {
+                    currentActiveSeat = nextSeat
+                    Log.i(TAG, "Ход переходит к месту $currentActiveSeat")
+                    startAutoActionTimer(currentActiveSeat)
+                }
             }
         }
 
@@ -644,22 +656,37 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     private fun isRoundComplete(): Boolean {
         val activePlayers = seatPlayers.values.filter { !it.folded }
         
+        Log.d(TAG, "=== isRoundComplete CHECK ===")
+        Log.d(TAG, "currentToCall=$currentToCall, playerHasActed=$playerHasActed")
+        Log.d(TAG, "Active players: ${activePlayers.map { "seat=${it.seat} bet=${it.bet} stack=${it.stack}" }}")
+        
         // Если остался 1 или меньше игроков - раунд точно завершен
-        if (activePlayers.size <= 1) return true
+        if (activePlayers.size <= 1) {
+            Log.d(TAG, "isRoundComplete: TRUE (<=1 активных игроков)")
+            return true
+        }
+        
+        // Считаем игроков которые могут действовать (не all-in)
+        val playersWhoCanAct = activePlayers.filter { it.stack > 0 }
+        Log.d(TAG, "Players who can act (stack>0): ${playersWhoCanAct.size}")
         
         // Проверяем каждого активного игрока
         for (player in activePlayers) {
             // All-in игроки всегда "готовы"
-            if (player.stack == 0) continue
+            if (player.stack == 0) {
+                Log.d(TAG, "isRoundComplete: Игрок ${player.seat} ALL-IN, пропускаем")
+                continue
+            }
             
             // Проверяем: уравнял ли ставку И походил ли?
             val hasMatched = player.bet == currentToCall
             val hasActed = playerHasActed[player.seat] == true
             
             if (!hasMatched || !hasActed) {
-                Log.d(TAG, "isRoundComplete: Игрок ${player.seat} НЕ готов (matched=$hasMatched, acted=$hasActed)")
+                Log.d(TAG, "isRoundComplete: Игрок ${player.seat} НЕ готов (bet=${player.bet}, toCall=$currentToCall, matched=$hasMatched, acted=$hasActed, inMap=${playerHasActed.containsKey(player.seat)})")
                 return false
             }
+            Log.d(TAG, "isRoundComplete: Игрок ${player.seat} ГОТОВ")
         }
         
         Log.d(TAG, "isRoundComplete: ВСЕ игроки готовы! Раунд завершен.")
