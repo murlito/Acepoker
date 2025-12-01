@@ -145,6 +145,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private var isRaiseSliderVisible = false
     private var minBetAmount = 50
     private var maxBetAmount = 1000
+    private var minRaiseAmount = 100
     private var currentRaiseAmount = 0
     // ----------------------------------------
 
@@ -710,27 +711,24 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         if (isHandInProgress && me != null && !me.folded) {
             val myBet = me.bet
             
-            // НОВАЯ ЛОГИКА: Инициализация диапазона ставок при показе action block
             if (state.activeSeat == mySeat) {
-                // ИСПРАВЛЕНИЕ: Минимум слайдера всегда = сумма для CALL
                 val callAmount = (state.toCall - myBet).coerceAtLeast(0)
-                minBetAmount = callAmount  // Минимум слайдера = call amount
                 
-                // Максимум = весь стек игрока (НЕ + myBet, потому что myBet уже в игре)
-                // Игрок не может ставить больше чем у него есть в стеке!
-                maxBetAmount = (me.stack + myBet).coerceAtLeast(minBetAmount.coerceAtLeast(1))
+                val serverMinRaise = state.minRaise.takeIf { it > 0 } ?: (state.toCall + 50)
+                minRaiseAmount = serverMinRaise.coerceAtLeast(callAmount + 1)
                 
-                // ВАЖНО: ВСЕГДА сбрасываем слайдер к начальному значению при КАЖДОМ ходе!
+                minBetAmount = callAmount
+                maxBetAmount = (me.stack + myBet).coerceAtLeast(minRaiseAmount.coerceAtLeast(1))
+                
                 currentRaiseAmount = minBetAmount
                 raiseSlider.progress = 0
-                isRaiseMode = false  // Сбрасываем режим рейза
-                raiseContainer.visibility = View.GONE  // Скрываем слайдер
+                isRaiseMode = false
+                raiseContainer.visibility = View.GONE
                 
-                // Обновляем текст кнопки (CALL/CHECK при progress==0, RAISE при progress>0)
                 updateRaiseAmount(currentRaiseAmount)
                 
                 ivActionBlock.visibility = View.VISIBLE
-                Log.d(DEBUG_TAG, "Action block shown: callAmount=$callAmount, min=$minBetAmount, max=$maxBetAmount, stack=${me.stack}")
+                Log.d(DEBUG_TAG, "Action block: call=$callAmount, minRaise=$minRaiseAmount, max=$maxBetAmount, stack=${me.stack}")
             } else {
                 ivActionBlock.visibility = View.GONE
             }
@@ -1067,14 +1065,22 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         raiseSlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                 if (fromUser) {
-                    val range = maxBetAmount - minBetAmount
-                    currentRaiseAmount = minBetAmount + ((range * progress) / 100)
-                    currentRaiseAmount = currentRaiseAmount.coerceIn(minBetAmount, maxBetAmount)
+                    val state = lastState
+                    val me = state?.players?.find { it.seat == mySeat }
+                    val callAmount = if (state != null && me != null) {
+                        (state.toCall - me.bet).coerceAtLeast(0)
+                    } else 0
                     
-                    // ИСПРАВЛЕНИЕ: Обновляем текст на кнопке (CALL/CHECK/RAISE)
+                    if (progress == 0) {
+                        currentRaiseAmount = callAmount
+                    } else {
+                        val raiseRange = maxBetAmount - minRaiseAmount
+                        currentRaiseAmount = minRaiseAmount + ((raiseRange * progress) / 100)
+                        currentRaiseAmount = currentRaiseAmount.coerceIn(minRaiseAmount, maxBetAmount)
+                    }
+                    
                     updateRaiseAmount(currentRaiseAmount)
-                    
-                    Log.d(DEBUG_TAG, "Slider moved: progress=$progress, amount=$currentRaiseAmount")
+                    Log.d(DEBUG_TAG, "Slider: progress=$progress, amount=$currentRaiseAmount, minRaise=$minRaiseAmount")
                 }
             }
             override fun onStartTrackingTouch(seekBar: SeekBar?) {}
@@ -1759,7 +1765,6 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         playerTimer = null
     }
 
-    // --- ФУНКЦИИ ДЛЯ СЛАЙДЕРА СТАВКИ ---
     private fun showRaiseSlider() {
         if (isRaiseMode) return
         
@@ -1767,12 +1772,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         val me = state?.players?.find { it.seat == mySeat }
         if (state == null || me == null) return
         
-        val myBet = me.bet
-        minBetAmount = (state.minRaise.takeIf { it > 0 } ?: (state.toCall + 50)).coerceAtLeast(state.toCall + 1)
-        maxBetAmount = (me.stack + myBet).coerceAtLeast(minBetAmount)
-        currentRaiseAmount = minBetAmount
+        currentRaiseAmount = minRaiseAmount
         
-        raiseSlider.progress = 0
+        raiseSlider.progress = 1
         raiseAmountText.text = currentRaiseAmount.toString()
         updateChipStack(currentRaiseAmount)
         
@@ -1780,7 +1782,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         raiseContainer.visibility = View.VISIBLE
         tvActionLabel.text = "RAISE\n$currentRaiseAmount"
         
-        Log.d(DEBUG_TAG, "Raise slider shown: min=$minBetAmount, max=$maxBetAmount")
+        Log.d(DEBUG_TAG, "Raise slider shown: minRaise=$minRaiseAmount, max=$maxBetAmount")
     }
     
     private fun hideRaiseSlider() {
@@ -1805,55 +1807,46 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     }
     
     private fun updateRaiseAmount(amount: Int) {
-        // ИСПРАВЛЕНИЕ: Зажимаем amount в допустимый диапазон
-        currentRaiseAmount = amount.coerceIn(minBetAmount, maxBetAmount)
+        val state = lastState
+        val me = state?.players?.find { it.seat == mySeat }
+        val callAmount = if (state != null && me != null) {
+            (state.toCall - me.bet).coerceAtLeast(0)
+        } else 0
         
-        // ИСПРАВЛЕНИЕ: Синхронизируем slider progress
-        val progress = if (maxBetAmount > minBetAmount) {
-            ((currentRaiseAmount - minBetAmount) * 100) / (maxBetAmount - minBetAmount)
-        } else {
-            0
+        currentRaiseAmount = when {
+            amount <= callAmount -> callAmount
+            amount < minRaiseAmount -> minRaiseAmount.coerceAtMost(maxBetAmount)
+            else -> amount.coerceIn(minRaiseAmount, maxBetAmount)
         }
-        raiseSlider.progress = progress
         
-        // Обновляем отображение суммы
+        val progress = when {
+            currentRaiseAmount <= callAmount -> 0
+            maxBetAmount > minRaiseAmount -> {
+                1 + ((currentRaiseAmount - minRaiseAmount) * 99) / (maxBetAmount - minRaiseAmount).coerceAtLeast(1)
+            }
+            else -> 1
+        }
+        raiseSlider.progress = progress.coerceIn(0, 100)
+        
         raiseAmountText.text = currentRaiseAmount.toString()
         updateChipStack(currentRaiseAmount)
         
-        // ИСПРАВЛЕНИЕ: Правильная логика определения действия
-        val state = lastState
-        val me = state?.players?.find { it.seat == mySeat }
-        
-        if (state != null && me != null) {
-            val myBet = me.bet
-            val toCall = state.toCall
-            val callAmount = (toCall - myBet).coerceAtLeast(0)
-            
-            // Если currentRaiseAmount == callAmount (или minBetAmount == callAmount)
-            // → это CALL или CHECK
-            if (currentRaiseAmount == callAmount && callAmount > 0) {
-                // Это CALL
+        when {
+            currentRaiseAmount <= callAmount && callAmount > 0 -> {
                 tvActionLabel.text = "CALL\n$callAmount"
                 isRaiseMode = false
-            } else if (currentRaiseAmount == callAmount && callAmount == 0) {
-                // Это CHECK
+            }
+            currentRaiseAmount <= callAmount && callAmount == 0 -> {
                 tvActionLabel.text = "CHECK"
                 isRaiseMode = false
-            } else if (currentRaiseAmount > callAmount) {
-                // Это RAISE
+            }
+            else -> {
                 tvActionLabel.text = "RAISE\n$currentRaiseAmount"
                 isRaiseMode = true
-            } else {
-                // Fallback: если сумма меньше call → это fold (не должно происходить)
-                tvActionLabel.text = "FOLD"
-                isRaiseMode = false
             }
-        } else {
-            tvActionLabel.text = "RAISE\n$currentRaiseAmount"
-            isRaiseMode = true
         }
         
-        Log.d(DEBUG_TAG, "Raise amount updated: $currentRaiseAmount (min=$minBetAmount, max=$maxBetAmount, mode: ${if(isRaiseMode) "RAISE" else "CALL/CHECK"})")
+        Log.d(DEBUG_TAG, "Raise: amount=$currentRaiseAmount, call=$callAmount, minRaise=$minRaiseAmount, mode=${if(isRaiseMode) "RAISE" else "CALL/CHECK"}")
     }
     
     private fun updateChipStack(amount: Int) {

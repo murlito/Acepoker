@@ -155,7 +155,7 @@ object HandEvaluator {
         val rankCounts = ranks.groupingBy { it }.eachCount()
         val countValues = rankCounts.values.sortedDescending()
         
-        if (isFlush && isStraight) {
+        if (isFlush && (isStraight || isWheelStraight)) {
             val highCard = ranks.first()
             return if (highCard == 14 && ranks[1] == 13) {
                 HandResult(HandRank.ROYAL_FLUSH, 14, emptyList(), sortedCards, "Royal Flush")

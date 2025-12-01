@@ -485,16 +485,36 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
 
 
-    // --- Обновление видимости карманных карт ---
     private fun updateHoleCardsVisibility(state: NetState) {
         val playersBySeat = state.players.associateBy { it.seat }
         val isHandInProgress = state.stage != "WAITING" && !state.stage.isNullOrBlank()
+        val isShowdown = state.stage == "SHOWDOWN"
 
         for (i in 0..6) {
             val player = playersBySeat[i]
             val shouldShow = isHandInProgress && (player != null) && (!player.folded)
-            holeA.getOrNull(i)?.visibility = if (shouldShow) View.VISIBLE else View.INVISIBLE
-            holeB.getOrNull(i)?.visibility = if (shouldShow) View.VISIBLE else View.INVISIBLE
+            
+            val holeCardA = holeA.getOrNull(i)
+            val holeCardB = holeB.getOrNull(i)
+            
+            if (shouldShow && player != null) {
+                holeCardA?.visibility = View.VISIBLE
+                holeCardB?.visibility = View.VISIBLE
+                
+                if (isShowdown && player.cards.size >= 2) {
+                    holeCardA?.setImageResource(resolveCardRes(player.cards[0]))
+                    holeCardB?.setImageResource(resolveCardRes(player.cards[1]))
+                    Log.d(TAG, "SHOWDOWN: Showing cards for seat $i: ${player.cards}")
+                } else {
+                    holeCardA?.setImageResource(R.drawable.card_back)
+                    holeCardB?.setImageResource(R.drawable.card_back)
+                }
+            } else {
+                holeCardA?.visibility = View.INVISIBLE
+                holeCardB?.visibility = View.INVISIBLE
+                holeCardA?.setImageResource(R.drawable.card_back)
+                holeCardB?.setImageResource(R.drawable.card_back)
+            }
         }
     }
 
@@ -690,12 +710,24 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         seatBadges.getOrNull(seat)?.findViewById<TextView>(R.id.tvName)?.text = name
     }
     private fun hideAllHoleCards() {
-        holeA.forEach { it?.visibility = View.INVISIBLE }
-        holeB.forEach { it?.visibility = View.INVISIBLE }
+        holeA.forEach { 
+            it?.visibility = View.INVISIBLE
+            it?.setImageResource(R.drawable.card_back)
+        }
+        holeB.forEach { 
+            it?.visibility = View.INVISIBLE
+            it?.setImageResource(R.drawable.card_back)
+        }
     }
     private fun hideHoleCardsForSeat(seat: Int) {
-        holeA.getOrNull(seat)?.visibility = View.INVISIBLE
-        holeB.getOrNull(seat)?.visibility = View.INVISIBLE
+        holeA.getOrNull(seat)?.apply { 
+            visibility = View.INVISIBLE
+            setImageResource(R.drawable.card_back)
+        }
+        holeB.getOrNull(seat)?.apply { 
+            visibility = View.INVISIBLE
+            setImageResource(R.drawable.card_back)
+        }
     }
     private fun hideCommunity() {
         communityLayer.visibility = View.GONE
@@ -895,113 +927,124 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     }
 
     private fun showAddStackApprovalDialog(req: AddStackRequest, playerSeat: Int, playerName: String) {
-        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
-        builder.setTitle("💰 Add Stack Request")
-        builder.setMessage("Player '$playerName' (seat $playerSeat) requests to add ${req.amount} to their stack.\n\nYou can modify the amount:")
-        builder.setCancelable(false)
+        val dialogView = layoutInflater.inflate(R.layout.dialog_add_stack, null)
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(this, R.style.TransparentDialog)
+            .setView(dialogView)
+            .setCancelable(false)
+            .create()
+        
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
-        val input = android.widget.EditText(this)
-        input.inputType = android.text.InputType.TYPE_CLASS_NUMBER
-        input.setText(req.amount.toString())
-        input.selectAll()
-        builder.setView(input)
+        val tvInitial = dialogView.findViewById<TextView>(R.id.tvPlayerInitial)
+        val tvName = dialogView.findViewById<TextView>(R.id.tvPlayerName)
+        val etAmount = dialogView.findViewById<android.widget.EditText>(R.id.etAmount)
+        val btnReject = dialogView.findViewById<Button>(R.id.btnReject)
+        val btnApprove = dialogView.findViewById<Button>(R.id.btnApprove)
 
-        builder.setPositiveButton("APPROVE") { dialog, _ ->
-            val amountText = input.text.toString().trim()
+        tvInitial.text = playerName.firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+        tvName.text = playerName
+        etAmount.setText(req.amount.toString())
+        etAmount.selectAll()
+
+        btnApprove.setOnClickListener {
+            val amountText = etAmount.text.toString().trim()
             if (amountText.isEmpty()) {
-                Toast.makeText(this, "⚠️ Please enter amount", Toast.LENGTH_SHORT).show()
-                return@setPositiveButton
+                Toast.makeText(this, "Please enter amount", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
 
             val approvedAmount = amountText.toIntOrNull()
             if (approvedAmount == null || approvedAmount <= 0) {
-                Toast.makeText(this, "⚠️ Invalid amount. Must be positive number", Toast.LENGTH_SHORT).show()
-                return@setPositiveButton
+                Toast.makeText(this, "Invalid amount", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
 
             val success = server?.approveStackRequest(req.id, approvedAmount) ?: false
             if (success) {
                 lifecycleScope.launch(Dispatchers.IO) {
                     try {
-                        csvLogger.logApproval(
-                            dealerLogin = dealerLogin,
-                            playerLogin = playerName,
-                            amount = approvedAmount
-                        )
+                        csvLogger.logApproval(dealerLogin = dealerLogin, playerLogin = playerName, amount = approvedAmount)
                     } catch (e: Exception) {
                         launch(Dispatchers.Main) {
-                            Toast.makeText(this@TableActivity, "⚠️ Failed to log to CSV", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this@TableActivity, "Failed to log", Toast.LENGTH_SHORT).show()
                         }
                     }
                 }
-                Toast.makeText(this, "✅ Stack added: +$approvedAmount to $playerName", Toast.LENGTH_SHORT).show()
-                Log.d(TAG, "✅ Stack request approved: +$approvedAmount to $playerName")
+                Toast.makeText(this, "Stack added: +$approvedAmount to $playerName", Toast.LENGTH_SHORT).show()
+                Log.d(TAG, "Stack request approved: +$approvedAmount to $playerName")
             } else {
-                Toast.makeText(this, "❌ Failed to approve stack request", Toast.LENGTH_SHORT).show()
-                Log.e(TAG, "❌ Failed to approve stack request for $playerName")
+                Toast.makeText(this, "Failed to approve", Toast.LENGTH_SHORT).show()
             }
             dialog.dismiss()
         }
 
-        builder.setNegativeButton("DECLINE") { dialog, _ ->
+        btnReject.setOnClickListener {
             val success = server?.declineStackRequest(req.id) ?: false
             if (success) {
-                Toast.makeText(this, "❌ Stack request declined", Toast.LENGTH_SHORT).show()
-                Log.d(TAG, "❌ Stack request declined for $playerName")
+                Toast.makeText(this, "Stack request declined", Toast.LENGTH_SHORT).show()
+                Log.d(TAG, "Stack request declined for $playerName")
             }
             dialog.dismiss()
         }
 
         try {
-            val dialog = builder.create()
             dialog.show()
-            Log.d(TAG, "💰 Showing add stack approval dialog for $playerName")
+            Log.d(TAG, "Showing add stack approval dialog for $playerName")
         } catch (e: Exception) {
-            Log.e(TAG, "❌ Failed to show add stack dialog: ${e.message}", e)
-            Toast.makeText(this, "Error showing dialog: ${e.message}", Toast.LENGTH_LONG).show()
+            Log.e(TAG, "Failed to show add stack dialog: ${e.message}", e)
         }
     }
     
     private fun showTipApprovalDialog(req: TipRequest, playerSeat: Int, playerName: String) {
-        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
-        builder.setTitle("🎁 Tip Request")
-        builder.setMessage("Player '$playerName' (seat $playerSeat) wants to tip you ${req.amount}")
-        builder.setCancelable(false)
+        val dialogView = layoutInflater.inflate(R.layout.dialog_tip_request, null)
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(this, R.style.TransparentDialog)
+            .setView(dialogView)
+            .setCancelable(false)
+            .create()
+        
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
-        builder.setPositiveButton("ACCEPT") { dialog, _ ->
+        val tvInitial = dialogView.findViewById<TextView>(R.id.tvPlayerInitial)
+        val tvName = dialogView.findViewById<TextView>(R.id.tvPlayerName)
+        val tvAmount = dialogView.findViewById<TextView>(R.id.tvTipAmount)
+        val btnDecline = dialogView.findViewById<Button>(R.id.btnDecline)
+        val btnAccept = dialogView.findViewById<Button>(R.id.btnAccept)
+
+        tvInitial.text = playerName.firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+        tvName.text = playerName
+        tvAmount.text = "${req.amount}"
+
+        btnAccept.setOnClickListener {
             val success = server?.approveTipRequest(req.id, req.amount) ?: false
             if (success) {
-                Log.d(TAG, "✅ Tip accepted: ${req.amount} from $playerName")
+                Log.d(TAG, "Tip accepted: ${req.amount} from $playerName")
             } else {
-                Toast.makeText(this, "❌ Failed to accept tip", Toast.LENGTH_SHORT).show()
-                Log.e(TAG, "❌ Failed to accept tip from $playerName")
+                Toast.makeText(this, "Failed to accept tip", Toast.LENGTH_SHORT).show()
             }
             dialog.dismiss()
         }
 
-        builder.setNegativeButton("DECLINE") { dialog, _ ->
+        btnDecline.setOnClickListener {
             val success = server?.declineTipRequest(req.id) ?: false
             if (success) {
-                Toast.makeText(this, "❌ Tip declined", Toast.LENGTH_SHORT).show()
-                Log.d(TAG, "❌ Tip declined from $playerName")
+                Toast.makeText(this, "Tip declined", Toast.LENGTH_SHORT).show()
+                Log.d(TAG, "Tip declined from $playerName")
             }
             dialog.dismiss()
         }
 
         try {
-            val dialog = builder.create()
             dialog.show()
-            Log.d(TAG, "🎁 Showing tip approval dialog for $playerName")
+            Log.d(TAG, "Showing tip approval dialog for $playerName")
         } catch (e: Exception) {
-            Log.e(TAG, "❌ Failed to show tip dialog: ${e.message}", e)
-            Toast.makeText(this, "Error showing dialog: ${e.message}", Toast.LENGTH_LONG).show()
+            Log.e(TAG, "Failed to show tip dialog: ${e.message}", e)
         }
     }
     
     private fun showPlayerInfoDialog(seat: Int) {
         val player = server?.getPlayerBySeat(seat)
         if (player == null) {
-            Log.d(TAG, "👤 No player at seat $seat")
+            Log.d(TAG, "No player at seat $seat")
             return
         }
         
@@ -1009,75 +1052,89 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         val initialStack = info?.initialStack ?: player.stack
         val joinTime = info?.joinTimeMillis ?: System.currentTimeMillis()
         
-        // Calculate play time
         val playTimeMs = System.currentTimeMillis() - joinTime
         val minutes = (playTimeMs / 60000).toInt()
         val hours = minutes / 60
         val mins = minutes % 60
         val playTimeStr = if (hours > 0) "${hours}h ${mins}m" else "${mins}m"
+        val profitLoss = player.stack - initialStack
+
+        val dialogView = layoutInflater.inflate(R.layout.dialog_player_info, null)
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(this, R.style.TransparentDialog)
+            .setView(dialogView)
+            .setCancelable(true)
+            .create()
         
-        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
-        builder.setTitle("👤 ${player.name}")
-        
-        val message = """
-            |Seat: $seat
-            |
-            |Initial Stack: $initialStack
-            |Current Stack: ${player.stack}
-            |Profit/Loss: ${player.stack - initialStack}
-            |
-            |Playing Time: $playTimeStr
-        """.trimMargin()
-        
-        builder.setMessage(message)
-        builder.setCancelable(true)
-        
-        builder.setPositiveButton("CLOSE") { dialog, _ ->
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        val tvInitial = dialogView.findViewById<TextView>(R.id.tvPlayerInitial)
+        val tvName = dialogView.findViewById<TextView>(R.id.tvPlayerName)
+        val tvSeat = dialogView.findViewById<TextView>(R.id.tvSeatNumber)
+        val tvInitialStack = dialogView.findViewById<TextView>(R.id.tvInitialStack)
+        val tvCurrentStack = dialogView.findViewById<TextView>(R.id.tvCurrentStack)
+        val tvProfitLoss = dialogView.findViewById<TextView>(R.id.tvProfitLoss)
+        val tvPlayTime = dialogView.findViewById<TextView>(R.id.tvPlayTime)
+        val btnKick = dialogView.findViewById<Button>(R.id.btnKick)
+        val btnClose = dialogView.findViewById<Button>(R.id.btnClose)
+
+        tvInitial.text = player.name.firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+        tvName.text = player.name
+        tvSeat.text = "Seat $seat"
+        tvInitialStack.text = initialStack.toString()
+        tvCurrentStack.text = player.stack.toString()
+        tvProfitLoss.text = if (profitLoss >= 0) "+$profitLoss" else "$profitLoss"
+        tvProfitLoss.setTextColor(if (profitLoss >= 0) 0xFF4CAF50.toInt() else 0xFFF44336.toInt())
+        tvPlayTime.text = playTimeStr
+
+        btnClose.setOnClickListener { dialog.dismiss() }
+
+        btnKick.setOnClickListener {
             dialog.dismiss()
-        }
-        
-        builder.setNegativeButton("👢 KICK OUT") { dialog, _ ->
-            // Show confirmation dialog
             showKickConfirmDialog(seat, player.name)
-            dialog.dismiss()
         }
-        
+
         try {
-            val dialog = builder.create()
             dialog.show()
-            Log.d(TAG, "👤 Showing player info dialog for ${player.name} (seat $seat)")
+            Log.d(TAG, "Showing player info dialog for ${player.name} (seat $seat)")
         } catch (e: Exception) {
-            Log.e(TAG, "❌ Failed to show player info dialog: ${e.message}", e)
+            Log.e(TAG, "Failed to show player info dialog: ${e.message}", e)
         }
     }
     
     private fun showKickConfirmDialog(seat: Int, playerName: String) {
-        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
-        builder.setTitle("⚠️ Confirm Kick")
-        builder.setMessage("Are you sure you want to remove '$playerName' from the table?")
-        builder.setCancelable(true)
+        val dialogView = layoutInflater.inflate(R.layout.dialog_kick_confirm, null)
+        val dialog = androidx.appcompat.app.AlertDialog.Builder(this, R.style.TransparentDialog)
+            .setView(dialogView)
+            .setCancelable(true)
+            .create()
         
-        builder.setPositiveButton("YES, KICK") { dialog, _ ->
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        val tvInitial = dialogView.findViewById<TextView>(R.id.tvPlayerInitial)
+        val tvName = dialogView.findViewById<TextView>(R.id.tvPlayerName)
+        val btnCancel = dialogView.findViewById<Button>(R.id.btnCancel)
+        val btnKick = dialogView.findViewById<Button>(R.id.btnKick)
+
+        tvInitial.text = playerName.firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+        tvName.text = playerName
+
+        btnCancel.setOnClickListener { dialog.dismiss() }
+
+        btnKick.setOnClickListener {
             val success = server?.kickPlayer(seat) ?: false
             if (success) {
-                Toast.makeText(this, "👢 $playerName has been removed", Toast.LENGTH_SHORT).show()
-                Log.d(TAG, "👢 Player $playerName kicked from seat $seat")
+                Toast.makeText(this, "$playerName has been removed", Toast.LENGTH_SHORT).show()
+                Log.d(TAG, "Player $playerName kicked from seat $seat")
             } else {
-                Toast.makeText(this, "❌ Failed to kick player", Toast.LENGTH_SHORT).show()
-                Log.e(TAG, "❌ Failed to kick player $playerName")
+                Toast.makeText(this, "Failed to kick player", Toast.LENGTH_SHORT).show()
             }
             dialog.dismiss()
         }
-        
-        builder.setNegativeButton("CANCEL") { dialog, _ ->
-            dialog.dismiss()
-        }
-        
+
         try {
-            val dialog = builder.create()
             dialog.show()
         } catch (e: Exception) {
-            Log.e(TAG, "❌ Failed to show kick confirm dialog: ${e.message}", e)
+            Log.e(TAG, "Failed to show kick confirm dialog: ${e.message}", e)
         }
     }
     
