@@ -1,9 +1,10 @@
 package com.example.pokerdealer.sync
 
 import android.util.Log
-import com.example.pokerdealer.data.Player // Убедитесь, что Player находится здесь
+import com.example.pokerdealer.data.Player
 import com.example.pokerdealer.engine.GameEngine
 import com.example.pokerdealer.engine.GameStage
+import com.example.pokerdealer.engine.HandEvaluator
 import kotlinx.coroutines.*
 import java.io.BufferedReader
 import java.io.BufferedWriter
@@ -776,8 +777,137 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             }
         }
 
+        // 5. Проверяем если RIVER завершён - переход к showdown
+        if (currentStage == "RIVER" && currentBoard.size == 5) {
+            Log.i(TAG, "RIVER завершён, переход к SHOWDOWN!")
+            handleShowdown()
+            return
+        }
+        
         Log.d(TAG, "Ожидание действия от дилера (сканирование следующих карт)...")
         // Ставки будут сброшены в startBettingRound или applyStageTransition при переходе на следующую улицу
+    }
+    
+    /**
+     * Автоматический showdown с использованием HandEvaluator.
+     * Определяет победителя(ей) и распределяет банк с учётом side pots.
+     */
+    @Synchronized
+    private fun handleShowdown() {
+        Log.i(TAG, "=== SHOWDOWN ===")
+        
+        val activePlayers = seatPlayers.values.filter { !it.folded }
+        if (activePlayers.isEmpty()) {
+            Log.e(TAG, "Showdown: нет активных игроков!")
+            return
+        }
+        
+        // Один игрок - автоматическая победа (не должно случиться здесь, но на всякий случай)
+        if (activePlayers.size == 1) {
+            endHandAndAwardPot(activePlayers[0].seat)
+            broadcastTableState()
+            return
+        }
+        
+        // Формируем side pots
+        val pots = buildSidePots()
+        if (pots.isEmpty()) {
+            Log.w(TAG, "Showdown: пустой список pots, используем currentPot")
+            // Fallback: весь pot одному победителю
+            val showdownPlayers = activePlayers.map { player ->
+                HandEvaluator.ShowdownPlayer(player.seat, player.name, player.cards)
+            }
+            val results = HandEvaluator.determineWinners(showdownPlayers, currentBoard)
+            if (results.isNotEmpty()) {
+                val winners = results.filter { it.isWinner }
+                val winnerSeats = winners.map { it.seat }
+                distributePotsToWinners(listOf(Pot(currentPot, winnerSeats)), results)
+            }
+            return
+        }
+        
+        // Оцениваем руки всех активных игроков
+        val showdownPlayers = activePlayers.map { player ->
+            HandEvaluator.ShowdownPlayer(player.seat, player.name, player.cards)
+        }
+        val results = HandEvaluator.determineWinners(showdownPlayers, currentBoard)
+        
+        if (results.isEmpty()) {
+            Log.e(TAG, "Showdown: не удалось оценить руки!")
+            return
+        }
+        
+        // Логируем результаты
+        for (result in results) {
+            val winnerMark = if (result.isWinner) "🏆 WINNER" else ""
+            Log.i(TAG, "Seat ${result.seat} (${result.playerName}): ${result.handResult.description} $winnerMark")
+        }
+        
+        // Распределяем каждый pot среди eligible победителей
+        distributePotsToWinners(pots, results)
+        
+        // Переход к WAITING
+        currentStage = "SHOWDOWN"
+        broadcastTableState()
+        
+        // Через небольшую задержку сбрасываем состояние для новой раздачи
+        scope.launch {
+            kotlinx.coroutines.delay(3000) // 3 секунды показываем результаты
+            resetForNewHand()
+            broadcastTableState()
+        }
+    }
+    
+    private fun distributePotsToWinners(pots: List<Pot>, results: List<HandEvaluator.ShowdownResult>) {
+        for (pot in pots) {
+            // Находим победителей среди eligible игроков этого pot
+            val eligibleResults = results.filter { it.seat in pot.eligibleSeats }
+            if (eligibleResults.isEmpty()) continue
+            
+            val bestHand = eligibleResults.maxByOrNull { it.handResult }?.handResult ?: continue
+            val potWinners = eligibleResults.filter { it.handResult.compareTo(bestHand) == 0 }
+            
+            if (potWinners.isEmpty()) continue
+            
+            // Делим pot между победителями
+            val sharePerWinner = pot.amount / potWinners.size
+            val remainder = pot.amount % potWinners.size
+            
+            for ((index, winner) in potWinners.withIndex()) {
+                val player = seatPlayers[winner.seat] ?: continue
+                val bonus = if (index == 0) remainder else 0 // Остаток первому победителю
+                val winnings = sharePerWinner + bonus
+                
+                seatPlayers[winner.seat] = player.copy(stack = player.stack + winnings)
+                Log.i(TAG, "🏆 ${winner.playerName} (Seat ${winner.seat}) выигрывает $winnings из pot (${winner.handResult.description})")
+            }
+        }
+    }
+    
+    private fun resetForNewHand() {
+        Log.i(TAG, "--- СБРОС ДЛЯ НОВОЙ РАЗДАЧИ ---")
+        currentStage = "WAITING"
+        currentPot = 0
+        currentToCall = 0
+        currentActiveSeat = -1
+        lastAggressorSeat = -1
+        lastRaiseSize = 0
+        defaultRoundClosingPlayer = -1
+        aggressiveActionOccurredThisRound = false
+        currentBoard.clear()
+        sidePots.clear()
+        playerHasActed.clear()
+        
+        // Сбрасываем состояние игроков
+        seatPlayers.forEach { (seat, player) ->
+            seatPlayers[seat] = player.copy(
+                cards = emptyList(),
+                folded = false,
+                bet = 0,
+                allIn = false,
+                totalPutInPot = 0
+            )
+        }
     }
     
     /**

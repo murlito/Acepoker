@@ -30,6 +30,7 @@ import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
@@ -1349,7 +1350,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     badgeView.visibility = View.VISIBLE
                     val nameTextView = badgeView.findViewById<TextView>(R.id.tvName)
                     val stackTextView = badgeView.findViewById<TextView>(R.id.tvStack)
-                    val timerText = try { badgeView.findViewById<TextView>(R.id.tvTimer) } catch (e: Exception) { null }
+                    val timerProgress = try { badgeView.findViewById<ProgressBar>(R.id.timerProgress) } catch (e: Exception) { null }
                     val roleIndicator = try { badgeView.findViewById<TextView>(R.id.tvRoleIndicator) } catch (e: Exception) { null }
                     nameTextView?.text = player.name
                     stackTextView?.let {
@@ -1403,45 +1404,36 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     val targetAlpha: Float
                     if (isHandInProgress && player.seat == activeSeat) {
                         targetAlpha = 1.0f
-                        timerText?.visibility = View.VISIBLE
+                        timerProgress?.visibility = View.VISIBLE
                         
-                        // Таймер запускается ТОЛЬКО если:
-                        // 1. Это НЕ наш ход (player.seat != mySeat) - запускаем таймер сразу
-                        // 2. Это НАШ ход (player.seat == mySeat) - запускаем таймер ТОЛЬКО после сканирования карт
                         val isOurTurn = (player.seat == mySeat)
-                        // ВАЖНО: Проверяем что lastScannedStage установлен (не null) - это значит карты отсканированы для ТЕКУЩЕЙ руки
-                        // НЕ проверяем конкретный stage, потому что stage меняется (PREFLOP→FLOP→TURN→RIVER)
                         val haveScannedCards = (detectedPocket.size >= 2) && (lastScannedStage != null)
                         
                         if (!isOurTurn) {
-                            // Ход другого игрока - запускаем таймер сразу
                             if (playerTimer == null) {
                                 Log.d(DEBUG_TAG, "⏱️ Таймер: ход игрока seat=${player.seat} (НЕ наш ход)")
-                                startPlayerTimer(timerText)
+                                startPlayerTimer(timerProgress)
                             }
                         } else if (haveScannedCards) {
-                            // Наш ход И карты отсканированы - запускаем таймер
                             if (playerTimer == null) {
-                                Log.d(DEBUG_TAG, "⏱️ Таймер: НАШ ход, карты отсканированы (cards=${detectedPocket.size}, scannedStage=${lastScannedStage})")
-                                startPlayerTimer(timerText)
+                                Log.d(DEBUG_TAG, "⏱️ Таймер: НАШ ход, карты отсканированы")
+                                startPlayerTimer(timerProgress)
                             }
                         } else {
-                            // Наш ход НО карты ещё не отсканированы - НЕ запускаем таймер
-                            // ВАЖНО: Останавливаем таймер если он почему-то запущен
                             if (playerTimer != null) {
                                 Log.d(DEBUG_TAG, "⏹️ ОСТАНАВЛИВАЕМ таймер - карты НЕ отсканированы!")
                                 stopPlayerTimer()
                             }
-                            Log.d(DEBUG_TAG, "⏸️ Таймер НЕ запущен: НАШ ход, карты НЕ отсканированы (cards=${detectedPocket.size}/2, scannedStage=${lastScannedStage})")
+                            timerProgress?.progress = 100
                         }
                         
                         pulseAnimation?.let { badgeView.startAnimation(it) }
                     } else if (isHandInProgress && player.folded) {
                         targetAlpha = 0.4f
-                        timerText?.visibility = View.GONE
+                        timerProgress?.visibility = View.GONE
                     } else {
                         targetAlpha = 1.0f
-                        timerText?.visibility = View.GONE
+                        timerProgress?.visibility = View.GONE
                     }
                     if (badgeView.alpha != targetAlpha) {
                         badgeView.animate().alpha(targetAlpha).setDuration(150).start()
@@ -1517,17 +1509,19 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     // =================== КОНЕЦ ИЗМЕНЕНИЯ ===================
 
 
-    // =================== ИСПРАВЛЕНИЕ: Авто-фолд по таймеру ===================
-    private fun startPlayerTimer(timerTextView: TextView?) {
-        if (timerTextView == null) return
+    private fun startPlayerTimer(progressBar: ProgressBar?) {
+        if (progressBar == null) return
         stopPlayerTimer()
-        playerTimer = object : CountDownTimer(30000, 1000) {
+        progressBar.max = 100
+        progressBar.progress = 100
+        
+        playerTimer = object : CountDownTimer(30000, 100) {
             override fun onTick(millisUntilFinished: Long) {
-                timerTextView.text = (millisUntilFinished / 1000).toString()
+                val progress = ((millisUntilFinished.toFloat() / 30000f) * 100).toInt()
+                progressBar.progress = progress
             }
             override fun onFinish() {
-                timerTextView.text = "0"
-                // --- ДОБАВЛЕНО: Отправляем FOLD, если мы все еще активный игрок ---
+                progressBar.progress = 0
                 if (ivActionBlock.visibility == View.VISIBLE && (lastState?.activeSeat == mySeat)) {
                     Log.i(DEBUG_TAG, "Таймер вышел! Отправка auto-fold.")
                     client?.fold()
@@ -1535,7 +1529,6 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             }
         }.start()
     }
-    // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
 
 
     private fun stopPlayerTimer() {
