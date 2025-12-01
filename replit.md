@@ -18,6 +18,16 @@ Web-based online multiplayer poker where players can play with each other over t
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
+- **Showdown Card Fix**: Own cards now display correctly from camera scanner
+  - Uses detectedPocket (scanned cards) for local player instead of server virtual cards
+  - Other players' cards still come from server as expected
+- **Slider Always Resets**: Slider resets to minimum on every turn
+  - currentRaiseAmount resets to minBetAmount
+  - Raise mode disabled and slider hidden
+  - Prevents accidental large bets from previous turn
+- **Bet Limit Enforcement**: Maximum bet strictly limited to player's stack
+  - maxBetAmount = me.stack + myBet (stack + current bet)
+  - updateRaiseAmount() clamps value with coerceIn()
 - **Card Deal Animation**: Cards fly from center to player positions
   - animateDealHoleCards() triggers on PREFLOP start
   - Each card animated with delay (80ms between cards)
