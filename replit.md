@@ -18,7 +18,13 @@ Web-based online multiplayer poker where players can play with each other over t
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
+- **Badge Cards Match Scanned Cards**: Fixed mismatch between badge and bottom-right display
+  - Badge now shows scanned cards (detectedPocket) for local player during gameplay
+  - Previously showed card backs for all players, now shows actual scanned cards for self
+  - Other players still show card backs as expected
 - **Check-Check Loop Fix**: Fixed infinite loop when players both CHECK
+  - Added playerHasActed.clear() in ALL deal functions (dealFlop/Turn/River with and without params)
+  - Added player.bet reset to 0 for each new street
   - Added safeguard in handlePlayerAction to detect when all players have acted
   - When next player already acted + matched bet + no aggression → round ends
   - Prevents check-check-check infinite cycling on FLOP/TURN/RIVER
