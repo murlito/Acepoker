@@ -17,6 +17,13 @@ Web-based online multiplayer poker where players can play with each other over t
 - Language: Russian (Русский)
 - Communication: Clear, non-technical explanations
 
+## Recent Changes (December 2025)
+- **Texas Hold'em Logic Alignment**: Complete poker betting logic aligned with official rules
+  - BET action only when currentBet = 0, RAISE only when currentBet > 0
+  - betThisRound (player.bet) correctly resets on FLOP/TURN/RIVER transitions
+  - totalPutInPot tracks cumulative contributions for side pot calculations
+  - buildSidePots() function ready (awaiting hand evaluator for showdown integration)
+
 ## System Architecture
 
 ### UI/UX Decisions
