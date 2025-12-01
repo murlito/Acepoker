@@ -160,6 +160,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private var currentDealerSeat: Int = -1
     // ---------------------------------------------
     
+    // --- ПЕРЕМЕННЫЕ ДЛЯ АНИМАЦИИ КАРТ ---
+    private var lastShownBoardSize = 0  // Для анимации переворота community cards
+    private var dealAnimationInProgress = false  // Для анимации раздачи
+    // ---------------------------------------------
+    
     // --- USB QR SCANNER VARIABLES ---
     private lateinit var cameraContainer: View
     private lateinit var cameraPreview: android.view.TextureView
@@ -1074,24 +1079,75 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     }
 
     private fun updateCommunityCards(state: NetState) {
-        // --- ИСПРАВЛЕНИЕ: (Шаг 4) ---
-        // Эта функция должна показывать общие карты (Флоп, Терн, Ривер)
-        Log.d(DEBUG_TAG, "Updating community cards: ${state.board}")
-        communityContainer.visibility = if (state.board.isNotEmpty()) View.VISIBLE else View.INVISIBLE
-
+        Log.d(DEBUG_TAG, "Updating community cards: ${state.board}, lastShownBoardSize=$lastShownBoardSize")
+        
+        // Сброс при новой раздаче (stage = WAITING или пустой board)
+        if (state.stage == "WAITING" || state.board.isEmpty()) {
+            lastShownBoardSize = 0
+            communityContainer.visibility = View.INVISIBLE
+            communityCardViews.forEach { it?.visibility = View.INVISIBLE }
+            return
+        }
+        
+        communityContainer.visibility = View.VISIBLE
+        val currentBoardSize = state.board.size
+        
         communityCardViews.forEachIndexed { index, imageView ->
             if (imageView == null) return@forEachIndexed
 
-            if (index < state.board.size) {
-                // Есть карта для этого ImageView
-                imageView.setImageResource(resolveCardRes(state.board[index]))
-                imageView.visibility = View.VISIBLE
+            if (index < currentBoardSize) {
+                val cardCode = state.board[index]
+                
+                if (index >= lastShownBoardSize) {
+                    // НОВАЯ карта - анимация переворота с задержкой
+                    val delayMs = (index - lastShownBoardSize) * 200L  // 200ms между картами
+                    animateCommunityCardFlip(imageView, cardCode, delayMs)
+                    Log.d(DEBUG_TAG, "🃏 Flip animation for card $index: $cardCode, delay=${delayMs}ms")
+                } else {
+                    // Уже показанная карта - просто убедиться что видна
+                    imageView.setImageResource(resolveCardRes(cardCode))
+                    imageView.visibility = View.VISIBLE
+                }
             } else {
-                // Нет карты, прячем ImageView
                 imageView.visibility = View.INVISIBLE
             }
         }
-        // --- КОНЕЦ ИСПРАВЛЕНИЯ ---
+        
+        lastShownBoardSize = currentBoardSize
+    }
+    
+    private fun animateCommunityCardFlip(imageView: ImageView, cardCode: String, delayMs: Long) {
+        // Сначала показываем рубашку
+        imageView.setImageResource(R.drawable.card_back)
+        imageView.visibility = View.VISIBLE
+        imageView.alpha = 0f
+        imageView.scaleX = 0.5f
+        imageView.scaleY = 0.5f
+        imageView.rotationY = 0f
+        
+        // Анимация появления карты (slide in + scale)
+        imageView.animate()
+            .alpha(1f)
+            .scaleX(1f)
+            .scaleY(1f)
+            .setDuration(150)
+            .setStartDelay(delayMs)
+            .withEndAction {
+                // Затем анимация переворота
+                imageView.animate()
+                    .rotationY(90f)
+                    .setDuration(150)
+                    .withEndAction {
+                        // Меняем изображение на карту
+                        imageView.setImageResource(resolveCardRes(cardCode))
+                        imageView.rotationY = -90f
+                        // Завершаем переворот
+                        imageView.animate()
+                            .rotationY(0f)
+                            .setDuration(150)
+                            .start()
+                    }.start()
+            }.start()
     }
     private fun storeInitialCardPositions() { /* ... код без изменений ... */ }
     private fun storePlayerHoleCardPositions() { /* ... код без изменений ... */ }
