@@ -309,13 +309,15 @@
 
     <LinearLayout
         android:id="@+id/joinRequestPanel"
-        android:layout_width="wrap_content"
+        android:layout_width="360dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:gravity="center"
-        android:padding="16dp"
-        android:background="@drawable/dialog_background_rounded"
-        android:elevation="8dp"
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="28dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="20dp"
+        android:background="@drawable/join_dialog_background"
+        android:elevation="16dp"
         android:visibility="gone"
         tools:visibility="visible"
         app:layout_constraintTop_toTopOf="parent"
@@ -323,43 +325,120 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <TextView android:id="@+id/tvRequestInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@android:color/black" android:textSize="16sp" android:textStyle="bold" android:layout_marginBottom="12dp" tools:text="Player 'Alex' (1000) wants to join..." />
-        
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="12dp">
+        <FrameLayout
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/player_avatar_circle">
             
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Stack Amount: "
-                android:textColor="@android:color/black"
-                android:textSize="14sp"
-                android:textStyle="bold"/>
-            
-            <EditText
-                android:id="@+id/etStackAmount"
-                android:layout_width="120dp"
-                android:layout_height="wrap_content"
-                android:hint="e.g. 1000"
-                android:inputType="number"
-                android:textSize="14sp"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
-                android:background="@android:drawable/editbox_background"
-                android:layout_marginStart="8dp"/>
-        </LinearLayout>
-        
-        <LinearLayout
+                android:id="@+id/tvPlayerInitial"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="F"
+                android:textColor="#D4AF37"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"/>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvRequestTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:layout_marginTop="16dp"
+            android:text="NEW PLAYER"
+            android:textColor="#D4AF37"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.15"/>
+
+        <TextView 
+            android:id="@+id/tvRequestInfo" 
+            android:layout_width="wrap_content" 
+            android:layout_height="wrap_content" 
+            android:layout_marginTop="4dp"
+            android:textColor="#FFFFFF" 
+            android:textSize="18sp" 
+            android:textStyle="bold"
+            android:gravity="center"
+            tools:text="Player 'Alex' wants to join"/>
+
+        <TextView 
+            android:id="@+id/tvWaitingCount" 
+            android:layout_width="wrap_content" 
+            android:layout_height="wrap_content" 
+            android:layout_marginTop="4dp"
+            android:textColor="#8888AA" 
+            android:textSize="13sp"
+            tools:text="0 more waiting"/>
+        
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="16dp"
+            android:background="#3D3D5C"/>
+        
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="STARTING STACK"
+            android:textColor="#8888AA"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1"/>
+        
+        <EditText
+            android:id="@+id/etStackAmount"
+            android:layout_width="180dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="1000"
+            android:inputType="number"
+            android:textSize="24sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textAlignment="center"
+            android:gravity="center"
+            android:background="@drawable/join_input_background"
+            android:textCursorDrawable="@null"/>
+        
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="24dp">
             
-            <Button android:id="@+id/btnApprove" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Approve" android:textAllCaps="false" android:backgroundTint="#4CAF50" android:layout_marginEnd="8dp"/>
-            <Button android:id="@+id/btnReject" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Reject" android:textAllCaps="false" android:backgroundTint="#F44336"/>
+            <Button 
+                android:id="@+id/btnReject" 
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="52dp" 
+                android:text="REJECT" 
+                android:textAllCaps="true"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05"
+                android:background="@drawable/btn_reject_poker"
+                android:layout_marginEnd="8dp"
+                android:stateListAnimator="@null"/>
+
+            <Button 
+                android:id="@+id/btnApprove" 
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="52dp" 
+                android:text="APPROVE" 
+                android:textAllCaps="true"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05"
+                android:background="@drawable/btn_approve_poker"
+                android:layout_marginStart="8dp"
+                android:stateListAnimator="@null"/>
         </LinearLayout>
     </LinearLayout>
 

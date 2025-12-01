@@ -53,6 +53,8 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     // join panel
     private lateinit var joinPanel: View
     private lateinit var tvRequestInfoView: TextView
+    private lateinit var tvPlayerInitial: TextView
+    private lateinit var tvWaitingCount: TextView
     private lateinit var etStackAmount: android.widget.EditText
     private lateinit var btnApproveView: Button
     private lateinit var btnRejectView: Button
@@ -130,6 +132,8 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         // join panel
         joinPanel         = findViewById(R.id.joinRequestPanel)
         tvRequestInfoView = findViewById(R.id.tvRequestInfo)
+        tvPlayerInitial   = findViewById(R.id.tvPlayerInitial)
+        tvWaitingCount    = findViewById(R.id.tvWaitingCount)
         etStackAmount     = findViewById(R.id.etStackAmount)
         btnApproveView    = findViewById(R.id.btnApprove)
         btnRejectView     = findViewById(R.id.btnReject)
@@ -324,12 +328,19 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         } else {
             // Берём следующий запрос из очереди
             currentRequest = pendingQueue.removeFirst()
+            val playerName = currentRequest?.name ?: "Unknown"
             val requestedStack = currentRequest?.stack ?: 1000
-            tvRequestInfoView.text = "Player '${currentRequest?.name}' ($requestedStack) wants to join... (${pendingQueue.size} more waiting)"
+            val waitingCount = pendingQueue.size
+            
+            // Заполняем новый дизайн
+            tvPlayerInitial.text = playerName.firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+            tvRequestInfoView.text = playerName
+            tvWaitingCount.text = if (waitingCount > 0) "$waitingCount more waiting" else ""
+            tvWaitingCount.visibility = if (waitingCount > 0) View.VISIBLE else View.GONE
             etStackAmount.setText(requestedStack.toString())
+            
             joinPanel.visibility = View.VISIBLE
-            Log.d(TAG, "👀 Показываем запрос от ${currentRequest?.name}, осталось в очереди: ${pendingQueue.size}")
-            Log.d(TAG, "👀 Показываем запрос от ${currentRequest?.name}, осталось в очереди: ${pendingQueue.size}")
+            Log.d(TAG, "👀 Показываем запрос от $playerName, осталось в очереди: $waitingCount")
         }
     }
 
