@@ -1867,8 +1867,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         
         // ВАЖНО: Ищем tvBetAmount и ivChip РЕКУРСИВНО в дочерних элементах
         // При использовании <include> структура: FrameLayout -> FrameLayout -> views
-        val tvBetAmount = findViewByIdRecursive<TextView>(container, R.id.tvBetAmount)
-        val ivChip = findViewByIdRecursive<ImageView>(container, R.id.ivChip)
+        val tvBetAmount = findViewByIdRecursive(container, R.id.tvBetAmount, TextView::class.java)
+        val ivChip = findViewByIdRecursive(container, R.id.ivChip, ImageView::class.java)
         
         if (tvBetAmount == null) {
             Log.e(DEBUG_TAG, "💰 ОШИБКА: tvBetAmount НЕ НАЙДЕН в контейнере $viewSeat!")
@@ -1904,15 +1904,16 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     }
     
     // Рекурсивный поиск view по ID (для вложенных include layouts)
-    private inline fun <reified T : View> findViewByIdRecursive(parent: View, id: Int): T? {
-        val direct = parent.findViewById<T>(id)
-        if (direct != null) return direct
+    @Suppress("UNCHECKED_CAST")
+    private fun <T : View> findViewByIdRecursive(parent: View, id: Int, clazz: Class<T>): T? {
+        val direct = parent.findViewById<View>(id)
+        if (direct != null && clazz.isInstance(direct)) return direct as T
         
         // Если не найдено напрямую, ищем в дочерних ViewGroup
         if (parent is ViewGroup) {
             for (i in 0 until parent.childCount) {
                 val child = parent.getChildAt(i)
-                val found = findViewByIdRecursive<T>(child, id)
+                val found = findViewByIdRecursive(child, id, clazz)
                 if (found != null) return found
             }
         }
