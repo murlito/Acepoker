@@ -433,8 +433,47 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                     Log.w(TAG, "Игрок $seat: CHECK недопустим (ToCall=$currentToCall > Bet=${player.bet}). Требуется Call или Fold.")
                     return // Игнорируем недопустимое действие
                 }
-                // Check = Call(0)
+                // Check = пропуск хода без ставки
                 Log.i(TAG, "Игрок $seat: CHECK (ToCall=$currentToCall, Bet=${player.bet})")
+            }
+            
+            "bet" -> {
+                // BET возможен ТОЛЬКО если currentToCall == 0 (никто ещё не ставил на этой улице)
+                if (currentToCall > 0) {
+                    Log.w(TAG, "Игрок $seat: BET недопустим когда currentToCall=$currentToCall. Используйте RAISE.")
+                    return
+                }
+                
+                val betAmount = action.amount
+                
+                // ВАЛИДАЦИЯ: Минимальная ставка = bigBlind
+                if (betAmount < bigBlind && betAmount < player.stack) {
+                    Log.w(TAG, "Игрок $seat: BET недопустим (сумма $betAmount < минимум $bigBlind). Требуется минимум $bigBlind или All-In.")
+                    return
+                }
+                
+                val actualBet = min(betAmount, player.stack)
+                val newStack = player.stack - actualBet
+                val isAllIn = (newStack == 0)
+                
+                seatPlayers[seat] = player.copy(
+                    bet = actualBet,
+                    stack = newStack,
+                    allIn = isAllIn,
+                    totalPutInPot = player.totalPutInPot + actualBet
+                )
+                
+                currentToCall = actualBet
+                lastRaiseSize = actualBet // Размер бета = сам бет
+                lastAggressorSeat = seat
+                aggressiveActionOccurredThisRound = true
+                playerMadeAggressiveAction = true
+                
+                if (isAllIn) {
+                    Log.i(TAG, "Игрок $seat: BET ALL-IN ($actualBet) -> Stack=0")
+                } else {
+                    Log.i(TAG, "Игрок $seat: BET $actualBet -> Stack=$newStack")
+                }
             }
             
             "call" -> {
@@ -448,7 +487,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 seatPlayers[seat] = player.copy(
                     bet = finalBet, 
                     stack = newStack,
-                    allIn = isAllIn
+                    allIn = isAllIn,
+                    totalPutInPot = player.totalPutInPot + amountToCall
                 )
                 
                 if (isAllIn) {
@@ -459,6 +499,10 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             }
             
             "raise" -> {
+                // RAISE возможен ТОЛЬКО если currentToCall > 0 (кто-то уже поставил)
+                // Если currentToCall == 0, нужно использовать BET
+                // Но на PREFLOP currentToCall = BB, так что raise всегда валиден
+                
                 val raiseAmount = action.amount // Полная сумма ставки игрока
                 
                 // ВАЛИДАЦИЯ 1: Минимальный рейз (currentToCall + размер последнего рейза или bigBlind)
@@ -476,17 +520,20 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 val finalRaiseAmount: Int
                 val finalStack: Int
                 val isAllIn: Boolean
+                val actualAmountAdded: Int
                 
                 if (raiseAmount > maxPossible) {
                     // Недостаточно фишек - автоматический All-In на всю сумму
                     finalRaiseAmount = maxPossible
                     finalStack = 0
                     isAllIn = true
+                    actualAmountAdded = player.stack
                     Log.i(TAG, "Игрок $seat: RAISE ALL-IN (попытка $raiseAmount, фактически $finalRaiseAmount) -> Stack=0")
                 } else {
                     finalRaiseAmount = raiseAmount
                     finalStack = player.stack - amountToAdd
                     isAllIn = (finalStack == 0)
+                    actualAmountAdded = amountToAdd
                     if (isAllIn) {
                         Log.i(TAG, "Игрок $seat: RAISE ALL-IN ($finalRaiseAmount) -> Stack=0")
                     } else {
@@ -497,7 +544,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 seatPlayers[seat] = player.copy(
                     bet = finalRaiseAmount, 
                     stack = finalStack,
-                    allIn = isAllIn
+                    allIn = isAllIn,
+                    totalPutInPot = player.totalPutInPot + actualAmountAdded
                 )
 
                 // --- ВАЖНО: Обновляем агрессора, размер рейза и флаг ---

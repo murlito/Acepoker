@@ -1,0 +1,520 @@
+Сделаю тебе каркас «движка» в виде state machine с понятными функциями.
+Объяснения будут по-русски, псевдокод и имена переменных — на английском (как ты любишь).
+
+1. Структуры данных
+enum Street {
+    PREFLOP,
+    FLOP,
+    TURN,
+    RIVER,
+    SHOWDOWN,
+    HAND_ENDED
+}
+
+enum PlayerActionType {
+    FOLD,
+    CHECK,
+    CALL,
+    BET,
+    RAISE,
+    ALL_IN
+}
+
+struct Player {
+    id                // unique player id
+    stack             // chips currently available
+    seatIndex         // position at table
+    inHand            // true if not folded and had chips at start of hand
+    folded            // true if player folded this hand
+    allIn             // true if player has no more chips (stack == 0) but still in showdown
+    isSittingOut      // skipped when assigning blinds, cards, etc.
+    isButton          // true if player has button this hand
+    isSmallBlind
+    isBigBlind
+
+    holeCards[2]      // private cards
+
+    betThisRound      // amount put in on current street
+    totalPutInPot     // total amount put in this hand (all streets)
+
+    // For evaluation:
+    bestHandRank      // numeric / struct from evaluateBestHand()
+}
+
+struct Pot {
+    amount            // total chips in this pot
+    eligiblePlayers   // list of player ids that can win this pot
+}
+
+struct GameState {
+    players[]         // array in seat order (0..N-1)
+    dealerIndex       // index in players[] of the button (moves each hand)
+    smallBlindSize
+    bigBlindSize
+    anteSize          // 0 if no antes
+
+    street            // current Street enum
+    currentBet        // max bet amount on this street
+    pot               // total chips (sum of all pots)
+    pots[]            // main + side pots (for showdown)
+    currentPlayerIdx  // who's turn it is now (-1 if not in betting round)
+
+    boardCards[]      // 0..5 community cards
+    deck              // whatever representation you use for deck/cards
+}
+
+2. Главный цикл игры
+function gameLoop(gameState):
+    while gameShouldContinue():
+        startNewHand(gameState)
+        playHand(gameState)
+
+3. Начало новой раздачи
+function startNewHand(gameState):
+    // Move dealer button to next active player
+    gameState.dealerIndex = findNextActivePlayer(
+        gameState.players,
+        gameState.dealerIndex
+    )
+
+    resetHandPlayerStates(gameState.players)
+    resetBoardAndPots(gameState)
+
+    postAntes(gameState)
+    postBlinds(gameState)
+
+    shuffleDeck(gameState.deck)
+    dealHoleCards(gameState)
+
+    gameState.street = Street.PREFLOP
+
+    // On preflop first to act is first active player AFTER big blind
+    gameState.currentPlayerIdx = getFirstToActPreflop(gameState)
+    resetBetsForNewStreet(gameState) // sets currentBet, betThisRound[*]
+
+Вспомогательные функции
+function resetHandPlayerStates(players[]):
+    for p in players:
+        if p.isSittingOut or p.stack <= 0:
+            p.inHand   = false
+            p.folded   = true
+        else:
+            p.inHand   = true
+            p.folded   = false
+
+        p.allIn         = false
+        p.isButton      = false
+        p.isSmallBlind  = false
+        p.isBigBlind    = false
+        p.betThisRound  = 0
+        p.totalPutInPot = 0
+        p.holeCards     = empty
+
+function resetBoardAndPots(gameState):
+    gameState.boardCards = []
+    gameState.pots       = []
+    gameState.pot        = 0
+    gameState.currentBet = 0
+    gameState.currentPlayerIdx = -1
+
+4. Анте и блайнды
+function postAntes(gameState):
+    if gameState.anteSize <= 0:
+        return
+
+    for p in gameState.players:
+        if !p.inHand: 
+            continue
+        amount = min(p.stack, gameState.anteSize)
+        moveChipsFromPlayerToPot(p, gameState, amount)
+        if p.stack == 0:
+            p.allIn = true
+
+function postBlinds(gameState):
+    sbIndex = findNextActivePlayer(gameState.players, gameState.dealerIndex)
+    bbIndex = findNextActivePlayer(gameState.players, sbIndex)
+
+    sbPlayer = gameState.players[sbIndex]
+    bbPlayer = gameState.players[bbIndex]
+
+    sbPlayer.isSmallBlind = true
+    bbPlayer.isBigBlind   = true
+
+    // Small Blind
+    sbAmount = min(sbPlayer.stack, gameState.smallBlindSize)
+    moveChipsFromPlayerToPot(sbPlayer, gameState, sbAmount)
+    gameState.currentBet = sbAmount
+
+    // Big Blind
+    bbAmount = min(bbPlayer.stack, gameState.bigBlindSize)
+    moveChipsFromPlayerToPot(bbPlayer, gameState, bbAmount)
+    gameState.currentBet = max(gameState.currentBet, bbAmount)
+
+
+Перемещение фишек:
+
+function moveChipsFromPlayerToPot(player, gameState, amount):
+    amount = min(amount, player.stack)
+    player.stack         -= amount
+    player.betThisRound  += amount
+    player.totalPutInPot += amount
+    gameState.pot        += amount
+
+5. Раздача карт и выбор первого игрока
+function dealHoleCards(gameState):
+    // deal 2 cards to each player inHand == true
+    for i from 1 to 2:
+        idx = findNextActivePlayer(gameState.players, gameState.dealerIndex)
+        // start from first left of dealer, loop around
+        for count from 0 to players.length - 1:
+            p = gameState.players[idx]
+            if p.inHand:
+                p.holeCards.append(drawCard(gameState.deck))
+            idx = (idx + 1) mod players.length
+
+function getFirstToActPreflop(gameState):
+    // Normal (3+ players):
+    // First after big blind
+    // Special heads-up rules можно добавить отдельно
+    bbIndex = findBigBlindIndex(gameState.players)
+    firstIndex = findNextActivePlayer(gameState.players, bbIndex)
+    return firstIndex
+
+6. Стейт-машина розыгрыша одной раздачи
+function playHand(gameState):
+    // PREFLOP betting
+    runBettingRound(gameState)
+
+    if handEndedEarly(gameState):
+        return   // only one player left, pot already awarded
+
+    // FLOP
+    dealFlop(gameState)
+    runBettingRound(gameState)
+    if handEndedEarly(gameState):
+        return
+
+    // TURN
+    dealTurn(gameState)
+    runBettingRound(gameState)
+    if handEndedEarly(gameState):
+        return
+
+    // RIVER
+    dealRiver(gameState)
+    runBettingRound(gameState)
+    if handEndedEarly(gameState):
+        return
+
+    // SHOWDOWN
+    performShowdown(gameState)
+
+7. Переход между улицами
+function dealFlop(gameState):
+    burnCard(gameState.deck)
+    gameState.boardCards.append(drawCard(gameState.deck))
+    gameState.boardCards.append(drawCard(gameState.deck))
+    gameState.boardCards.append(drawCard(gameState.deck))
+
+    gameState.street = Street.FLOP
+    resetBetsForNewStreet(gameState)
+    gameState.currentPlayerIdx = getFirstToActPostflop(gameState)
+
+function dealTurn(gameState):
+    burnCard(gameState.deck)
+    gameState.boardCards.append(drawCard(gameState.deck))
+
+    gameState.street = Street.TURN
+    resetBetsForNewStreet(gameState)
+    gameState.currentPlayerIdx = getFirstToActPostflop(gameState)
+
+function dealRiver(gameState):
+    burnCard(gameState.deck)
+    gameState.boardCards.append(drawCard(gameState.deck))
+
+    gameState.street = Street.RIVER
+    resetBetsForNewStreet(gameState)
+    gameState.currentPlayerIdx = getFirstToActPostflop(gameState)
+
+function resetBetsForNewStreet(gameState):
+    gameState.currentBet = 0
+    for p in gameState.players:
+        p.betThisRound = 0
+
+function getFirstToActPostflop(gameState):
+    // first active player to the left of dealer
+    return findNextActivePlayer(gameState.players, gameState.dealerIndex)
+
+8. Беттинг-раунд: state machine
+function runBettingRound(gameState):
+    if countActivePlayers(gameState) <= 1:
+        endHandWithSingleWinner(gameState)
+        return
+
+    if allPlayersAllIn(gameState):
+        // nothing to do, just skip betting
+        return
+
+    bettingFinished = false
+    lastAggressorIndex = -1   // who made last bet/raise
+
+    while !bettingFinished:
+        player = gameState.players[gameState.currentPlayerIdx]
+
+        if !playerCanAct(player, gameState):
+            gameState.currentPlayerIdx = getNextPlayerIndex(gameState)
+            if bettingRoundAllRequirementsMet(gameState):
+                bettingFinished = true
+            continue
+
+        // here UI/AI must choose action for this player:
+        action, amount = getPlayerDecision(player, gameState)
+
+        applyAction(gameState, player, action, amount)
+
+        if action == BET or action == RAISE or 
+           (action == ALL_IN and amount + player.betThisRound > gameState.currentBet):
+            lastAggressorIndex = player.seatIndex
+
+        if countActivePlayers(gameState) == 1:
+            endHandWithSingleWinner(gameState)
+            return
+
+        // If someone has made a bet/raise, мы должны взять следующий индекс
+        gameState.currentPlayerIdx = getNextPlayerIndex(gameState)
+
+        if bettingRoundAllRequirementsMet(gameState):
+            bettingFinished = true
+
+9. Кто вообще может ходить
+function playerCanAct(player, gameState):
+    if !player.inHand:
+        return false
+    if player.folded:
+        return false
+    if player.allIn:
+        return false
+    // Если он уже уравнял текущую ставку, а currentBet > 0,
+    // то он может действовать только если захочет рейзить (решение за UI).
+    // Но логически ход ему всё равно даётся – просто список доступных действий ограничен.
+    return true
+
+function getNextPlayerIndex(gameState):
+    start = gameState.currentPlayerIdx
+    count = gameState.players.length
+
+    for i from 1 to count:
+        idx = (start + i) mod count
+        p = gameState.players[idx]
+        if p.inHand and !p.folded and !p.allIn:
+            return idx
+
+    return -1  // nobody to act
+
+10. Условия конца беттинг-раунда
+function bettingRoundAllRequirementsMet(gameState):
+    // 1) All active players either:
+    //    - folded
+    //    - all-in
+    //    - or have betThisRound == currentBet
+    // 2) At least one action прошёл после последнего бет/рейза или все чекнули
+
+    activeCount = 0
+    for p in gameState.players:
+        if !p.inHand or p.folded:
+            continue
+        activeCount += 1
+        if !p.allIn and p.betThisRound != gameState.currentBet:
+            return false   // этот игрок ещё должен либо колл/рейз/фолд
+
+    // Если здесь, то все либо all-in, либо уравняли, либо фолд
+    return true
+
+11. Применение действий: applyAction
+function applyAction(gameState, player, actionType, amount):
+    if actionType == PlayerActionType.FOLD:
+        player.folded = true
+        player.inHand = false
+        return
+
+    if actionType == PlayerActionType.CHECK:
+        // CHECK возможен только если player.betThisRound == currentBet
+        // и currentBet == 0 или он уже уравнял
+        // Валидацию лучше сделать до вызова.
+        return
+
+    if actionType == PlayerActionType.CALL:
+        required = gameState.currentBet - player.betThisRound
+        callAmount = min(required, player.stack)
+        moveChipsFromPlayerToPot(player, gameState, callAmount)
+        if player.stack == 0:
+            player.allIn = true
+        return
+
+    if actionType == PlayerActionType.BET:
+        // BET возможен только если currentBet == 0
+        betAmount = min(amount, player.stack)
+        moveChipsFromPlayerToPot(player, gameState, betAmount)
+        gameState.currentBet = betAmount
+        if player.stack == 0:
+            player.allIn = true
+        return
+
+    if actionType == PlayerActionType.RAISE:
+        // RAISE: newTotalBet = amount (target total betThisRound for this player)
+        // Например, если уже вложено 10, и он объявляет рейз до 50,
+        // amount = 50.
+        newTotalBet = min(amount, player.betThisRound + player.stack)
+        raiseAmount = newTotalBet - player.betThisRound
+        moveChipsFromPlayerToPot(player, gameState, raiseAmount)
+        gameState.currentBet = newTotalBet
+        if player.stack == 0:
+            player.allIn = true
+        return
+
+    if actionType == PlayerActionType.ALL_IN:
+        // All-in – ставим всё, что есть
+        allInAmount = player.stack
+        moveChipsFromPlayerToPot(player, gameState, allInAmount)
+        player.allIn = true
+        // Может быть bet/raise/call в зависимости от того,
+        // стал ли его betThisRound > currentBet
+        if player.betThisRound > gameState.currentBet:
+            gameState.currentBet = player.betThisRound
+        return
+
+
+(Валидацию минимального рейза, запрет рейза, если не хватает до минимального, ты можешь добавить отдельной функцией validateAction перед applyAction.)
+
+12. Досрочное завершение раздачи
+function countActivePlayers(gameState):
+    count = 0
+    for p in gameState.players:
+        if p.inHand and !p.folded:
+            count += 1
+    return count
+
+function handEndedEarly(gameState):
+    // true, если уже определён один победитель без шоудауна
+    return gameState.street == Street.HAND_ENDED
+
+function endHandWithSingleWinner(gameState):
+    winner = null
+    for p in gameState.players:
+        if p.inHand and !p.folded:
+            winner = p
+            break
+
+    if winner != null:
+        winner.stack += gameState.pot
+    gameState.pot    = 0
+    gameState.street = Street.HAND_ENDED
+
+13. Формирование main pot и side pots
+function buildPots(gameState):
+    activePlayers = []
+    for p in gameState.players:
+        if p.inHand and !p.folded and p.totalPutInPot > 0:
+            activePlayers.append(p)
+
+    if activePlayers.length == 0:
+        return
+
+    // sort by totalPutInPot ascending
+    sort activePlayers by p.totalPutInPot ascending
+
+    previousLevel = 0
+    remainingPlayers = copy(activePlayers)
+
+    gameState.pots = []
+
+    for i from 0 to activePlayers.length - 1:
+        level = activePlayers[i].totalPutInPot
+        if level == previousLevel:
+            continue
+
+        // формируем новый pot слой между previousLevel и level
+        potAmount = 0
+        eligible = []
+
+        for p in remainingPlayers:
+            // каждый игрок, который вложил >= level, участвует
+            if p.totalPutInPot >= level:
+                contribution = level - previousLevel
+                potAmount += contribution
+                eligible.append(p)
+
+        if potAmount > 0:
+            newPot = Pot()
+            newPot.amount = potAmount
+            newPot.eligiblePlayers = map(eligible, p -> p.id)
+            gameState.pots.append(newPot)
+
+        previousLevel = level
+        // игроки с totalPutInPot == level остаются,
+        // но логически они всё равно в списке, т.к. ещё могут быть в более высоких слоях,
+        // если кто-то вложил больше
+
+    // Проверка: сумма всех pots должна быть равна gameState.pot
+
+14. Шоудаун
+function performShowdown(gameState):
+    // 1. Определить всех игроков, которые дошли до шоудауна
+    showdownPlayers = []
+    for p in gameState.players:
+        if p.inHand and !p.folded:
+            showdownPlayers.append(p)
+
+    if showdownPlayers.length == 1:
+        // технически уже можно было завершить раньше, но на всякий случай
+        winner = showdownPlayers[0]
+        winner.stack += gameState.pot
+        gameState.pot = 0
+        gameState.street = Street.HAND_ENDED
+        return
+
+    // 2. Посчитать комбинации
+    for p in showdownPlayers:
+        p.bestHandRank = evaluateBestHand(p.holeCards, gameState.boardCards)
+        // evaluateBestHand должен вернуть сравниваемую структуру:
+        // (combinationRank, highCards[], kickers[])
+
+    // 3. Построить main/side pots
+    buildPots(gameState)
+
+    // 4. Для каждого pot найти победителя(ей)
+    for pot in gameState.pots:
+        eligible = []
+        for p in showdownPlayers:
+            if pot.eligiblePlayers.contains(p.id):
+                eligible.append(p)
+
+        if eligible.length == 0:
+            continue
+
+        // найти лучшую руку среди eligible
+        bestPlayers = []
+        bestRank = null
+
+        for p in eligible:
+            if bestRank == null or p.bestHandRank > bestRank:
+                bestRank = p.bestHandRank
+                bestPlayers = [p]
+            else if p.bestHandRank == bestRank:
+                bestPlayers.append(p)
+
+        // разделить pot.amount между bestPlayers
+        share = pot.amount div bestPlayers.length
+        remainder = pot.amount mod bestPlayers.length
+
+        for p in bestPlayers:
+            p.stack += share
+
+        // если осталась 1 фишка (remainder), отдать по правилу (например, ближайшему к дилеру слева)
+        if remainder > 0:
+            winnerForExtra = choosePlayerForExtraChip(bestPlayers, gameState.dealerIndex)
+            winnerForExtra.stack += remainder
+
+    // 5. Очистить общий pot
+    gameState.pot = 0
+    gameState.street = Street.HAND_ENDED

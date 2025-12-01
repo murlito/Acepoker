@@ -14,7 +14,8 @@ data class NetPlayer(
     val cards: List<String> = emptyList(),
     val folded: Boolean = false,
     val bet: Int = 0,
-    val allIn: Boolean = false
+    val allIn: Boolean = false,
+    val totalPutInPot: Int = 0
 )
 
 data class NetState(
@@ -86,9 +87,9 @@ object NetModels {
                         val tipId = UUID.randomUUID().toString()
                         TipRequest(id = tipId, amount = amount)
 
-                    } else if (type == "fold" || type == "call" || type == "raise" || type == "check") {
+                    } else if (type == "fold" || type == "call" || type == "raise" || type == "check" || type == "bet") {
                         // --- ЭТО ИСПРАВЛЕНИЕ ---
-                        // Клиент прислал {"type":"fold"} или {"type":"raise", "amount":50}
+                        // Клиент прислал {"type":"fold"} или {"type":"raise", "amount":50} или {"type":"bet", "amount":100}
                         // Нам нужно создать наш класс PlayerAction, где поле называется actionType
                         val amount = if (obj.has("amount")) obj.get("amount").asInt else 0
                         PlayerAction(actionType = type, amount = amount)
