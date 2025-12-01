@@ -18,6 +18,12 @@ Web-based online multiplayer poker where players can play with each other over t
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
+- **Scanned Cards Synchronization**: All players now see real scanned cards at SHOWDOWN
+  - Player app sends scanned cards to server via `scanned_cards` message after QR scan
+  - Server stores real cards in `seatPlayers[seat].cards` instead of virtual deck cards
+  - At SHOWDOWN: own cards from local `detectedPocket`, other players' cards from server
+  - HandEvaluator uses actual scanned cards for winner determination
+  - Protocol: ScannedCards message in NetModels, sendScannedCards() in PokerClient
 - **Badge Cards Match Scanned Cards**: Fixed mismatch between badge and bottom-right display
   - Badge now shows scanned cards (detectedPocket) for local player during gameplay
   - Previously showed card backs for all players, now shows actual scanned cards for self
