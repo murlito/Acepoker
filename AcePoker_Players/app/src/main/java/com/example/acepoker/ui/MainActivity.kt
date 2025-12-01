@@ -1593,11 +1593,17 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         val stage = lastState?.stage
         val isShowdown = stage == "SHOWDOWN"
         val playersByServerSeat = players.associateBy { it.seat }
+        
+        Log.d(DEBUG_TAG, "🃏 updatePlayerHoleCards: mySeat=$mySeat, detectedPocket=${detectedPocket.map { it.short() }}, stage=$stage")
 
         for (serverSeat in 0 until MAX_SEATS) {
 
             val player = playersByServerSeat[serverSeat]
             val viewSeat = mapServerSeatToViewSeat(serverSeat, mySeat)
+            
+            if (player != null) {
+                Log.d(DEBUG_TAG, "   seat $serverSeat (view=$viewSeat): ${player.name}, cards=${player.cards}, isMySeat=${serverSeat == mySeat}")
+            }
 
             val a = holeA.getOrNull(viewSeat)
             val b = holeB.getOrNull(viewSeat)
