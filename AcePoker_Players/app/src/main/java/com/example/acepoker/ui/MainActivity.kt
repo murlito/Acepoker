@@ -1606,19 +1606,38 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             val shouldShow = isHandInProgress && player != null && !player.folded
 
             if (shouldShow) {
-                if (isShowdown && player != null && player.cards.size >= 2) {
-                    // SHOWDOWN: Показываем реальные карты с анимацией переворота
-                    val cardA = player.cards[0]
-                    val cardB = player.cards[1]
+                if (isShowdown && player != null) {
+                    // SHOWDOWN: Показываем карты с анимацией переворота
+                    // Для СВОЕГО игрока используем отсканированные карты (detectedPocket)
+                    // Для других игроков используем карты от сервера
+                    val cardA: String?
+                    val cardB: String?
                     
-                    // Анимация переворота только если сейчас показана рубашка
-                    if (a.tag != cardA) {
-                        flipHoleCard(a, cardA)
-                        a.tag = cardA
+                    if (serverSeat == mySeat && detectedPocket.size >= 2) {
+                        // Свои карты - из сканера
+                        cardA = detectedPocket[0].short()
+                        cardB = detectedPocket[1].short()
+                        Log.d(DEBUG_TAG, "SHOWDOWN: Свои карты из сканера: $cardA, $cardB")
+                    } else if (player.cards.size >= 2) {
+                        // Чужие карты - от сервера
+                        cardA = player.cards[0]
+                        cardB = player.cards[1]
+                        Log.d(DEBUG_TAG, "SHOWDOWN: Карты игрока ${player.name} от сервера: $cardA, $cardB")
+                    } else {
+                        cardA = null
+                        cardB = null
                     }
-                    if (b.tag != cardB) {
-                        flipHoleCard(b, cardB)
-                        b.tag = cardB
+                    
+                    if (cardA != null && cardB != null) {
+                        // Анимация переворота только если сейчас показана рубашка
+                        if (a.tag != cardA) {
+                            flipHoleCard(a, cardA)
+                            a.tag = cardA
+                        }
+                        if (b.tag != cardB) {
+                            flipHoleCard(b, cardB)
+                            b.tag = cardB
+                        }
                     }
                 } else {
                     // Обычный режим: показываем рубашки
