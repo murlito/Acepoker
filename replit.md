@@ -18,6 +18,14 @@ Web-based online multiplayer poker where players can play with each other over t
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
+- **Card Deal Animation**: Cards fly from center to player positions
+  - animateDealHoleCards() triggers on PREFLOP start
+  - Each card animated with delay (80ms between cards)
+  - Smooth scale, rotation and position animation
+- **Community Card Flip Animation**: Flop/Turn/River cards flip dramatically
+  - Cards appear face-down then flip to reveal value
+  - Sequential 200ms delay between cards on flop
+  - 3-phase animation: scale-in → rotate 90° → change image → rotate back
 - **Hand Evaluator & Showdown**: Automatic winner determination with side pot distribution
   - HandEvaluator.kt evaluates all 10 poker hand rankings
   - handleShowdown() automatically determines winner(s) after RIVER
