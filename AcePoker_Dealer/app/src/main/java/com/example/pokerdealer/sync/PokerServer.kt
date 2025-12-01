@@ -98,6 +98,10 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     
     // --- TRACKING: Кто уже походил в текущем раунде ---
     private val playerHasActed = mutableMapOf<Int, Boolean>()
+    
+    // --- SIDE POTS ---
+    data class Pot(val amount: Int, val eligibleSeats: List<Int>)
+    private val sidePots = mutableListOf<Pot>()
 
     fun start() {
         Log.d(TAG, "Пытаюсь запустить сервер на порту $port...")
@@ -322,7 +326,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             seatPlayers[sbSeat] = sbPlayer.copy(
                 stack = sbPlayer.stack - sbAmount,
                 bet = sbAmount,
-                allIn = sbIsAllIn
+                allIn = sbIsAllIn,
+                totalPutInPot = sbPlayer.totalPutInPot + sbAmount
             )
             
             if (sbIsAllIn) {
@@ -338,7 +343,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             seatPlayers[bbSeat] = bbPlayer.copy(
                 stack = bbPlayer.stack - bbAmount,
                 bet = bbAmount,
-                allIn = bbIsAllIn
+                allIn = bbIsAllIn,
+                totalPutInPot = bbPlayer.totalPutInPot + bbAmount
             )
             
             if (bbIsAllIn) {
@@ -706,9 +712,15 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         aggressiveActionOccurredThisRound = false
         currentBoard.clear()
 
-        // Сбросим ставки и карты у всех игроков (на всякий случай)
+        // Сбросим ставки и карты у всех игроков для следующей раздачи
         seatPlayers.forEach { (seat, player) ->
-            seatPlayers[seat] = player.copy(cards = emptyList(), folded = false, bet = 0, allIn = false)
+            seatPlayers[seat] = player.copy(
+                cards = emptyList(), 
+                folded = false, 
+                bet = 0, 
+                allIn = false,
+                totalPutInPot = 0 // Сброс общей суммы за раздачу
+            )
         }
 
         // broadcastTableState() будет вызван после return из handlePlayerAction
@@ -764,21 +776,66 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             }
         }
 
-        Log.d(TAG, "Ожидание действия от дилера...")
-
-        // Сбросим 'bet' у игроков только ПОСЛЕ того, как отправим состояние дилеру
-        // чтобы дилер успел увидеть финальные ставки раунда
-        scope.launch {
-            delay(150) // Небольшая задержка
-            seatPlayers.forEach { (seat, player) ->
-                seatPlayers[seat] = player.copy(bet = 0)
-            }
-            Log.d(TAG,"Ставки ('bet') игроков обнулены для следующего раунда.")
-            // broadcastTableState() // Отправим еще раз, чтобы показать обнуленные ставки? (Опционально)
+        Log.d(TAG, "Ожидание действия от дилера (сканирование следующих карт)...")
+        // Ставки будут сброшены в startBettingRound или applyStageTransition при переходе на следующую улицу
+    }
+    
+    /**
+     * Формирует main pot и side pots на основе totalPutInPot каждого игрока.
+     * Алгоритм из документации:
+     * 1. Сортируем игроков по totalPutInPot по возрастанию
+     * 2. Идём по списку и "срезаем" слои ставок
+     * 3. Каждый слой = отдельный pot с eligible игроками
+     * 
+     * TODO: Интегрировать в showdown когда будет реализован оценщик комбинаций.
+     * Сейчас дилер вручную выбирает победителя через UI.
+     */
+    fun buildSidePots(): List<Pot> {
+        val pots = mutableListOf<Pot>()
+        
+        // Получаем активных игроков (не фолднувших) с их totalPutInPot
+        val activePlayers = seatPlayers.values
+            .filter { !it.folded && it.totalPutInPot > 0 }
+            .sortedBy { it.totalPutInPot }
+        
+        if (activePlayers.isEmpty()) {
+            Log.w(TAG, "buildSidePots: Нет активных игроков")
+            return pots
         }
+        
+        var previousLevel = 0
+        
+        for (i in activePlayers.indices) {
+            val currentLevel = activePlayers[i].totalPutInPot
+            
+            // Пропускаем если уровень такой же как предыдущий
+            if (currentLevel == previousLevel) continue
+            
+            // Считаем сумму для этого pot слоя
+            var potAmount = 0
+            val eligibleSeats = mutableListOf<Int>()
+            
+            for (player in activePlayers) {
+                if (player.totalPutInPot >= currentLevel) {
+                    // Игрок вносит разницу между уровнями
+                    potAmount += (currentLevel - previousLevel)
+                    eligibleSeats.add(player.seat)
+                }
+            }
+            
+            if (potAmount > 0) {
+                pots.add(Pot(potAmount, eligibleSeats.toList()))
+                Log.d(TAG, "buildSidePots: Pot ${pots.size} = $potAmount, eligible seats: $eligibleSeats")
+            }
+            
+            previousLevel = currentLevel
+        }
+        
+        Log.i(TAG, "buildSidePots: Сформировано ${pots.size} pot(s), total = ${pots.sumOf { it.amount }}")
+        return pots
     }
 
-private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
+    private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         if (players.isEmpty()) return -1
         
         val sortedPlayers = players.sortedBy { it.seat }
@@ -1078,6 +1135,12 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         lastRaiseSize = 0 // Сброс размера последнего рейза
         aggressiveActionOccurredThisRound = false
         
+        // --- ВАЖНО: Сброс ставок всех игроков для новой улицы ---
+        seatPlayers.forEach { (seat, player) ->
+            seatPlayers[seat] = player.copy(bet = 0)
+        }
+        Log.d(TAG, "applyStageTransition: Ставки всех игроков обнулены")
+        
         // --- ВАЖНО: Сброс трекинга "кто походил" для нового раунда ---
         playerHasActed.clear()
         
@@ -1110,6 +1173,12 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         currentToCall = 0
         lastRaiseSize = 0 // Сброс размера последнего рейза
         aggressiveActionOccurredThisRound = false
+        
+        // --- ВАЖНО: Сброс ставок всех игроков для новой улицы ---
+        seatPlayers.forEach { (seat, player) ->
+            seatPlayers[seat] = player.copy(bet = 0)
+        }
+        Log.d(TAG, "startBettingRound: Ставки всех игроков обнулены")
         
         // --- Сброс трекинга "кто походил" для нового раунда ---
         playerHasActed.clear()
@@ -1155,8 +1224,15 @@ private fun getNextActiveSeat(fromSeat: Int, players: List<NetPlayer>): Int {
         currentDeck.clear() // Очищаем старую колоду
         currentDeck.addAll(createShuffledDeck()) // Создаем и тасуем новую
 
+        // Сбрасываем все данные игроков для новой раздачи
         seatPlayers.forEach { (seat, player) ->
-            seatPlayers[seat] = player.copy(cards = emptyList(), folded = false, bet = 0, allIn = false)
+            seatPlayers[seat] = player.copy(
+                cards = emptyList(), 
+                folded = false, 
+                bet = 0, 
+                allIn = false,
+                totalPutInPot = 0 // Сброс общей суммы за раздачу
+            )
         }
     }
 
