@@ -701,20 +701,21 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 val callAmount = (state.toCall - myBet).coerceAtLeast(0)
                 minBetAmount = callAmount  // Минимум слайдера = call amount
                 
-                // Максимум = весь стек игрока + его текущая ставка
+                // Максимум = весь стек игрока (НЕ + myBet, потому что myBet уже в игре)
+                // Игрок не может ставить больше чем у него есть в стеке!
                 maxBetAmount = (me.stack + myBet).coerceAtLeast(minBetAmount.coerceAtLeast(1))
                 
-                // Устанавливаем начальную позицию слайдера на минимум (CALL/CHECK)
-                if (currentRaiseAmount < minBetAmount || currentRaiseAmount > maxBetAmount) {
-                    currentRaiseAmount = minBetAmount
-                    raiseSlider.progress = 0
-                }
+                // ВАЖНО: ВСЕГДА сбрасываем слайдер к начальному значению при КАЖДОМ ходе!
+                currentRaiseAmount = minBetAmount
+                raiseSlider.progress = 0
+                isRaiseMode = false  // Сбрасываем режим рейза
+                raiseContainer.visibility = View.GONE  // Скрываем слайдер
                 
                 // Обновляем текст кнопки (CALL/CHECK при progress==0, RAISE при progress>0)
                 updateRaiseAmount(currentRaiseAmount)
                 
                 ivActionBlock.visibility = View.VISIBLE
-                Log.d(DEBUG_TAG, "Action block shown: callAmount=$callAmount, min=$minBetAmount, max=$maxBetAmount, current=$currentRaiseAmount")
+                Log.d(DEBUG_TAG, "Action block shown: callAmount=$callAmount, min=$minBetAmount, max=$maxBetAmount, stack=${me.stack}")
             } else {
                 ivActionBlock.visibility = View.GONE
             }
