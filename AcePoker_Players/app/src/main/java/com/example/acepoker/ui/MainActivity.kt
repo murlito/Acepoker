@@ -1847,8 +1847,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
     // --- ФУНКЦИИ ДЛЯ ФИШЕК СТАВКИ ---
     private fun showBetChips(viewSeat: Int, amount: Int, badgeView: View) {
-        if (viewSeat < 0 || viewSeat >= 7) return
-        val container = betChipContainers[viewSeat] ?: return
+        if (viewSeat < 0 || viewSeat >= 7) {
+            Log.e(DEBUG_TAG, "💰 ОШИБКА: viewSeat=$viewSeat вне диапазона 0-6")
+            return
+        }
+        val container = betChipContainers[viewSeat]
+        if (container == null) {
+            Log.e(DEBUG_TAG, "💰 ОШИБКА: betChipContainers[$viewSeat] = NULL! Контейнер не найден!")
+            return
+        }
         
         // Показываем контейнер
         container.visibility = View.VISIBLE
@@ -1858,19 +1865,33 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         container.translationX = 0f
         container.translationY = 0f
         
-        // Устанавливаем сумму ставки
-        val tvBetAmount = container.findViewById<TextView>(R.id.tvBetAmount)
-        tvBetAmount?.text = amount.toString()
+        // ВАЖНО: Ищем tvBetAmount и ivChip РЕКУРСИВНО в дочерних элементах
+        // При использовании <include> структура: FrameLayout -> FrameLayout -> views
+        val tvBetAmount = findViewByIdRecursive<TextView>(container, R.id.tvBetAmount)
+        val ivChip = findViewByIdRecursive<ImageView>(container, R.id.ivChip)
         
-        // Выбираем подходящую фишку по сумме
-        val ivChip = container.findViewById<ImageView>(R.id.ivChip)
-        val chipDrawable = when {
-            amount >= 100 -> R.drawable.chip_100
-            amount >= 25 -> R.drawable.chip_25
-            amount >= 5 -> R.drawable.chip_5
-            else -> R.drawable.chip_1
+        if (tvBetAmount == null) {
+            Log.e(DEBUG_TAG, "💰 ОШИБКА: tvBetAmount НЕ НАЙДЕН в контейнере $viewSeat!")
+        } else {
+            tvBetAmount.text = amount.toString()
+            tvBetAmount.visibility = View.VISIBLE
+            Log.d(DEBUG_TAG, "💰 tvBetAmount установлен: $amount")
         }
-        ivChip?.setImageResource(chipDrawable)
+        
+        if (ivChip == null) {
+            Log.e(DEBUG_TAG, "💰 ОШИБКА: ivChip НЕ НАЙДЕН в контейнере $viewSeat!")
+        } else {
+            // Выбираем подходящую фишку по сумме
+            val chipDrawable = when {
+                amount >= 100 -> R.drawable.chip_100
+                amount >= 25 -> R.drawable.chip_25
+                amount >= 5 -> R.drawable.chip_5
+                else -> R.drawable.chip_1
+            }
+            ivChip.setImageResource(chipDrawable)
+            ivChip.visibility = View.VISIBLE
+            Log.d(DEBUG_TAG, "💰 ivChip установлен: drawable для $amount")
+        }
         
         // Сохраняем для анимации
         if (!currentBetChipViews.containsKey(viewSeat)) {
@@ -1879,7 +1900,23 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         currentBetChipViews[viewSeat]?.clear()
         currentBetChipViews[viewSeat]?.add(container)
         
-        Log.d(DEBUG_TAG, "💰 Показана фишка ставки: seat=$viewSeat, amount=$amount")
+        Log.d(DEBUG_TAG, "💰 Показана фишка ставки: seat=$viewSeat, amount=$amount, tvBetAmount=${tvBetAmount != null}, ivChip=${ivChip != null}")
+    }
+    
+    // Рекурсивный поиск view по ID (для вложенных include layouts)
+    private inline fun <reified T : View> findViewByIdRecursive(parent: View, id: Int): T? {
+        val direct = parent.findViewById<T>(id)
+        if (direct != null) return direct
+        
+        // Если не найдено напрямую, ищем в дочерних ViewGroup
+        if (parent is ViewGroup) {
+            for (i in 0 until parent.childCount) {
+                val child = parent.getChildAt(i)
+                val found = findViewByIdRecursive<T>(child, id)
+                if (found != null) return found
+            }
+        }
+        return null
     }
     
     private fun clearBetChips(viewSeat: Int) {
