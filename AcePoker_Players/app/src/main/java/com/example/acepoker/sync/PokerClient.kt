@@ -184,6 +184,23 @@ class PokerClient(
         sendJson(json)
     }
 
+    /**
+     * Отправляет отсканированные карты на сервер.
+     * Карты передаются в формате "Ah", "Kd", "2c" и т.д.
+     */
+    fun sendScannedCards(cards: List<String>) {
+        Log.d(TAG, "--- INSIDE PokerClient.sendScannedCards(cards=$cards) ---")
+        if (cards.size < 2) {
+            Log.w(TAG, "Need at least 2 cards, got ${cards.size}")
+            return
+        }
+        val cardsArray = org.json.JSONArray(cards.take(2))
+        val json = JSONObject()
+            .put("type", "scanned_cards")
+            .put("cards", cardsArray)
+        sendJson(json)
+    }
+
     fun disconnect() {
         try { socket?.close() } catch (_: Throwable) {}
         job?.cancel()
