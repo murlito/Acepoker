@@ -247,6 +247,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             
                             Log.d(DEBUG_TAG, "✅ Background scan: обе карты ${cards[0].short()}, ${cards[1].short()}")
                             
+                            // ОТПРАВЛЯЕМ ОТСКАНИРОВАННЫЕ КАРТЫ НА СЕРВЕР
+                            // Сервер сохранит их и передаст всем при SHOWDOWN
+                            val cardCodes = cards.take(2).map { it.short() }
+                            client?.sendScannedCards(cardCodes)
+                            Log.d(DEBUG_TAG, "📤 Отправлены карты на сервер: $cardCodes")
+                            
                             // КРИТИЧНО: Показываем РУБАШКИ в pocketContainer
                             // Игрок сможет открыть карты через touch-and-hold
                             ivPocketA_image.setImageResource(R.drawable.card_back)
