@@ -1589,6 +1589,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     // ===============================================
 
     private fun updatePlayerHoleCards(players: List<NetPlayer>, isHandInProgress: Boolean) {
+        val stage = lastState?.stage
+        val isShowdown = stage == "SHOWDOWN"
         val playersByServerSeat = players.associateBy { it.seat }
 
         for (serverSeat in 0 until MAX_SEATS) {
@@ -1596,19 +1598,35 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             val player = playersByServerSeat[serverSeat]
             val viewSeat = mapServerSeatToViewSeat(serverSeat, mySeat)
 
-            val a = holeA.getOrNull(viewSeat) // <-- Используем getOrNull
-            val b = holeB.getOrNull(viewSeat) // <-- Используем getOrNull
-            if (a == null || b == null) continue // View не найдено
+            val a = holeA.getOrNull(viewSeat)
+            val b = holeB.getOrNull(viewSeat)
+            if (a == null || b == null) continue
 
             // Определяем, должны ли карты быть видны
             val shouldShow = isHandInProgress && player != null && !player.folded
 
             if (shouldShow) {
-
-                // ВАЖНО: На badge ВСЕГДА показываем РУБАШКИ (даже для локального игрока)
-                // Открытые карты игрок видит только в большом pocketContainer внизу экрана
-                a.setImageResource(R.drawable.card_back)
-                b.setImageResource(R.drawable.card_back)
+                if (isShowdown && player != null && player.cards.size >= 2) {
+                    // SHOWDOWN: Показываем реальные карты с анимацией переворота
+                    val cardA = player.cards[0]
+                    val cardB = player.cards[1]
+                    
+                    // Анимация переворота только если сейчас показана рубашка
+                    if (a.tag != cardA) {
+                        flipHoleCard(a, cardA)
+                        a.tag = cardA
+                    }
+                    if (b.tag != cardB) {
+                        flipHoleCard(b, cardB)
+                        b.tag = cardB
+                    }
+                } else {
+                    // Обычный режим: показываем рубашки
+                    a.setImageResource(R.drawable.card_back)
+                    b.setImageResource(R.drawable.card_back)
+                    a.tag = null
+                    b.tag = null
+                }
 
                 a.visibility = View.VISIBLE
                 b.visibility = View.VISIBLE
@@ -1616,8 +1634,25 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 // Прячем карты
                 a.visibility = View.INVISIBLE
                 b.visibility = View.INVISIBLE
+                a.tag = null
+                b.tag = null
             }
         }
+    }
+    
+    private fun flipHoleCard(imageView: ImageView, cardCode: String) {
+        // Анимация переворота карты на бейдже
+        imageView.animate()
+            .rotationY(90f)
+            .setDuration(150)
+            .withEndAction {
+                imageView.setImageResource(resolveCardRes(cardCode))
+                imageView.rotationY = -90f
+                imageView.animate()
+                    .rotationY(0f)
+                    .setDuration(150)
+                    .start()
+            }.start()
     }
 
     private fun hideAllHoleCards() {

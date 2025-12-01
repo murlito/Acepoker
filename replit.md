@@ -26,6 +26,10 @@ Web-based online multiplayer poker where players can play with each other over t
   - Cards appear face-down then flip to reveal value
   - Sequential 200ms delay between cards on flop
   - 3-phase animation: scale-in → rotate 90° → change image → rotate back
+- **Showdown Card Reveal**: Player hole cards flip open at showdown
+  - Cards on badges flip to reveal actual values
+  - Uses flipHoleCard() animation (150ms rotate each direction)
+  - Shows for 3 seconds before next hand starts
 - **Hand Evaluator & Showdown**: Automatic winner determination with side pot distribution
   - HandEvaluator.kt evaluates all 10 poker hand rankings
   - handleShowdown() automatically determines winner(s) after RIVER
