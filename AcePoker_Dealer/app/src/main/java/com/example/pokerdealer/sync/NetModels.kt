@@ -40,6 +40,9 @@ data class HoleCards(val handId: String, val cards: List<String>)
 data class CommunityCards(val handId: String, val stage: String, val cards: List<String>)
 data class PlayerAction(val actionType: String, val amount: Int = 0)
 
+// Игрок отправляет отсканированные карты на сервер
+data class ScannedCards(val cards: List<String>)
+
 data class AddStackRequest(val id: String, val amount: Int)
 data class AddStackApproval(val approved: Boolean, val newStack: Int)
 data class StackUpdated(val seat: Int, val playerName: String, val newStack: Int, val addedAmount: Int, val initiator: String)
@@ -93,6 +96,12 @@ object NetModels {
                         // Нам нужно создать наш класс PlayerAction, где поле называется actionType
                         val amount = if (obj.has("amount")) obj.get("amount").asInt else 0
                         PlayerAction(actionType = type, amount = amount)
+
+                    } else if (type == "scanned_cards") {
+                        // Игрок отсканировал карты и отправляет их на сервер
+                        val cardsArray = obj.getAsJsonArray("cards")
+                        val cards = cardsArray.map { it.asString }
+                        ScannedCards(cards = cards)
 
                     } else {
                         // Неизвестный "type"
