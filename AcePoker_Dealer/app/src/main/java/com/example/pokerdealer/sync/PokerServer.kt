@@ -1056,11 +1056,23 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         currentBoard.add(drawCard()) // Карта 3
         Log.i(TAG, "Карты на флопе: $currentBoard")
 
+        // --- ВАЖНО: Сброс ставок для новой улицы ---
+        seatPlayers.forEach { (seat, player) ->
+            seatPlayers[seat] = player.copy(bet = 0)
+        }
+        
         currentToCall = 0
-        aggressiveActionOccurredThisRound = false // <-- СБРОС ФЛАГА
+        aggressiveActionOccurredThisRound = false
+        
+        // --- ВАЖНО: Сброс playerHasActed для нового раунда ---
+        playerHasActed.clear()
+        
         val activePlayers = seatPlayers.values.toList()
             .filter { !it.folded && it.stack > 0 }
             .sortedBy { it.seat }
+        
+        activePlayers.forEach { playerHasActed[it.seat] = false }
+        Log.d(TAG, "dealFlop: playerHasActed сброшен: $playerHasActed")
 
         currentActiveSeat = findFirstPlayerToAct(activePlayers)
         if (currentActiveSeat == -1) {
@@ -1086,11 +1098,23 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         currentBoard.add(drawCard()) // Карта 4
         Log.i(TAG, "Карта на тёрне: ${currentBoard.last()}")
 
+        // --- ВАЖНО: Сброс ставок для новой улицы ---
+        seatPlayers.forEach { (seat, player) ->
+            seatPlayers[seat] = player.copy(bet = 0)
+        }
+        
         currentToCall = 0
-        aggressiveActionOccurredThisRound = false // <-- СБРОС ФЛАГА
+        aggressiveActionOccurredThisRound = false
+        
+        // --- ВАЖНО: Сброс playerHasActed для нового раунда ---
+        playerHasActed.clear()
+        
         val activePlayers = seatPlayers.values.toList()
             .filter { !it.folded && it.stack > 0 }
             .sortedBy { it.seat }
+        
+        activePlayers.forEach { playerHasActed[it.seat] = false }
+        Log.d(TAG, "dealTurn: playerHasActed сброшен: $playerHasActed")
 
         currentActiveSeat = findFirstPlayerToAct(activePlayers)
         if (currentActiveSeat == -1) {
@@ -1114,11 +1138,23 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         currentBoard.add(drawCard()) // Карта 5
         Log.i(TAG, "Карта на ривере: ${currentBoard.last()}")
 
+        // --- ВАЖНО: Сброс ставок для новой улицы ---
+        seatPlayers.forEach { (seat, player) ->
+            seatPlayers[seat] = player.copy(bet = 0)
+        }
+        
         currentToCall = 0
-        aggressiveActionOccurredThisRound = false // <-- СБРОС ФЛАГА
+        aggressiveActionOccurredThisRound = false
+        
+        // --- ВАЖНО: Сброс playerHasActed для нового раунда ---
+        playerHasActed.clear()
+        
         val activePlayers = seatPlayers.values.toList()
             .filter { !it.folded && it.stack > 0 }
             .sortedBy { it.seat }
+        
+        activePlayers.forEach { playerHasActed[it.seat] = false }
+        Log.d(TAG, "dealRiver: playerHasActed сброшен: $playerHasActed")
 
         currentActiveSeat = findFirstPlayerToAct(activePlayers)
         if (currentActiveSeat == -1) {
@@ -1157,11 +1193,23 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         }
         Log.i(TAG, "Карты на флопе: $currentBoard")
 
+        // --- ВАЖНО: Сброс ставок для новой улицы ---
+        seatPlayers.forEach { (seat, player) ->
+            seatPlayers[seat] = player.copy(bet = 0)
+        }
+        
         currentToCall = 0
         aggressiveActionOccurredThisRound = false
+        
+        // --- ВАЖНО: Сброс playerHasActed для нового раунда ---
+        playerHasActed.clear()
+        
         val activePlayers = seatPlayers.values.toList()
             .filter { !it.folded && it.stack > 0 }
             .sortedBy { it.seat }
+        
+        activePlayers.forEach { playerHasActed[it.seat] = false }
+        Log.d(TAG, "dealFlop: playerHasActed сброшен: $playerHasActed")
 
         currentActiveSeat = findFirstPlayerToAct(activePlayers)
         if (currentActiveSeat == -1) {
@@ -1193,11 +1241,23 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         currentBoard.add(cardCode)
         Log.i(TAG, "Карта на тёрне: ${currentBoard.last()}")
 
+        // --- ВАЖНО: Сброс ставок для новой улицы ---
+        seatPlayers.forEach { (seat, player) ->
+            seatPlayers[seat] = player.copy(bet = 0)
+        }
+        
         currentToCall = 0
         aggressiveActionOccurredThisRound = false
+        
+        // --- ВАЖНО: Сброс playerHasActed для нового раунда ---
+        playerHasActed.clear()
+        
         val activePlayers = seatPlayers.values.toList()
             .filter { !it.folded && it.stack > 0 }
             .sortedBy { it.seat }
+        
+        activePlayers.forEach { playerHasActed[it.seat] = false }
+        Log.d(TAG, "dealTurn: playerHasActed сброшен: $playerHasActed")
 
         currentActiveSeat = findFirstPlayerToAct(activePlayers)
         if (currentActiveSeat == -1) {
@@ -1228,11 +1288,23 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         currentBoard.add(cardCode)
         Log.i(TAG, "Карта на ривере: ${currentBoard.last()}")
 
+        // --- ВАЖНО: Сброс ставок для новой улицы ---
+        seatPlayers.forEach { (seat, player) ->
+            seatPlayers[seat] = player.copy(bet = 0)
+        }
+        
         currentToCall = 0
         aggressiveActionOccurredThisRound = false
+        
+        // --- ВАЖНО: Сброс playerHasActed для нового раунда ---
+        playerHasActed.clear()
+        
         val activePlayers = seatPlayers.values.toList()
             .filter { !it.folded && it.stack > 0 }
             .sortedBy { it.seat }
+        
+        activePlayers.forEach { playerHasActed[it.seat] = false }
+        Log.d(TAG, "dealRiver: playerHasActed сброшен: $playerHasActed")
 
         currentActiveSeat = findFirstPlayerToAct(activePlayers)
         if (currentActiveSeat == -1) {
