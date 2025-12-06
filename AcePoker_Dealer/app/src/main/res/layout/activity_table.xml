@@ -289,6 +289,21 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <Button
+        android:id="@+id/btnBlinds"
+        android:layout_width="120dp"
+        android:layout_height="48dp"
+        android:background="@drawable/button_3d_approve"
+        android:text="SB/BB"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:elevation="8dp"
+        app:layout_constraintBottom_toTopOf="@id/btnPrimary"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
         android:id="@+id/btnPrimary"
         android:layout_width="130dp"
         android:layout_height="130dp"

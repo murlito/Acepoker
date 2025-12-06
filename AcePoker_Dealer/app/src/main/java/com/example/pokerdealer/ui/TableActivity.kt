@@ -9,10 +9,13 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
+import android.view.LayoutInflater
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.lifecycle.lifecycleScope
@@ -33,6 +36,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     private lateinit var tvPot: TextView
     private lateinit var potChipStack: ChipStackView
     private lateinit var btnPrimary: Button
+    private lateinit var btnBlinds: Button
     private lateinit var tableImage: View // tableImageBackground
 
     // seats & cards
@@ -115,6 +119,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         tvPot = findViewById(R.id.tvPot)
         potChipStack = findViewById(R.id.potChipStack)
         btnPrimary = findViewById(R.id.btnPrimary)
+        btnBlinds = findViewById(R.id.btnBlinds)
         tableImage = findViewById(R.id.tableImageBackground)
 
         // seats
@@ -238,6 +243,9 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             btnPrimary.isEnabled = true  // Re-enable primary button
             Toast.makeText(this, "Сканирование приостановлено", Toast.LENGTH_SHORT).show()
         }
+
+        // blinds settings button
+        btnBlinds.setOnClickListener { showBlindsDialog() }
 
         // одна кнопка
         btnPrimary.setOnClickListener { handlePrimaryClick() }
@@ -535,6 +543,61 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                 holeCardB?.setImageResource(R.drawable.card_back)
             }
         }
+    }
+
+    private fun showBlindsDialog() {
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_blinds_settings, null)
+        val dialog = AlertDialog.Builder(this, R.style.TransparentDialog)
+            .setView(dialogView)
+            .create()
+        
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        
+        val etSmallBlind = dialogView.findViewById<EditText>(R.id.etSmallBlind)
+        val etBigBlind = dialogView.findViewById<EditText>(R.id.etBigBlind)
+        val btnCancel = dialogView.findViewById<Button>(R.id.btnCancel)
+        val btnSave = dialogView.findViewById<Button>(R.id.btnSave)
+        
+        etSmallBlind.setText(server?.getSmallBlind()?.toString() ?: "25")
+        etBigBlind.setText(server?.getBigBlind()?.toString() ?: "50")
+        
+        btnCancel.setOnClickListener { dialog.dismiss() }
+        
+        btnSave.setOnClickListener {
+            val sbText = etSmallBlind.text.toString().trim()
+            val bbText = etBigBlind.text.toString().trim()
+            
+            val sb = sbText.toIntOrNull()
+            val bb = bbText.toIntOrNull()
+            
+            when {
+                sb == null || sb < 1 -> {
+                    etSmallBlind.error = "Enter valid number (min 1)"
+                    return@setOnClickListener
+                }
+                bb == null || bb < 1 -> {
+                    etBigBlind.error = "Enter valid number (min 1)"
+                    return@setOnClickListener
+                }
+                bb < sb * 2 -> {
+                    etBigBlind.error = "BB must be at least 2x SB"
+                    return@setOnClickListener
+                }
+                sb > 10000 || bb > 20000 -> {
+                    Toast.makeText(this, "Blinds too high", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                else -> {
+                    server?.setBlinds(sb, bb)
+                    val actualSb = server?.getSmallBlind() ?: sb
+                    val actualBb = server?.getBigBlind() ?: bb
+                    Toast.makeText(this, "Blinds: $actualSb / $actualBb", Toast.LENGTH_SHORT).show()
+                    dialog.dismiss()
+                }
+            }
+        }
+        
+        dialog.show()
     }
 
     // --- (handlePrimaryClick и updatePrimaryButton - без изменений) ---

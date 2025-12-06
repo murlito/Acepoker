@@ -92,12 +92,21 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     private var dealerSeat = 0 // TODO: Сделать изменяемым
     private var currentSbSeat = -1
     private var currentBbSeat = -1
-    private val smallBlind = 25
-    private val bigBlind = 50
+    private var smallBlind = 25
+    private var bigBlind = 50
 
     fun getDealerSeat(): Int = dealerSeat
     fun getSbSeat(): Int = currentSbSeat
     fun getBbSeat(): Int = currentBbSeat
+
+    fun setBlinds(sb: Int, bb: Int) {
+        smallBlind = sb.coerceAtLeast(1)
+        bigBlind = bb.coerceAtLeast(smallBlind * 2)
+        Log.i(TAG, "Blinds updated: SB=$smallBlind, BB=$bigBlind")
+    }
+
+    fun getSmallBlind(): Int = smallBlind
+    fun getBigBlind(): Int = bigBlind
 
     private var autoActionJob: Job? = null
     private var lastAggressorSeat: Int = -1 // Место игрока, который ПОСЛЕДНИМ сделал Bet/Raise
