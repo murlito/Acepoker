@@ -26,6 +26,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.net.Inet4Address
 import java.net.NetworkInterface
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 
 class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
 
@@ -102,6 +106,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     private var lastTapTime = 0L
     private val TAP_TIMEOUT = 3000L
     private val REQUIRED_TAPS = 5
+    private val CAMERA_PERMISSION_REQUEST_CODE = 1001
     // ---------------------------------------------
 
     // --- TAG для логов ---
@@ -270,6 +275,38 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
 
         server = PokerServer(port).also { it.callbacks = this; it.start() }
         broadcaster = DiscoveryBroadcaster(ipToBroadcast ?: "0.0.0.0", port).also { it.start() }
+
+        // Auto-request camera permission
+        checkAndRequestCameraPermission()
+    }
+
+    private fun checkAndRequestCameraPermission() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) 
+            != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.CAMERA),
+                CAMERA_PERMISSION_REQUEST_CODE
+            )
+        } else {
+            Log.d(TAG, "Camera permission already granted")
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == CAMERA_PERMISSION_REQUEST_CODE) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Log.d(TAG, "Camera permission granted")
+                Toast.makeText(this, "Camera ready", Toast.LENGTH_SHORT).show()
+            } else {
+                Log.w(TAG, "Camera permission denied")
+            }
+        }
     }
 
     override fun onDestroy() {
