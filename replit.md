@@ -18,6 +18,14 @@ Web-based online multiplayer poker where players can play with each other over t
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
+- **Texas Hold'em Blind System**: Complete implementation per official rules
+  - Button (D), Small Blind (SB), Big Blind (BB) positions correctly calculated
+  - Heads-up: Button = SB, other player = BB; Button acts first preflop
+  - 3+ players: SB left of Button, BB left of SB; UTG acts first preflop
+  - Postflop: First active player left of Button acts first
+  - Visual position indicators (D/SB/BB) on player badges in both apps
+  - Configurable blind sizes via "SB/BB" button in Dealer app
+  - Protocol: dealerSeat, sbSeat, bbSeat fields in NetState
 - **Scanned Cards Synchronization**: All players now see real scanned cards at SHOWDOWN
   - Player app sends scanned cards to server via `scanned_cards` message after QR scan
   - Server stores real cards in `seatPlayers[seat].cards` instead of virtual deck cards
