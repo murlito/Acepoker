@@ -113,6 +113,9 @@ object WireJson {
         json.put("activeSeat", state.activeSeat) // <-- САМОЕ ВАЖНОЕ
         json.put("smallBlind", state.smallBlind)
         json.put("bigBlind", state.bigBlind)
+        json.put("dealerSeat", state.dealerSeat)
+        json.put("sbSeat", state.sbSeat)
+        json.put("bbSeat", state.bbSeat)
         // ---------------------------------------------
 
         return json

@@ -28,7 +28,10 @@ data class NetState(
     val minRaise: Int = 0,
     val activeSeat: Int = -1,
     val smallBlind: Int = 25,
-    val bigBlind: Int = 50
+    val bigBlind: Int = 50,
+    val dealerSeat: Int = -1,
+    val sbSeat: Int = -1,
+    val bbSeat: Int = -1
 )
 
 data class JoinRequest(val id: String, val name: String, val stack: Int)

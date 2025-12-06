@@ -90,6 +90,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     }
 
     private var dealerSeat = 0 // TODO: Сделать изменяемым
+    private var currentSbSeat = -1
+    private var currentBbSeat = -1
     private val smallBlind = 25
     private val bigBlind = 50
 
@@ -290,7 +292,10 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             minRaise = calculatedMinRaise,
             activeSeat = currentActiveSeat,
             smallBlind = smallBlind,
-            bigBlind = bigBlind
+            bigBlind = bigBlind,
+            dealerSeat = dealerSeat,
+            sbSeat = currentSbSeat,
+            bbSeat = currentBbSeat
         )
     }
 
@@ -330,6 +335,9 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             bbSeat = getNextActiveSeat(sbSeat, players)
             Log.d(TAG, "Button=$dealerSeat, SB=$sbSeat, BB=$bbSeat")
         }
+
+        currentSbSeat = sbSeat
+        currentBbSeat = bbSeat
 
         // Снимаем блайнды с проверкой на достаточность фишек
         val sbPlayer = seatPlayers[sbSeat]
@@ -1467,6 +1475,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         lastRaiseSize = 0 // Сброс размера последнего рейза
         defaultRoundClosingPlayer = -1
         aggressiveActionOccurredThisRound = false
+        currentSbSeat = -1
+        currentBbSeat = -1
         playerHasActed.clear() // Сброс трекинга
         currentBoard.clear() // Очищаем доску
         currentDeck.clear() // Очищаем старую колоду
