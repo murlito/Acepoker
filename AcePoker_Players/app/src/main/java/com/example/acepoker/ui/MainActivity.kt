@@ -1594,6 +1594,30 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     } else {
                         roleIndicator?.visibility = View.GONE
                     }
+                    
+                    val tvPosition = badgeView.findViewById<TextView>(R.id.tvPosition)
+                    tvPosition?.let { tv ->
+                        val state = lastState
+                        if (state != null && isHandInProgress) {
+                            when (player.seat) {
+                                state.dealerSeat -> {
+                                    tv.text = "D"
+                                    tv.visibility = View.VISIBLE
+                                }
+                                state.sbSeat -> {
+                                    tv.text = "SB"
+                                    tv.visibility = View.VISIBLE
+                                }
+                                state.bbSeat -> {
+                                    tv.text = "BB"
+                                    tv.visibility = View.VISIBLE
+                                }
+                                else -> tv.visibility = View.GONE
+                            }
+                        } else {
+                            tv.visibility = View.GONE
+                        }
+                    }
                 }
             }
         }

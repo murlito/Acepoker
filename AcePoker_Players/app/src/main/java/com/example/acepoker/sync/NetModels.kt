@@ -25,7 +25,10 @@ data class NetState(
     val minRaise: Int = 0, // Минимальная сумма для рейза
     val activeSeat: Int = -1, // Чей сейчас ход (-1 если торги_закончены)
     val smallBlind: Int = 25, // Размер малого блайнда
-    val bigBlind: Int = 50    // Размер большого блайнда
+    val bigBlind: Int = 50,   // Размер большого блайнда
+    val dealerSeat: Int = -1, // Позиция дилера (кнопка D)
+    val sbSeat: Int = -1,     // Позиция малого блайнда (SB)
+    val bbSeat: Int = -1      // Позиция большого блайнда (BB)
 )
 
 data class JoinRequest(val id: String, val name: String, val stack: Int)
