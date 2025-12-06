@@ -95,6 +95,10 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     private val smallBlind = 25
     private val bigBlind = 50
 
+    fun getDealerSeat(): Int = dealerSeat
+    fun getSbSeat(): Int = currentSbSeat
+    fun getBbSeat(): Int = currentBbSeat
+
     private var autoActionJob: Job? = null
     private var lastAggressorSeat: Int = -1 // Место игрока, который ПОСЛЕДНИМ сделал Bet/Raise
     private var lastRaiseSize: Int = 0 // Размер последнего рейза (для расчёта minRaise)

@@ -406,6 +406,25 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                 badgeView.visibility = View.VISIBLE
                 badgeView.findViewById<TextView>(R.id.tvName)?.text = player.name
                 badgeView.findViewById<TextView>(R.id.tvStack)?.text = player.stack.toString()
+
+                val positionText = badgeView.findViewById<TextView>(R.id.tvPosition)
+                positionText?.let { tv ->
+                    when (seat) {
+                        server?.getDealerSeat() -> {
+                            tv.text = "D"
+                            tv.visibility = View.VISIBLE
+                        }
+                        server?.getSbSeat() -> {
+                            tv.text = "SB"
+                            tv.visibility = View.VISIBLE
+                        }
+                        server?.getBbSeat() -> {
+                            tv.text = "BB"
+                            tv.visibility = View.VISIBLE
+                        }
+                        else -> tv.visibility = View.GONE
+                    }
+                }
                 
                 // Show chip stacks for bets
                 chipStacks[seat]?.let { chipStack ->
