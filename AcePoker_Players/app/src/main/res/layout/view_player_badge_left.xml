@@ -5,6 +5,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     app:cardElevation="8dp"
     app:cardCornerRadius="12dp"
     app:cardBackgroundColor="@android:color/transparent">
@@ -14,6 +16,7 @@
         android:layout_width="@dimen/badge_w"
         android:layout_height="@dimen/badge_h"
         android:background="@drawable/badge_left"
+        android:clipChildren="false"
         android:clipToPadding="false">
 
         <LinearLayout
