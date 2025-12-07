@@ -521,34 +521,4 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- DEBUG: Camera Preview Window (bottom-right corner) -->
-    <FrameLayout
-        android:id="@+id/debugCameraContainer"
-        android:layout_width="200dp"
-        android:layout_height="150dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="16dp"
-        android:background="#FF000000"
-        android:elevation="30dp"
-        android:visibility="visible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <TextureView
-            android:id="@+id/debugCameraPreview"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
-
-        <TextView
-            android:id="@+id/debugCameraStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top"
-            android:background="#80000000"
-            android:padding="4dp"
-            android:text="Camera: waiting..."
-            android:textColor="#FFFFFF"
-            android:textSize="10sp"/>
-    </FrameLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

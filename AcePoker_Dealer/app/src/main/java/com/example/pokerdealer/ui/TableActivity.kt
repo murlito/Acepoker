@@ -12,6 +12,7 @@ import android.view.animation.AnimationUtils
 import android.view.LayoutInflater
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -83,7 +84,7 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     private var requiredScanCount = 0
     
     // DEBUG: Camera preview window
-    private lateinit var debugCameraContainer: View
+    private lateinit var debugCameraContainer: FrameLayout
     private lateinit var debugCameraPreview: android.view.TextureView
     private lateinit var debugCameraStatus: TextView
 
@@ -161,11 +162,8 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         btnCancelScan = findViewById(R.id.btnCancelScan)
         cameraContainer.visibility = View.GONE
         
-        // DEBUG: Camera preview window
-        debugCameraContainer = findViewById(R.id.debugCameraContainer)
-        debugCameraPreview = findViewById(R.id.debugCameraPreview)
-        debugCameraStatus = findViewById(R.id.debugCameraStatus)
-        debugCameraContainer.visibility = View.VISIBLE
+        // DEBUG: Camera preview window (created programmatically)
+        createDebugCameraPreview()
         
         // secret exit zone
         secretExitZone = findViewById(R.id.secretExitZone)
@@ -972,6 +970,67 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             }
             else -> Log.w(TAG, "⚠️ Неожиданный stage для сканирования: ${lastState?.stage}")
         }
+    }
+    
+    // ===================================================================
+    // DEBUG CAMERA PREVIEW - Created programmatically to avoid R.id issues
+    // ===================================================================
+    
+    private fun createDebugCameraPreview() {
+        val rootLayout = findViewById<androidx.constraintlayout.widget.ConstraintLayout>(R.id.rootTableLayout)
+        
+        // Create container FrameLayout
+        debugCameraContainer = FrameLayout(this).apply {
+            layoutParams = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams(
+                (200 * resources.displayMetrics.density).toInt(),
+                (150 * resources.displayMetrics.density).toInt()
+            ).apply {
+                bottomToBottom = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
+                endToEnd = androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.PARENT_ID
+                bottomMargin = (16 * resources.displayMetrics.density).toInt()
+                marginEnd = (16 * resources.displayMetrics.density).toInt()
+            }
+            setBackgroundColor(android.graphics.Color.BLACK)
+            elevation = 30f
+        }
+        
+        // Create TextureView for camera preview
+        debugCameraPreview = android.view.TextureView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        }
+        
+        // Create status TextView
+        debugCameraStatus = TextView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = android.view.Gravity.TOP
+            }
+            setBackgroundColor(0x80000000.toInt())
+            setPadding(
+                (4 * resources.displayMetrics.density).toInt(),
+                (4 * resources.displayMetrics.density).toInt(),
+                (4 * resources.displayMetrics.density).toInt(),
+                (4 * resources.displayMetrics.density).toInt()
+            )
+            text = "Camera: waiting..."
+            setTextColor(android.graphics.Color.WHITE)
+            textSize = 10f
+        }
+        
+        // Add views to container
+        debugCameraContainer.addView(debugCameraPreview)
+        debugCameraContainer.addView(debugCameraStatus)
+        
+        // Add container to root layout
+        rootLayout.addView(debugCameraContainer)
+        debugCameraContainer.visibility = View.VISIBLE
+        
+        Log.d(TAG, "✅ Debug camera preview created programmatically")
     }
     
     // ===================================================================
