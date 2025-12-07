@@ -116,6 +116,11 @@ object WireJson {
         val toCall = json.optInt("toCall", 0)
         val minRaise = json.optInt("minRaise", 0)
         val activeSeat = json.optInt("activeSeat", -1)
+        val smallBlind = json.optInt("smallBlind", 25)
+        val bigBlind = json.optInt("bigBlind", 50)
+        val dealerSeat = json.optInt("dealerSeat", -1)
+        val sbSeat = json.optInt("sbSeat", -1)
+        val bbSeat = json.optInt("bbSeat", -1)
 
         return NetState(
             players = list,
@@ -125,7 +130,12 @@ object WireJson {
             pot = pot,
             toCall = toCall,
             minRaise = minRaise,
-            activeSeat = activeSeat
+            activeSeat = activeSeat,
+            smallBlind = smallBlind,
+            bigBlind = bigBlind,
+            dealerSeat = dealerSeat,
+            sbSeat = sbSeat,
+            bbSeat = bbSeat
         )
     }
 
