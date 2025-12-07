@@ -21,6 +21,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.lifecycle.lifecycleScope
 import com.example.pokerdealer.R
+import com.example.pokerdealer.data.PlayerAnalyticsCalculator
+import com.example.pokerdealer.data.PlayerStyle
 import com.example.pokerdealer.sync.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -823,10 +825,9 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             chipStacks[5] = findViewById(R.id.chipStack6)
             chipStacks[6] = findViewById(R.id.chipStack7)
             
-            // Add click listeners for player info dialog
             seatBadges.forEachIndexed { seat, badge ->
                 badge?.setOnClickListener {
-                    showPlayerInfoDialog(seat)
+                    showPlayerAnalyticsPanel(seat)
                 }
             }
         } catch (e: Exception) {
@@ -1292,6 +1293,113 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             Log.d(TAG, "Showing player info dialog for ${player.name} (seat $seat)")
         } catch (e: Exception) {
             Log.e(TAG, "Failed to show player info dialog: ${e.message}", e)
+        }
+    }
+    
+    private fun showPlayerAnalyticsPanel(seat: Int) {
+        val player = server?.getPlayerBySeat(seat)
+        if (player == null) {
+            Log.d(TAG, "No player at seat $seat")
+            return
+        }
+        
+        val info = server?.getPlayerInfo(seat)
+        val initialStack = info?.initialStack ?: player.stack
+        val stacksCount = 1
+        
+        val calculator = PlayerAnalyticsCalculator()
+        val stats = calculator.calculateStats(
+            playerName = player.name,
+            seat = seat,
+            currentStack = player.stack,
+            initialStack = initialStack,
+            stacksCount = stacksCount
+        )
+        
+        val dialogView = layoutInflater.inflate(R.layout.dialog_player_analytics, null)
+        val dialog = AlertDialog.Builder(this, R.style.TransparentDialog)
+            .setView(dialogView)
+            .setCancelable(true)
+            .create()
+        
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        
+        val tvPlayerInitial = dialogView.findViewById<TextView>(R.id.tvPlayerInitial)
+        val tvPlayerName = dialogView.findViewById<TextView>(R.id.tvPlayerName)
+        val tvSeatNumber = dialogView.findViewById<TextView>(R.id.tvSeatNumber)
+        val tvStylePill = dialogView.findViewById<TextView>(R.id.tvStylePill)
+        val btnClose = dialogView.findViewById<android.widget.ImageButton>(R.id.btnClose)
+        
+        val tvHandsPlayed = dialogView.findViewById<TextView>(R.id.tvHandsPlayed)
+        val tvSessionResult = dialogView.findViewById<TextView>(R.id.tvSessionResult)
+        val tvStacksCount = dialogView.findViewById<TextView>(R.id.tvStacksCount)
+        val tvWrongDecisions = dialogView.findViewById<TextView>(R.id.tvWrongDecisions)
+        
+        val luckTrendView = dialogView.findViewById<LuckTrendView>(R.id.luckTrendView)
+        val tvBestStreak = dialogView.findViewById<TextView>(R.id.tvBestStreak)
+        val tvWorstDownswing = dialogView.findViewById<TextView>(R.id.tvWorstDownswing)
+        
+        val tvStyleIcon = dialogView.findViewById<TextView>(R.id.tvStyleIcon)
+        val tvStyleName = dialogView.findViewById<TextView>(R.id.tvStyleName)
+        val tvVpip = dialogView.findViewById<TextView>(R.id.tvVpip)
+        val tvPfr = dialogView.findViewById<TextView>(R.id.tvPfr)
+        val tvAf = dialogView.findViewById<TextView>(R.id.tvAf)
+        
+        val tvWrongDecisionsBig = dialogView.findViewById<TextView>(R.id.tvWrongDecisionsBig)
+        val progressWrongDecisions = dialogView.findViewById<android.widget.ProgressBar>(R.id.progressWrongDecisions)
+        
+        tvPlayerInitial.text = stats.playerName.firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+        tvPlayerName.text = stats.playerName
+        tvSeatNumber.text = "Seat ${stats.seatNumber}"
+        
+        when (stats.playerStyle) {
+            PlayerStyle.AGGRESSIVE -> {
+                tvStylePill.text = "AGGRESSIVE"
+                tvStylePill.setBackgroundResource(R.drawable.style_pill_aggressive)
+                tvStyleIcon.text = "🔥"
+                tvStyleName.text = "Aggressive Player"
+            }
+            PlayerStyle.SOLID -> {
+                tvStylePill.text = "SOLID"
+                tvStylePill.setBackgroundResource(R.drawable.style_pill_solid)
+                tvStyleIcon.text = "🎯"
+                tvStyleName.text = "Solid Player"
+            }
+            PlayerStyle.CALM_PASSIVE -> {
+                tvStylePill.text = "CALM"
+                tvStylePill.setBackgroundResource(R.drawable.style_pill_calm)
+                tvStyleIcon.text = "🧘"
+                tvStyleName.text = "Calm/Passive Player"
+            }
+        }
+        
+        tvHandsPlayed.text = stats.totalHands.toString()
+        
+        val resultText = if (stats.sessionNetChips >= 0) "+${stats.sessionNetChips}" else "${stats.sessionNetChips}"
+        tvSessionResult.text = resultText
+        tvSessionResult.setTextColor(if (stats.sessionNetChips >= 0) 0xFF4CAF50.toInt() else 0xFFF44336.toInt())
+        
+        tvStacksCount.text = stats.stacksCount.toString()
+        tvWrongDecisions.text = stats.wrongDecisionsCount.toString()
+        
+        luckTrendView.setData(stats.luckTimeline)
+        tvBestStreak.text = stats.bestWinningStreakText
+        tvWorstDownswing.text = stats.worstDownswingText
+        
+        tvVpip.text = String.format("%.1f%%", stats.vpip)
+        tvPfr.text = String.format("%.1f%%", stats.pfr)
+        tvAf.text = String.format("%.1f", stats.aggressionFactor)
+        
+        tvWrongDecisionsBig.text = String.format("%.0f%%", stats.wrongDecisionsPercentage)
+        progressWrongDecisions.progress = stats.wrongDecisionsPercentage.toInt()
+        
+        btnClose.setOnClickListener { dialog.dismiss() }
+        
+        try {
+            dialog.show()
+            Log.d(TAG, "Showing player analytics for ${player.name} (seat $seat)")
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to show player analytics: ${e.message}", e)
         }
     }
     

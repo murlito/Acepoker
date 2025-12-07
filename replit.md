@@ -80,6 +80,16 @@ Web-based online multiplayer poker where players can play with each other over t
   - BET action only when currentBet = 0, RAISE only when currentBet > 0
   - betThisRound (player.bet) correctly resets on FLOP/TURN/RIVER transitions
   - totalPutInPot tracks cumulative contributions for side pot calculations
+- **Player Analytics Panel** (NEW): Comprehensive player statistics dialog in Dealer app
+  - Tap on any player badge to open analytics panel
+  - Header: Player name, seat, avatar, style badge (Aggressive/Solid/Calm)
+  - Stats row: Hands played, Session result (+/- chips), Stacks bought, Wrong decisions
+  - Luck Trend: Visual line chart showing cumulative chip changes over session
+  - Play Style Analysis: VPIP, PFR, Aggression Factor with style classification
+  - Wrong Decisions section: Percentage indicator with progress bar
+  - Files: PlayerAnalytics.kt, LuckTrendView.kt, dialog_player_analytics.xml
+  - NOTE: Currently uses estimated/mock data based on stack changes. 
+    For real analytics, PokerServer needs to track hand history and player actions.
 
 ## System Architecture
 

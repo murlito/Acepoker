@@ -1,0 +1,721 @@
+PROMPT FOR REPLIT – UI DESIGN OF PLAYER ANALYTICS PANEL (ACEPOKER DEALER APP)
+
+You are working on an existing Android Kotlin project called AcePoker – a dealer tablet app for a live Texas Hold’em poker table.
+
+The logic for the Player Analytics feature is (or will be) implemented separately.
+Your task in this prompt is to focus on UI/UX design and layout of the Player Analytics panel that appears when the dealer taps on a player.
+
+GENERAL DESIGN STYLE
+
+The overall style of the app is a poker table theme:
+
+Dark background (dark grey / near black).
+
+Accents in green (poker table), red, and gold where appropriate.
+
+The UI should look:
+
+Modern, clean, and easy to read.
+
+Optimized for Android tablets (landscape orientation).
+
+Do not radically change the existing table screen design.
+
+Just design and implement the analytics panel that overlays or slides up on top of the table.
+
+You can use:
+
+A BottomSheetDialog, or
+
+A full-screen semi-transparent overlay with a centered card-style panel.
+
+Choose the approach that best fits standard Android patterns and is easy to integrate.
+
+BEHAVIOR OF THE PANEL
+
+When the dealer taps on a player seat:
+
+The Player Analytics panel should appear with a smooth animation:
+
+For example: slide up from the bottom, or fade in with a slight scale.
+
+The rest of the table can be slightly dimmed (semi-transparent black overlay) to focus attention on the panel.
+
+The panel should have:
+
+Rounded corners.
+
+Slight shadow/elevation to look like a “card” on top of the table.
+
+The panel must be dismissible:
+
+By tapping a close icon (X),
+
+And optionally by tapping outside the panel or swiping down (for bottom sheet).
+
+PANEL LAYOUT – SECTIONS
+
+Design the panel as a vertically scrollable layout with clear sections.
+
+1. Header Section
+
+At the top of the panel:
+
+Player avatar or icon (even if it’s a simple placeholder circle with initials).
+
+Player name (large, bold text).
+
+Seat info (e.g., “Seat 3” in smaller text).
+
+On the right side of the header:
+
+A small label showing Player Style (from logic): e.g. “Aggressive”, “Solid”, “Calm”.
+
+Use a pill-shaped background with color:
+
+Aggressive → subtle red tint.
+
+Solid → subtle green tint.
+
+Calm → subtle blue tint.
+
+Include a close button (X) in the top-right corner.
+
+2. Key Stats Row (Summary Cards)
+
+Right under the header, show a horizontal row of 3–4 small stat cards, for example:
+
+Card 1:
+
+Title: “Hands Played”
+
+Value: <handsCount>
+
+Card 2:
+
+Title: “Session Result”
+
+Value: +350 or -220 (chips), colored:
+
+Green for positive.
+
+Red for negative.
+
+Card 3:
+
+Title: “Stacks Bought In”
+
+Value: <stackCount>
+
+(Optional) Card 4:
+
+Title: “Wrong Decisions”
+
+Value: <wrongDecisionsCount>
+
+Design for these cards:
+
+Use a slightly lighter dark background than the main panel.
+
+Rounded corners.
+
+Small shadow or elevation.
+
+Values in a larger, bold font, titles in smaller uppercase or semi-bold.
+
+3. Luck Trend / Streaks Section
+
+Add a section with a title like: “Luck Trend”.
+
+Inside:
+
+A mini graph area at the top:
+
+Even if the implementation is basic, visually it should look like a small line chart container.
+
+Background: slightly darker than the panel with rounded corners.
+
+Padding inside so the line isn’t touching the edges.
+
+Under the chart, show 1–2 text rows:
+
+“Best winning streak: +420 chips over 6 hands.”
+
+“Worst downswing: -300 chips over 4 hands.”
+
+Layout details:
+
+Section title in slightly larger text, maybe with a small icon.
+
+Spacing between sections should be consistent (e.g., 16dp).
+
+4. Style & Behavior Section
+
+Title: “Play Style”.
+
+Show:
+
+Big label: “Aggressive / Solid / Calm & Passive”.
+
+Under it, show a smaller line with the numeric stats:
+
+“VPIP: 28% PFR: 16% AF: 1.5”
+
+UI design:
+
+Use a horizontal layout:
+
+Left side: style icon or badge (e.g. flame for aggressive, shield for solid, leaf for calm).
+
+Right side: text block with style name and stats.
+
+Put this section into a card with rounded corners and subtle border or glow to visually separate it.
+
+5. Wrong Decisions / Mistakes Section
+
+Title: “Risky / Wrong Decisions”.
+
+Content:
+
+A prominent number: N (count of wrong decisions).
+
+A small caption: e.g. “In X of Y hands the player made high-risk losing decisions.”
+
+Optionally a small progress bar or visual indicator:
+
+Show percentage of wrong decisions vs total hands participated.
+
+Design:
+
+Use color accents more cautiously here (e.g. orange/yellow) to indicate warning but not too aggressive red.
+
+Keep text easy to read and concise.
+
+INTERACTION & READABILITY
+
+All text must be comfortably readable on a tablet at arm’s length:
+
+Avoid very small fonts.
+
+Use proper line spacing and padding.
+
+Use consistent margins and paddings (8dp/16dp).
+
+Avoid clutter; sections should be clearly separated with space or subtle dividers.
+
+IMPLEMENTATION DETAILS
+
+Create a dedicated layout XML file for the analytics panel (for example: view_player_analytics_panel.xml or similar).
+
+Implement a Kotlin class or logic to:
+
+Inflate and show this panel from the existing Table or Dealer activity when a player is tapped.
+
+The panel should receive a data object (e.g. PlayerStats) with all needed fields:
+
+playerName
+
+seatNumber
+
+totalHands
+
+sessionNetChips
+
+stacksCount
+
+wrongDecisionsCount
+
+playerStyle (enum or string)
+
+vpip, pfr, aggressionFactor
+
+bestStreakText, worstDownswingText
+
+The UI code should only display these values and not compute them.
+
+Add comments to explain:
+
+Which views correspond to which stats.
+
+How the panel is opened and closed.
+
+Do not remove or break existing tap handling on player seats – only extend it to show this panel.
+
+End of prompt (UI design).
+
+Если нужно, потом можем отдельно сделать промт для анализа всей таблицы (не только одного игрока), типа “heat map” по столу.
+
+You said:
+obyedeni oba posmislu i sdelay 1 promt dlya vstavki
+ChatGPT said:
+
+Окей, объединил оба промта (логику + дизайн) в один единый ТЗ, чтобы ты мог просто скопировать и вставить в Replit. Всё внутри на английском, как ты просил для промтов.
+
+UNIFIED PROMPT FOR REPLIT – ACEPOKER DEALER APP: PLAYER ANALYTICS (LOGIC + UI)
+
+You are working on an existing Android (Kotlin) project called AcePoker.
+This is a dealer tablet app for a live Texas Hold’em poker table.
+
+The app already has:
+
+A main Table screen where the dealer sees all player seats.
+
+Each seat shows a player badge with name, stack, etc.
+
+When the dealer taps on a player seat, the app already shows some basic info:
+player name, how many stacks he played, which stack he entered, when he entered, how many hands he played.
+
+Your task is to extend this existing functionality and implement a full Player Analytics feature, which includes:
+
+Backend logic for analytics (luck trend, wrong decisions, style classification).
+
+A modern, tablet-friendly Player Analytics UI panel that appears when the dealer taps on a player.
+
+GLOBAL CONSTRAINTS
+
+Do not rename existing files, classes, or view IDs.
+
+Prefer to modify existing files (e.g. TableActivity, repository, models) instead of creating many new ones.
+
+Do not break any existing game logic or networking.
+
+Add clear Kotlin comments for all new logic.
+
+The app targets Android tablets (landscape) and has a poker table theme:
+
+Dark background (dark gray / near black),
+
+Green / red / gold accents where appropriate.
+
+1. Player Analytics Panel – Behavior & Layout
+
+When the dealer taps on a player seat:
+
+Keep all current behavior (whatever is already implemented).
+
+Extend this tap to open a Player Analytics panel on top of the table.
+
+You can implement the panel as:
+
+A BottomSheetDialog, or
+
+A full-screen semi-transparent overlay with a centered card-style panel.
+
+Choose whichever fits better with existing architecture and is simpler/cleaner.
+
+1.1. Panel Appearance & Interaction
+
+When opened:
+
+The panel appears with a smooth animation (e.g., slide up from bottom or fade + slight scale).
+
+The underlying table is dimmed with a semi-transparent black overlay to focus on the panel.
+
+The panel should:
+
+Have rounded corners,
+
+Have elevation/shadow to look like a “card” above the table,
+
+Be scrollable if content doesn’t fit vertically.
+
+Dismiss options:
+
+Close (X) button inside the panel (top-right),
+
+Optionally: tapping outside (for dialog) or swiping down (for bottom sheet).
+
+1.2. Panel Sections (UI Structure)
+
+Create a dedicated layout XML file (e.g. view_player_analytics_panel.xml) and structure it in vertical sections:
+
+A. Header Section
+
+Display:
+
+Player avatar or placeholder icon (e.g., circle with initials).
+
+Player name in large, bold text.
+
+Seat info in smaller text (e.g. “Seat 3”).
+
+On the right side:
+
+A pill-shaped label showing Player Style (from analytics):
+e.g. “Aggressive”, “Solid”, “Calm”.
+
+Background color of this pill:
+
+Aggressive → subtle red tint.
+
+Solid → subtle green tint.
+
+Calm → subtle blue tint.
+
+A close (X) icon in the top-right corner of the panel.
+
+B. Key Stats Row (Summary Cards)
+
+Directly under the header, place a horizontal row of small stat cards (3–4 cards), for example:
+
+Card 1:
+
+Title: “Hands Played”
+
+Value: <handsCount>
+
+Card 2:
+
+Title: “Session Result”
+
+Value: +350 or -220 (chips), color:
+
+Green for positive,
+
+Red for negative.
+
+Card 3:
+
+Title: “Stacks Bought In”
+
+Value: <stackCount>
+
+Card 4 (optional):
+
+Title: “Wrong Decisions”
+
+Value: <wrongDecisionsCount>
+
+Design:
+
+Each card:
+
+Slightly lighter dark background than the main panel,
+
+Rounded corners,
+
+Small elevation or shadow,
+
+Title in small uppercase/semi-bold,
+
+Value larger and bold.
+
+C. Luck Trend / Streaks Section
+
+Section title: “Luck Trend”.
+
+Content:
+
+A mini graph container:
+
+Looks like a simple line chart area with:
+
+Rounded corners,
+
+Dark background (slightly different from the panel),
+
+Inner padding so content doesn’t touch edges.
+
+The underlying logic will provide a list of (handIndex, cumulativeNetChips) points.
+
+Under the graph, show 1–2 text lines, for example:
+
+“Best winning streak: +420 chips over 6 hands.”
+
+“Worst downswing: -300 chips over 4 hands.”
+
+This section should have:
+
+A clear title,
+
+Spacing above/below,
+
+Possibly a small icon (optional) to visually mark it.
+
+D. Play Style Section
+
+Section title: “Play Style”.
+
+Content:
+
+Prominent label: e.g. “Aggressive”, “Solid”, or “Calm / Passive”.
+
+Under that, a smaller line with numeric stats:
+
+“VPIP: 28% PFR: 16% AF: 1.5”
+
+Layout:
+
+Left side: style icon or badge (e.g., flame for aggressive, shield for solid, leaf for calm).
+
+Right side: text block (style name + stats).
+
+Put everything inside a card with:
+
+Rounded corners,
+
+Subtle border or glow to emphasize importance.
+
+E. Wrong Decisions / Mistakes Section
+
+Section title: “Risky / Wrong Decisions”.
+
+Content:
+
+A large number text: N (the count of “wrong decisions”).
+
+Short caption:
+
+Example: “In X of Y hands the player made high-risk losing decisions.”
+
+Optional:
+
+A small visual indicator (e.g. progress bar or percentage label) for:
+
+Wrong decisions vs. total hands participated.
+
+Use color accents like orange/yellow for this section (warn/attention), but not overly aggressive red.
+
+1.3. Readability & Tablet Optimization
+
+Use font sizes that are comfortable on a tablet at arm’s length.
+
+Use consistent margins and paddings (e.g. 8dp or 16dp).
+
+Keep sections visually separated with spacing and/or dividers.
+
+Avoid clutter; this panel must be quickly readable by a dealer in a live game.
+
+2. Analytics Logic – Data & Calculations
+
+The Player Analytics panel should receive a data object (e.g. PlayerStats) prepared by backend logic.
+The UI should not compute stats; it should only display them.
+
+Create or extend a data class like:
+
+data class PlayerStats(
+    val playerName: String,
+    val seatNumber: Int,
+    val totalHands: Int,
+    val sessionNetChips: Int,
+    val stacksCount: Int,
+    val wrongDecisionsCount: Int,
+    val wrongDecisionsPercentage: Double,
+    val playerStyle: PlayerStyle, // enum
+    val vpip: Double,
+    val pfr: Double,
+    val aggressionFactor: Double,
+    val bestWinningStreakText: String,
+    val worstDownswingText: String,
+    val luckTimeline: List<LuckPoint> // handIndex + cumulativeNetChips
+)
+
+data class LuckPoint(
+    val handIndex: Int,
+    val cumulativeNetChips: Int
+)
+
+enum class PlayerStyle {
+    AGGRESSIVE,
+    SOLID,
+    CALM_PASSIVE
+}
+
+
+Use the existing hand history / game state models if they already exist; otherwise, integrate with whatever structures are already used in the project.
+
+2.1. Luck Timeline & Streaks
+
+For each player’s session:
+
+For each hand the player participates in, compute the net chip change:
+
+netChange = chipsAtEndOfHand - chipsAtStartOfHand (including blinds, pot results, etc.).
+
+Build a timeline list:
+
+For each hand, compute cumulativeNetChips (sum of all previous net changes including current hand).
+
+Store (handIndex, cumulativeNetChips) in luckTimeline.
+
+Based on this timeline:
+
+Detect best winning streak:
+
+A sequence of hands where cumulative result increases overall by the largest amount.
+
+Detect worst downswing:
+
+A sequence of hands where cumulative result decreases overall by the largest amount.
+
+The logic does not need to be complicated; a simple scan over the list is enough.
+
+Provide:
+
+bestWinningStreakText, e.g.:
+"Best winning streak: +420 chips over 6 hands."
+
+worstDownswingText, e.g.:
+"Worst downswing: -300 chips over 4 hands."
+
+2.2. Wrong Decisions / Questionable Actions
+
+We want a simple, heuristic definition of a “wrong decision”.
+You do not need full poker AI; just a clear, tunable rule.
+
+Define a wrong decision as a hand where:
+
+The player voluntarily put chips into the pot after the flop
+(call, bet, raise, or all-in; not just mandatory blinds), AND
+
+The final net result of the hand for this player is a loss greater than a threshold.
+
+Implementation details:
+
+Add a constant threshold, e.g.:
+
+const val WRONG_DECISION_LOSS_THRESHOLD_CHIPS = 20 * BIG_BLIND // or fixed value
+
+
+or just a simple fixed chip value if big blind is not easily accessible.
+
+For each hand:
+
+Check the player’s action history.
+
+If they voluntarily contributed post-flop and ended with a net loss greater than the threshold:
+
+Count this as one wrong decision.
+
+Compute and store:
+
+wrongDecisionsCount
+
+wrongDecisionsPercentage = (wrongDecisionsCount / max(1, handsParticipated)) * 100.0
+
+Add comments explaining:
+
+The heuristic definition,
+
+That it’s intentionally simple and can be tuned later.
+
+2.3. Player Style Classification (Aggressive / Solid / Calm)
+
+We want to classify each player’s style using classic basic stats:
+
+Calculate:
+
+VPIP (Voluntarily Put Money In Pot):
+
+Percentage of hands where the player voluntarily put chips into the pot preflop (call or raise, not counting blinds).
+
+PFR (Preflop Raise):
+
+Percentage of hands where the player raised preflop.
+
+Aggression Factor (AF):
+
+(bets + raises) / max(1, calls) on postflop streets.
+
+Then classify into one of three styles using simple thresholds (constants):
+
+Aggressive Player:
+
+VPIP is high (e.g. ≥ 30%),
+
+PFR relatively high (e.g. ≥ 20%),
+
+AF ≥ 2.0.
+
+Solid Player (disciplined, “loyal” to good hands):
+
+VPIP medium (e.g. 20–30%),
+
+PFR in a medium range (e.g. 10–20%),
+
+AF between ~1.0 and 2.0.
+
+Calm / Passive Player:
+
+VPIP low (e.g. < 20%),
+
+PFR very low,
+
+AF < 1.0,
+
+Tends to call more than bet/raise.
+
+Implementation:
+
+Add function like:
+
+fun classifyPlayerStyle(stats: PlayerStatsRaw): PlayerStyle
+
+
+where PlayerStatsRaw is an internal structure containing VPIP, PFR, AF, etc. This can then be transformed into PlayerStats used by the UI.
+
+Use constants for thresholds so they can be adjusted later.
+
+Store in PlayerStats:
+
+playerStyle (enum),
+
+vpip, pfr, aggressionFactor.
+
+3. Integration with Existing Code
+
+Integrate analytics in a central place (e.g., repository or game manager) that has access to all hands/actions.
+
+Do not compute stats directly in activities/fragments.
+
+When a player is tapped:
+
+Find the corresponding player ID/seat.
+
+Fetch or compute the PlayerStats for that player.
+
+Pass PlayerStats to the Player Analytics panel UI to bind values.
+
+Ensure existing tap handling on player seats continues to work; just extend it to also show the analytics panel.
+
+Add comments:
+
+Where analytics is triggered,
+
+How the panel is opened and closed,
+
+Which views are bound to which PlayerStats fields.
+
+4. Summary of What to Deliver
+
+Data & Logic:
+
+Data structures for PlayerStats, LuckPoint, PlayerStyle.
+
+Functions to:
+
+Build luck timeline and streak texts,
+
+Count wrong decisions,
+
+Compute VPIP, PFR, AF,
+
+Classify player style.
+
+UI:
+
+New layout XML for the Player Analytics panel.
+
+Code to show/hide the panel on player tap.
+
+Binding code to display all analytics values in the panel.
+
+Style & UX:
+
+Dark poker theme, modern and readable UI.
+
+Smooth panel animation and clear section layout.
+
+Clean, commented code that integrates with the existing AcePoker dealer app.
+
+End of unified prompt.
