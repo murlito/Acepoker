@@ -81,6 +81,11 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     private var usbScannerController: com.example.pokerdealer.usb.USBScannerController? = null
     private val scannedCommunityCards = mutableListOf<com.example.pokerdealer.game.GCard>()
     private var requiredScanCount = 0
+    
+    // DEBUG: Camera preview window
+    private lateinit var debugCameraContainer: View
+    private lateinit var debugCameraPreview: android.view.TextureView
+    private lateinit var debugCameraStatus: TextView
 
     // net
     private var server: PokerServer? = null
@@ -156,6 +161,12 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         btnCancelScan = findViewById(R.id.btnCancelScan)
         cameraContainer.visibility = View.GONE
         
+        // DEBUG: Camera preview window
+        debugCameraContainer = findViewById(R.id.debugCameraContainer)
+        debugCameraPreview = findViewById(R.id.debugCameraPreview)
+        debugCameraStatus = findViewById(R.id.debugCameraStatus)
+        debugCameraContainer.visibility = View.VISIBLE
+        
         // secret exit zone
         secretExitZone = findViewById(R.id.secretExitZone)
         setupSecretExitZone()
@@ -208,15 +219,16 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             showNextRequest()  // Показываем следующий запрос из очереди
         }
 
-        // USB Scanner initialization
+        // USB Scanner initialization - using DEBUG preview window
         usbScannerController = com.example.pokerdealer.usb.USBScannerController(
             context = this,
             lifecycleOwner = this,
-            textureView = cameraPreview,
+            textureView = debugCameraPreview,  // DEBUG: using visible preview
             listener = object : com.example.pokerdealer.usb.USBScannerController.Listener {
                 override fun onCardsDetected(cards: List<com.example.pokerdealer.game.GCard>) {
                     runOnUiThread {
                         Log.d(TAG, "✅ Отсканировано ${cards.size} карт: ${cards.joinToString { it.short() }}")
+                        debugCameraStatus.text = "Found: ${cards.joinToString { it.short() }}"
                         handleScannedCards(cards)
                     }
                 }
@@ -224,18 +236,22 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                 override fun onCardScanned(card: com.example.pokerdealer.game.GCard, totalScanned: Int) {
                     runOnUiThread {
                         tvScanProgress.text = "Сканирование: $totalScanned/$requiredScanCount"
+                        debugCameraStatus.text = "Scan: ${card.short()} ($totalScanned)"
                         Log.d(TAG, "📷 Карта $totalScanned/$requiredScanCount: ${card.short()}")
                     }
                 }
 
                 override fun onCameraReady() {
-                    // Камера работает в background - не показываем уведомления
+                    runOnUiThread {
+                        debugCameraStatus.text = "Camera: READY"
+                        Log.d(TAG, "📷 DEBUG: Camera is ready")
+                    }
                 }
 
                 override fun onError(error: String) {
                     runOnUiThread {
+                        debugCameraStatus.text = "Error: $error"
                         Toast.makeText(this@TableActivity, "❌ Камера: $error", Toast.LENGTH_LONG).show()
-                        // Error recovery: re-enable primary button
                         btnPrimary.isEnabled = true
                     }
                 }
