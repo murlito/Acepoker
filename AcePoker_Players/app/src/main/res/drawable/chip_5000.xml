@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:bottom="0dp" android:left="3dp" android:right="0dp" android:top="3dp">
+        <shape android:shape="oval">
+            <solid android:color="#66000000"/>
+            <size android:width="36dp" android:height="36dp"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#7F0000"/>
+            <size android:width="36dp" android:height="36dp"/>
+        </shape>
+    </item>
+    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="20dp"
+                android:centerX="0.35"
+                android:centerY="0.35"
+                android:startColor="#FF8A80"
+                android:centerColor="#F44336"
+                android:endColor="#C62828"/>
+            <size android:width="34dp" android:height="34dp"/>
+        </shape>
+    </item>
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
+        <shape android:shape="oval">
+            <stroke android:width="4dp" android:color="#FFFFFF" android:dashWidth="6dp" android:dashGap="8dp"/>
+            <size android:width="32dp" android:height="32dp"/>
+        </shape>
+    </item>
+    <item android:left="8dp" android:top="8dp" android:right="8dp" android:bottom="8dp">
+        <shape android:shape="oval">
+            <stroke android:width="2dp" android:color="#FFD700"/>
+            <size android:width="20dp" android:height="20dp"/>
+        </shape>
+    </item>
+    <item android:left="10dp" android:top="10dp" android:right="10dp" android:bottom="10dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="8dp"
+                android:centerX="0.4"
+                android:centerY="0.3"
+                android:startColor="#55FFFFFF"
+                android:endColor="#00FFFFFF"/>
+            <size android:width="16dp" android:height="16dp"/>
+        </shape>
+    </item>
+</layer-list>

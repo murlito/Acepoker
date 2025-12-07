@@ -479,6 +479,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             usbScannerController?.reset()
             Log.d(DEBUG_TAG, "🔄 КАМЕРА СБРОШЕНА (handJustEnded) - isResultSent теперь false")
             
+            // 🏆 АНИМАЦИЯ ФИШЕК К ПОБЕДИТЕЛЮ: Определяем победителя по изменению стека
+            if (oldState != null) {
+                animatePotToWinner(state, oldState)
+            }
+            
             detectedPocket.clear()
             lastScannedStage = null
             shouldScan = false
@@ -1496,7 +1501,17 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     val stackTextView = badgeView.findViewById<TextView>(R.id.tvStack)
                     val timerProgress = try { badgeView.findViewById<ProgressBar>(R.id.timerProgress) } catch (e: Exception) { null }
                     val roleIndicator = try { badgeView.findViewById<TextView>(R.id.tvRoleIndicator) } catch (e: Exception) { null }
+                    val chipStack = try { badgeView.findViewById<ChipStackView>(R.id.chipStack) } catch (e: Exception) { null }
                     nameTextView?.text = player.name
+                    
+                    chipStack?.let { cs ->
+                        if (isHandInProgress && player.bet > 0 && !player.folded) {
+                            cs.setAmount(player.bet)
+                        } else {
+                            cs.setAmount(0)
+                        }
+                    }
+                    
                     stackTextView?.let {
                         stackRevertRunnables[it]?.let { runnable -> rootLayout.removeCallbacks(runnable) }
                         stackRevertRunnables.remove(it)
@@ -2059,6 +2074,97 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
         
         currentBetChipViews.clear()
+    }
+    
+    private fun animatePotToWinner(newState: NetState, oldState: NetState) {
+        val oldPlayersMap = oldState.players.associateBy { it.seat }
+        
+        var winnerSeat = -1
+        var maxGain = 0
+        
+        for (player in newState.players) {
+            val oldPlayer = oldPlayersMap[player.seat]
+            if (oldPlayer != null) {
+                val gain = player.stack - oldPlayer.stack
+                if (gain > maxGain) {
+                    maxGain = gain
+                    winnerSeat = player.seat
+                }
+            }
+        }
+        
+        if (winnerSeat == -1 || maxGain <= 0) {
+            Log.d(DEBUG_TAG, "🏆 Победитель не определен (нет изменений в стеке)")
+            return
+        }
+        
+        val viewSeat = mapServerSeatToViewSeat(winnerSeat, mySeat)
+        val targetBadge = seatViews.getOrNull(viewSeat)
+        
+        if (targetBadge == null) {
+            Log.d(DEBUG_TAG, "🏆 Badge победителя не найден: viewSeat=$viewSeat")
+            return
+        }
+        
+        Log.d(DEBUG_TAG, "🏆 ПОБЕДИТЕЛЬ: seat=$winnerSeat (viewSeat=$viewSeat), выигрыш=$maxGain")
+        
+        val sourceView = potChipsTarget ?: communityContainer
+        val potAmount = oldState.pot
+        
+        if (potAmount <= 0) {
+            Log.d(DEBUG_TAG, "🏆 Пот пустой, пропускаем анимацию")
+            return
+        }
+        
+        val chipSize = (36 * resources.displayMetrics.density).toInt()
+        val chipImage = ImageView(this).apply {
+            setImageResource(when {
+                potAmount >= 5000 -> R.drawable.chip_5000
+                potAmount >= 1000 -> R.drawable.chip_1000
+                potAmount >= 500 -> R.drawable.chip_500
+                potAmount >= 100 -> R.drawable.chip_100
+                else -> R.drawable.chip_25
+            })
+            layoutParams = FrameLayout.LayoutParams(chipSize, chipSize)
+        }
+        
+        val startX = sourceView.x + sourceView.width / 2f - chipSize / 2f
+        val startY = sourceView.y + sourceView.height / 2f - chipSize / 2f
+        
+        chipImage.x = startX
+        chipImage.y = startY
+        chipImage.alpha = 0f
+        chipImage.scaleX = 0.5f
+        chipImage.scaleY = 0.5f
+        
+        rootLayout.addView(chipImage)
+        
+        val targetX = targetBadge.x + targetBadge.width / 2f - chipSize / 2f
+        val targetY = targetBadge.y + targetBadge.height / 2f - chipSize / 2f
+        
+        chipImage.animate()
+            .alpha(1f)
+            .scaleX(1.2f)
+            .scaleY(1.2f)
+            .setDuration(200)
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
+                    chipImage.animate()
+                        .x(targetX)
+                        .y(targetY)
+                        .alpha(0f)
+                        .scaleX(0.3f)
+                        .scaleY(0.3f)
+                        .setDuration(500)
+                        .setListener(object : AnimatorListenerAdapter() {
+                            override fun onAnimationEnd(animation: Animator) {
+                                rootLayout.removeView(chipImage)
+                            }
+                        })
+                        .start()
+                }
+            })
+            .start()
     }
 
     private fun updatePocketImages() {
