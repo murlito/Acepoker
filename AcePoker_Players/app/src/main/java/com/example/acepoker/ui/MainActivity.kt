@@ -70,14 +70,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
 
     // --- КОНСТАНТЫ ДЛЯ ФИШЕК ---
     private val chipDrawables = mapOf(
-        1000 to R.drawable.chip_100,
-        500 to R.drawable.chip_100,
+        5000 to R.drawable.chip_5000,
+        1000 to R.drawable.chip_1000,
+        500 to R.drawable.chip_500,
         100 to R.drawable.chip_100,
-        25 to R.drawable.chip_25,
-        5 to R.drawable.chip_5,
-        1 to R.drawable.chip_1
+        25 to R.drawable.chip_25
     )
-    private val chipDenominations = listOf(1000, 500, 100, 25, 5, 1)
+    private val chipDenominations = listOf(5000, 1000, 500, 100, 25)
     private val CHIP_STACK_OVERLAP_DP = 12f
     // --- НОВЫЕ КОНСТАНТЫ ДЛЯ ФИШЕК СТАВКИ ---
     private val BET_CHIP_SIZE_DP = 30f // Размер фишек ставки (в dp)
@@ -1961,10 +1960,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         } else {
             // Выбираем подходящую фишку по сумме
             val chipDrawable = when {
+                amount >= 5000 -> R.drawable.chip_5000
+                amount >= 1000 -> R.drawable.chip_1000
+                amount >= 500 -> R.drawable.chip_500
                 amount >= 100 -> R.drawable.chip_100
-                amount >= 25 -> R.drawable.chip_25
-                amount >= 5 -> R.drawable.chip_5
-                else -> R.drawable.chip_1
+                else -> R.drawable.chip_25
             }
             ivChip.setImageResource(chipDrawable)
             ivChip.visibility = View.VISIBLE
