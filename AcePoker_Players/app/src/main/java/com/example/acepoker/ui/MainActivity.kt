@@ -909,6 +909,18 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
         potChipsTarget = try { seatsLayer?.findViewById(R.id.potChipsTarget) ?: findViewById(R.id.potChipsTarget) } catch (e: Exception) { null }
         Log.d(DEBUG_TAG, "💰 Инициализация bet chips: ${betChipContainers.count { it != null }}/7 контейнеров найдено, potChipsTarget=${if (potChipsTarget != null) "OK" else "NULL"}")
+        
+        // === ТЕСТ: показываем betChip5 всегда чтобы проверить overlay ===
+        Log.d(DEBUG_TAG, "💰 TEST: betChipsOverlay = ${if (betChipsOverlay != null) "FOUND" else "NULL"}")
+        betChipContainers[4]?.let { testChip ->
+            testChip.visibility = View.VISIBLE
+            val tvTest = findViewByIdRecursive(testChip, R.id.tvBetAmount, TextView::class.java)
+            val ivTest = findViewByIdRecursive(testChip, R.id.ivChip, ImageView::class.java)
+            tvTest?.text = "TEST"
+            tvTest?.visibility = View.VISIBLE
+            ivTest?.visibility = View.VISIBLE
+            Log.d(DEBUG_TAG, "💰 TEST CHIP: container=$testChip, tvBetAmount=${tvTest != null}, ivChip=${ivTest != null}")
+        } ?: Log.e(DEBUG_TAG, "💰 TEST CHIP FAILED: betChipContainers[4] is NULL!")
     }
 
     @SuppressLint("ClickableViewAccessibility")
