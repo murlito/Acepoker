@@ -830,9 +830,16 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         val stage = state.stage ?: "WAITING"
         val activeSeat = state.activeSeat
         val isPlayerTurn = activeSeat != -1
+        
+        Log.d(TAG, "updatePrimaryButton: stage=$stage, activeSeat=$activeSeat, isPlayerTurn=$isPlayerTurn")
 
-        // Если сейчас ход игрока, дилер не может ничего нажать
-        if (isPlayerTurn) {
+        // При RIVER или SHOWDOWN кнопка всегда видна для дилера
+        if (stage == "RIVER" || stage == "SHOWDOWN") {
+            btnPrimary.visibility = View.VISIBLE
+            // Продолжаем к when блоку
+        } else if (isPlayerTurn) {
+            // Для других стадий: если сейчас ход игрока, дилер не может ничего нажать
+            Log.d(TAG, "Кнопка скрыта - ход игрока на месте $activeSeat")
             btnPrimary.visibility = View.GONE
             return
         }
@@ -860,9 +867,14 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             }
             "RIVER" -> {
                 btnPrimary.text = "Showdown"
+                btnPrimary.isEnabled = true
+                btnPrimary.alpha = 1.0f
+                Log.d(TAG, "RIVER: Кнопка Showdown активирована, activeSeat=$activeSeat")
             }
             "SHOWDOWN" -> {
                 btnPrimary.text = "New Hand"
+                btnPrimary.isEnabled = true
+                btnPrimary.alpha = 1.0f
             }
             else -> {
                 // Все остальные промежуточные состояния (DEALING и т.д.)
