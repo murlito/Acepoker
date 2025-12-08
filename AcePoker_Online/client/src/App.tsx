@@ -70,6 +70,65 @@ function CardComponent({ card, faceDown = false }: { card: Card | null; faceDown
   );
 }
 
+function ChipStack({ amount }: { amount: number }) {
+  if (amount <= 0) return null;
+  
+  const getChips = (value: number) => {
+    const chips: { color: string; value: number }[] = [];
+    const denominations = [
+      { value: 1000, color: '#8B4513' },
+      { value: 500, color: '#9400D3' },
+      { value: 100, color: '#000000' },
+      { value: 25, color: '#228B22' },
+      { value: 5, color: '#DC143C' },
+      { value: 1, color: '#FFFFFF' },
+    ];
+    
+    let remaining = value;
+    for (const denom of denominations) {
+      while (remaining >= denom.value && chips.length < 8) {
+        chips.push({ color: denom.color, value: denom.value });
+        remaining -= denom.value;
+      }
+    }
+    return chips.slice(0, 5);
+  };
+  
+  const chips = getChips(amount);
+  
+  return (
+    <div className="chip-stack">
+      {chips.map((chip, i) => (
+        <div
+          key={i}
+          className="chip"
+          style={{
+            backgroundColor: chip.color,
+            bottom: `${i * 4}px`,
+            border: chip.color === '#FFFFFF' ? '2px solid #333' : '2px solid rgba(255,255,255,0.3)',
+          }}
+        />
+      ))}
+      <div className="chip-amount">${amount}</div>
+    </div>
+  );
+}
+
+function PotChips({ amount }: { amount: number }) {
+  if (amount <= 0) return null;
+  
+  return (
+    <div className="pot-chips">
+      <div className="pot-chip-stack">
+        <div className="chip" style={{ backgroundColor: '#000000', bottom: '0px' }} />
+        <div className="chip" style={{ backgroundColor: '#228B22', bottom: '4px' }} />
+        <div className="chip" style={{ backgroundColor: '#DC143C', bottom: '8px' }} />
+        <div className="chip" style={{ backgroundColor: '#9400D3', bottom: '12px' }} />
+      </div>
+    </div>
+  );
+}
+
 function PlayerSeat({ 
   player, 
   position, 
@@ -274,6 +333,16 @@ export default function App() {
     6: { top: '70%', left: '85%' },
   };
 
+  const betPositions: Record<number, { top: string; left: string }> = {
+    0: { top: '68%', left: '50%' },
+    1: { top: '58%', left: '25%' },
+    2: { top: '38%', left: '22%' },
+    3: { top: '25%', left: '40%' },
+    4: { top: '25%', left: '60%' },
+    5: { top: '38%', left: '78%' },
+    6: { top: '58%', left: '75%' },
+  };
+
   const myPlayer = gameState?.players.find(p => p.seat === mySeat);
   const isMyTurn = gameState?.activeSeat === mySeat && !myPlayer?.folded;
   const canCheck = isMyTurn && myPlayer && myPlayer.bet >= (gameState?.currentBet || 0);
@@ -415,6 +484,7 @@ export default function App() {
         <div className="table-container">
           <div className="table-felt">
             <div className="pot">
+              {(gameState?.pot || 0) > 0 && <PotChips amount={gameState?.pot || 0} />}
               <div className="pot-amount">Pot: ${gameState?.pot || 0}</div>
               <div className="community-cards">
                 {gameState?.board.map((card, i) => (
@@ -433,6 +503,21 @@ export default function App() {
                 isMe={player.seat === mySeat}
                 isShowdown={gameState.stage === 'SHOWDOWN'}
               />
+            ))}
+            
+            {gameState?.players.map((player) => (
+              player.bet > 0 && (
+                <div
+                  key={`bet-${player.seat}`}
+                  className="player-bet-chips"
+                  style={{
+                    top: betPositions[player.seat]?.top || '50%',
+                    left: betPositions[player.seat]?.left || '50%',
+                  }}
+                >
+                  <ChipStack amount={player.bet} />
+                </div>
+              )
             ))}
             
             {gameState?.stage === 'WAITING' && (
