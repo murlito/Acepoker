@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Logitech C270 -->
-    <usb-device vendor-id="1133" product-id="2093" />
-    
-    <!-- icspring camera (generic USB camera) -->
-    <usb-device vendor-id="13030" product-id="37409" />
-    
-    <!-- Разрешаем все USB Video Class устройства -->
-    <usb-device class="239" subclass="2" protocol="1" />
+    <!-- Dealer app не использует USB камеру - камера нужна только Player app -->
 </resources>

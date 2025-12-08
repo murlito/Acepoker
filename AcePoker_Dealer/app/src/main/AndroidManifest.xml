@@ -8,9 +8,7 @@
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.CAMERA" />
 
-    <!-- USB Camera Support -->
-    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
-    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Dealer app не использует USB камеру -->
 
     <application
         android:allowBackup="true"
@@ -37,16 +35,9 @@
 
         <activity
             android:name=".ui.TableActivity"
-            android:exported="true"
-            android:launchMode="singleTop">
-            <!-- USB Camera auto-launch when connected -->
-            <intent-filter>
-                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
-            </intent-filter>
-            <meta-data
-                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
-                android:resource="@xml/device_filter" />
-        </activity>
+            android:exported="false"
+            android:launchMode="singleTop" />
+        <!-- USB camera не нужна Dealer app - только Player app сканирует карты -->
 
         <activity
             android:name=".ui.DealerDashboardActivity"
