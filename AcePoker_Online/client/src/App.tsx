@@ -158,6 +158,7 @@ function PlayerSeat({
       </div>
       <div className="player-name">{player.name}</div>
       <div className="player-stack">${player.stack}</div>
+      {player.bet > 0 && <div className="player-bet">Bet: ${player.bet}</div>}
       {player.lastAction && <div className="last-action">{player.lastAction}</div>}
       <div className="player-cards">
         {player.cards.length > 0 && showCards ? (
@@ -512,8 +513,8 @@ export default function App() {
               />
             ))}
             
-            {gameState?.players.map((player) => (
-              player.bet > 0 && (
+            {gameState?.players.map((player) => 
+              player.bet > 0 ? (
                 <div
                   key={`bet-${player.seat}`}
                   className="player-bet-chips"
@@ -524,8 +525,8 @@ export default function App() {
                 >
                   <ChipStack amount={player.bet} />
                 </div>
-              )
-            ))}
+              ) : null
+            )}
             
             {gameState?.stage === 'WAITING' && (
               <div className="waiting-overlay">
