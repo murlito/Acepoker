@@ -549,8 +549,15 @@ export default function App() {
               />
             ))}
             
-            {gameState?.players.map((player) => 
-              (player.frontChips || 0) > 0 ? (
+            {/* Test chip - always visible */}
+            <div className="player-bet-chips" style={{ top: '50%', left: '30%' }}>
+              <ChipStack amount={150} />
+            </div>
+            
+            {gameState?.players.map((player) => {
+              const chips = player.frontChips || 0;
+              if (chips <= 0) return null;
+              return (
                 <div
                   key={`bet-${player.seat}`}
                   className="player-bet-chips"
@@ -559,10 +566,10 @@ export default function App() {
                     left: betPositions[player.seat]?.left || '50%',
                   }}
                 >
-                  <ChipStack amount={player.frontChips || 0} />
+                  <ChipStack amount={chips} />
                 </div>
-              ) : null
-            )}
+              );
+            })}
             
             {gameState?.stage === 'WAITING' && (
               <div className="waiting-overlay">
