@@ -41,6 +41,8 @@ export class GameEngine {
       players: this.state.players.map(p => ({
         ...p,
         cards: p.folded ? [] : (this.state.stage === 'SHOWDOWN' ? p.cards : []),
+        handDescription: this.state.stage === 'SHOWDOWN' && !p.folded ? p.handDescription : undefined,
+        isWinner: this.state.stage === 'SHOWDOWN' ? p.isWinner : false,
       })),
     };
   }
@@ -50,7 +52,9 @@ export class GameEngine {
       ...this.state,
       players: this.state.players.map(p => ({
         ...p,
-        cards: p.id === playerId || this.state.stage === 'SHOWDOWN' ? p.cards : [],
+        cards: p.id === playerId || (this.state.stage === 'SHOWDOWN' && !p.folded) ? p.cards : [],
+        handDescription: this.state.stage === 'SHOWDOWN' && !p.folded ? p.handDescription : undefined,
+        isWinner: this.state.stage === 'SHOWDOWN' ? p.isWinner : false,
       })),
     };
   }
@@ -278,15 +282,25 @@ export class GameEngine {
     this.state.stage = 'SHOWDOWN';
     this.state.activeSeat = -1;
     
+    for (const player of this.state.players) {
+      player.isWinner = false;
+      player.handDescription = undefined;
+    }
+    
     const activePlayers = this.state.players.filter(p => !p.folded);
     
     if (activePlayers.length === 1) {
       activePlayers[0].stack += this.state.pot;
+      activePlayers[0].isWinner = true;
     } else {
       const evaluated = activePlayers.map(p => ({
         player: p,
         hand: evaluateHand(p.cards, this.state.board),
       }));
+      
+      for (const e of evaluated) {
+        e.player.handDescription = e.hand.description;
+      }
       
       evaluated.sort((a, b) => compareHands(b.hand, a.hand));
       
@@ -302,6 +316,7 @@ export class GameEngine {
       const share = Math.floor(this.state.pot / winners.length);
       for (const winner of winners) {
         winner.stack += share;
+        winner.isWinner = true;
       }
     }
     
@@ -310,6 +325,10 @@ export class GameEngine {
     setTimeout(() => {
       if (this.state.players.filter(p => p.stack > 0).length >= 2) {
         this.state.stage = 'WAITING';
+        for (const player of this.state.players) {
+          player.isWinner = false;
+          player.handDescription = undefined;
+        }
       }
     }, 5000);
   }

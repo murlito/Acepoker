@@ -15,6 +15,8 @@ interface Player {
   folded: boolean;
   isAllIn: boolean;
   lastAction?: string;
+  handDescription?: string;
+  isWinner?: boolean;
 }
 
 interface GameState {
@@ -148,7 +150,7 @@ function PlayerSeat({
   
   return (
     <div 
-      className={`player-seat ${isActive ? 'active' : ''} ${player.folded ? 'folded' : ''}`}
+      className={`player-seat ${isActive ? 'active' : ''} ${player.folded ? 'folded' : ''} ${player.isWinner ? 'winner' : ''}`}
       style={{ top: position.top, left: position.left }}
     >
       <div className="player-avatar" style={isMe ? { borderColor: '#4caf50' } : {}}>
@@ -169,7 +171,13 @@ function PlayerSeat({
           </>
         )}
       </div>
-      {isDealer && <div className="dealer-chip" style={{ top: '-10px', right: '-10px' }}>D</div>}
+      {isShowdown && player.handDescription && !player.folded && (
+        <div className={`hand-description ${player.isWinner ? 'winner-hand' : ''}`}>
+          {player.handDescription}
+        </div>
+      )}
+      {player.isWinner && <div className="winner-badge">WINNER!</div>}
+      {isDealer && <div className="dealer-button">D</div>}
     </div>
   );
 }

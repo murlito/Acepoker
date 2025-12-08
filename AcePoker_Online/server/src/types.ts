@@ -25,6 +25,8 @@ export interface Player {
   isAllIn: boolean;
   isConnected: boolean;
   lastAction?: PlayerAction;
+  handDescription?: string;
+  isWinner?: boolean;
 }
 
 export type GameStage = 'WAITING' | 'PREFLOP' | 'FLOP' | 'TURN' | 'RIVER' | 'SHOWDOWN';
