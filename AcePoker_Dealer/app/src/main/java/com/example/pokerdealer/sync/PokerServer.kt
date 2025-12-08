@@ -904,7 +904,6 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             }
             currentStage = "SHOWDOWN"
             broadcastTableState()
-            scheduleNewHandReset()
             return
         }
         
