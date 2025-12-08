@@ -12,6 +12,10 @@ Web-based online multiplayer poker where players can play with each other over t
 - **Location**: `AcePoker_Online/` directory
 - **Features**: Create/join rooms, virtual card dealing, real-time gameplay
 - **Run**: `cd AcePoker_Online/server && npm run dev`
+- **Dealer Button**: Rotates clockwise each hand, shown as "D" badge on current dealer
+- **Bet Chips**: Visual chip stacks appear on table when players bet, collecting in pot
+- **Showdown**: All remaining players reveal cards, winner highlighted with hand description
+- **Hand Evaluator**: Evaluates all 10 poker combinations (Royal Flush to High Card)
 
 ## User Preferences
 - Language: Russian (Русский)
