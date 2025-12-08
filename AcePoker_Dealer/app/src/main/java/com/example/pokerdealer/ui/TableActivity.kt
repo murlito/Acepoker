@@ -60,6 +60,8 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
     private lateinit var ivFlop3: ImageView
     private lateinit var ivTurn: ImageView
     private lateinit var ivRiver: ImageView
+    private var tvCombinationName: TextView? = null
+    private val communityCardViews = arrayOfNulls<ImageView>(5)
 
     // join panel
     private lateinit var joinPanel: View
@@ -146,6 +148,12 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
         ivFlop3 = findViewById(R.id.ivFlop3)
         ivTurn  = findViewById(R.id.ivTurn)
         ivRiver = findViewById(R.id.ivRiver)
+        tvCombinationName = findViewById(R.id.tvCombinationName)
+        communityCardViews[0] = ivFlop1
+        communityCardViews[1] = ivFlop2
+        communityCardViews[2] = ivFlop3
+        communityCardViews[3] = ivTurn
+        communityCardViews[4] = ivRiver
 
         // join panel
         joinPanel         = findViewById(R.id.joinRequestPanel)
@@ -613,29 +621,81 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
             }
         }
         
-        // Показываем Toast с информацией о победителе при SHOWDOWN
+        // Показываем информацию о победителе при SHOWDOWN
         if (isShowdown && state.showdownInfo != null) {
-            showWinnerToast(state.showdownInfo!!)
+            showWinnerInfo(state.showdownInfo!!, state.board)
+        } else if (!isShowdown) {
+            hideCombinationLabel()
         }
     }
     
     private var lastWinnerToastShown: Long = 0
     
-    private fun showWinnerToast(showdownInfo: List<ShowdownInfo>) {
+    private fun showWinnerInfo(showdownInfo: List<ShowdownInfo>, board: List<String>) {
         val now = System.currentTimeMillis()
-        if (now - lastWinnerToastShown < 5000) return // Не показывать чаще чем раз в 5 секунд
-        lastWinnerToastShown = now
         
         val winners = showdownInfo.filter { it.isWinner }
-        if (winners.isEmpty()) return
+        if (winners.isEmpty()) {
+            hideCombinationLabel()
+            return
+        }
         
-        val winnerText = winners.joinToString("\n") { winner ->
-            "🏆 ${winner.playerName}: ${winner.combinationName}" +
-                if (winner.winAmount > 0) " (+${winner.winAmount})" else ""
+        val winner = winners.first()
+        
+        // Показываем название комбинации под общими картами
+        showCombinationLabel(winner.combinationName)
+        
+        // Подсвечиваем карты, входящие в комбинацию
+        highlightWinningCards(winner.bestFiveCards, board)
+        
+        // Toast только раз в 5 секунд
+        if (now - lastWinnerToastShown < 5000) return
+        lastWinnerToastShown = now
+        
+        val winnerText = winners.joinToString("\n") { w ->
+            "🏆 ${w.playerName}: ${w.combinationName}" +
+                if (w.winAmount > 0) " (+${w.winAmount})" else ""
         }
         
         Toast.makeText(this, winnerText, Toast.LENGTH_LONG).show()
         Log.i(TAG, "Winner(s): $winnerText")
+    }
+    
+    private fun showCombinationLabel(combinationName: String) {
+        tvCombinationName?.let { tv ->
+            tv.text = combinationName.uppercase()
+            tv.visibility = View.VISIBLE
+            tv.alpha = 0f
+            tv.animate()
+                .alpha(1f)
+                .setDuration(300)
+                .start()
+        }
+    }
+    
+    private fun hideCombinationLabel() {
+        tvCombinationName?.visibility = View.GONE
+        clearCardHighlights()
+    }
+    
+    private fun highlightWinningCards(bestFiveCards: List<String>, board: List<String>) {
+        clearCardHighlights()
+        
+        for (i in board.indices) {
+            val boardCard = board[i]
+            if (bestFiveCards.contains(boardCard)) {
+                communityCardViews.getOrNull(i)?.let { cardView ->
+                    cardView.foreground = resources.getDrawable(R.drawable.card_highlight_border, theme)
+                    Log.d(TAG, "✨ Highlighting board card $i: $boardCard")
+                }
+            }
+        }
+    }
+    
+    private fun clearCardHighlights() {
+        communityCardViews.forEach { cardView ->
+            cardView?.foreground = null
+        }
     }
 
     private fun showBlindsDialog() {

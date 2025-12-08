@@ -4,62 +4,115 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
     android:clipChildren="false"
     android:clipToPadding="false">
 
-    <ImageView
-        android:id="@+id/ivFlop1"
-        android:layout_width="@dimen/community_card_width"
-        android:layout_height="@dimen/community_card_height"
-        android:layout_marginEnd="@dimen/community_card_margin"
-        android:src="@drawable/card_back"
-        tools:src="@drawable/card_ace_spades"
-        android:elevation="8dp"
-        android:background="@drawable/rounded_card_shape"
-        android:clipToOutline="true" />
+    <LinearLayout
+        android:id="@+id/cardsRow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:clipChildren="false"
+        android:clipToPadding="false">
 
-    <ImageView
-        android:id="@+id/ivFlop2"
-        android:layout_width="@dimen/community_card_width"
-        android:layout_height="@dimen/community_card_height"
-        android:layout_marginEnd="@dimen/community_card_margin"
-        android:src="@drawable/card_back"
-        tools:src="@drawable/card_king_hearts"
-        android:elevation="8dp"
-        android:background="@drawable/rounded_card_shape"
-        android:clipToOutline="true" />
+        <FrameLayout
+            android:id="@+id/flop1Container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/community_card_margin">
+            <ImageView
+                android:id="@+id/ivFlop1"
+                android:layout_width="@dimen/community_card_width"
+                android:layout_height="@dimen/community_card_height"
+                android:src="@drawable/card_back"
+                tools:src="@drawable/card_ace_spades"
+                android:elevation="8dp"
+                android:background="@drawable/rounded_card_shape"
+                android:clipToOutline="true" />
+        </FrameLayout>
 
-    <ImageView
-        android:id="@+id/ivFlop3"
-        android:layout_width="@dimen/community_card_width"
-        android:layout_height="@dimen/community_card_height"
-        android:layout_marginEnd="@dimen/community_card_margin_large"
-        android:src="@drawable/card_back"
-        tools:src="@drawable/card_queen_clubs"
-        android:elevation="8dp"
-        android:background="@drawable/rounded_card_shape"
-        android:clipToOutline="true" />
+        <FrameLayout
+            android:id="@+id/flop2Container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/community_card_margin">
+            <ImageView
+                android:id="@+id/ivFlop2"
+                android:layout_width="@dimen/community_card_width"
+                android:layout_height="@dimen/community_card_height"
+                android:src="@drawable/card_back"
+                tools:src="@drawable/card_king_hearts"
+                android:elevation="8dp"
+                android:background="@drawable/rounded_card_shape"
+                android:clipToOutline="true" />
+        </FrameLayout>
 
-    <ImageView
-        android:id="@+id/ivTurn"
-        android:layout_width="@dimen/community_card_width"
-        android:layout_height="@dimen/community_card_height"
-        android:layout_marginEnd="@dimen/community_card_margin"
-        android:src="@drawable/card_back"
-        tools:src="@drawable/card_jack_diamonds"
-        android:elevation="8dp"
-        android:background="@drawable/rounded_card_shape"
-        android:clipToOutline="true" />
+        <FrameLayout
+            android:id="@+id/flop3Container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/community_card_margin_large">
+            <ImageView
+                android:id="@+id/ivFlop3"
+                android:layout_width="@dimen/community_card_width"
+                android:layout_height="@dimen/community_card_height"
+                android:src="@drawable/card_back"
+                tools:src="@drawable/card_queen_clubs"
+                android:elevation="8dp"
+                android:background="@drawable/rounded_card_shape"
+                android:clipToOutline="true" />
+        </FrameLayout>
 
-    <ImageView
-        android:id="@+id/ivRiver"
-        android:layout_width="@dimen/community_card_width"
-        android:layout_height="@dimen/community_card_height"
-        android:src="@drawable/card_back"
-        tools:src="@drawable/card_10_spades"
-        android:elevation="8dp"
-        android:background="@drawable/rounded_card_shape"
-        android:clipToOutline="true" />
+        <FrameLayout
+            android:id="@+id/turnContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/community_card_margin">
+            <ImageView
+                android:id="@+id/ivTurn"
+                android:layout_width="@dimen/community_card_width"
+                android:layout_height="@dimen/community_card_height"
+                android:src="@drawable/card_back"
+                tools:src="@drawable/card_jack_diamonds"
+                android:elevation="8dp"
+                android:background="@drawable/rounded_card_shape"
+                android:clipToOutline="true" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/riverContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:id="@+id/ivRiver"
+                android:layout_width="@dimen/community_card_width"
+                android:layout_height="@dimen/community_card_height"
+                android:src="@drawable/card_back"
+                tools:src="@drawable/card_10_spades"
+                android:elevation="8dp"
+                android:background="@drawable/rounded_card_shape"
+                android:clipToOutline="true" />
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvCombinationName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="6dp"
+        android:background="@drawable/combination_label_bg"
+        android:textColor="#FFD700"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:visibility="gone"
+        android:elevation="10dp"
+        tools:text="STRAIGHT"
+        tools:visibility="visible" />
 
 </LinearLayout>

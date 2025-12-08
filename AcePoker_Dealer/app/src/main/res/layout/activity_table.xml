@@ -86,6 +86,27 @@
             android:elevation="8dp"
             android:background="@drawable/rounded_card_shape"
             android:clipToOutline="true"/>
+        <!-- Combination Name Label -->
+        <TextView
+            android:id="@+id/tvCombinationName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            android:background="@drawable/combination_label_bg"
+            android:textColor="#FFD700"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:visibility="gone"
+            android:elevation="10dp"
+            app:layout_constraintTop_toBottomOf="@id/ivFlop1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="STRAIGHT"
+            tools:visibility="visible" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- Pot Chip Stack - ПОД картами -->

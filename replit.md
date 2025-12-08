@@ -98,6 +98,12 @@ Web-based online multiplayer poker where players can play with each other over t
   - Protocol: ShowdownInfo in NetModels with holeCards, bestFiveCards, combinationName, isWinner, winAmount
   - Server broadcasts complete showdown data including which cards made the winning hand
   - 5-second showdown display before next hand starts
+- **Combination Name on Table** (NEW): Visual combination display like pro poker apps
+  - Combination name (e.g., "STRAIGHT", "FULL HOUSE") shown under community cards
+  - Gold text on dark background with gold border (combination_label_bg.xml)
+  - Cards forming the winning combination highlighted with gold border
+  - Both Player and Dealer apps show the same visual feedback
+  - Files: view_board.xml (restructured), combination_label_bg.xml, card_highlight_border.xml
 
 ## System Architecture
 

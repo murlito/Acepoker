@@ -101,6 +101,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var ivPocketB_image: ImageView
     private lateinit var communityContainer: View
     private val communityCardViews = arrayOfNulls<ImageView>(5)
+    private val communityCardContainers = arrayOfNulls<View>(5)
+    private var tvCombinationName: TextView? = null
     private lateinit var ivActionBlock: View
     private lateinit var btnAction: View
     private lateinit var tvActionLabel: TextView
@@ -851,6 +853,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             communityCardViews[2] = communityContainer.findViewById(R.id.ivFlop3)
             communityCardViews[3] = communityContainer.findViewById(R.id.ivTurn)
             communityCardViews[4] = communityContainer.findViewById(R.id.ivRiver)
+            communityCardContainers[0] = communityContainer.findViewById(R.id.flop1Container)
+            communityCardContainers[1] = communityContainer.findViewById(R.id.flop2Container)
+            communityCardContainers[2] = communityContainer.findViewById(R.id.flop3Container)
+            communityCardContainers[3] = communityContainer.findViewById(R.id.turnContainer)
+            communityCardContainers[4] = communityContainer.findViewById(R.id.riverContainer)
+            tvCombinationName = communityContainer.findViewById(R.id.tvCombinationName)
         } catch(e: Exception) {
             Log.e(DEBUG_TAG, "Error finding community card views in boardInclude!", e)
         }
@@ -1805,12 +1813,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     
     /**
      * Показывает overlay с комбинацией победителя(ей) при SHOWDOWN
+     * + название комбинации под общими картами
+     * + подсветка карт, входящих в комбинацию
      */
     private fun showWinnerOverlay(state: NetState) {
         val showdownInfo = state.showdownInfo
         if (showdownInfo.isNullOrEmpty()) {
             Log.d(DEBUG_TAG, "showWinnerOverlay: showdownInfo is null or empty")
             winnerOverlay.visibility = View.GONE
+            hideCombinationLabel()
             return
         }
         
@@ -1819,6 +1830,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         if (winners.isEmpty()) {
             Log.d(DEBUG_TAG, "showWinnerOverlay: no winners in showdownInfo")
             winnerOverlay.visibility = View.GONE
+            hideCombinationLabel()
             return
         }
         
@@ -1837,7 +1849,66 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             .setDuration(300)
             .start()
         
+        // Показываем название комбинации под общими картами
+        showCombinationLabel(winner.combinationName)
+        
+        // Подсвечиваем карты, входящие в комбинацию
+        highlightWinningCards(winner.bestFiveCards, state.board)
+        
         Log.i(DEBUG_TAG, "🏆 Showing winner: ${winner.playerName} with ${winner.combinationName}, wins ${winner.winAmount}")
+        Log.d(DEBUG_TAG, "🃏 bestFiveCards: ${winner.bestFiveCards}, board: ${state.board}")
+    }
+    
+    /**
+     * Показывает название комбинации под общими картами
+     */
+    private fun showCombinationLabel(combinationName: String) {
+        tvCombinationName?.let { tv ->
+            tv.text = combinationName.uppercase()
+            tv.visibility = View.VISIBLE
+            tv.alpha = 0f
+            tv.animate()
+                .alpha(1f)
+                .setDuration(300)
+                .start()
+        }
+    }
+    
+    /**
+     * Скрывает название комбинации
+     */
+    private fun hideCombinationLabel() {
+        tvCombinationName?.visibility = View.GONE
+        clearCardHighlights()
+    }
+    
+    /**
+     * Подсвечивает карты на столе, входящие в выигрышную комбинацию
+     */
+    private fun highlightWinningCards(bestFiveCards: List<String>, board: List<String>) {
+        // Очищаем предыдущую подсветку
+        clearCardHighlights()
+        
+        // Находим карты из борда, которые входят в bestFiveCards
+        for (i in board.indices) {
+            val boardCard = board[i]
+            if (bestFiveCards.contains(boardCard)) {
+                // Эта карта входит в комбинацию - подсвечиваем
+                communityCardContainers.getOrNull(i)?.let { container ->
+                    container.foreground = resources.getDrawable(R.drawable.card_highlight_border, theme)
+                    Log.d(DEBUG_TAG, "✨ Highlighting board card $i: $boardCard")
+                }
+            }
+        }
+    }
+    
+    /**
+     * Убирает подсветку со всех карт
+     */
+    private fun clearCardHighlights() {
+        communityCardContainers.forEach { container ->
+            container?.foreground = null
+        }
     }
     
     /**
@@ -1853,6 +1924,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 }
                 .start()
         }
+        hideCombinationLabel()
     }
 
     // =================== КОНЕЦ ИЗМЕНЕНИЯ ===================
