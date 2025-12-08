@@ -72,46 +72,78 @@ function CardComponent({ card, faceDown = false }: { card: Card | null; faceDown
   );
 }
 
+function PokerChip({ color, size = 32 }: { color: string; size?: number }) {
+  const colors: Record<string, { main: string; edge: string; accent: string }> = {
+    black: { main: '#2D2D2D', edge: '#1A1A1A', accent: '#FFD700' },
+    green: { main: '#228B22', edge: '#1B5E20', accent: '#FFFFFF' },
+    red: { main: '#DC143C', edge: '#B71C1C', accent: '#FFFFFF' },
+    purple: { main: '#9400D3', edge: '#6A1B9A', accent: '#FFD700' },
+    orange: { main: '#FF8C00', edge: '#E65100', accent: '#FFFFFF' },
+  };
+  const c = colors[color] || colors.green;
+  
+  return (
+    <svg width={size} height={size} viewBox="0 0 36 36">
+      <ellipse cx="18" cy="20" rx="15" ry="12" fill="rgba(0,0,0,0.4)" />
+      <circle cx="18" cy="18" r="17" fill={c.edge} />
+      <circle cx="18" cy="18" r="15" fill={c.main} />
+      <circle cx="18" cy="18" r="15" fill="url(#chipGrad)" />
+      <circle cx="18" cy="18" r="12" fill="none" stroke={c.accent} strokeWidth="2" strokeDasharray="4 4" />
+      <circle cx="18" cy="18" r="8" fill="none" stroke={c.accent} strokeWidth="1.5" />
+      <defs>
+        <radialGradient id="chipGrad" cx="30%" cy="30%">
+          <stop offset="0%" stopColor="rgba(255,255,255,0.3)" />
+          <stop offset="100%" stopColor="rgba(0,0,0,0.2)" />
+        </radialGradient>
+      </defs>
+    </svg>
+  );
+}
+
 function ChipStack({ amount }: { amount: number }) {
   if (amount <= 0) return null;
   
-  const getChips = (value: number) => {
-    const chips: { color: string; value: number }[] = [];
-    const denominations = [
-      { value: 1000, color: '#8B4513' },
-      { value: 500, color: '#9400D3' },
-      { value: 100, color: '#000000' },
-      { value: 25, color: '#228B22' },
-      { value: 5, color: '#DC143C' },
-      { value: 1, color: '#FFFFFF' },
-    ];
-    
-    let remaining = value;
-    for (const denom of denominations) {
-      while (remaining >= denom.value && chips.length < 8) {
-        chips.push({ color: denom.color, value: denom.value });
-        remaining -= denom.value;
-      }
-    }
-    return chips.slice(0, 5);
-  };
+  const denominations = [
+    { value: 1000, color: 'orange' },
+    { value: 500, color: 'purple' },
+    { value: 100, color: 'black' },
+    { value: 25, color: 'green' },
+    { value: 5, color: 'red' },
+  ];
   
-  const chips = getChips(amount);
+  const stacks: { color: string; count: number }[] = [];
+  let remaining = amount;
+  
+  for (const denom of denominations) {
+    if (remaining >= denom.value) {
+      const count = Math.floor(remaining / denom.value);
+      stacks.push({ color: denom.color, count: Math.min(count, 5) });
+      remaining %= denom.value;
+    }
+  }
+  
+  if (stacks.length === 0) {
+    stacks.push({ color: 'green', count: 1 });
+  }
   
   return (
-    <div className="chip-stack">
-      {chips.map((chip, i) => (
-        <div
-          key={i}
-          className="chip"
-          style={{
-            backgroundColor: chip.color,
-            bottom: `${i * 4}px`,
-            border: chip.color === '#FFFFFF' ? '2px solid #333' : '2px solid rgba(255,255,255,0.3)',
-          }}
-        />
-      ))}
-      <div className="chip-amount">${amount}</div>
+    <div className="chip-stack-container">
+      <div className="chip-stacks">
+        {stacks.map((stack, stackIndex) => (
+          <div key={stackIndex} className="single-stack">
+            {Array.from({ length: stack.count }).map((_, chipIndex) => (
+              <div 
+                key={chipIndex} 
+                className="stacked-chip"
+                style={{ bottom: `${chipIndex * 5}px` }}
+              >
+                <PokerChip color={stack.color} size={28} />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="chip-amount-label">${amount}</div>
     </div>
   );
 }
@@ -122,10 +154,11 @@ function PotChips({ amount }: { amount: number }) {
   return (
     <div className="pot-chips">
       <div className="pot-chip-stack">
-        <div className="chip" style={{ backgroundColor: '#000000', bottom: '0px' }} />
-        <div className="chip" style={{ backgroundColor: '#228B22', bottom: '4px' }} />
-        <div className="chip" style={{ backgroundColor: '#DC143C', bottom: '8px' }} />
-        <div className="chip" style={{ backgroundColor: '#9400D3', bottom: '12px' }} />
+        {['black', 'green', 'red', 'purple'].map((color, i) => (
+          <div key={i} className="stacked-chip" style={{ bottom: `${i * 5}px` }}>
+            <PokerChip color={color} size={24} />
+          </div>
+        ))}
       </div>
     </div>
   );
