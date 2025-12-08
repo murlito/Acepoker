@@ -549,11 +549,6 @@ export default function App() {
               />
             ))}
             
-            {/* Test chip - always visible */}
-            <div className="player-bet-chips" style={{ top: '50%', left: '30%' }}>
-              <ChipStack amount={150} />
-            </div>
-            
             {gameState?.players.map((player) => {
               const chips = player.frontChips || 0;
               if (chips <= 0) return null;
