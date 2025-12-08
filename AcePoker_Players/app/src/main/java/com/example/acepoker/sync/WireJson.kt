@@ -121,6 +121,42 @@ object WireJson {
         val dealerSeat = json.optInt("dealerSeat", -1)
         val sbSeat = json.optInt("sbSeat", -1)
         val bbSeat = json.optInt("bbSeat", -1)
+        
+        // Парсим showdownInfo
+        val showdownJson = json.optJSONArray("showdownInfo")
+        val showdownInfoList: List<ShowdownInfo>? = if (showdownJson != null && showdownJson.length() > 0) {
+            buildList {
+                for (i in 0 until showdownJson.length()) {
+                    val s = showdownJson.optJSONObject(i) ?: continue
+                    
+                    val holeCardsJson = s.optJSONArray("holeCards")
+                    val holeCards = mutableListOf<String>()
+                    if (holeCardsJson != null) {
+                        for (j in 0 until holeCardsJson.length()) {
+                            holeCards.add(holeCardsJson.getString(j))
+                        }
+                    }
+                    
+                    val bestFiveJson = s.optJSONArray("bestFiveCards")
+                    val bestFiveCards = mutableListOf<String>()
+                    if (bestFiveJson != null) {
+                        for (j in 0 until bestFiveJson.length()) {
+                            bestFiveCards.add(bestFiveJson.getString(j))
+                        }
+                    }
+                    
+                    add(ShowdownInfo(
+                        seat = s.optInt("seat", -1),
+                        playerName = s.optString("playerName", ""),
+                        holeCards = holeCards,
+                        bestFiveCards = bestFiveCards,
+                        combinationName = s.optString("combinationName", ""),
+                        isWinner = s.optBoolean("isWinner", false),
+                        winAmount = s.optInt("winAmount", 0)
+                    ))
+                }
+            }
+        } else null
 
         return NetState(
             players = list,
@@ -135,7 +171,8 @@ object WireJson {
             bigBlind = bigBlind,
             dealerSeat = dealerSeat,
             sbSeat = sbSeat,
-            bbSeat = bbSeat
+            bbSeat = bbSeat,
+            showdownInfo = showdownInfoList
         )
     }
 

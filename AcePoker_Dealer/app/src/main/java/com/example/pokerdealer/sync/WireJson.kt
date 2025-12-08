@@ -117,6 +117,21 @@ object WireJson {
         json.put("sbSeat", state.sbSeat)
         json.put("bbSeat", state.bbSeat)
         // ---------------------------------------------
+        
+        // Showdown info - раскрытые карты и комбинации (always include to distinguish null vs empty)
+        val showdownArray = JSONArray()
+        state.showdownInfo?.forEach { info ->
+            showdownArray.put(JSONObject()
+                .put("seat", info.seat)
+                .put("playerName", info.playerName)
+                .put("holeCards", JSONArray(info.holeCards))
+                .put("bestFiveCards", JSONArray(info.bestFiveCards))
+                .put("combinationName", info.combinationName)
+                .put("isWinner", info.isWinner)
+                .put("winAmount", info.winAmount)
+            )
+        }
+        json.put("showdownInfo", showdownArray)
 
         return json
     }
