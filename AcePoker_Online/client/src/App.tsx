@@ -342,13 +342,13 @@ export default function App() {
   };
 
   const betPositions: Record<number, { top: string; left: string }> = {
-    0: { top: '68%', left: '50%' },
-    1: { top: '58%', left: '25%' },
-    2: { top: '38%', left: '22%' },
-    3: { top: '25%', left: '40%' },
-    4: { top: '25%', left: '60%' },
-    5: { top: '38%', left: '78%' },
-    6: { top: '58%', left: '75%' },
+    0: { top: '60%', left: '50%' },
+    1: { top: '55%', left: '30%' },
+    2: { top: '40%', left: '25%' },
+    3: { top: '30%', left: '42%' },
+    4: { top: '30%', left: '58%' },
+    5: { top: '40%', left: '75%' },
+    6: { top: '55%', left: '70%' },
   };
 
   const myPlayer = gameState?.players.find(p => p.seat === mySeat);
