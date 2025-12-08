@@ -1,0 +1,62 @@
+--------- beginning of system
+--------- beginning of main
+2025-12-08 03:55:54.297 20951-20951 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[0] = NULL
+2025-12-08 03:55:54.298 20951-20951 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[1] = NULL
+2025-12-08 03:55:54.298 20951-20951 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[2] = NULL
+2025-12-08 03:55:54.298 20951-20951 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[3] = NULL
+2025-12-08 03:55:54.299 20951-20951 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[4] = NULL
+2025-12-08 03:55:54.299 20951-20951 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[5] = NULL
+2025-12-08 03:55:54.299 20951-20951 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[6] = NULL
+2025-12-08 03:55:54.299 20951-20951 POKER_DEBUG             com.example.acepoker                 D  💰 Инициализация bet chips: 0/7 контейнеров найдено, potChipsTarget=OK
+2025-12-08 03:56:55.332 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[0] = NULL
+2025-12-08 03:56:55.332 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[1] = NULL
+2025-12-08 03:56:55.332 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[2] = NULL
+2025-12-08 03:56:55.333 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[3] = NULL
+2025-12-08 03:56:55.333 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[4] = NULL
+2025-12-08 03:56:55.333 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[5] = NULL
+2025-12-08 03:56:55.333 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 betChipContainers[6] = NULL
+2025-12-08 03:56:55.333 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Инициализация bet chips: 0/7 контейнеров найдено, potChipsTarget=OK
+2025-12-08 03:56:55.334 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 TEST: betChipsOverlay = FOUND
+2025-12-08 03:56:55.334 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 TEST CHIP FAILED: betChipContainers[4] is NULL!
+2025-12-08 03:56:55.383 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Number4, frontChips=0, isHandInProgress=false, folded=false, viewSeat=3
+2025-12-08 03:56:55.383 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Очистка фишек: viewSeat=3 (isHandInProgress=false, folded=false)
+2025-12-08 03:56:55.385 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Numrer1, frontChips=0, isHandInProgress=false, folded=false, viewSeat=4
+2025-12-08 03:56:55.385 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Очистка фишек: viewSeat=4 (isHandInProgress=false, folded=false)
+2025-12-08 03:57:00.365 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Number4, frontChips=0, isHandInProgress=false, folded=false, viewSeat=3
+2025-12-08 03:57:00.365 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Очистка фишек: viewSeat=3 (isHandInProgress=false, folded=false)
+2025-12-08 03:57:00.373 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Numrer1, frontChips=0, isHandInProgress=false, folded=false, viewSeat=4
+2025-12-08 03:57:00.373 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Очистка фишек: viewSeat=4 (isHandInProgress=false, folded=false)
+2025-12-08 03:57:00.483 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Number4, frontChips=25, isHandInProgress=true, folded=false, viewSeat=3
+2025-12-08 03:57:00.483 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Вызов showBetChips: viewSeat=3, frontChips=25, player=Number4
+2025-12-08 03:57:00.483 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[3] = NULL! Контейнер не найден!
+2025-12-08 03:57:00.488 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Numrer1, frontChips=50, isHandInProgress=true, folded=false, viewSeat=4
+2025-12-08 03:57:00.488 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Вызов showBetChips: viewSeat=4, frontChips=50, player=Numrer1
+2025-12-08 03:57:00.488 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[4] = NULL! Контейнер не найден!
+2025-12-08 03:57:05.702 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Number4, frontChips=25, isHandInProgress=true, folded=false, viewSeat=3
+2025-12-08 03:57:05.702 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Вызов showBetChips: viewSeat=3, frontChips=25, player=Number4
+2025-12-08 03:57:05.702 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[3] = NULL! Контейнер не найден!
+2025-12-08 03:57:05.715 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Numrer1, frontChips=50, isHandInProgress=true, folded=false, viewSeat=4
+2025-12-08 03:57:05.715 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Вызов showBetChips: viewSeat=4, frontChips=50, player=Numrer1
+2025-12-08 03:57:05.716 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[4] = NULL! Контейнер не найден!
+2025-12-08 03:57:05.817 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Number4, frontChips=25, isHandInProgress=true, folded=false, viewSeat=3
+2025-12-08 03:57:05.817 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Вызов showBetChips: viewSeat=3, frontChips=25, player=Number4
+2025-12-08 03:57:05.817 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[3] = NULL! Контейнер не найден!
+2025-12-08 03:57:05.839 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Numrer1, frontChips=50, isHandInProgress=true, folded=false, viewSeat=4
+2025-12-08 03:57:05.839 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Вызов showBetChips: viewSeat=4, frontChips=50, player=Numrer1
+2025-12-08 03:57:05.839 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[4] = NULL! Контейнер не найден!
+2025-12-08 03:57:07.022 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Number4, frontChips=25, isHandInProgress=true, folded=false, viewSeat=3
+2025-12-08 03:57:07.022 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Вызов showBetChips: viewSeat=3, frontChips=25, player=Number4
+2025-12-08 03:57:07.022 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[3] = NULL! Контейнер не найден!
+2025-12-08 03:57:07.035 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Numrer1, frontChips=50, isHandInProgress=true, folded=false, viewSeat=4
+2025-12-08 03:57:07.035 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Вызов showBetChips: viewSeat=4, frontChips=50, player=Numrer1
+2025-12-08 03:57:07.036 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[4] = NULL! Контейнер не найден!
+2025-12-08 03:57:08.200 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[3] = NULL! Контейнер не найден!
+2025-12-08 03:57:08.205 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Numrer1, frontChips=50, isHandInProgress=true, folded=false, viewSeat=4
+2025-12-08 03:57:08.205 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Вызов showBetChips: viewSeat=4, frontChips=50, player=Numrer1
+2025-12-08 03:57:08.205 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[4] = NULL! Контейнер не найден!
+2025-12-08 03:57:11.689 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Number4, frontChips=50, isHandInProgress=true, folded=false, viewSeat=3
+2025-12-08 03:57:11.689 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Вызов showBetChips: viewSeat=3, frontChips=50, player=Number4
+2025-12-08 03:57:11.690 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[3] = NULL! Контейнер не найден!
+2025-12-08 03:57:11.700 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Проверка фишек: player=Numrer1, frontChips=50, isHandInProgress=true, folded=false, viewSeat=4
+2025-12-08 03:57:11.700 21607-21607 POKER_DEBUG             com.example.acepoker                 D  💰 Вызов showBetChips: viewSeat=4, frontChips=50, player=Numrer1
+2025-12-08 03:57:11.700 21607-21607 POKER_DEBUG             com.example.acepoker                 E  💰 ОШИБКА: betChipContainers[4] = NULL! Контейнер не найден!

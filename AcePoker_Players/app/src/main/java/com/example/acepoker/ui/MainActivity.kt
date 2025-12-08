@@ -897,20 +897,23 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         swipeBlocker = findViewById(R.id.swipeBlocker)
         
         // Bet chip containers (for player bets animation)
-        // betChip1-7 теперь в отдельном overlay для правильного z-order
-        val betChipsOverlay = findViewById<androidx.constraintlayout.widget.ConstraintLayout>(R.id.betChipsOverlay)
-        val seatsLayer = findViewById<androidx.constraintlayout.widget.ConstraintLayout>(R.id.seatsLayer)
-        val betChipIds = arrayOf(R.id.betChip1, R.id.betChip2, R.id.betChip3, R.id.betChip4, R.id.betChip5, R.id.betChip6, R.id.betChip7)
+        // ПРЯМОЙ ПОИСК - betChip1-7 в корневом FrameLayout
+        betChipContainers[0] = findViewById<View>(R.id.betChip1)
+        betChipContainers[1] = findViewById<View>(R.id.betChip2)
+        betChipContainers[2] = findViewById<View>(R.id.betChip3)
+        betChipContainers[3] = findViewById<View>(R.id.betChip4)
+        betChipContainers[4] = findViewById<View>(R.id.betChip5)
+        betChipContainers[5] = findViewById<View>(R.id.betChip6)
+        betChipContainers[6] = findViewById<View>(R.id.betChip7)
         for (i in 0 until 7) {
-            betChipContainers[i] = try { 
-                betChipsOverlay?.findViewById(betChipIds[i]) ?: findViewById(betChipIds[i])
-            } catch (e: Exception) { null }
-            Log.d(DEBUG_TAG, "💰 betChipContainers[$i] = ${if (betChipContainers[i] != null) "OK" else "NULL"}")
+            Log.d(DEBUG_TAG, "💰 betChipContainers[$i] = ${if (betChipContainers[i] != null) "FOUND (${betChipContainers[i]?.javaClass?.simpleName})" else "NULL"}")
         }
+        val seatsLayer = findViewById<androidx.constraintlayout.widget.ConstraintLayout>(R.id.seatsLayer)
         potChipsTarget = try { seatsLayer?.findViewById(R.id.potChipsTarget) ?: findViewById(R.id.potChipsTarget) } catch (e: Exception) { null }
         Log.d(DEBUG_TAG, "💰 Инициализация bet chips: ${betChipContainers.count { it != null }}/7 контейнеров найдено, potChipsTarget=${if (potChipsTarget != null) "OK" else "NULL"}")
         
         // === ТЕСТ: показываем betChip5 всегда чтобы проверить overlay ===
+        val betChipsOverlay = findViewById<View>(R.id.betChipsOverlay)
         Log.d(DEBUG_TAG, "💰 TEST: betChipsOverlay = ${if (betChipsOverlay != null) "FOUND" else "NULL"}")
         betChipContainers[4]?.let { testChip ->
             testChip.visibility = View.VISIBLE
