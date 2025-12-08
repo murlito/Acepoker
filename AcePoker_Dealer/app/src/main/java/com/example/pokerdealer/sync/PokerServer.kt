@@ -873,11 +873,17 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     @Synchronized
     private fun handleShowdown() {
         Log.i(TAG, "=== SHOWDOWN ===")
+        Log.i(TAG, "Board: $currentBoard (${currentBoard.size} карт)")
         
         val activePlayers = seatPlayers.values.filter { !it.folded }
         if (activePlayers.isEmpty()) {
             Log.e(TAG, "Showdown: нет активных игроков!")
             return
+        }
+        
+        // Логируем карты каждого активного игрока
+        for (player in activePlayers) {
+            Log.i(TAG, "Игрок ${player.name} (seat ${player.seat}): cards=${player.cards}")
         }
         
         // Один игрок - автоматическая победа (не должно случиться здесь, но на всякий случай)
@@ -914,7 +920,10 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         val results = HandEvaluator.determineWinners(showdownPlayers, currentBoard)
         
         if (results.isEmpty()) {
-            Log.e(TAG, "Showdown: не удалось оценить руки!")
+            Log.e(TAG, "Showdown: не удалось оценить руки! Проверьте формат карт.")
+            // Всё равно переходим к SHOWDOWN чтобы можно было начать новую раздачу
+            currentStage = "SHOWDOWN"
+            broadcastTableState()
             return
         }
         

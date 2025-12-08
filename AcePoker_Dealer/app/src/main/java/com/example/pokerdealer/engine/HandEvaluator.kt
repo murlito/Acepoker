@@ -45,35 +45,59 @@ object HandEvaluator {
     
     fun parseNetworkCard(code: String): Card? {
         if (code.length < 2) return null
+        val lowerCode = code.lowercase().trim()
         
-        val suitChar = code[0].lowercaseChar()
-        val suit = when (suitChar) {
-            's' -> Suit.SPADES
-            'h' -> Suit.HEARTS
-            'd' -> Suit.DIAMONDS
-            'c' -> Suit.CLUBS
-            else -> return null
-        }
+        // Пробуем формат "s2" (масть+ранг)
+        var result = tryParseSuitFirst(lowerCode)
+        if (result != null) return result
         
-        val rankStr = code.substring(1).lowercase()
-        val rank = when (rankStr) {
-            "a" -> Rank.ACE
-            "k" -> Rank.KING
-            "q" -> Rank.QUEEN
-            "j" -> Rank.JACK
-            "t", "10" -> Rank.TEN
-            "9" -> Rank.NINE
-            "8" -> Rank.EIGHT
-            "7" -> Rank.SEVEN
-            "6" -> Rank.SIX
-            "5" -> Rank.FIVE
-            "4" -> Rank.FOUR
-            "3" -> Rank.THREE
-            "2" -> Rank.TWO
-            else -> return null
-        }
+        // Пробуем формат "2s" (ранг+масть)
+        result = tryParseRankFirst(lowerCode)
+        if (result != null) return result
         
+        Log.w(TAG, "Cannot parse card code: $code")
+        return null
+    }
+    
+    private fun tryParseSuitFirst(code: String): Card? {
+        val suitChar = code[0]
+        val suit = parseSuit(suitChar) ?: return null
+        val rankStr = code.substring(1)
+        val rank = parseRank(rankStr) ?: return null
         return Card(suit, rank)
+    }
+    
+    private fun tryParseRankFirst(code: String): Card? {
+        val suitChar = code.last()
+        val suit = parseSuit(suitChar) ?: return null
+        val rankStr = code.dropLast(1)
+        val rank = parseRank(rankStr) ?: return null
+        return Card(suit, rank)
+    }
+    
+    private fun parseSuit(c: Char): Suit? = when (c) {
+        's' -> Suit.SPADES
+        'h' -> Suit.HEARTS
+        'd' -> Suit.DIAMONDS
+        'c' -> Suit.CLUBS
+        else -> null
+    }
+    
+    private fun parseRank(s: String): Rank? = when (s) {
+        "a" -> Rank.ACE
+        "k" -> Rank.KING
+        "q" -> Rank.QUEEN
+        "j" -> Rank.JACK
+        "t", "10" -> Rank.TEN
+        "9" -> Rank.NINE
+        "8" -> Rank.EIGHT
+        "7" -> Rank.SEVEN
+        "6" -> Rank.SIX
+        "5" -> Rank.FIVE
+        "4" -> Rank.FOUR
+        "3" -> Rank.THREE
+        "2" -> Rank.TWO
+        else -> null
     }
     
     fun evaluate(holeCards: List<String>, boardCards: List<String>): HandResult? {
