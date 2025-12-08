@@ -807,10 +807,16 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                     }
                 }
 
-                // Если RIVER закончился, показываем карты (пока просто начинаем новую руку)
+                // Если RIVER закончился → запускаем showdown
                 stage == "RIVER" && activeSeat == -1 -> {
-                    Log.d(TAG, "Отправка команды newHand (Showdown) на сервер...")
-                    server?.newHand() // TODO: Позже заменить на showdown
+                    Log.d(TAG, "Отправка команды forceShowdown на сервер...")
+                    server?.forceShowdown()
+                }
+                
+                // Если SHOWDOWN завершён → начинаем новую раздачу
+                stage == "SHOWDOWN" -> {
+                    Log.d(TAG, "Отправка команды newHand на сервер...")
+                    server?.newHand()
                 }
 
                 else -> {
@@ -853,7 +859,10 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                 btnPrimary.text = "Deal River"
             }
             "RIVER" -> {
-                btnPrimary.text = "Showdown / New Hand"
+                btnPrimary.text = "Showdown"
+            }
+            "SHOWDOWN" -> {
+                btnPrimary.text = "New Hand"
             }
             else -> {
                 // Все остальные промежуточные состояния (DEALING и т.д.)

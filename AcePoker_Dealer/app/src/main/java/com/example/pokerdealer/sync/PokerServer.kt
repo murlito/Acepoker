@@ -934,17 +934,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         // Переход к SHOWDOWN
         currentStage = "SHOWDOWN"
         broadcastTableState()
-        
-        scheduleNewHandReset()
-    }
-    
-    private fun scheduleNewHandReset() {
-        // Через небольшую задержку сбрасываем состояние для новой раздачи
-        scope.launch {
-            kotlinx.coroutines.delay(5000) // 5 секунд показываем результаты showdown
-            resetForNewHand()
-            broadcastTableState()
-        }
+        // Дилер нажмёт "New Hand" вручную после просмотра результатов
     }
     
     /**
@@ -1581,6 +1571,15 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         Log.d(TAG, "Вызов newHand() (сброс стола)")
         newHandInternal()
         broadcastTableState()
+    }
+    
+    /**
+     * Принудительный showdown - вызывается дилером по кнопке после RIVER
+     */
+    @Synchronized
+    fun forceShowdown() {
+        Log.d(TAG, "Вызов forceShowdown() - принудительный showdown")
+        handleShowdown()
     }
 
     private fun newHandInternal() {
