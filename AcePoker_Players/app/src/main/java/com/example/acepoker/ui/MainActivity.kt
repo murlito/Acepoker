@@ -566,8 +566,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         val transitionKey = "${oldState?.stage}->${state.stage}"
         if (isStreetTransition && lastAnimatedStageTransition != transitionKey) {
             lastAnimatedStageTransition = transitionKey
-            Log.d(DEBUG_TAG, "🎰 Смена улицы: ${oldState?.stage} → ${state.stage} - анимируем фишки к поту!")
-            animateChipsToPot()
+            Log.d(DEBUG_TAG, "🎰 Смена улицы: ${oldState?.stage} → ${state.stage} - фишки остаются на месте!")
+            // НЕ анимируем фишки к поту - они остаются перед игроками до конца раздачи
         }
 
         tvPot.text = "Pot: ${state.pot}"
@@ -754,10 +754,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 ivActionBlock.visibility = View.GONE
             }
 
-            if (roundJustEnded) animateChipsToPot()
+            // roundJustEnded - фишки остаются на месте, НЕ анимируем
         } else {
             ivActionBlock.visibility = View.GONE
-            if (handJustEnded) animateChipsToPot()
+            // handJustEnded - анимация к победителю будет запущена из showWinnerOverlay
         }
     }
 
@@ -912,18 +912,6 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         potChipsTarget = try { seatsLayer?.findViewById(R.id.potChipsTarget) ?: findViewById(R.id.potChipsTarget) } catch (e: Exception) { null }
         Log.d(DEBUG_TAG, "💰 Инициализация bet chips: ${betChipContainers.count { it != null }}/7 контейнеров найдено, potChipsTarget=${if (potChipsTarget != null) "OK" else "NULL"}")
         
-        // === ТЕСТ: показываем betChip5 всегда чтобы проверить overlay ===
-        val betChipsOverlay = findViewById<View>(R.id.betChipsOverlay)
-        Log.d(DEBUG_TAG, "💰 TEST: betChipsOverlay = ${if (betChipsOverlay != null) "FOUND" else "NULL"}")
-        betChipContainers[4]?.let { testChip ->
-            testChip.visibility = View.VISIBLE
-            val tvTest = findViewByIdRecursive(testChip, R.id.tvBetAmount, TextView::class.java)
-            val ivTest = findViewByIdRecursive(testChip, R.id.ivChip, ImageView::class.java)
-            tvTest?.text = "TEST"
-            tvTest?.visibility = View.VISIBLE
-            ivTest?.visibility = View.VISIBLE
-            Log.d(DEBUG_TAG, "💰 TEST CHIP: container=$testChip, tvBetAmount=${tvTest != null}, ivChip=${ivTest != null}")
-        } ?: Log.e(DEBUG_TAG, "💰 TEST CHIP FAILED: betChipContainers[4] is NULL!")
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -1865,6 +1853,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         
         Log.i(DEBUG_TAG, "🏆 Showing winner: ${winner.playerName} with ${winner.combinationName}, wins ${winner.winAmount}")
         Log.d(DEBUG_TAG, "🃏 bestFiveCards: ${winner.bestFiveCards}, board: ${state.board}")
+        
+        // 🎰 Анимация фишек к победителю
+        animateChipsToWinner(winner.seat, state.players)
     }
     
     /**
@@ -2222,6 +2213,78 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 .scaleY(0.5f)
                 .setDuration(400)
                 .setStartDelay(index * 30L)
+                .setListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: Animator) {
+                        container.visibility = View.GONE
+                        container.alpha = 1f
+                        container.scaleX = 1f
+                        container.scaleY = 1f
+                        container.translationX = 0f
+                        container.translationY = 0f
+                    }
+                })
+                .start()
+        }
+        
+        currentBetChipViews.clear()
+    }
+    
+    /**
+     * Анимация фишек от всех игроков к победителю при SHOWDOWN
+     */
+    private fun animateChipsToWinner(winnerSeat: Int, players: List<NetPlayer>) {
+        // Конвертируем серверный seat в viewSeat
+        val winnerViewSeat = serverSeatToViewSeat(winnerSeat)
+        if (winnerViewSeat < 0 || winnerViewSeat >= 7) {
+            Log.e(DEBUG_TAG, "🎰 animateChipsToWinner: невалидный winnerViewSeat=$winnerViewSeat")
+            clearAllBetChips()
+            return
+        }
+        
+        // Получаем View места победителя для определения координат
+        val winnerSeatView = seatContainers.getOrNull(winnerViewSeat)
+        if (winnerSeatView == null) {
+            Log.e(DEBUG_TAG, "🎰 animateChipsToWinner: не найден seatContainer для winnerViewSeat=$winnerViewSeat")
+            clearAllBetChips()
+            return
+        }
+        
+        val targetX = winnerSeatView.x + winnerSeatView.width / 2f
+        val targetY = winnerSeatView.y + winnerSeatView.height / 2f
+        
+        // Собираем все видимые фишки ставок (кроме фишек победителя)
+        val visibleChipSeats = mutableListOf<Int>()
+        for (i in 0 until 7) {
+            val container = betChipContainers.getOrNull(i)
+            if (container?.visibility == View.VISIBLE) {
+                visibleChipSeats.add(i)
+            }
+        }
+        
+        if (visibleChipSeats.isEmpty()) {
+            Log.d(DEBUG_TAG, "🎰 Нет видимых фишек для анимации к победителю")
+            return
+        }
+        
+        Log.d(DEBUG_TAG, "🎰 Анимация фишек к победителю: winnerSeat=$winnerSeat, winnerViewSeat=$winnerViewSeat, chips=$visibleChipSeats")
+        
+        visibleChipSeats.forEachIndexed { index, viewSeat ->
+            val container = betChipContainers[viewSeat] ?: return@forEachIndexed
+            
+            // Вычисляем относительное смещение от текущей позиции к победителю
+            val startX = container.x
+            val startY = container.y
+            val deltaX = targetX - startX - container.width / 2f
+            val deltaY = targetY - startY - container.height / 2f
+            
+            container.animate()
+                .translationXBy(deltaX)
+                .translationYBy(deltaY)
+                .alpha(0.3f)
+                .scaleX(0.7f)
+                .scaleY(0.7f)
+                .setDuration(600)
+                .setStartDelay(500 + index * 50L) // Задержка 500ms чтобы игрок увидел комбинацию
                 .setListener(object : AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: Animator) {
                         container.visibility = View.GONE
