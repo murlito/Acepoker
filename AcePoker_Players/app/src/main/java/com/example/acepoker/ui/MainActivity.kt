@@ -1755,23 +1755,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     b.visibility = View.VISIBLE
                 } else {
                     // Обычный режим (не SHOWDOWN)
-                    // Для СВОЕГО игрока показываем отсканированные карты
-                    // Для других игроков показываем рубашки
-                    if (serverSeat == mySeat && detectedPocket.size >= 2) {
-                        val cardA = detectedPocket[0].short()
-                        val cardB = detectedPocket[1].short()
-                        a.setImageResource(resolveCardRes(cardA))
-                        b.setImageResource(resolveCardRes(cardB))
-                        a.tag = cardA
-                        b.tag = cardB
-                        Log.d(DEBUG_TAG, "Badge: Свои карты из сканера: $cardA, $cardB")
-                    } else {
-                        // Другие игроки - рубашки
-                        a.setImageResource(R.drawable.card_back)
-                        b.setImageResource(R.drawable.card_back)
-                        a.tag = null
-                        b.tag = null
-                    }
+                    // ВСЕ карты закрыты (рубашки) до SHOWDOWN - включая свои!
+                    a.setImageResource(R.drawable.card_back)
+                    b.setImageResource(R.drawable.card_back)
+                    a.tag = null
+                    b.tag = null
                 }
 
                 a.visibility = View.VISIBLE

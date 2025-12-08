@@ -12,7 +12,12 @@ Android poker application designed for multiplayer poker games using physical pl
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
-- **Layout Clipping Fix** (LATEST): Fixed D/SB/BB indicators and chips being clipped by CardView
+- **Badge Cards Hidden Until Showdown** (LATEST): Poker-standard card visibility
+  - ALL cards on badges are face-down (card backs) until SHOWDOWN
+  - At SHOWDOWN: only participating players' cards are revealed with flip animation
+  - Players who folded do not have their cards shown
+  - resolveCardRes now supports both card formats (2c ↔ c2) for QR/file compatibility
+- **Layout Clipping Fix**: Fixed D/SB/BB indicators and chips being clipped by CardView
   - Restructured view_player_badge_left.xml and view_player_badge_right.xml
   - tvPosition (D/SB/BB badge) moved OUTSIDE CardView to prevent clipping
   - Added outer FrameLayout wrapper with clipChildren="false"
