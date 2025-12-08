@@ -1531,16 +1531,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     val stackTextView = badgeView.findViewById<TextView>(R.id.tvStack)
                     val timerProgress = try { badgeView.findViewById<ProgressBar>(R.id.timerProgress) } catch (e: Exception) { null }
                     val roleIndicator = try { badgeView.findViewById<TextView>(R.id.tvRoleIndicator) } catch (e: Exception) { null }
-                    val chipStack = try { badgeView.findViewById<ChipStackView>(R.id.chipStack) } catch (e: Exception) { null }
                     nameTextView?.text = player.name
-                    
-                    chipStack?.let { cs ->
-                        if (isHandInProgress && player.frontChips > 0 && !player.folded) {
-                            cs.setAmount(player.frontChips)
-                        } else {
-                            cs.setAmount(0)
-                        }
-                    }
                     
                     stackTextView?.let {
                         stackRevertRunnables[it]?.let { runnable -> rootLayout.removeCallbacks(runnable) }
