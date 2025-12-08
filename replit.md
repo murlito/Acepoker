@@ -104,6 +104,13 @@ Web-based online multiplayer poker where players can play with each other over t
   - Cards forming the winning combination highlighted with gold border
   - Both Player and Dealer apps show the same visual feedback
   - Files: view_board.xml (restructured), combination_label_bg.xml, card_highlight_border.xml
+- **Showdown Serialization Fix** (NEW): Fixed missing showdownInfo in network protocol
+  - WireJson now serializes showdownInfo with all fields (holeCards, bestFiveCards, combinationName, etc.)
+  - Player app deserializes showdownInfo correctly from server
+  - Enables winner overlay, combination label, and card highlighting at showdown
+- **Bet Chips Z-Order Fix** (NEW): Bet chips now visible above player cards
+  - Added elevation="8dp" to all betChip FrameLayouts in activity_main.xml
+  - Prevents hole cards from obscuring bet amount displays
 
 ## System Architecture
 
