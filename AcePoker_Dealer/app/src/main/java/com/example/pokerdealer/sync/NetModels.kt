@@ -31,7 +31,8 @@ data class NetState(
     val bigBlind: Int = 50,
     val dealerSeat: Int = -1,
     val sbSeat: Int = -1,
-    val bbSeat: Int = -1
+    val bbSeat: Int = -1,
+    val showdownInfo: List<ShowdownInfo>? = null  // Раскрытые карты при showdown
 )
 
 data class JoinRequest(val id: String, val name: String, val stack: Int)
@@ -55,6 +56,24 @@ data class TipRequest(val id: String, val amount: Int)
 data class TipApproval(val approved: Boolean, val amount: Int)
 data class TipReceived(val playerName: String, val amount: Int, val totalTips: Int)
 
+// --- SHOWDOWN PROTOCOL ---
+// Информация о раскрытых картах и комбинации игрока при showdown
+data class ShowdownInfo(
+    val seat: Int,
+    val playerName: String,
+    val holeCards: List<String>,           // Раскрытые карты игрока (отсканированные)
+    val bestFiveCards: List<String>,       // 5 лучших карт комбинации
+    val combinationName: String,           // Название комбинации (Full House, Flush, etc)
+    val isWinner: Boolean,                 // Победил ли игрок
+    val winAmount: Int = 0                 // Сколько выиграл
+)
+
+// Broadcast при showdown
+data class ShowdownUpdate(
+    val showdownPlayers: List<ShowdownInfo>,
+    val board: List<String>,
+    val winners: List<Int>                 // Список seat'ов победителей
+)
 
 // --- Объект для декодирования/кодирования сообщений ---
 object NetModels {
