@@ -896,8 +896,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         // Формируем side pots
         val pots = buildSidePots()
         if (pots.isEmpty()) {
-            Log.w(TAG, "Showdown: пустой список pots, используем currentPot")
-            // Fallback: весь pot одному победителю
+            Log.w(TAG, "Showdown: пустой список pots, используем currentPot=$currentPot")
+            // Fallback: весь pot победителям
             val showdownPlayers = activePlayers.map { player ->
                 HandEvaluator.ShowdownPlayer(player.seat, player.name, player.cards)
             }
@@ -905,8 +905,28 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             if (results.isNotEmpty()) {
                 val winners = results.filter { it.isWinner }
                 val winnerSeats = winners.map { it.seat }
-                val winAmounts = distributePotsToWinnersWithAmounts(listOf(Pot(currentPot, winnerSeats)), results)
+                val fallbackPots = listOf(Pot(currentPot, winnerSeats.ifEmpty { activePlayers.map { it.seat } }))
+                val winAmounts = distributePotsToWinnersWithAmounts(fallbackPots, results)
                 buildShowdownInfo(results, winAmounts)
+            } else {
+                // Даже если results пустой, создаём fallback showdownInfo
+                Log.w(TAG, "Showdown (pots empty): results тоже пустой, создаём fallback")
+                val share = currentPot / activePlayers.size
+                val fallbackShowdownInfo = activePlayers.mapIndexed { index, player ->
+                    val isFirst = index == 0
+                    val winAmount = if (isFirst) share + (currentPot % activePlayers.size) else share
+                    seatPlayers[player.seat] = player.copy(stack = player.stack + winAmount)
+                    ShowdownInfo(
+                        seat = player.seat,
+                        playerName = player.name,
+                        holeCards = player.cards,
+                        bestFiveCards = emptyList(),
+                        combinationName = "No evaluation",
+                        isWinner = isFirst,
+                        winAmount = winAmount
+                    )
+                }
+                currentShowdownInfo = fallbackShowdownInfo
             }
             currentStage = "SHOWDOWN"
             broadcastTableState()
@@ -920,8 +940,25 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         val results = HandEvaluator.determineWinners(showdownPlayers, currentBoard)
         
         if (results.isEmpty()) {
-            Log.e(TAG, "Showdown: не удалось оценить руки! Проверьте формат карт.")
-            // Всё равно переходим к SHOWDOWN чтобы можно было начать новую раздачу
+            Log.e(TAG, "Showdown: не удалось оценить руки! Создаём fallback showdownInfo.")
+            // Fallback: делим pot поровну между активными игроками
+            val share = currentPot / activePlayers.size
+            val fallbackShowdownInfo = activePlayers.mapIndexed { index, player ->
+                val isFirst = index == 0
+                val winAmount = if (isFirst) share + (currentPot % activePlayers.size) else share
+                // Добавляем стек победителю
+                seatPlayers[player.seat] = player.copy(stack = player.stack + winAmount)
+                ShowdownInfo(
+                    seat = player.seat,
+                    playerName = player.name,
+                    holeCards = player.cards,
+                    bestFiveCards = emptyList(),
+                    combinationName = "No evaluation",
+                    isWinner = isFirst,  // Первый игрок побеждает при fallback
+                    winAmount = winAmount
+                )
+            }
+            currentShowdownInfo = fallbackShowdownInfo
             currentStage = "SHOWDOWN"
             broadcastTableState()
             return
