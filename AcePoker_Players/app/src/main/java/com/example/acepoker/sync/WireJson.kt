@@ -95,7 +95,8 @@ object WireJson {
                         stack = p.optInt("stack", 0),
                         cards = cardsList,
                         folded = p.optBoolean("folded", false),
-                        bet = p.optInt("bet", 0)
+                        bet = p.optInt("bet", 0),
+                        frontChips = p.optInt("frontChips", 0)
                     )
                 )
             }

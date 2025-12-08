@@ -11,7 +11,8 @@ data class Player(
 
     // --- ДОБАВЛЕНО: Эти поля нужны для GameEngine ---
     var folded: Boolean = false,
-    var bet: Int = 0 // Общая ставка в этом раунде
+    var bet: Int = 0, // Ставка в этом раунде торговли
+    var frontChips: Int = 0 // Фишки на столе (НЕ сбрасываются при смене улицы)
     // ------------------------------------------
 ) {
     companion object {
@@ -21,7 +22,8 @@ data class Player(
                 name = netPlayer.name,
                 stack = netPlayer.stack,
                 folded = netPlayer.folded,
-                bet = netPlayer.bet
+                bet = netPlayer.bet,
+                frontChips = netPlayer.frontChips
             )
         }
     }
@@ -34,6 +36,7 @@ data class Player(
         val toPay = min(amount, stack)
         stack -= toPay
         bet += toPay
+        frontChips += toPay
         return toPay
     }
 }

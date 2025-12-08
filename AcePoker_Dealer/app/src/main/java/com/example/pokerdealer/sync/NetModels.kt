@@ -15,7 +15,8 @@ data class NetPlayer(
     val folded: Boolean = false,
     val bet: Int = 0,
     val allIn: Boolean = false,
-    val totalPutInPot: Int = 0
+    val totalPutInPot: Int = 0,
+    val frontChips: Int = 0 // Фишки на столе (не сбрасываются при смене улицы)
 )
 
 data class NetState(

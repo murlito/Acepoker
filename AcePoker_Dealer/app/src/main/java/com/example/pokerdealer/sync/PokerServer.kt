@@ -374,7 +374,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 stack = sbPlayer.stack - sbAmount,
                 bet = sbAmount,
                 allIn = sbIsAllIn,
-                totalPutInPot = sbPlayer.totalPutInPot + sbAmount
+                totalPutInPot = sbPlayer.totalPutInPot + sbAmount,
+                frontChips = sbAmount
             )
             
             if (sbIsAllIn) {
@@ -391,7 +392,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 stack = bbPlayer.stack - bbAmount,
                 bet = bbAmount,
                 allIn = bbIsAllIn,
-                totalPutInPot = bbPlayer.totalPutInPot + bbAmount
+                totalPutInPot = bbPlayer.totalPutInPot + bbAmount,
+                frontChips = bbAmount
             )
             
             if (bbIsAllIn) {
@@ -513,7 +515,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                     bet = actualBet,
                     stack = newStack,
                     allIn = isAllIn,
-                    totalPutInPot = player.totalPutInPot + actualBet
+                    totalPutInPot = player.totalPutInPot + actualBet,
+                    frontChips = player.frontChips + actualBet
                 )
                 
                 currentToCall = actualBet
@@ -541,7 +544,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                     bet = finalBet, 
                     stack = newStack,
                     allIn = isAllIn,
-                    totalPutInPot = player.totalPutInPot + amountToCall
+                    totalPutInPot = player.totalPutInPot + amountToCall,
+                    frontChips = player.frontChips + amountToCall
                 )
                 
                 if (isAllIn) {
@@ -598,7 +602,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                     bet = finalRaiseAmount, 
                     stack = finalStack,
                     allIn = isAllIn,
-                    totalPutInPot = player.totalPutInPot + actualAmountAdded
+                    totalPutInPot = player.totalPutInPot + actualAmountAdded,
+                    frontChips = player.frontChips + actualAmountAdded
                 )
 
                 // --- ВАЖНО: Обновляем агрессора, размер рейза и флаг ---
@@ -1601,7 +1606,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 folded = false, 
                 bet = 0, 
                 allIn = false,
-                totalPutInPot = 0 // Сброс общей суммы за раздачу
+                totalPutInPot = 0, // Сброс общей суммы за раздачу
+                frontChips = 0 // Сброс фишек перед игроком
             )
         }
     }

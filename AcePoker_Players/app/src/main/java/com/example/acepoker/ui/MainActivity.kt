@@ -1535,8 +1535,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                     nameTextView?.text = player.name
                     
                     chipStack?.let { cs ->
-                        if (isHandInProgress && player.bet > 0 && !player.folded) {
-                            cs.setAmount(player.bet)
+                        if (isHandInProgress && player.frontChips > 0 && !player.folded) {
+                            cs.setAmount(player.frontChips)
                         } else {
                             cs.setAmount(0)
                         }
@@ -1551,7 +1551,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                         if (player.seat == justActedSeatServer && player.seat != activeSeat && oldPlayer != null) {
                             if (player.folded && !oldPlayer.folded) { actionText = "FOLD" }
                             else if (player.bet > oldPlayer.bet) {
-                                betAmountForChips = player.bet
+                                betAmountForChips = player.frontChips // Используем frontChips для отображения
                                 val previousMaxBet = oldState?.players?.filter { it.seat != player.seat }?.maxOfOrNull { it.bet } ?: 0
                                 if(player.bet > previousMaxBet && player.bet >= (oldState?.minRaise ?: (lastToCall + 50)) ) {
                                     actionText = "RAISE ${player.bet}"
@@ -1579,10 +1579,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                                 clearBetChips(viewSeat)
                             }
                         } else {
-                            Log.d(DEBUG_TAG, "💰 Проверка фишек: player=${player.name}, bet=${player.bet}, isHandInProgress=$isHandInProgress, folded=${player.folded}, viewSeat=$viewSeat")
-                            if (player.bet > 0 && isHandInProgress && !player.folded) {
-                                Log.d(DEBUG_TAG, "💰 Вызов showBetChips: viewSeat=$viewSeat, bet=${player.bet}, player=${player.name}")
-                                showBetChips(viewSeat, player.bet, badgeView)
+                            Log.d(DEBUG_TAG, "💰 Проверка фишек: player=${player.name}, frontChips=${player.frontChips}, isHandInProgress=$isHandInProgress, folded=${player.folded}, viewSeat=$viewSeat")
+                            if (player.frontChips > 0 && isHandInProgress && !player.folded) {
+                                Log.d(DEBUG_TAG, "💰 Вызов showBetChips: viewSeat=$viewSeat, frontChips=${player.frontChips}, player=${player.name}")
+                                showBetChips(viewSeat, player.frontChips, badgeView)
                             } else if (!isHandInProgress || player.folded) {
                                 Log.d(DEBUG_TAG, "💰 Очистка фишек: viewSeat=$viewSeat (isHandInProgress=$isHandInProgress, folded=${player.folded})")
                                 clearBetChips(viewSeat)

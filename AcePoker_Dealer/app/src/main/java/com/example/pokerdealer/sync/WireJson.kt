@@ -92,8 +92,9 @@ object WireJson {
                 .put("seat", player.seat)
                 .put("name", player.name)
                 .put("stack", player.stack)
-                .put("folded", player.folded) // <-- ДОБАВЛЕНО
-                .put("bet", player.bet)       // <-- ДОБАВЛЕНО
+                .put("folded", player.folded)
+                .put("bet", player.bet)
+                .put("frontChips", player.frontChips) // Фишки на столе (не сбрасываются при смене улицы)
                 // Карты игрока (cards) не отправляются в общем состоянии
             )
         }

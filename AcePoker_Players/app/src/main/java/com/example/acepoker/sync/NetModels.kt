@@ -10,7 +10,8 @@ data class NetPlayer(
 
     // --- ДОБАВЛЕНО: Статус игрока ---
     val folded: Boolean = false, // Сбросил ли карты
-    val bet: Int = 0 // Сколько поставил на этой улице
+    val bet: Int = 0, // Сколько поставил на этой улице
+    val frontChips: Int = 0 // Фишки на столе (не сбрасываются при смене улицы)
 )
 
 data class NetState(

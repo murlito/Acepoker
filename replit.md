@@ -1,27 +1,24 @@
-# AcePoker - Poker Application Suite
+# AcePoker - Android Poker Application
 
 ## Overview
-AcePoker is a comprehensive poker platform with two versions:
-
-### 1. AcePoker Android (Physical Cards)
 Android poker application designed for multiplayer poker games using physical playing cards. It utilizes an external USB camera (icspring) to scan QR codes on these cards, connecting players to a dealer's tablet via WebSocket. The project aims to provide a secure and immersive poker experience, with features like in-game tipping, dynamic chip visualization, and robust security measures for kiosk environments.
 
-### 2. AcePoker Online (NEW - Virtual Cards)
-Web-based online multiplayer poker where players can play with each other over the internet. Features:
-- **Technology**: Node.js/TypeScript backend with Fastify + WebSocket, React frontend
-- **Location**: `AcePoker_Online/` directory
-- **Features**: Create/join rooms, virtual card dealing, real-time gameplay
-- **Run**: `cd AcePoker_Online/server && npm run dev`
-- **Dealer Button**: Rotates clockwise each hand, shown as "D" badge on current dealer
-- **Bet Chips**: Visual chip stacks appear on table when players bet, collecting in pot
-- **Showdown**: All remaining players reveal cards, winner highlighted with hand description
-- **Hand Evaluator**: Evaluates all 10 poker combinations (Royal Flush to High Card)
+### Project Structure
+- **AcePoker_Dealer/**: Android dealer app (manages game, approves players)
+- **AcePoker_Players/**: Android player app (scans cards, places bets)
 
 ## User Preferences
 - Language: Russian (Русский)
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
+- **FrontChips Visual Fix** (LATEST): Chips now stay visible throughout entire hand
+  - Added `frontChips` field to NetPlayer model - accumulates bets across all streets
+  - Unlike `bet` (resets on FLOP/TURN/RIVER), frontChips persists until hand ends
+  - Dealer app: PokerServer updates frontChips on BET, CALL, RAISE, and blinds
+  - Player app: MainActivity displays frontChips instead of bet for chip visualization
+  - WireJson: frontChips serialized/deserialized in both apps
+  - Fixes bug where chips disappeared when transitioning between betting rounds
 - **Texas Hold'em Blind System**: Complete implementation per official rules
   - Button (D), Small Blind (SB), Big Blind (BB) positions correctly calculated
   - Heads-up: Button = SB, other player = BB; Button acts first preflop
