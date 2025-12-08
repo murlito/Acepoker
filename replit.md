@@ -12,7 +12,13 @@ Android poker application designed for multiplayer poker games using physical pl
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
-- **FrontChips Visual Fix** (LATEST): Chips now stay visible throughout entire hand
+- **Layout Clipping Fix** (LATEST): Fixed D/SB/BB indicators and chips being clipped by CardView
+  - Restructured view_player_badge_left.xml and view_player_badge_right.xml
+  - tvPosition (D/SB/BB badge) moved OUTSIDE CardView to prevent clipping
+  - Added outer FrameLayout wrapper with clipChildren="false"
+  - tvPosition now has elevation="12dp" to render above other elements
+  - CardView now has margins to accommodate external position badge
+- **FrontChips Visual Fix**: Chips now stay visible throughout entire hand
   - Added `frontChips` field to NetPlayer model - accumulates bets across all streets
   - Unlike `bet` (resets on FLOP/TURN/RIVER), frontChips persists until hand ends
   - Dealer app: PokerServer updates frontChips on BET, CALL, RAISE, and blinds
