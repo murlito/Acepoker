@@ -2234,7 +2234,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
      */
     private fun animateChipsToWinner(winnerSeat: Int, players: List<NetPlayer>) {
         // Конвертируем серверный seat в viewSeat
-        val winnerViewSeat = serverSeatToViewSeat(winnerSeat)
+        val winnerViewSeat = mapServerSeatToViewSeat(winnerSeat, mySeat)
         if (winnerViewSeat < 0 || winnerViewSeat >= 7) {
             Log.e(DEBUG_TAG, "🎰 animateChipsToWinner: невалидный winnerViewSeat=$winnerViewSeat")
             clearAllBetChips()
@@ -2242,7 +2242,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         }
         
         // Получаем View места победителя для определения координат
-        val winnerSeatView = seatContainers.getOrNull(winnerViewSeat)
+        val winnerSeatView = seatViews.getOrNull(winnerViewSeat)
         if (winnerSeatView == null) {
             Log.e(DEBUG_TAG, "🎰 animateChipsToWinner: не найден seatContainer для winnerViewSeat=$winnerViewSeat")
             clearAllBetChips()
