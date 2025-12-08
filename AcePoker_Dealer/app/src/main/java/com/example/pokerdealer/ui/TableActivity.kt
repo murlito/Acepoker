@@ -567,11 +567,13 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
 
     private fun updateHoleCardsVisibility(state: NetState) {
         val playersBySeat = state.players.associateBy { it.seat }
+        val showdownInfoBySeat = state.showdownInfo?.associateBy { it.seat } ?: emptyMap()
         val isHandInProgress = state.stage != "WAITING" && !state.stage.isNullOrBlank()
         val isShowdown = state.stage == "SHOWDOWN"
 
         for (i in 0..6) {
             val player = playersBySeat[i]
+            val showdownInfo = showdownInfoBySeat[i]
             val shouldShow = isHandInProgress && (player != null) && (!player.folded)
             
             val holeCardA = holeA.getOrNull(i)
@@ -581,10 +583,24 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                 holeCardA?.visibility = View.VISIBLE
                 holeCardB?.visibility = View.VISIBLE
                 
-                if (isShowdown && player.cards.size >= 2) {
-                    holeCardA?.setImageResource(resolveCardRes(player.cards[0]))
-                    holeCardB?.setImageResource(resolveCardRes(player.cards[1]))
-                    Log.d(TAG, "SHOWDOWN: Showing cards for seat $i: ${player.cards}")
+                if (isShowdown) {
+                    // Предпочитаем showdownInfo.holeCards (более надёжный источник)
+                    val cards = if (showdownInfo != null && showdownInfo.holeCards.size >= 2) {
+                        showdownInfo.holeCards
+                    } else {
+                        player.cards
+                    }
+                    
+                    if (cards.size >= 2) {
+                        holeCardA?.setImageResource(resolveCardRes(cards[0]))
+                        holeCardB?.setImageResource(resolveCardRes(cards[1]))
+                        val comboText = showdownInfo?.combinationName ?: ""
+                        val winnerMark = if (showdownInfo?.isWinner == true) " 🏆" else ""
+                        Log.d(TAG, "SHOWDOWN: Seat $i cards=${cards}$winnerMark $comboText")
+                    } else {
+                        holeCardA?.setImageResource(R.drawable.card_back)
+                        holeCardB?.setImageResource(R.drawable.card_back)
+                    }
                 } else {
                     holeCardA?.setImageResource(R.drawable.card_back)
                     holeCardB?.setImageResource(R.drawable.card_back)
@@ -596,6 +612,30 @@ class TableActivity : AppCompatActivity(), PokerServer.DealerCallbacks {
                 holeCardB?.setImageResource(R.drawable.card_back)
             }
         }
+        
+        // Показываем Toast с информацией о победителе при SHOWDOWN
+        if (isShowdown && state.showdownInfo != null) {
+            showWinnerToast(state.showdownInfo!!)
+        }
+    }
+    
+    private var lastWinnerToastShown: Long = 0
+    
+    private fun showWinnerToast(showdownInfo: List<ShowdownInfo>) {
+        val now = System.currentTimeMillis()
+        if (now - lastWinnerToastShown < 5000) return // Не показывать чаще чем раз в 5 секунд
+        lastWinnerToastShown = now
+        
+        val winners = showdownInfo.filter { it.isWinner }
+        if (winners.isEmpty()) return
+        
+        val winnerText = winners.joinToString("\n") { winner ->
+            "🏆 ${winner.playerName}: ${winner.combinationName}" +
+                if (winner.winAmount > 0) " (+${winner.winAmount})" else ""
+        }
+        
+        Toast.makeText(this, winnerText, Toast.LENGTH_LONG).show()
+        Log.i(TAG, "Winner(s): $winnerText")
     }
 
     private fun showBlindsDialog() {

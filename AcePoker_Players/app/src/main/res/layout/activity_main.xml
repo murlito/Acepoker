@@ -483,6 +483,59 @@
         android:visibility="gone"
         android:elevation="15dp" />
 
+    <!-- WINNER OVERLAY: Показывает комбинацию победителя при SHOWDOWN -->
+    <LinearLayout
+        android:id="@+id/winnerOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/winner_overlay_bg"
+        android:padding="24dp"
+        android:visibility="gone"
+        android:elevation="20dp">
+        
+        <TextView
+            android:id="@+id/tvWinnerTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🏆 WINNER"
+            android:textColor="#FFD700"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+        
+        <TextView
+            android:id="@+id/tvWinnerName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Player Name"
+            android:textColor="@android:color/white"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+        
+        <TextView
+            android:id="@+id/tvWinnerCombination"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Full House"
+            android:textColor="#4CAF50"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+        
+        <TextView
+            android:id="@+id/tvWinnerAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Wins: 1000"
+            android:textColor="#FFD700"
+            android:textSize="18sp" />
+            
+    </LinearLayout>
+
     <!-- SWIPE BLOCKER - Narrow strip at top edge to block notification panel swipe -->
     <!-- Height reduced to 30dp to avoid blocking LEAVE/ADD STACK buttons -->
     <View

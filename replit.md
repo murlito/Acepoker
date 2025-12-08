@@ -90,6 +90,14 @@ Web-based online multiplayer poker where players can play with each other over t
   - Files: PlayerAnalytics.kt, LuckTrendView.kt, dialog_player_analytics.xml
   - NOTE: Currently uses estimated/mock data based on stack changes. 
     For real analytics, PokerServer needs to track hand history and player actions.
+- **Showdown Card Reveal & Winner Display** (NEW): Complete showdown visualization
+  - At SHOWDOWN, all player hole cards flip open to reveal scanned cards
+  - Cards from camera QR scanning are displayed correctly for all players
+  - Winner overlay shows: player name, combination name (Full House, etc.), win amount
+  - Dealer app shows Toast with winner info and combination
+  - Protocol: ShowdownInfo in NetModels with holeCards, bestFiveCards, combinationName, isWinner, winAmount
+  - Server broadcasts complete showdown data including which cards made the winning hand
+  - 5-second showdown display before next hand starts
 
 ## System Architecture
 

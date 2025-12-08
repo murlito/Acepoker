@@ -170,6 +170,14 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var cameraPreview: android.view.TextureView
     private lateinit var tvScanningOverlay: TextView
     private var usbScannerController: com.example.acepoker.usb.USBScannerController? = null
+    
+    // --- WINNER OVERLAY (показ комбинации победителя при SHOWDOWN) ---
+    private lateinit var winnerOverlay: View
+    private lateinit var tvWinnerTitle: TextView
+    private lateinit var tvWinnerName: TextView
+    private lateinit var tvWinnerCombination: TextView
+    private lateinit var tvWinnerAmount: TextView
+    // ------------------------------------------------------------------
     private var usbCameraService: com.example.acepoker.usb.USBCameraService? = null
     private var networkSwitcher: com.example.acepoker.network.NetworkSwitcher? = null
     private val detectedPocket = mutableListOf<com.example.acepoker.game.GCard>()
@@ -543,6 +551,13 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             for (p in state.players) {
                 Log.i(DEBUG_TAG, "🃏 Игрок ${p.name} (seat ${p.seat}): cards=${p.cards}, folded=${p.folded}")
             }
+            // Показываем overlay с победителем и его комбинацией
+            showWinnerOverlay(state)
+        }
+        
+        // Скрываем overlay победителя при переходе от SHOWDOWN к WAITING
+        if (state.stage == "WAITING" && oldState?.stage == "SHOWDOWN") {
+            hideWinnerOverlay()
         }
         
         // Guard против повторных анимаций для того же перехода
@@ -844,6 +859,14 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         cameraContainer = findViewById(R.id.cameraContainer)
         cameraPreview = findViewById(R.id.cameraPreview)
         tvScanningOverlay = findViewById(R.id.tvScanningOverlay)
+        
+        // Winner overlay (показ комбинации победителя при SHOWDOWN)
+        winnerOverlay = findViewById(R.id.winnerOverlay)
+        tvWinnerTitle = findViewById(R.id.tvWinnerTitle)
+        tvWinnerName = findViewById(R.id.tvWinnerName)
+        tvWinnerCombination = findViewById(R.id.tvWinnerCombination)
+        tvWinnerAmount = findViewById(R.id.tvWinnerAmount)
+        
         ivActionBlock = findViewById(R.id.ivActionBlock)
         ivActionBlock.elevation = 16 * resources.displayMetrics.density
         ivActionBlock.isClickable = true
@@ -1652,16 +1675,18 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         val stage = lastState?.stage
         val isShowdown = stage == "SHOWDOWN"
         val playersByServerSeat = players.associateBy { it.seat }
+        val showdownInfoBySeat = lastState?.showdownInfo?.associateBy { it.seat } ?: emptyMap()
         
-        Log.d(DEBUG_TAG, "🃏 updatePlayerHoleCards: mySeat=$mySeat, detectedPocket=${detectedPocket.map { it.short() }}, stage=$stage")
+        Log.d(DEBUG_TAG, "🃏 updatePlayerHoleCards: mySeat=$mySeat, detectedPocket=${detectedPocket.map { it.short() }}, stage=$stage, hasShowdownInfo=${showdownInfoBySeat.isNotEmpty()}")
 
         for (serverSeat in 0 until MAX_SEATS) {
 
             val player = playersByServerSeat[serverSeat]
             val viewSeat = mapServerSeatToViewSeat(serverSeat, mySeat)
+            val showdownInfo = showdownInfoBySeat[serverSeat]
             
             if (player != null) {
-                Log.d(DEBUG_TAG, "   seat $serverSeat (view=$viewSeat): ${player.name}, cards=${player.cards}, isMySeat=${serverSeat == mySeat}")
+                Log.d(DEBUG_TAG, "   seat $serverSeat (view=$viewSeat): ${player.name}, cards=${player.cards}, showdownCards=${showdownInfo?.holeCards}, isMySeat=${serverSeat == mySeat}")
             }
 
             val a = holeA.getOrNull(viewSeat)
@@ -1675,7 +1700,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 if (isShowdown && player != null) {
                     // SHOWDOWN: Показываем карты с анимацией переворота
                     // Для СВОЕГО игрока используем отсканированные карты (detectedPocket)
-                    // Для других игроков используем карты от сервера
+                    // Для других игроков используем showdownInfo.holeCards или player.cards
                     val cardA: String?
                     val cardB: String?
                     
@@ -1684,16 +1709,21 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                         cardA = detectedPocket[0].short()
                         cardB = detectedPocket[1].short()
                         Log.d(DEBUG_TAG, "🃏 SHOWDOWN: Свои карты из сканера: $cardA, $cardB")
+                    } else if (showdownInfo != null && showdownInfo.holeCards.size >= 2) {
+                        // Предпочитаем showdownInfo (содержит отсканированные карты с сервера)
+                        cardA = showdownInfo.holeCards[0]
+                        cardB = showdownInfo.holeCards[1]
+                        Log.d(DEBUG_TAG, "🃏 SHOWDOWN: Карты ${player.name} из showdownInfo: $cardA, $cardB (${showdownInfo.combinationName})")
                     } else if (player.cards.size >= 2) {
-                        // Чужие карты - от сервера (отсканированные ими)
+                        // Fallback: карты от сервера (отсканированные ими)
                         cardA = player.cards[0]
                         cardB = player.cards[1]
-                        Log.d(DEBUG_TAG, "🃏 SHOWDOWN: Карты игрока ${player.name} от сервера: $cardA, $cardB")
+                        Log.d(DEBUG_TAG, "🃏 SHOWDOWN: Карты игрока ${player.name} от player.cards: $cardA, $cardB")
                     } else {
                         // Карты не получены - показываем рубашки (игрок не отсканировал)
                         cardA = null
                         cardB = null
-                        Log.w(DEBUG_TAG, "⚠️ SHOWDOWN: Карты игрока ${player.name} НЕ ПОЛУЧЕНЫ (cards=${player.cards})")
+                        Log.w(DEBUG_TAG, "⚠️ SHOWDOWN: Карты игрока ${player.name} НЕ ПОЛУЧЕНЫ")
                     }
                     
                     if (cardA != null && cardB != null) {
@@ -1771,6 +1801,58 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             holeB[i]?.visibility = View.INVISIBLE
         }
         Log.d(DEBUG_TAG, "Все карты на столе (holeA/B) скрыты.")
+    }
+    
+    /**
+     * Показывает overlay с комбинацией победителя(ей) при SHOWDOWN
+     */
+    private fun showWinnerOverlay(state: NetState) {
+        val showdownInfo = state.showdownInfo
+        if (showdownInfo.isNullOrEmpty()) {
+            Log.d(DEBUG_TAG, "showWinnerOverlay: showdownInfo is null or empty")
+            winnerOverlay.visibility = View.GONE
+            return
+        }
+        
+        // Находим победителей
+        val winners = showdownInfo.filter { it.isWinner }
+        if (winners.isEmpty()) {
+            Log.d(DEBUG_TAG, "showWinnerOverlay: no winners in showdownInfo")
+            winnerOverlay.visibility = View.GONE
+            return
+        }
+        
+        // Показываем первого победителя (если несколько - можно расширить)
+        val winner = winners.first()
+        
+        tvWinnerTitle.text = "🏆 WINNER"
+        tvWinnerName.text = winner.playerName
+        tvWinnerCombination.text = winner.combinationName
+        tvWinnerAmount.text = if (winner.winAmount > 0) "Wins: ${winner.winAmount}" else ""
+        
+        winnerOverlay.visibility = View.VISIBLE
+        winnerOverlay.alpha = 0f
+        winnerOverlay.animate()
+            .alpha(1f)
+            .setDuration(300)
+            .start()
+        
+        Log.i(DEBUG_TAG, "🏆 Showing winner: ${winner.playerName} with ${winner.combinationName}, wins ${winner.winAmount}")
+    }
+    
+    /**
+     * Скрывает overlay победителя
+     */
+    private fun hideWinnerOverlay() {
+        if (winnerOverlay.visibility == View.VISIBLE) {
+            winnerOverlay.animate()
+                .alpha(0f)
+                .setDuration(200)
+                .withEndAction {
+                    winnerOverlay.visibility = View.GONE
+                }
+                .start()
+        }
     }
 
     // =================== КОНЕЦ ИЗМЕНЕНИЯ ===================

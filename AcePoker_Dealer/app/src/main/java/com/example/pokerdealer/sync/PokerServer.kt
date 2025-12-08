@@ -55,6 +55,9 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     private var currentActiveSeat: Int = -1
     private val currentBoard = mutableListOf<String>()
     private val currentDeck = mutableListOf<String>()
+    
+    // --- SHOWDOWN INFO: Раскрытые карты и комбинации для отображения ---
+    private var currentShowdownInfo: List<ShowdownInfo>? = null
 
     // ===============================================
     private var pendingStageTransition: String? = null  // FLOP/TURN/RIVER - применяется в endBettingRound
@@ -308,7 +311,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             bigBlind = bigBlind,
             dealerSeat = dealerSeat,
             sbSeat = currentSbSeat,
-            bbSeat = currentBbSeat
+            bbSeat = currentBbSeat,
+            showdownInfo = currentShowdownInfo  // Раскрытые карты при SHOWDOWN
         )
     }
 
@@ -888,8 +892,12 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             if (results.isNotEmpty()) {
                 val winners = results.filter { it.isWinner }
                 val winnerSeats = winners.map { it.seat }
-                distributePotsToWinners(listOf(Pot(currentPot, winnerSeats)), results)
+                val winAmounts = distributePotsToWinnersWithAmounts(listOf(Pot(currentPot, winnerSeats)), results)
+                buildShowdownInfo(results, winAmounts)
             }
+            currentStage = "SHOWDOWN"
+            broadcastTableState()
+            scheduleNewHandReset()
             return
         }
         
@@ -910,22 +918,94 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             Log.i(TAG, "Seat ${result.seat} (${result.playerName}): ${result.handResult.description} $winnerMark")
         }
         
-        // Распределяем каждый pot среди eligible победителей
-        distributePotsToWinners(pots, results)
+        // Распределяем каждый pot среди eligible победителей и получаем суммы выигрышей
+        val winAmounts = distributePotsToWinnersWithAmounts(pots, results)
         
-        // Переход к WAITING
+        // Создаём showdownInfo для broadcast
+        buildShowdownInfo(results, winAmounts)
+        
+        // Переход к SHOWDOWN
         currentStage = "SHOWDOWN"
         broadcastTableState()
         
+        scheduleNewHandReset()
+    }
+    
+    private fun scheduleNewHandReset() {
         // Через небольшую задержку сбрасываем состояние для новой раздачи
         scope.launch {
-            kotlinx.coroutines.delay(3000) // 3 секунды показываем результаты
+            kotlinx.coroutines.delay(5000) // 5 секунд показываем результаты showdown
             resetForNewHand()
             broadcastTableState()
         }
     }
     
-    private fun distributePotsToWinners(pots: List<Pot>, results: List<HandEvaluator.ShowdownResult>) {
+    /**
+     * Конвертирует Card обратно в строковый формат (например "sA" для Ace of Spades)
+     */
+    private fun cardToString(card: com.example.pokerdealer.engine.Card): String {
+        val suitChar = when (card.suit) {
+            com.example.pokerdealer.engine.Suit.SPADES -> "s"
+            com.example.pokerdealer.engine.Suit.HEARTS -> "h"
+            com.example.pokerdealer.engine.Suit.DIAMONDS -> "d"
+            com.example.pokerdealer.engine.Suit.CLUBS -> "c"
+        }
+        val rankChar = when (card.rank) {
+            com.example.pokerdealer.engine.Rank.ACE -> "a"
+            com.example.pokerdealer.engine.Rank.KING -> "k"
+            com.example.pokerdealer.engine.Rank.QUEEN -> "q"
+            com.example.pokerdealer.engine.Rank.JACK -> "j"
+            com.example.pokerdealer.engine.Rank.TEN -> "t"
+            com.example.pokerdealer.engine.Rank.NINE -> "9"
+            com.example.pokerdealer.engine.Rank.EIGHT -> "8"
+            com.example.pokerdealer.engine.Rank.SEVEN -> "7"
+            com.example.pokerdealer.engine.Rank.SIX -> "6"
+            com.example.pokerdealer.engine.Rank.FIVE -> "5"
+            com.example.pokerdealer.engine.Rank.FOUR -> "4"
+            com.example.pokerdealer.engine.Rank.THREE -> "3"
+            com.example.pokerdealer.engine.Rank.TWO -> "2"
+        }
+        return "$suitChar$rankChar"
+    }
+    
+    /**
+     * Создаёт ShowdownInfo для всех игроков и сохраняет в currentShowdownInfo
+     */
+    private fun buildShowdownInfo(
+        results: List<HandEvaluator.ShowdownResult>,
+        winAmounts: Map<Int, Int>
+    ) {
+        val showdownInfoList = results.map { result ->
+            val player = seatPlayers[result.seat]
+            ShowdownInfo(
+                seat = result.seat,
+                playerName = result.playerName,
+                holeCards = player?.cards ?: emptyList(),  // Отсканированные карты игрока
+                bestFiveCards = result.handResult.bestCards.map { cardToString(it) },  // 5 лучших карт
+                combinationName = result.handResult.description,  // Название комбинации
+                isWinner = result.isWinner,
+                winAmount = winAmounts[result.seat] ?: 0
+            )
+        }
+        currentShowdownInfo = showdownInfoList
+        
+        // Логируем showdown info
+        for (info in showdownInfoList) {
+            Log.i(TAG, "ShowdownInfo: Seat ${info.seat} (${info.playerName}): " +
+                    "cards=${info.holeCards}, combo=${info.combinationName}, " +
+                    "isWinner=${info.isWinner}, winAmount=${info.winAmount}")
+        }
+    }
+    
+    /**
+     * Распределяет pot'ы между победителями и возвращает суммы выигрышей по seat'ам
+     */
+    private fun distributePotsToWinnersWithAmounts(
+        pots: List<Pot>, 
+        results: List<HandEvaluator.ShowdownResult>
+    ): Map<Int, Int> {
+        val winAmounts = mutableMapOf<Int, Int>()
+        
         for (pot in pots) {
             // Находим победителей среди eligible игроков этого pot
             val eligibleResults = results.filter { it.seat in pot.eligibleSeats }
@@ -946,9 +1026,12 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 val winnings = sharePerWinner + bonus
                 
                 seatPlayers[winner.seat] = player.copy(stack = player.stack + winnings)
+                winAmounts[winner.seat] = (winAmounts[winner.seat] ?: 0) + winnings
                 Log.i(TAG, "🏆 ${winner.playerName} (Seat ${winner.seat}) выигрывает $winnings из pot (${winner.handResult.description})")
             }
         }
+        
+        return winAmounts
     }
     
     private fun resetForNewHand() {
@@ -964,6 +1047,7 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         currentBoard.clear()
         sidePots.clear()
         playerHasActed.clear()
+        currentShowdownInfo = null  // Очищаем showdown info для новой раздачи
         
         // Сбрасываем состояние игроков
         seatPlayers.forEach { (seat, player) ->
