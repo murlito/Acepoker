@@ -20,6 +20,7 @@ export interface Player {
   seat: number;
   stack: number;
   bet: number;
+  frontChips: number;
   cards: Card[];
   folded: boolean;
   isAllIn: boolean;

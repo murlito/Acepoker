@@ -11,6 +11,7 @@ interface Player {
   seat: number;
   stack: number;
   bet: number;
+  frontChips: number;
   cards: Card[];
   folded: boolean;
   isAllIn: boolean;
@@ -382,6 +383,8 @@ export default function App() {
     4: { top: '30%', left: '58%' },
     5: { top: '40%', left: '75%' },
     6: { top: '55%', left: '70%' },
+    7: { top: '65%', left: '72%' },
+    8: { top: '65%', left: '28%' },
   };
 
   const myPlayer = gameState?.players.find(p => p.seat === mySeat);
@@ -547,7 +550,7 @@ export default function App() {
             ))}
             
             {gameState?.players.map((player) => 
-              player.bet > 0 ? (
+              (player.frontChips || 0) > 0 ? (
                 <div
                   key={`bet-${player.seat}`}
                   className="player-bet-chips"
@@ -556,7 +559,7 @@ export default function App() {
                     left: betPositions[player.seat]?.left || '50%',
                   }}
                 >
-                  <ChipStack amount={player.bet} />
+                  <ChipStack amount={player.frontChips || 0} />
                 </div>
               ) : null
             )}

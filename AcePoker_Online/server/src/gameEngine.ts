@@ -72,6 +72,7 @@ export class GameEngine {
       seat,
       stack: buyIn,
       bet: 0,
+      frontChips: 0,
       cards: [],
       folded: false,
       isAllIn: false,
@@ -119,6 +120,7 @@ export class GameEngine {
     for (const player of this.state.players) {
       player.cards = [];
       player.bet = 0;
+      player.frontChips = 0;
       player.folded = false;
       player.isAllIn = false;
       player.lastAction = undefined;
@@ -168,11 +170,13 @@ export class GameEngine {
     const sbAmount = Math.min(this.state.smallBlind, sbPlayer.stack);
     sbPlayer.stack -= sbAmount;
     sbPlayer.bet = sbAmount;
+    sbPlayer.frontChips = sbAmount;
     this.state.pot += sbAmount;
     
     const bbAmount = Math.min(this.state.bigBlind, bbPlayer.stack);
     bbPlayer.stack -= bbAmount;
     bbPlayer.bet = bbAmount;
+    bbPlayer.frontChips = bbAmount;
     this.state.pot += bbAmount;
     
     this.state.currentBet = bbAmount;
@@ -348,6 +352,7 @@ export class GameEngine {
     for (const player of this.state.players) {
       player.cards = [];
       player.bet = 0;
+      player.frontChips = 0;
       player.folded = false;
       player.isAllIn = false;
     }
@@ -374,6 +379,7 @@ export class GameEngine {
         const callAmount = Math.min(this.state.currentBet - player.bet, player.stack);
         player.stack -= callAmount;
         player.bet += callAmount;
+        player.frontChips += callAmount;
         this.state.pot += callAmount;
         player.lastAction = 'call';
         if (player.stack === 0) player.isAllIn = true;
@@ -392,6 +398,7 @@ export class GameEngine {
         const actualRaise = Math.min(raiseAmount, player.stack);
         player.stack -= actualRaise;
         player.bet += actualRaise;
+        player.frontChips += actualRaise;
         this.state.pot += actualRaise;
         
         if (player.bet > this.state.currentBet) {
@@ -407,6 +414,7 @@ export class GameEngine {
       case 'allin': {
         const allInAmount = player.stack;
         player.bet += allInAmount;
+        player.frontChips += allInAmount;
         this.state.pot += allInAmount;
         player.stack = 0;
         player.isAllIn = true;
