@@ -127,25 +127,38 @@
             <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="-8" android:translationX="25dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat7" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat7" app:layout_constraintStart_toStartOf="@id/seat7" app:layout_constraintTop_toTopOf="@id/seat7"><ImageView android:id="@+id/hole7_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
             <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="8" android:translationX="15dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat7" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat7" app:layout_constraintStart_toStartOf="@id/seat7" app:layout_constraintTop_toTopOf="@id/seat7"><ImageView android:id="@+id/hole7_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
 
-            <!-- BET CHIPS - positioned between player and table center -->
-            <!-- Bet chips привязаны к позициям seats: смещены к центру стола -->
-            <!-- betChip1 -> seat1 (H=0.2, V=0.15) смещён к центру -->
-            <FrameLayout android:id="@+id/betChip1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:elevation="8dp" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.30" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.30"><include layout="@layout/view_bet_chip" /></FrameLayout>
-            <!-- betChip2 -> seat2 (H=0.8, V=0.15) смещён к центру -->
-            <FrameLayout android:id="@+id/betChip2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:elevation="8dp" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.70" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.30"><include layout="@layout/view_bet_chip" /></FrameLayout>
-            <!-- betChip3 -> seat3 (H=0.95, V=0.5) смещён к центру -->
-            <FrameLayout android:id="@+id/betChip3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:elevation="8dp" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.80" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.50"><include layout="@layout/view_bet_chip" /></FrameLayout>
-            <!-- betChip4 -> seat4 (H=0.8, V=0.85) смещён к центру -->
-            <FrameLayout android:id="@+id/betChip4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:elevation="8dp" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.70" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.70"><include layout="@layout/view_bet_chip" /></FrameLayout>
-            <!-- betChip5 -> seat5 (H=0.5, V=0.95) MY_VIEW_SEAT=4, смещён к центру -->
-            <FrameLayout android:id="@+id/betChip5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:elevation="8dp" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.50" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.78"><include layout="@layout/view_bet_chip" /></FrameLayout>
-            <!-- betChip6 -> seat6 (H=0.2, V=0.85) смещён к центру -->
-            <FrameLayout android:id="@+id/betChip6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:elevation="8dp" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.30" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.70"><include layout="@layout/view_bet_chip" /></FrameLayout>
-            <!-- betChip7 -> seat7 (H=0.05, V=0.5) смещён к центру -->
-            <FrameLayout android:id="@+id/betChip7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:elevation="8dp" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.20" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.50"><include layout="@layout/view_bet_chip" /></FrameLayout>
-
             <!-- POT CHIPS TARGET - invisible anchor for chip animation -->
             <View android:id="@+id/potChipsTarget" android:layout_width="1dp" android:layout_height="1dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.55" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- BET CHIPS OVERLAY - separate layer above seatsLayer for proper z-order -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/betChipsOverlay"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:elevation="20dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- betChip1 -> seat1 (viewSeat 0) -->
+            <FrameLayout android:id="@+id/betChip1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.30" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.30"><include layout="@layout/view_bet_chip" /></FrameLayout>
+            <!-- betChip2 -> seat2 (viewSeat 1) -->
+            <FrameLayout android:id="@+id/betChip2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.70" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.30"><include layout="@layout/view_bet_chip" /></FrameLayout>
+            <!-- betChip3 -> seat3 (viewSeat 2) -->
+            <FrameLayout android:id="@+id/betChip3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.80" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.50"><include layout="@layout/view_bet_chip" /></FrameLayout>
+            <!-- betChip4 -> seat4 (viewSeat 3) -->
+            <FrameLayout android:id="@+id/betChip4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.70" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.70"><include layout="@layout/view_bet_chip" /></FrameLayout>
+            <!-- betChip5 -> seat5 (viewSeat 4 - MY_VIEW_SEAT) -->
+            <FrameLayout android:id="@+id/betChip5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.50" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.78"><include layout="@layout/view_bet_chip" /></FrameLayout>
+            <!-- betChip6 -> seat6 (viewSeat 5) -->
+            <FrameLayout android:id="@+id/betChip6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.30" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.70"><include layout="@layout/view_bet_chip" /></FrameLayout>
+            <!-- betChip7 -> seat7 (viewSeat 6) -->
+            <FrameLayout android:id="@+id/betChip7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.20" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.50"><include layout="@layout/view_bet_chip" /></FrameLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
