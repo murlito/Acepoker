@@ -263,6 +263,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                         Log.w(TAG, "Игрок $seat отключился во время своего хода. Форсируем Fold.")
                         handlePlayerAction(seat, PlayerAction("fold"))
                     }
+                    // Если игроков меньше 2 и игра идёт - сбросить стол
+                    checkAndResetTableIfNeeded()
                 }
             }
             broadcastTableState()
@@ -1062,6 +1064,19 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     }
     
     /**
+     * Проверяет количество игроков и сбрасывает стол если игроков < 2 и игра идёт
+     */
+    @Synchronized
+    private fun checkAndResetTableIfNeeded() {
+        val activePlayerCount = seatPlayers.size
+        if (activePlayerCount < 2 && currentStage != "WAITING") {
+            Log.i(TAG, "🔄 Игроков < 2 ($activePlayerCount), сбрасываем стол автоматически")
+            autoActionJob?.cancel()
+            resetForNewHand()
+        }
+    }
+    
+    /**
      * Формирует main pot и side pots на основе totalPutInPot каждого игрока.
      * Алгоритм из документации:
      * 1. Сортируем игроков по totalPutInPot по возрастанию
@@ -1850,6 +1865,9 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 try { writer.close() } catch (_: Exception) {}
             }
         }
+        
+        // Если игроков меньше 2 и игра идёт - сбросить стол
+        checkAndResetTableIfNeeded()
         
         // Обновляем состояние для всех
         scope.launch {

@@ -111,6 +111,11 @@ Web-based online multiplayer poker where players can play with each other over t
 - **Bet Chips Z-Order Fix** (NEW): Bet chips now visible above player cards
   - Added elevation="8dp" to all betChip FrameLayouts in activity_main.xml
   - Prevents hole cards from obscuring bet amount displays
+- **Auto Table Reset** (NEW): Table automatically resets when players leave
+  - When player count drops below 2 during a hand, table resets to WAITING
+  - Clears board cards, pot, and all game state
+  - Works for both player disconnect and dealer kick scenarios
+  - checkAndResetTableIfNeeded() called after player removal
 
 ## System Architecture
 
