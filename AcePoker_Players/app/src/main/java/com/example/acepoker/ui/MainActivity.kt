@@ -1418,21 +1418,23 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     // =================== КОНЕЦ ИСПРАВЛЕНИЯ ===================
 
     private fun resolveCardRes(code: String?): Int {
-        // ... (код без изменений) ...
         if (code.isNullOrBlank()) return R.drawable.card_back
-        val correctResourceName = code.lowercase()
-        val resourceId = resources.getIdentifier(correctResourceName, "drawable", packageName)
-        if (resourceId == 0) {
-            Log.w(DEBUG_TAG, "Card resource not found for code: '$code' (tried '$correctResourceName')")
-            runOnUiThread {
-                if (!missingCardErrors.contains(correctResourceName)) {
-                    Toast.makeText(applicationContext, "Missing card file: ${correctResourceName}.jpg (or .png)", Toast.LENGTH_SHORT).show()
-                    missingCardErrors.add(correctResourceName)
-                }
-            }
-            return R.drawable.card_back
+        val lowerCode = code.lowercase().trim()
+        
+        // Пробуем исходный формат (например "c2", "sa")
+        var resourceId = resources.getIdentifier(lowerCode, "drawable", packageName)
+        if (resourceId != 0) return resourceId
+        
+        // Если не нашли, пробуем перевернутый формат (2c -> c2, as -> sa)
+        // Формат QR: ранг+масть (2c, as, th), файлы: масть+ранг (c2, sa, ht)
+        if (lowerCode.length >= 2) {
+            val reversed = lowerCode.last() + lowerCode.dropLast(1)
+            resourceId = resources.getIdentifier(reversed, "drawable", packageName)
+            if (resourceId != 0) return resourceId
         }
-        return resourceId
+        
+        Log.w(DEBUG_TAG, "Card resource not found for code: '$code' (tried '$lowerCode' and reversed)")
+        return R.drawable.card_back
     }
     private val missingCardErrors = HashSet<String>()
 
