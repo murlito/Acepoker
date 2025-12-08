@@ -1564,11 +1564,12 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                             rootLayout.postDelayed(runnable, ACTION_DISPLAY_DURATION)
 
 
-                            if (betAmountForChips > 0) {
-                                showBetChips(viewSeat, betAmountForChips, badgeView)
-                            } else {
-                                clearBetChips(viewSeat)
+                            // Показываем фишки: при CHECK используем frontChips если есть
+                            val chipsToShow = if (betAmountForChips > 0) betAmountForChips else player.frontChips
+                            if (chipsToShow > 0 && isHandInProgress && !player.folded) {
+                                showBetChips(viewSeat, chipsToShow, badgeView)
                             }
+                            // Не очищаем фишки при CHECK - они остаются от предыдущих ставок
                         } else {
                             Log.d(DEBUG_TAG, "💰 Проверка фишек: player=${player.name}, frontChips=${player.frontChips}, isHandInProgress=$isHandInProgress, folded=${player.folded}, viewSeat=$viewSeat")
                             if (player.frontChips > 0 && isHandInProgress && !player.folded) {
