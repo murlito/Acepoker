@@ -106,6 +106,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var ivActionBlock: View
     private lateinit var btnAction: View
     private lateinit var tvActionLabel: TextView
+    private lateinit var tvBetAmountDisplay: TextView  // Shows current bet/raise amount in action panel
     private lateinit var btnAdd: Button
     private lateinit var btnAddStack: Button
     private lateinit var btnTip: Button
@@ -892,6 +893,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         raiseSlider = findViewById(R.id.raiseSlider)
         chipStackContainer = findViewById(R.id.chipStackContainer)
         raiseAmountText = findViewById(R.id.raiseAmountText)
+        tvBetAmountDisplay = findViewById(R.id.tvBetAmount)  // Main bet display in action panel
         
         // Swipe blocker (invisible view at top)
         swipeBlocker = findViewById(R.id.swipeBlocker)
@@ -1957,6 +1959,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         
         raiseSlider.progress = 1
         raiseAmountText.text = currentRaiseAmount.toString()
+        tvBetAmountDisplay.text = "$$currentRaiseAmount"  // Update main display
         updateChipStack(currentRaiseAmount)
         
         isRaiseMode = true
@@ -1979,8 +1982,10 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             if (state.toCall > myBet) {
                 val amountToCall = state.toCall - myBet
                 tvActionLabel.text = "CALL\n$amountToCall"
+                tvBetAmountDisplay.text = "$$amountToCall"  // Show call amount
             } else {
                 tvActionLabel.text = "CHECK"
+                tvBetAmountDisplay.text = "$0"  // Check = no bet
             }
         }
         
@@ -2010,6 +2015,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         raiseSlider.progress = progress.coerceIn(0, 100)
         
         raiseAmountText.text = currentRaiseAmount.toString()
+        tvBetAmountDisplay.text = "$$currentRaiseAmount"  // Update main display with current amount
         updateChipStack(currentRaiseAmount)
         
         when {
