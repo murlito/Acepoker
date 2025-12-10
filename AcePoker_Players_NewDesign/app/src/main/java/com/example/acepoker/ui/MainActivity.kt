@@ -109,6 +109,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var btnAction: View
     private lateinit var tvActionLabel: TextView
     private lateinit var tvBetAmountDisplay: TextView  // Shows current bet/raise amount in action panel
+    private lateinit var imgTableBackground: ImageView  // Table background for style selection
     private lateinit var btnAdd: Button
     private lateinit var btnAddStack: Button
     private lateinit var btnTip: Button
@@ -222,6 +223,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         setupActionBlock() // <-- Вызываем настройку анимации
         setupBadgeClickListeners() // <-- Клик на бейдж для выбора стиля
         applyBadgeStyleToMyBadge() // <-- Применяем сохранённый стиль
+        setupTableClickListener() // <-- Долгое нажатие на стол для выбора стиля
+        applyTableStyle() // <-- Применяем сохранённый стиль стола
         
         // Setup kiosk security (prevent exit via Home/Recent Apps)
         setupKioskSecurity()
@@ -880,6 +883,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         tvWinnerCombination = findViewById(R.id.tvWinnerCombination)
         tvWinnerAmount = findViewById(R.id.tvWinnerAmount)
         
+        imgTableBackground = findViewById(R.id.imgTableBackground)
+        
         ivActionBlock = findViewById(R.id.ivActionBlock)
         ivActionBlock.elevation = 16 * resources.displayMetrics.density
         ivActionBlock.isClickable = true
@@ -1174,6 +1179,39 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             if (mySeat >= 0) {
                 showBadgeStyleSelector()
             }
+        }
+    }
+    
+    private fun showTableStyleSelector() {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_table_selector, null)
+        val recyclerView = dialogView.findViewById<RecyclerView>(R.id.rvTableStyles)
+        
+        val dialog = AlertDialog.Builder(this, R.style.Theme_AppCompat_Dialog)
+            .setView(dialogView)
+            .create()
+        
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = TableStyleAdapter(
+            TableStyleManager.availableStyles,
+            TableStyleManager.getSelectedStyleId(this)
+        ) { selectedStyle ->
+            TableStyleManager.setSelectedStyleId(this, selectedStyle.id)
+            applyTableStyle()
+            dialog.dismiss()
+            Toast.makeText(this, "Стол: ${selectedStyle.name}", Toast.LENGTH_SHORT).show()
+        }
+        
+        dialog.show()
+    }
+    
+    private fun applyTableStyle() {
+        imgTableBackground.setImageResource(TableStyleManager.getStyleDrawable(this))
+    }
+    
+    private fun setupTableClickListener() {
+        imgTableBackground.setOnLongClickListener {
+            showTableStyleSelector()
+            true
         }
     }
 

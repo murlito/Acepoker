@@ -19,6 +19,11 @@ Android poker application designed for multiplayer poker games using physical pl
   - Premium glassmorphism backgrounds with gold accents
   - Player badges with avatar placeholders and gold stack text
   - Info panel with glassmorphism styling
+  - **Badge Style Selector**: 7 customizable badge designs (tap on badge to change)
+    - Classic Gold, Neon Cyan, Royal Purple, Carbon Racing, Art Deco, Frosted Glass, Black Marble
+  - **Table Style Selector**: 4 table backgrounds (long-press on table to change)
+    - Red Velvet Gold, Midnight Blue, Emerald Green, Royal Purple
+  - BadgeStyleManager & TableStyleManager with SharedPreferences for persistent choices
   - Package name: com.example.acepoker.newdesign
   - All game logic identical to original - only UI redesigned
 - **QA Fixes - December 10**: Multiple bug fixes from QA audit
