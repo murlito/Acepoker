@@ -12,16 +12,16 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="12dp"
-        android:layout_marginTop="12dp"
-        app:cardElevation="4dp"
-        app:cardCornerRadius="12dp"
-        app:cardBackgroundColor="@android:color/transparent">
+        android:layout_marginTop="28dp"
+        app:cardElevation="8dp"
+        app:cardCornerRadius="16dp"
+        app:cardBackgroundColor="#80000000">
 
         <FrameLayout
             android:id="@+id/badgeRoot"
             android:layout_width="@dimen/badge_w"
             android:layout_height="@dimen/badge_h"
-            android:background="@drawable/badge_right"
+            android:background="@drawable/premium_panel_bg"
             android:clipChildren="false"
             android:clipToPadding="false">
 
@@ -41,20 +41,43 @@
                     android:maxLines="1"
                     android:text="PLAYER"
                     android:textAlignment="viewEnd"
-                    android:textColor="#FFFFFFFF"
-                    android:textSize="@dimen/badge_name_size"
-                    android:textStyle="bold" />
+                    android:textColor="@color/gold_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:shadowColor="#80000000"
+                    android:shadowDx="1"
+                    android:shadowDy="1"
+                    android:shadowRadius="2" />
 
-                <TextView
-                    android:id="@+id/tvStack"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="1000"
-                    android:textAlignment="viewEnd"
-                    android:textColor="#FFB9F6FF"
-                    android:textSize="@dimen/badge_info_size" />
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical|end">
+
+                    <TextView
+                        android:id="@+id/tvStack"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="1000"
+                        android:textAlignment="viewEnd"
+                        android:textColor="@color/gold_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:shadowColor="#FFD700"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="4" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginStart="4dp"
+                        android:src="@drawable/ic_chip_small"
+                        android:contentDescription="Chip icon" />
+                </LinearLayout>
             </LinearLayout>
 
             <ProgressBar
@@ -87,14 +110,28 @@
         </FrameLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Position badge (D/SB/BB) - outside CardView to prevent clipping -->
+    <ImageView
+        android:id="@+id/ivAvatar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/avatar_circle_bg"
+        android:padding="8dp"
+        android:src="@android:drawable/ic_menu_myplaces"
+        android:elevation="12dp"
+        android:contentDescription="Player avatar"
+        tools:ignore="ContentDescription" />
+
     <TextView
         android:id="@+id/tvPosition"
         android:layout_width="28dp"
         android:layout_height="28dp"
         android:layout_gravity="top|end"
+        android:layout_marginEnd="52dp"
+        android:layout_marginTop="20dp"
         android:background="@drawable/position_badge_bg"
-        android:elevation="12dp"
+        android:elevation="14dp"
         android:gravity="center"
         android:textColor="#FFD700"
         android:textSize="11sp"
