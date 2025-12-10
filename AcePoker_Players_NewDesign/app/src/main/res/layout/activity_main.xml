@@ -597,12 +597,6 @@
         android:layout_width="1dp"
         android:layout_height="1dp"
         android:visibility="gone" />
-    <View
-        android:id="@+id/raiseContainer"
-        android:layout_width="1dp"
-        android:layout_height="1dp"
-        android:visibility="gone" />
-
     <!-- SWIPE BLOCKER - Narrow strip at top edge to block notification panel swipe -->
     <!-- Height reduced to 30dp to avoid blocking LEAVE/ADD STACK buttons -->
     <View
