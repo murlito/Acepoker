@@ -22,4 +22,11 @@
     <color name="dialog_beige_background">#F5F5DC</color>
     <color name="dialog_burgundy_stroke">#800020</color>
     <color name="burgundy_background">#800020</color>
+
+    <!-- Premium theme colors -->
+    <color name="gold_primary">#FFD700</color>
+    <color name="gold_dark">#B8860B</color>
+    <color name="premium_dark">#1A1A2E</color>
+    <color name="premium_accent">#16213E</color>
+    <color name="glass_bg">#80000000</color>
 </resources>
