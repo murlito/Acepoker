@@ -576,6 +576,33 @@
             
     </LinearLayout>
 
+    <!-- LEGACY PLACEHOLDER VIEWS for MainActivity compatibility -->
+    <View
+        android:id="@+id/button_action"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone" />
+    <View
+        android:id="@+id/btn_add"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone" />
+    <View
+        android:id="@+id/btn_2x"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone" />
+    <View
+        android:id="@+id/btn_5x"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone" />
+    <View
+        android:id="@+id/raiseContainer"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:visibility="gone" />
+
     <!-- SWIPE BLOCKER - Narrow strip at top edge to block notification panel swipe -->
     <!-- Height reduced to 30dp to avoid blocking LEAVE/ADD STACK buttons -->
     <View
