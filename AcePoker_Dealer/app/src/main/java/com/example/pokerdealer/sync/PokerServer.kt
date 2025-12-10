@@ -1,6 +1,7 @@
 package com.example.pokerdealer.sync
 
 import android.util.Log
+import com.example.pokerdealer.api.AcePokerApi
 import com.example.pokerdealer.data.Player
 import com.example.pokerdealer.engine.GameEngine
 import com.example.pokerdealer.engine.GameStage
@@ -16,7 +17,12 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.min
 
-class PokerServer(private val port: Int = 49377, private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)) : AutoCloseable {
+class PokerServer(
+    private val port: Int = 49377, 
+    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    var dealerId: Int = -1,
+    var tableName: String = "Table 1"
+) : AutoCloseable {
 
     interface DealerCallbacks {
         fun onJoinRequest(req: JoinRequest)
@@ -121,6 +127,16 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
     // --- SIDE POTS ---
     data class Pot(val amount: Int, val eligibleSeats: List<Int>)
     private val sidePots = mutableListOf<Pot>()
+    
+    // --- HAND HISTORY ---
+    data class HandAction(
+        val street: String,
+        val playerName: String,
+        val actionType: String,
+        val amount: Int = 0
+    )
+    private val handActions = mutableListOf<HandAction>()
+    private val startingStacks = mutableMapOf<Int, Int>()
 
     fun start() {
         Log.d(TAG, "Пытаюсь запустить сервер на порту $port...")
@@ -331,6 +347,10 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             Log.w(TAG, "Нельзя начать раздачу, игроков < 2")
             return false
         }
+        
+        startingStacks.clear()
+        players.forEach { startingStacks[it.seat] = it.stack }
+        Log.d(TAG, "Starting stacks captured: $startingStacks")
 
         Log.d(TAG, "Начинаем раздачу для ${players.size} игроков.")
         currentStage = "PREFLOP"
@@ -638,6 +658,14 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         if (action.actionType != "noop") {
             playerHasActed[seat] = true
             Log.d(TAG, "Игрок $seat походил. playerHasActed: $playerHasActed")
+            
+            handActions.add(HandAction(
+                street = currentStage,
+                playerName = player.name,
+                actionType = action.actionType,
+                amount = action.amount
+            ))
+            Log.d(TAG, "HandAction recorded: ${action.actionType} by ${player.name} on $currentStage")
         }
         
         // Если был рейз - все остальные должны походить снова!
@@ -778,6 +806,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
             val totalPot = currentPot + seatPlayers.values.sumOf { it.bet }
             Log.i(TAG, "Победитель: ${winner.name} (Место $winnerSeat). Забирает банк: $totalPot")
             seatPlayers[winnerSeat] = winner.copy(stack = winner.stack + totalPot, bet = 0)
+            
+            saveHandHistory(listOf(winnerSeat))
         } else {
             Log.e(TAG, "Не найден победитель с местом $winnerSeat!")
         }
@@ -1644,6 +1674,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         currentBoard.clear() // Очищаем доску
         currentDeck.clear() // Очищаем старую колоду
         currentDeck.addAll(createShuffledDeck()) // Создаем и тасуем новую
+        handActions.clear() // Очищаем историю действий
+        startingStacks.clear() // Очищаем начальные стеки
 
         // Сбрасываем все данные игроков для новой раздачи
         seatPlayers.forEach { (seat, player) ->
