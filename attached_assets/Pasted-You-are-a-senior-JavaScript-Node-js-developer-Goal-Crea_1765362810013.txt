@@ -1,0 +1,447 @@
+You are a senior JavaScript/Node.js developer.
+
+Goal:
+Create a small library that:
+1) Tracks player statistics for Texas Hold'em poker and classifies each player as tight/loose and passive/aggressive.
+2) Tracks how often players choose "run it once" or "run it twice" in all-in situations.
+3) Computes, in all-in situations, which remaining cards ("outs") make each player win or tie, so that a UI can display these outs as small cards above the board.
+
+Language:
+- Use plain JavaScript (Node.js, ES modules).
+- No external dependencies.
+
+Output:
+- A single file `pokerStats.js` that exports:
+  - `PokerStatsTracker` class
+  - helper functions for classification (`getTightness`, `getAggression`, `getPlayerProfile`)
+  - helper functions for all-in outs calculation (`evaluateHand`, `computeAllInOuts` or similar)
+- Include JSDoc comments for all public methods to make the code self-documenting.
+
+====================================
+DATA MODEL & STATS TO TRACK
+====================================
+
+For each player we need to store raw counters and derived percentages.
+
+Create a `PlayerStats` class or internal object with these raw fields:
+
+- `hands_total` – total number of hands where the player was dealt cards.
+- `vpip_count` – Voluntarily Put $ in Pot:
+  +1 if the player voluntarily invested chips preflop (call/raise/3-bet/limp).
+  Blinds alone do NOT count as VPIP.
+- `pfr_count` – Preflop Raise:
+  +1 if the player raised or 3-bet preflop.
+- `call_preflop_count` – number of times the player called preflop.
+- `threebet_count` – number of times the player 3-bet preflop.
+- `threebet_face_count` – number of times the player faced a 3-bet.
+- `threebet_fold_count` – number of times the player folded versus a 3-bet.
+- `cbet_flop_count` – number of times the player made a continuation bet on the flop (he was the preflop raiser and bet the flop).
+- `cbet_flop_face_count` – number of times the player faced a continuation bet on the flop (he was NOT preflop raiser and saw a flop bet).
+- `cbet_flop_fold_count` – number of times the player folded versus a flop c-bet.
+- `cbet_flop_opportunity_count` – number of times the player was the preflop raiser and saw a flop (had the opportunity to c-bet).
+- `agg_actions_postflop` – total count of aggressive actions on flop/turn/river (bet or raise).
+- `passive_actions_postflop` – total count of passive actions on flop/turn/river (call).
+- `wtsd_count` – Went To Showdown: number of hands where player went to showdown.
+- `wmsd_count` – Won Money at Showdown: number of showdowns that the player won.
+
+Extra raw fields for "run it once / run it twice" statistics:
+
+- `run_it_once_count` – number of times this player chose "run it once" in an all-in situation.
+- `run_it_twice_count` – number of times this player chose "run it twice" in an all-in situation.
+
+From these raw fields create derived stats (getters or methods):
+
+- `vpipPercent = 100 * vpip_count / hands_total`
+- `pfrPercent  = 100 * pfr_count  / hands_total`
+- `callPreflopPercent = 100 * call_preflop_count / hands_total`
+- `threebetPercent = 100 * threebet_count / hands_total`
+- `foldTo3betPercent = 100 * threebet_fold_count / Math.max(1, threebet_face_count)`
+- `cbetFlopPercent = 100 * cbet_flop_count / Math.max(1, cbet_flop_opportunity_count)`
+- `foldToCbetFlopPercent = 100 * cbet_flop_fold_count / Math.max(1, cbet_flop_face_count)`
+- `aggFactor = agg_actions_postflop / Math.max(1, passive_actions_postflop)`
+- `wtsdPercent = 100 * wtsd_count / hands_total`
+- `wmsdPercent = 100 * wmsd_count / Math.max(1, wtsd_count)`
+
+Extra derived stat for "run it twice":
+
+- `runItTwicePercent = 100 * run_it_twice_count / Math.max(1, (run_it_once_count + run_it_twice_count))`
+
+Make these available via a method like `getDerivedStats()` that returns an object with all percentages plus raw fields.
+
+====================================
+PLAYER TYPE CLASSIFICATION
+====================================
+
+We want to classify each player by two axes:
+
+1) Tightness: tight / normal / loose
+   Based on VPIP (% of hands voluntarily played):
+
+   - tight    if vpipPercent < 18
+   - loose    if vpipPercent > 28
+   - normal   otherwise
+
+2) Aggression: passive / balanced / aggressive
+   Based on Aggression Factor and the ratio PFR/VPIP:
+
+   Define `pfrToVpipRatio = (vpipPercent > 0) ? pfrPercent / vpipPercent : 0`.
+
+   - passive      if (aggFactor < 1.2 && pfrToVpipRatio < 0.4)
+   - aggressive   if (aggFactor > 2.5 || pfrToVpipRatio >= 0.6)
+   - balanced     otherwise
+
+Then combine these two axes into a human-readable player type:
+
+Use this mapping:
+
+- tight + aggressive   => label: "TAG",  description: "Tight-aggressive, disciplined player."
+- tight + passive      => label: "Nit",  description: "Very tight, plays mostly strong hands."
+- loose + aggressive   => label: "LAG",  description: "Loose-aggressive, puts a lot of pressure."
+- loose + passive      => label: "Calling Station", description: "Loose-passive, calls too much, rarely raises."
+- normal + aggressive  => label: "Semi-LAG", description: "Plays a normal range but aggressively."
+- normal + passive     => label: "Semi-passive", description: "Plays a normal range but more often calls than attacks."
+
+Create functions:
+
+```js
+function getTightness(vpipPercent) { ... }        // returns 'tight' | 'normal' | 'loose'
+function getAggression(aggFactor, vpipPercent, pfrPercent) { ... } // returns 'passive' | 'balanced' | 'aggressive'
+function getPlayerProfile(vpipPercent, pfrPercent, aggFactor) {
+  // returns { tightness, aggression, label, description }
+}
+Export getPlayerProfile from pokerStats.js.
+
+====================================
+EXTRA: RUN IT ONCE / RUN IT TWICE
+We also want to track how often a player chooses to "run it once" or "run it twice" when there is an all-in situation (typically on the river, or before the river and the remaining board is dealt).
+
+We do NOT implement the dealing logic or UI in this module. We only provide a simple API to record the choice as statistics.
+
+Raw counters (already listed above):
+
+run_it_once_count
+
+run_it_twice_count
+
+Add a helper method:
+
+js
+Copy code
+recordRunItChoice(playerId, option)
+Where:
+
+playerId is the player identifier.
+
+option is a string: 'once' or 'twice'.
+
+Logic:
+
+If option === 'once' -> increment run_it_once_count.
+
+If option === 'twice' -> increment run_it_twice_count.
+
+Ignore or safely handle any other value.
+
+Include runItTwicePercent in getDerivedStats() and also expose raw counts there.
+
+====================================
+EXTRA: ALL-IN OUTS / NEEDED CARDS
+We also want a helper that, in an all-in situation, computes which remaining cards ("outs") make each player win or tie.
+
+This is used later by the UI to draw small card icons above the flop/board for each all-in player.
+
+Card representation:
+
+Represent cards as strings like "Ah", "Kd", "Ts", "9c".
+
+Ranks: 2 3 4 5 6 7 8 9 T J Q K A
+
+Suits: c (clubs), d (diamonds), h (hearts), s (spades).
+
+Implement a standard Texas Hold'em hand evaluator, for example:
+
+js
+Copy code
+/**
+ * Evaluate a 7-card hand and return a numeric strength value,
+ * where a higher value means a stronger hand.
+ * You can use any internal encoding you want, as long as comparing
+ * two values correctly shows which hand is better.
+ *
+ * @param {string[]} cards - array of 7 card strings, e.g. ['Ah','Kd','Qd','Jc','Ts','9h','9d']
+ * @returns {number} strength
+ */
+function evaluateHand(cards) { ... }
+You may use a straightforward approach (e.g. classify into hand categories: high card, pair, two pair, trips, straight, flush, full house, quads, straight flush; then within each category compare ranks). Performance optimizations are not required here.
+
+Now implement a helper to compute outs in all-in situations:
+
+js
+Copy code
+/**
+ * Compute all-in outs for each player.
+ *
+ * @param {string[]} board - current board cards (length 3 for flop, 4 for turn, or 5 for river).
+ * @param {Array<{ playerId: string, cards: string[] }>} players - each player has exactly 2 hole cards.
+ * @returns {Array<{
+ *   playerId: string,
+ *   outsToWin: string[],  // remaining cards that make this player a clear winner
+ *   outsToTie: string[]   // remaining cards that make this player at least tie for the best hand
+ * }>}
+ *
+ * NOTE: The UI can take these card codes and draw them as small cards above the flop/board for each player.
+ */
+function computeAllInOuts(board, players) { ... }
+Algorithm guidelines:
+
+Build a full 52-card deck using the string representation above.
+
+Remove all cards that are already used: all player hole cards and all board cards.
+The remaining cards are possible future cards.
+
+Determine how many board cards are left to deal:
+
+If board.length === 5: there are no future cards -> outs arrays can be empty.
+
+If board.length === 4: one card left (river).
+
+If board.length === 3: two cards left (turn + river).
+
+For each possible way to complete the board:
+
+If board.length === 4:
+
+For each remaining card X:
+
+Final board = board + [X].
+
+If board.length === 3:
+
+For each pair of distinct remaining cards (X, Y):
+
+Final board = board + [X, Y].
+
+To keep it simple, you can treat (X, Y) and (Y, X) as the same combination and only count each set once.
+
+For each completed board:
+
+Build a 7-card hand for each player: 2 hole cards + 5 board cards.
+
+Use evaluateHand to get a numeric strength for each player.
+
+Find the highest strength value among players.
+
+Determine:
+
+Which players have exactly that best value.
+
+If only 1 player has the best value -> that player is the winner for this run.
+
+If more than one player has the best value -> those players tie for this run.
+
+For each run, map back which specific future card(s) were used:
+
+If 1 card left (board.length === 4):
+
+That specific card X is considered an "out".
+
+For the unique winner of that run, add X to outsToWin.
+
+For players who tie for the best, add X to their outsToTie.
+
+If 2 cards left (board.length === 3):
+
+You may:
+
+Either add both cards "X" and "Y" to outs (they work together as a combination),
+
+Or, for simplicity, add the pair as a string "X+Y".
+
+Choose a consistent representation and document it in JSDoc.
+
+The important part is that the UI can see which exact future cards/combos create a win/tie.
+
+Avoid duplicates in outsToWin and outsToTie for each player (e.g., by using a Set internally and then returning arrays).
+
+The UI layer (not part of this file) will use this output to display "needed cards" as small card icons above the flop for each all-in player.
+
+Export computeAllInOuts (and evaluateHand if useful) from pokerStats.js.
+
+====================================
+POKERSTATSTRACKER API
+Create a class PokerStatsTracker that manages stats for multiple players.
+
+Requirements:
+
+Constructor: new PokerStatsTracker()
+
+Internally keep a Map or plain object: playerId -> PlayerStats.
+
+Public methods:
+
+getOrCreatePlayer(playerId)
+
+Returns the PlayerStats object for that player (creating it if needed).
+
+recordNewHand(playersInHand: string[])
+
+For each playerId in playersInHand increment hands_total by 1.
+
+updatePreflop(playerId, data)
+Where data is an object with boolean fields like:
+
+voluntarilyPutInPot
+
+raisedPreflop
+
+calledPreflop
+
+made3bet
+
+faced3bet
+
+foldedTo3bet
+
+Logic:
+
+if voluntarilyPutInPot -> vpip_count++
+
+if raisedPreflop -> pfr_count++
+
+if calledPreflop -> call_preflop_count++
+
+if made3bet -> threebet_count++
+
+if faced3bet -> threebet_face_count++
+
+if foldedTo3bet -> threebet_fold_count++
+
+updatePostflop(playerId, data)
+Where data includes integers and booleans:
+
+aggActions (number of bet/raise actions)
+
+passiveActions (number of calls)
+
+madeCbetFlop (boolean)
+
+hadCbetOpportunityFlop (boolean)
+
+facedCbetFlop (boolean)
+
+foldedToCbetFlop (boolean)
+
+wentToShowdown (boolean)
+
+wonAtShowdown (boolean)
+
+Logic:
+
+agg_actions_postflop += aggActions
+
+passive_actions_postflop += passiveActions
+
+if hadCbetOpportunityFlop -> cbet_flop_opportunity_count++
+
+if madeCbetFlop -> cbet_flop_count++
+
+if facedCbetFlop -> cbet_flop_face_count++
+
+if foldedToCbetFlop -> cbet_flop_fold_count++
+
+if wentToShowdown -> wtsd_count++
+
+if wonAtShowdown -> wmsd_count++
+
+recordRunItChoice(playerId, option)
+
+option is 'once' or 'twice'.
+
+If 'once' -> run_it_once_count++
+
+If 'twice' -> run_it_twice_count++
+
+Safely ignore invalid values.
+
+getPlayerStats(playerId)
+
+Returns an object with BOTH raw counters and derived stats, for example:
+
+js
+Copy code
+{
+  raw: {
+    hands_total,
+    vpip_count,
+    pfr_count,
+    call_preflop_count,
+    threebet_count,
+    threebet_face_count,
+    threebet_fold_count,
+    cbet_flop_count,
+    cbet_flop_face_count,
+    cbet_flop_fold_count,
+    cbet_flop_opportunity_count,
+    agg_actions_postflop,
+    passive_actions_postflop,
+    wtsd_count,
+    wmsd_count,
+    run_it_once_count,
+    run_it_twice_count
+  },
+  derived: {
+    vpipPercent,
+    pfrPercent,
+    callPreflopPercent,
+    threebetPercent,
+    foldTo3betPercent,
+    cbetFlopPercent,
+    foldToCbetFlopPercent,
+    aggFactor,
+    wtsdPercent,
+    wmsdPercent,
+    runItTwicePercent
+  },
+  profile: { tightness, aggression, label, description }
+}
+getAllPlayers()
+
+Returns a list / array of playerId currently tracked.
+
+toJSON()
+
+Returns a JSON-serializable representation of all players and their raw counters (not strictly required but useful).
+
+====================================
+IMPLEMENTATION DETAILS
+Keep the code clean and well structured.
+
+Add input validation: ignore calls for unknown players unless getOrCreatePlayer is called, or automatically create them.
+
+Make sure all divisions use Math.max(1, denominator) to avoid division by zero.
+
+For outs calculation, correctness is more important than micro-optimization.
+
+Include a small example at the bottom of the file (inside if (require.main === module) { ... }) that:
+
+creates a tracker,
+
+simulates a few hands with 2–3 players calling recordNewHand, updatePreflop, updatePostflop, recordRunItChoice,
+
+demonstrates using computeAllInOuts(board, players) for some all-in scenario,
+
+prints getPlayerStats for each player to the console, including the profile label and the run-it-once/twice counts.
+
+The final result should be a reusable pokerStats.js module ready to plug into a Texas Hold'em game server. Do NOT write any UI; only the tracking, classification logic, run-it-once/twice tracking, and all-in outs calculation.
+
+markdown
+Copy code
+
+Если хочешь, дальше можем отдельно прописать промт для фронтенда: **как именно рисовать эти маленькие карты над флопом** по данным из `computeAllInOuts`.
+::contentReference[oaicite:0]{index=0}
+
+
+
+
+
+
