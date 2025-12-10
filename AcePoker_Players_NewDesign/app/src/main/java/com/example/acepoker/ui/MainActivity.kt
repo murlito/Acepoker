@@ -1148,7 +1148,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         val dialogView = layoutInflater.inflate(R.layout.dialog_badge_selector, null)
         val recyclerView = dialogView.findViewById<RecyclerView>(R.id.rvBadgeStyles)
         
-        val dialog = AlertDialog.Builder(this, R.style.Theme_AppCompat_Dialog)
+        val dialog = AlertDialog.Builder(this)
             .setView(dialogView)
             .create()
         
@@ -1186,7 +1186,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         val dialogView = layoutInflater.inflate(R.layout.dialog_table_selector, null)
         val recyclerView = dialogView.findViewById<RecyclerView>(R.id.rvTableStyles)
         
-        val dialog = AlertDialog.Builder(this, R.style.Theme_AppCompat_Dialog)
+        val dialog = AlertDialog.Builder(this)
             .setView(dialogView)
             .create()
         
