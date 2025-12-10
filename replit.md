@@ -5,14 +5,23 @@ Android poker application designed for multiplayer poker games using physical pl
 
 ### Project Structure
 - **AcePoker_Dealer/**: Android dealer app (manages game, approves players)
-- **AcePoker_Players/**: Android player app (scans cards, places bets)
+- **AcePoker_Players/**: Android player app (scans cards, places bets) - ORIGINAL
+- **AcePoker_Players_NewDesign/**: Android player app with PREMIUM UI redesign
 
 ## User Preferences
 - Language: Russian (Русский)
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
-- **QA Fixes - December 10** (LATEST): Multiple bug fixes from QA audit
+- **AcePoker_Players_NewDesign - December 10** (LATEST): Premium UI redesign
+  - New version with hexagon-style action buttons (FOLD/CALL/RAISE)
+  - Plus/minus controls with slider for precise bet amounts
+  - Premium glassmorphism backgrounds with gold accents
+  - Player badges with avatar placeholders and gold stack text
+  - Info panel with glassmorphism styling
+  - Package name: com.example.acepoker.newdesign
+  - All game logic identical to original - only UI redesigned
+- **QA Fixes - December 10**: Multiple bug fixes from QA audit
   - Fixed isAllIn detection for CALL (was `newStack == 0 && amountToCall < amountNeeded`, now `newStack == 0`)
   - Fixed frontChips not clearing on FOLD (chips now disappear when player folds)
   - Fixed parseNetworkCard to support both card formats ("s2" and "2s")
