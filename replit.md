@@ -12,7 +12,14 @@ Android poker application designed for multiplayer poker games using physical pl
 - Communication: Clear, non-technical explanations
 
 ## Recent Changes (December 2025)
-- **Badge Cards Hidden Until Showdown** (LATEST): Poker-standard card visibility
+- **QA Fixes - December 10** (LATEST): Multiple bug fixes from QA audit
+  - Fixed isAllIn detection for CALL (was `newStack == 0 && amountToCall < amountNeeded`, now `newStack == 0`)
+  - Fixed frontChips not clearing on FOLD (chips now disappear when player folds)
+  - Fixed parseNetworkCard to support both card formats ("s2" and "2s")
+  - Added fallback showdownInfo when HandEvaluator fails to parse cards
+  - Removed USB camera registration from Dealer app (fixes constant USB dialog)
+  - Added detailed logging in handleShowdown for debugging
+- **Badge Cards Hidden Until Showdown**: Poker-standard card visibility
   - ALL cards on badges are face-down (card backs) until SHOWDOWN
   - At SHOWDOWN: only participating players' cards are revealed with flip animation
   - Players who folded do not have their cards shown

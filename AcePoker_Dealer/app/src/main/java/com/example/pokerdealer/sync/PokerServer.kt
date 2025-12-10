@@ -478,7 +478,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
         var playerMadeAggressiveAction = false
         when (action.actionType) {
             "fold" -> {
-                seatPlayers[seat] = player.copy(folded = true)
+                // При фолде сбрасываем frontChips чтобы фишки исчезли визуально
+                seatPlayers[seat] = player.copy(folded = true, frontChips = 0)
                 Log.i(TAG, "Игрок $seat: FOLD")
             }
             
@@ -538,7 +539,8 @@ class PokerServer(private val port: Int = 49377, private val scope: CoroutineSco
                 val amountToCall = min(amountNeeded, player.stack)
                 val finalBet = player.bet + amountToCall
                 val newStack = player.stack - amountToCall
-                val isAllIn = (newStack == 0 && amountToCall < amountNeeded)
+                // All-in когда стек = 0 (независимо от того, хватило ли на полный колл)
+                val isAllIn = (newStack == 0)
                 
                 seatPlayers[seat] = player.copy(
                     bet = finalBet, 
