@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:id="@+id/community_card_1"
+        android:layout_width="@dimen/community_card_width"
+        android:layout_height="@dimen/community_card_height"
+        android:layout_marginEnd="@dimen/community_card_margin"
+        android:src="@drawable/card_back"
+        tools:src="@drawable/card_ace_spades" />
+
+    <ImageView
+        android:id="@+id/community_card_2"
+        android:layout_width="@dimen/community_card_width"
+        android:layout_height="@dimen/community_card_height"
+        android:layout_marginEnd="@dimen/community_card_margin"
+        android:src="@drawable/card_back"
+        tools:src="@drawable/card_king_hearts" />
+
+    <ImageView
+        android:id="@+id/community_card_3"
+        android:layout_width="@dimen/community_card_width"
+        android:layout_height="@dimen/community_card_height"
+        android:layout_marginEnd="@dimen/community_card_margin_large"
+        android:src="@drawable/card_back"
+        tools:src="@drawable/card_queen_clubs" />
+
+    <ImageView
+        android:id="@+id/community_card_4"
+        android:layout_width="@dimen/community_card_width"
+        android:layout_height="@dimen/community_card_height"
+        android:layout_marginEnd="@dimen/community_card_margin"
+        android:src="@drawable/card_back"
+        tools:src="@drawable/card_jack_diamonds" />
+
+    <ImageView
+        android:id="@+id/community_card_5"
+        android:layout_width="@dimen/community_card_width"
+        android:layout_height="@dimen/community_card_height"
+        android:src="@drawable/card_back"
+        tools:src="@drawable/card_10_spades" />
+
+</LinearLayout>

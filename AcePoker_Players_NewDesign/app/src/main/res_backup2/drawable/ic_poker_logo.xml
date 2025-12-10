@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="256dp"
+    android:height="256dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+
+    <!-- круглая фишка -->
+    <path
+        android:fillColor="#1B5E20"
+        android:pathData="M128,16a112,112 0 1,0 0,224a112,112 0 1,0 0,-224z"/>
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M128,36a92,92 0 1,0 0,184a92,92 0 1,0 0,-184z"/>
+
+    <!-- тонкое золотое кольцо -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C6A15B"
+        android:strokeWidth="6"
+        android:pathData="M128,32a96,96 0 1,0 0,192a96,96 0 1,0 0,-192z"/>
+
+    <!-- символ пики + сердце (минималистично) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M96,150c0,-18 32,-36 32,-36s32,18 32,36c0,14 -12,26 -26,26c-6,0 -12,-2 -17,-6c-5,4 -11,6 -17,6c-14,0 -26,-12 -26,-26z"/>
+    <path
+        android:fillColor="#C62828"
+        android:pathData="M128,70c-12,0 -22,10 -22,22c0,22 22,34 22,34s22,-12 22,-34c0,-12 -10,-22 -22,-22z"/>
+</vector>

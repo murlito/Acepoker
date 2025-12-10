@@ -1,0 +1,559 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <ImageView
+            android:id="@+id/imgTableBackground"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/card_table_aceui"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:contentDescription="@string/app_name"/>
+
+        <!-- LEAVE button (moved to top-left corner, no yellow background) -->
+        <Button
+            android:id="@+id/btnLeave"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:backgroundTint="@color/btn_red"
+            android:paddingHorizontal="16dp"
+            android:text="LEAVE"
+            android:textAllCaps="false"
+            android:textColor="@android:color/white"
+            android:layout_margin="12dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Game info (moved to top-right corner, transparent background) -->
+        <LinearLayout
+            android:id="@+id/textInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:orientation="vertical"
+            android:background="#CC000000"
+            android:padding="8dp"
+            android:layout_margin="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pot: 0 | Bet: 0 | Turn: —"
+                android:textColor="@color/ivory"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/tvPot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:text="Pot 0"
+                    android:textColor="@color/ivory"
+                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/tvBlinds"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Blinds 25-50"
+                    android:textColor="@color/ivory"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <include
+            android:id="@+id/boardInclude"
+            layout="@layout/view_board"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:elevation="2dp" app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.5" tools:visibility="visible" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/seatsLayer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <FrameLayout android:id="@+id/seat1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clipChildren="false" android:clipToPadding="false" android:visibility="invisible" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.2" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.15" tools:visibility="visible"><include layout="@layout/view_player_badge_left" /></FrameLayout>
+            <FrameLayout android:id="@+id/seat2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clipChildren="false" android:clipToPadding="false" android:visibility="invisible" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.8" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.15" tools:visibility="visible"><include layout="@layout/view_player_badge_right" /></FrameLayout>
+            <FrameLayout android:id="@+id/seat3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clipChildren="false" android:clipToPadding="false" android:visibility="invisible" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.95" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.5" tools:visibility="visible"><include layout="@layout/view_player_badge_right" /></FrameLayout>
+            <FrameLayout android:id="@+id/seat4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clipChildren="false" android:clipToPadding="false" android:visibility="invisible" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.8" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.85" tools:visibility="visible"><include layout="@layout/view_player_badge_right" /></FrameLayout>
+            <FrameLayout android:id="@+id/seat5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clipChildren="false" android:clipToPadding="false" android:visibility="invisible" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.5" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.95" tools:visibility="visible"><include layout="@layout/view_player_badge_right" /></FrameLayout>
+            <FrameLayout android:id="@+id/seat6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clipChildren="false" android:clipToPadding="false" android:visibility="invisible" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.2" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.85" tools:visibility="visible"><include layout="@layout/view_player_badge_left" /></FrameLayout>
+            <FrameLayout android:id="@+id/seat7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clipChildren="false" android:clipToPadding="false" android:visibility="invisible" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.05" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.5" tools:visibility="visible"><include layout="@layout/view_player_badge_left" /></FrameLayout>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="-8" android:translationX="-10dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat1" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat1" app:layout_constraintStart_toStartOf="@id/seat1" app:layout_constraintTop_toTopOf="@id/seat1"><ImageView android:id="@+id/hole1_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="8" android:translationX="10dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat1" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat1" app:layout_constraintStart_toStartOf="@id/seat1" app:layout_constraintTop_toTopOf="@id/seat1"><ImageView android:id="@+id/hole1_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="-8" android:translationX="-10dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat2" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat2" app:layout_constraintStart_toStartOf="@id/seat2" app:layout_constraintTop_toTopOf="@id/seat2"><ImageView android:id="@+id/hole2_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="8" android:translationX="10dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat2" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat2" app:layout_constraintStart_toStartOf="@id/seat2" app:layout_constraintTop_toTopOf="@id/seat2"><ImageView android:id="@+id/hole2_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="-8" android:translationX="-25dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat3" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat3" app:layout_constraintStart_toStartOf="@id/seat3" app:layout_constraintTop_toTopOf="@id/seat3"><ImageView android:id="@+id/hole3_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="8" android:translationX="-15dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat3" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat3" app:layout_constraintStart_toStartOf="@id/seat3" app:layout_constraintTop_toTopOf="@id/seat3"><ImageView android:id="@+id/hole3_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="-8" android:translationX="-10dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat4" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat4" app:layout_constraintStart_toStartOf="@id/seat4" app:layout_constraintTop_toTopOf="@id/seat4"><ImageView android:id="@+id/hole4_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="8" android:translationX="10dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat4" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat4" app:layout_constraintStart_toStartOf="@id/seat4" app:layout_constraintTop_toTopOf="@id/seat4"><ImageView android:id="@+id/hole4_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="-8" android:translationX="-10dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat5" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat5" app:layout_constraintStart_toStartOf="@id/seat5" app:layout_constraintTop_toTopOf="@id/seat5"><ImageView android:id="@+id/hole5_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="8" android:translationX="10dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat5" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat5" app:layout_constraintStart_toStartOf="@id/seat5" app:layout_constraintTop_toTopOf="@id/seat5"><ImageView android:id="@+id/hole5_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="-8" android:translationX="-10dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat6" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat6" app:layout_constraintStart_toStartOf="@id/seat6" app:layout_constraintTop_toTopOf="@id/seat6"><ImageView android:id="@+id/hole6_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="8" android:translationX="10dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat6" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat6" app:layout_constraintStart_toStartOf="@id/seat6" app:layout_constraintTop_toTopOf="@id/seat6"><ImageView android:id="@+id/hole6_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="-8" android:translationX="25dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat7" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat7" app:layout_constraintStart_toStartOf="@id/seat7" app:layout_constraintTop_toTopOf="@id/seat7"><ImageView android:id="@+id/hole7_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView android:layout_width="@dimen/hole_card_width" android:layout_height="0dp" android:rotation="8" android:translationX="15dp" android:translationY="-20dp" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8dp" app:cardElevation="0dp" app:layout_constraintBottom_toBottomOf="@id/seat7" app:layout_constraintDimensionRatio="H,1:1.4" app:layout_constraintEnd_toEndOf="@id/seat7" app:layout_constraintStart_toStartOf="@id/seat7" app:layout_constraintTop_toTopOf="@id/seat7"><ImageView android:id="@+id/hole7_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/card_back" android:visibility="invisible" tools:visibility="visible" android:clipToOutline="true" android:background="@drawable/rounded_card_shape"/></androidx.cardview.widget.CardView>
+
+            <!-- POT CHIPS TARGET - invisible anchor for chip animation -->
+            <View android:id="@+id/potChipsTarget" android:layout_width="1dp" android:layout_height="1dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.55" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <FrameLayout
+            android:id="@+id/pocketContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:visibility="visible"
+            android:visibility="gone">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/ivPocketA"
+                android:layout_width="120dp"
+                android:layout_height="168dp"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="8dp">
+                <ImageView
+                    android:id="@+id/ivPocketA_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/card_back" />
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/ivPocketB"
+                android:layout_width="120dp"
+                android:layout_height="168dp"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="12dp">
+                <ImageView
+                    android:id="@+id/ivPocketB_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/card_back" />
+            </androidx.cardview.widget.CardView>
+
+        </FrameLayout>
+
+        <!-- НОВЫЙ СОВРЕМЕННЫЙ ИНТЕРФЕЙС УПРАВЛЕНИЯ СТАВКАМИ (ТОЧНАЯ КОПИЯ ДИЗАЙНА) -->
+        <LinearLayout
+            android:id="@+id/ivActionBlock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:background="@drawable/bg_action_container"
+            android:elevation="12dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintVertical_bias="0.5"
+            android:visibility="invisible"
+            tools:visibility="visible">
+
+            <!-- ЛЕВАЯ КОЛОНКА: Кнопки +/- вертикально -->
+            <LinearLayout
+                android:id="@+id/plusMinusContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_gravity="center_vertical">
+
+                <Button
+                    android:id="@+id/btn_plus"
+                    android:layout_width="58dp"
+                    android:layout_height="50dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="+"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:textColor="#2A2A2A"
+                    android:background="@drawable/bg_btn_plus"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"/>
+
+                <Button
+                    android:id="@+id/btn_minus"
+                    android:layout_width="58dp"
+                    android:layout_height="50dp"
+                    android:text="−"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:textColor="#2A2A2A"
+                    android:background="@drawable/bg_btn_minus"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"/>
+            </LinearLayout>
+
+            <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА: Слайдер сверху, кнопки 2x/5x снизу -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp"
+                android:layout_gravity="center_vertical">
+
+                <!-- Слайдер сверху с темным фоном -->
+                <FrameLayout
+                    android:layout_width="220dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_slider_track"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+                    
+                    <SeekBar
+                        android:id="@+id/raiseSlider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:progress="0"
+                        android:max="100"
+                        android:progressBackgroundTint="#00000000"
+                        android:progressTint="#C4B5A0"
+                        android:thumb="@drawable/seekbar_thumb"
+                        android:minHeight="28dp"
+                        android:maxHeight="28dp"/>
+                </FrameLayout>
+
+                <!-- Кнопки 2.0x и 5.0x горизонтально под слайдером -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btn_2x"
+                        android:layout_width="104dp"
+                        android:layout_height="50dp"
+                        android:layout_marginEnd="12dp"
+                        android:text="2.0x"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#2A2A2A"
+                        android:background="@drawable/bg_btn_2x"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"/>
+
+                    <Button
+                        android:id="@+id/btn_5x"
+                        android:layout_width="104dp"
+                        android:layout_height="50dp"
+                        android:text="5.0x"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#2A2A2A"
+                        android:background="@drawable/bg_btn_5x"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ПРАВАЯ КОЛОНКА: Кнопка FOLD сверху, большая круглая зелёная кнопка ACTION снизу -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="16dp"
+                android:layout_gravity="center_vertical">
+                
+                <!-- Кнопка FOLD (красная, меньше чем ACTION) -->
+                <Button
+                    android:id="@+id/btn_add"
+                    android:layout_width="100dp"
+                    android:layout_height="46dp"
+                    android:layout_marginBottom="8dp"
+                    android:layout_gravity="center_horizontal"
+                    android:text="FOLD"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:background="#D32F2F"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:elevation="6dp"/>
+                
+                <!-- Большая круглая зелёная кнопка ACTION -->
+                <FrameLayout
+                    android:id="@+id/button_action"
+                    android:layout_width="120dp"
+                    android:layout_height="120dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@drawable/bg_action_button_green"
+                    android:elevation="6dp">
+                    
+                    <TextView
+                        android:id="@+id/tv_action_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="CALL\n15"
+                        android:textColor="@android:color/white"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:lineSpacingExtra="2dp"/>
+                </FrameLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ADD STACK button (centered, modern design) -->
+        <Button
+            android:id="@+id/btnAddStack"
+            android:layout_width="160dp"
+            android:layout_height="48dp"
+            android:text="💰 ADD STACK"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:background="@drawable/rounded_button_green"
+            android:visibility="gone"
+            android:elevation="8dp"
+            app:layout_constraintEnd_toStartOf="@+id/btnTip"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="8dp"/>
+
+        <!-- TIP DEALER button -->
+        <Button
+            android:id="@+id/btnTip"
+            android:layout_width="120dp"
+            android:layout_height="48dp"
+            android:text="🎁 TIP"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:background="@drawable/rounded_button_orange"
+            android:visibility="gone"
+            android:elevation="8dp"
+            app:layout_constraintStart_toEndOf="@+id/btnAddStack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="16dp"/>
+
+        <!-- Скрытый контейнер для chipStack и raiseAmountText (для обратной совместимости) -->
+        <FrameLayout
+            android:id="@+id/chipStackContainer"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:id="@+id/raiseAmountText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:text="100"
+            android:background="#AA000000"
+            android:padding="8dp"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintBottom_toTopOf="@+id/raiseSlider"
+            app:layout_constraintStart_toStartOf="@+id/raiseSlider"
+            app:layout_constraintEnd_toEndOf="@+id/raiseSlider"/>
+
+        <!-- Скрытый контейнер raiseContainer (для обратной совместимости в коде) -->
+        <LinearLayout
+            android:id="@+id/raiseContainer"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <Button
+                android:id="@+id/btn_3x"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"/>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- BET CHIPS OVERLAY - outside ConstraintLayout for proper z-order in FrameLayout -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/betChipsOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- betChip1 -> seat1 (viewSeat 0) -->
+        <FrameLayout android:id="@+id/betChip1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.30" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.30"><include layout="@layout/view_bet_chip" /></FrameLayout>
+        <!-- betChip2 -> seat2 (viewSeat 1) -->
+        <FrameLayout android:id="@+id/betChip2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.70" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.30"><include layout="@layout/view_bet_chip" /></FrameLayout>
+        <!-- betChip3 -> seat3 (viewSeat 2) -->
+        <FrameLayout android:id="@+id/betChip3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.80" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.50"><include layout="@layout/view_bet_chip" /></FrameLayout>
+        <!-- betChip4 -> seat4 (viewSeat 3) -->
+        <FrameLayout android:id="@+id/betChip4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.70" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.70"><include layout="@layout/view_bet_chip" /></FrameLayout>
+        <!-- betChip5 -> seat5 (viewSeat 4 - MY_VIEW_SEAT) -->
+        <FrameLayout android:id="@+id/betChip5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.50" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.78"><include layout="@layout/view_bet_chip" /></FrameLayout>
+        <!-- betChip6 -> seat6 (viewSeat 5) -->
+        <FrameLayout android:id="@+id/betChip6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.30" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.70"><include layout="@layout/view_bet_chip" /></FrameLayout>
+        <!-- betChip7 -> seat7 (viewSeat 6) -->
+        <FrameLayout android:id="@+id/betChip7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.20" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.50"><include layout="@layout/view_bet_chip" /></FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- CAMERA PREVIEW WINDOW (маленькое окно для отладки) -->
+    <FrameLayout
+        android:id="@+id/cameraContainer"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="80dp"
+        android:layout_marginEnd="16dp"
+        android:visibility="gone"
+        android:background="#AA000000"
+        android:elevation="10dp">
+        
+        <TextureView
+            android:id="@+id/cameraPreview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+        
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="4dp"
+            android:text="Camera Debug"
+            android:textColor="@android:color/white"
+            android:textSize="10sp"
+            android:background="#80000000"
+            android:padding="4dp" />
+            
+    </FrameLayout>
+
+    <!-- SCANNING TEXT OVERLAY (большой текст поверх экрана) -->
+    <TextView
+        android:id="@+id/tvScanningOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="SCANNING..."
+        android:textColor="#FFFF00"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:background="#AA000000"
+        android:padding="24dp"
+        android:visibility="gone"
+        android:elevation="15dp" />
+
+    <!-- WINNER OVERLAY: Показывает комбинацию победителя при SHOWDOWN -->
+    <LinearLayout
+        android:id="@+id/winnerOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/winner_overlay_bg"
+        android:padding="24dp"
+        android:visibility="gone"
+        android:elevation="20dp">
+        
+        <TextView
+            android:id="@+id/tvWinnerTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🏆 WINNER"
+            android:textColor="#FFD700"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+        
+        <TextView
+            android:id="@+id/tvWinnerName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Player Name"
+            android:textColor="@android:color/white"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+        
+        <TextView
+            android:id="@+id/tvWinnerCombination"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Full House"
+            android:textColor="#4CAF50"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+        
+        <TextView
+            android:id="@+id/tvWinnerAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Wins: 1000"
+            android:textColor="#FFD700"
+            android:textSize="18sp" />
+            
+    </LinearLayout>
+
+    <!-- SWIPE BLOCKER - Narrow strip at top edge to block notification panel swipe -->
+    <!-- Height reduced to 30dp to avoid blocking LEAVE/ADD STACK buttons -->
+    <View
+        android:id="@+id/swipeBlocker"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_gravity="top"
+        android:background="@android:color/transparent"
+        android:elevation="25dp"
+        android:clickable="true"
+        android:focusable="true" />
+
+</FrameLayout>

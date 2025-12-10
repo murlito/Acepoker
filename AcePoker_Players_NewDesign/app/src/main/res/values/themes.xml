@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <style name="Theme.AcePoker" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/panel_gray</item>
+
+        <item name="android:windowSplashScreenBackground">@color/panel_gray</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_poker_logo</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/poker_green</item>
+        <item name="android:windowSplashScreenAnimationDuration">350</item>
+
+        <item name="android:screenOrientation">landscape</item>
+    </style>
+
+</resources>

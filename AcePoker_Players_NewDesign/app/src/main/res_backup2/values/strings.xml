@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">AcePoker</string>
+
+    <!-- Кнопки действий (оба варианта ключей, чтобы не ловить NotFound) -->
+    <string name="fold">Fold</string>
+    <string name="call">Call</string>
+    <string name="raise">Raise</string>
+    <string name="action_fold">Fold</string>
+    <string name="action_call">Call</string>
+    <string name="action_raise">Raise</string>
+
+    <!-- Leave / выход -->
+    <string name="leave">Leave</string>
+
+    <!-- Ожидание подтверждения дилера / статусы подключения -->
+    <string name="waiting_approval">Waiting for dealer approval…</string>
+    <string name="waiting_rejected">Join rejected: %1$s</string>
+    <string name="waiting_disconnected">Disconnected. Reconnect to wait for approval…</string>
+
+    <!-- Совместимость со старыми ключами, если где-то остались -->
+    <string name="join_rejected">Join rejected: %1$s</string>
+    <string name="disconnected">Disconnected</string>
+    <string name="waiting_dealer">Waiting for dealer approval…</string>
+
+    <!-- Соотношение сторон для ConstraintLayout ratio -->
+    <string name="table_ratio">16:9</string>
+</resources>

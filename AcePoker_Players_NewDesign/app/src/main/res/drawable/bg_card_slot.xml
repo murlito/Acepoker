@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Тень вокруг слота -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="10dp"/>
+            <solid android:color="#66000000"/>
+        </shape>
+    </item>
+
+    <!-- Золотая рамка -->
+    <item android:insetLeft="2dp" android:insetTop="2dp" android:insetRight="2dp" android:insetBottom="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp"/>
+            <stroke android:width="2dp" android:color="@color/gold"/>
+            <solid android:color="@color/gold_deep"/>
+        </shape>
+    </item>
+
+    <!-- Внутренняя поверхность -->
+    <item android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="6dp"/>
+            <solid android:color="@color/poker_green_dark"/>
+        </shape>
+    </item>
+
+</layer-list>

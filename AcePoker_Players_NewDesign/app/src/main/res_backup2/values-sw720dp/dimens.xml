@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Контейнер стола и борда -->
+    <dimen name="table_container_margin">40dp</dimen>
+    <dimen name="table_offset_x">-48dp</dimen>
+    <dimen name="table_offset_y">0dp</dimen>
+    <dimen name="elev_board">8dp</dimen>
+    <dimen name="table_outer_padding">20dp</dimen>
+    <dimen name="board_margin">24dp</dimen>
+
+    <!-- Карманы игрока -->
+    <dimen name="pocket_offset">0dp</dimen>
+    <dimen name="pocket_spacing">14dp</dimen>
+    <dimen name="pocket_margin_end">28dp</dimen>
+    <dimen name="pocket_margin_bottom">28dp</dimen>
+
+    <!-- Сиденья / бейджи -->
+    <dimen name="seat_size">132dp</dimen>
+    <dimen name="seat_margin">20dp</dimen>
+
+    <dimen name="elev_badge">10dp</dimen>
+    <dimen name="badge_padding">12dp</dimen>
+    <dimen name="badge_w">168dp</dimen>
+    <dimen name="badge_h">64dp</dimen>
+    <dimen name="badge_text_pad">8dp</dimen>
+    <dimen name="badge_icon_pad">8dp</dimen>
+    <dimen name="badge_name_size">18sp</dimen>
+    <dimen name="badge_info_size">14sp</dimen>
+
+    <!-- ВАЖНО: на sw720dp карты больше, чем на sw600dp -->
+    <dimen name="card_width">86dp</dimen>
+    <dimen name="card_height">124dp</dimen>
+    <dimen name="flop_gap">10dp</dimen>
+
+    <!-- HUD / CTA -->
+    <dimen name="cta_height">112dp</dimen>
+    <dimen name="cta_margin">22dp</dimen>
+    <dimen name="cta_spacing">22dp</dimen>
+    <dimen name="hud_padding">22dp</dimen>
+
+    <!-- Шрифты -->
+    <dimen name="font_small">19sp</dimen>
+    <dimen name="font_medium">20sp</dimen>
+    <dimen name="font_regular">21sp</dimen>
+    <dimen name="font_large">23sp</dimen>
+</resources>

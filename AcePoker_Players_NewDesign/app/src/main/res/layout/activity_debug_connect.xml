@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/etHost"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Dealer IP (e.g. 192.168.1.50)"
+            android:text="" />
+
+        <Space android:layout_width="8dp" android:layout_height="0dp"/>
+
+        <EditText
+            android:id="@+id/etPort"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:hint="7777"
+            android:text="7777"
+            android:inputType="number" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <EditText
+            android:id="@+id/etName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Name"
+            android:text="Player"/>
+
+        <Space android:layout_width="8dp" android:layout_height="0dp"/>
+
+        <EditText
+            android:id="@+id/etStack"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:hint="Stack"
+            android:text="1000"
+            android:inputType="number"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/btnConnect"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Connect" />
+
+        <Space android:layout_width="8dp" android:layout_height="0dp"/>
+
+        <Button
+            android:id="@+id/btnRegJoin"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Register + Join"
+            android:enabled="false" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/btnStateReq"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Request State"
+            android:enabled="false" />
+
+        <Space android:layout_width="8dp" android:layout_height="0dp"/>
+
+        <Button
+            android:id="@+id/btnOpenGame"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Open Game" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvLog"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp"
+        android:background="#111111"
+        android:textColor="#EEEEEE"
+        android:textSize="12sp"
+        android:padding="8dp"
+        android:text="Log:\n"/>
+</LinearLayout>

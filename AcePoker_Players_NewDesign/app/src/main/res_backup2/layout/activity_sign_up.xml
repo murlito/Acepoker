@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_silk" >
+
+    <!-- Карточка регистрации: закреплена к TOP|START -->
+    <LinearLayout
+        android:id="@+id/joinCard"
+        android:orientation="vertical"
+        android:background="@drawable/bg_signup_card"
+        android:padding="20dp"
+        android:layout_width="420dp"
+        android:layout_height="wrap_content"
+        android:elevation="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="56dp"
+        android:layout_marginStart="56dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:text="Join Table"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:textColor="@android:color/white"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="12dp"/>
+
+        <!-- Имя игрока -->
+        <EditText
+            android:id="@+id/etPlayerName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Your name"
+            android:singleLine="true"
+            android:textColor="@android:color/white"
+            android:textColorHint="#B3FFFFFF"
+            android:backgroundTint="#66FFFFFF"
+            android:inputType="textPersonName"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"/>
+
+        <!-- Стэк -->
+        <EditText
+            android:id="@+id/etPlayerStack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Buy-in (e.g., 10000)"
+            android:inputType="number"
+            android:textColor="@android:color/white"
+            android:textColorHint="#B3FFFFFF"
+            android:backgroundTint="#66FFFFFF"
+            android:layout_marginTop="12dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"/>
+
+        <!-- JOIN -->
+        <Button
+            android:id="@+id/btnStart"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:text="Continue"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:letterSpacing="0.05"
+            android:background="@drawable/bg_primary_button"
+            android:textColor="@android:color/white"/>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

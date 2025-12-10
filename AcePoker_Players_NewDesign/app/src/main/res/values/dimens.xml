@@ -1,0 +1,45 @@
+<resources>
+    <dimen name="table_container_margin">16dp</dimen>
+    <dimen name="table_offset_x">-20dp</dimen>
+    <dimen name="table_offset_y">0dp</dimen>
+    <dimen name="elev_board">4dp</dimen>
+    <dimen name="table_outer_padding">8dp</dimen>
+    <dimen name="board_margin">12dp</dimen>
+    <dimen name="pocket_offset">0dp</dimen>
+    <dimen name="pocket_spacing">8dp</dimen>
+    <dimen name="pocket_margin_end">80dp</dimen>
+    <dimen name="pocket_margin_bottom">8dp</dimen>
+
+    <dimen name="seat_size">84dp</dimen>
+    <dimen name="seat_margin">12dp</dimen>
+
+    <dimen name="elev_badge">6dp</dimen>
+    <dimen name="badge_padding">8dp</dimen>
+    <dimen name="badge_w">124dp</dimen>
+    <dimen name="badge_h">47dp</dimen>
+    <dimen name="badge_text_pad">6dp</dimen>
+    <dimen name="badge_icon_pad">6dp</dimen>
+    <dimen name="badge_name_size">14sp</dimen>
+    <dimen name="badge_info_size">12sp</dimen>
+
+    <dimen name="card_width">56dp</dimen>
+    <dimen name="card_height">80dp</dimen>
+    <dimen name="flop_gap">6dp</dimen>
+
+    <dimen name="cta_height">60dp</dimen>
+    <dimen name="cta_margin">12dp</dimen>
+    <dimen name="cta_spacing">12dp</dimen>
+    <dimen name="hud_padding">12dp</dimen>
+    <dimen name="pocket_peek_offset">65dp</dimen>
+
+    <dimen name="font_small">14sp</dimen>
+    <dimen name="font_medium">15sp</dimen>
+    <dimen name="font_regular">16sp</dimen>
+    <dimen name="font_large">18sp</dimen>
+
+    <dimen name="hole_card_width">40dp</dimen>
+    <dimen name="community_card_width">50dp</dimen>
+    <dimen name="community_card_height">70dp</dimen>
+    <dimen name="community_card_margin">4dp</dimen>
+    <dimen name="community_card_margin_large">12dp</dimen>
+</resources>
