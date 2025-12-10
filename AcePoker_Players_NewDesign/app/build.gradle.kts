@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.acepoker.newdesign"
+    namespace = "com.example.acepoker"
     compileSdk = 34
 
     defaultConfig {
