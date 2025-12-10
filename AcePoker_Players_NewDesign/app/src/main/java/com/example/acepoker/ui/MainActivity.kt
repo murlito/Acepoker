@@ -41,6 +41,8 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.core.view.setPadding
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.acepoker.R
 import com.example.acepoker.admin.AcePokerDeviceAdmin
 import com.example.acepoker.sync.*
@@ -218,6 +220,8 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         setupListeners()
         storeInitialCardPositions()
         setupActionBlock() // <-- Вызываем настройку анимации
+        setupBadgeClickListeners() // <-- Клик на бейдж для выбора стиля
+        applyBadgeStyleToMyBadge() // <-- Применяем сохранённый стиль
         
         // Setup kiosk security (prevent exit via Home/Recent Apps)
         setupKioskSecurity()
@@ -1135,6 +1139,43 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         Log.d(DEBUG_TAG, "Action block setup complete")
     }
 
+    private fun showBadgeStyleSelector() {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_badge_selector, null)
+        val recyclerView = dialogView.findViewById<RecyclerView>(R.id.rvBadgeStyles)
+        
+        val dialog = AlertDialog.Builder(this, R.style.Theme_AppCompat_Dialog)
+            .setView(dialogView)
+            .create()
+        
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = BadgeStyleAdapter(
+            BadgeStyleManager.availableStyles,
+            BadgeStyleManager.getSelectedStyleId(this)
+        ) { selectedStyle ->
+            BadgeStyleManager.setSelectedStyleId(this, selectedStyle.id)
+            applyBadgeStyleToMyBadge()
+            dialog.dismiss()
+            Toast.makeText(this, "Стиль: ${selectedStyle.name}", Toast.LENGTH_SHORT).show()
+        }
+        
+        dialog.show()
+    }
+    
+    private fun applyBadgeStyleToMyBadge() {
+        val myViewSeat = 0
+        seatViews[myViewSeat]?.let { badgeView ->
+            val badgeRoot = badgeView.findViewById<View>(R.id.badgeRoot)
+            badgeRoot?.setBackgroundResource(BadgeStyleManager.getStyleDrawable(this))
+        }
+    }
+    
+    private fun setupBadgeClickListeners() {
+        seatViews[0]?.setOnClickListener {
+            if (mySeat >= 0) {
+                showBadgeStyleSelector()
+            }
+        }
+    }
 
     override fun onHandStarted(msg: HandStarted) {
         Log.d(DEBUG_TAG, "Новая рука началась. Дилер на месте: ${msg.dealerSeat}")
