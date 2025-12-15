@@ -1047,22 +1047,15 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 hideRaiseSlider()
                 client?.raise(currentRaiseAmount) ?: Log.e(DEBUG_TAG, "Client is null!")
             } else {
-                val myBet = me.bet
-                val actionText = tvActionLabel.text.toString()
+                // ИСПРАВЛЕНИЕ: Проверяем toCall напрямую, не полагаемся на текст
+                val amountToCall = (state.toCall - me.bet).coerceAtLeast(0)
                 
-                when {
-                    actionText.startsWith("FOLD") -> {
-                        Log.d(DEBUG_TAG, "--- FOLD ---")
-                        client?.fold() ?: Log.e(DEBUG_TAG, "Client is null!")
-                    }
-                    actionText.startsWith("CALL") -> {
-                        Log.d(DEBUG_TAG, "--- CALL ---")
-                        client?.call() ?: Log.e(DEBUG_TAG, "Client is null!")
-                    }
-                    actionText.startsWith("CHECK") -> {
-                        Log.d(DEBUG_TAG, "--- CHECK ---")
-                        client?.check() ?: Log.e(DEBUG_TAG, "Client is null!")
-                    }
+                if (amountToCall > 0) {
+                    Log.d(DEBUG_TAG, "--- CALL $amountToCall ---")
+                    client?.call() ?: Log.e(DEBUG_TAG, "Client is null!")
+                } else {
+                    Log.d(DEBUG_TAG, "--- CHECK ---")
+                    client?.check() ?: Log.e(DEBUG_TAG, "Client is null!")
                 }
             }
         }
