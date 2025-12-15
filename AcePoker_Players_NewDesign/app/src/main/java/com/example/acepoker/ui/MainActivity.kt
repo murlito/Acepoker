@@ -120,6 +120,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var btn5x: Button
     private lateinit var btnPlus: Button
     private lateinit var btnMinus: Button
+    private lateinit var btnFold: View
+    private lateinit var btnCallCheck: View
+    private lateinit var btnRaise: View
     private var isRaiseMode = false
     private var client: PokerClient? = null
     private var mySeat: Int = -1
@@ -758,6 +761,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 
                 updateRaiseAmount(currentRaiseAmount)
                 
+                // Update call chips display
+                callChipsView.setAmount(callAmount)
+                
                 ivActionBlock.visibility = View.VISIBLE
                 Log.d(DEBUG_TAG, "Action block: call=$callAmount, minRaise=$minRaiseAmount, max=$maxBetAmount, stack=${me.stack}")
             } else {
@@ -906,6 +912,9 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         raiseAmountText = findViewById(R.id.raiseAmountText)
         tvBetAmountDisplay = findViewById(R.id.tvBetAmount)  // Main bet display in action panel
         callChipsView = findViewById(R.id.callChipsView)  // Chips display for call amount
+        btnFold = findViewById(R.id.btnFold)
+        btnCallCheck = findViewById(R.id.btnCallCheck)
+        btnRaise = findViewById(R.id.btnRaise)
         
         // Swipe blocker (invisible view at top)
         swipeBlocker = findViewById(R.id.swipeBlocker)
@@ -1115,6 +1124,39 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
             val pot = lastState?.pot ?: 0
             updateRaiseAmount(pot * 3)
         }
+
+        // ========== HEXAGON BUTTONS ==========
+        btnFold.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- HEXAGON FOLD CLICKED ---")
+            client?.fold() ?: Log.e(DEBUG_TAG, "Client is null!")
+        }
+
+        btnCallCheck.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- HEXAGON CALL/CHECK CLICKED ---")
+            val state = lastState
+            val me = state?.players?.find { it.seat == mySeat }
+            if (state != null && me != null) {
+                val amountToCall = (state.toCall - me.bet).coerceAtLeast(0)
+                if (amountToCall > 0) {
+                    Log.d(DEBUG_TAG, "--- CALL $amountToCall ---")
+                    client?.call() ?: Log.e(DEBUG_TAG, "Client is null!")
+                } else {
+                    Log.d(DEBUG_TAG, "--- CHECK ---")
+                    client?.check() ?: Log.e(DEBUG_TAG, "Client is null!")
+                }
+            }
+        }
+
+        btnRaise.setOnClickListener {
+            Log.d(DEBUG_TAG, "--- HEXAGON RAISE CLICKED ---")
+            if (currentRaiseAmount > 0) {
+                client?.raise(currentRaiseAmount) ?: Log.e(DEBUG_TAG, "Client is null!")
+            } else {
+                Log.e(DEBUG_TAG, "Raise amount is 0!")
+            }
+        }
+        // ========== END HEXAGON BUTTONS ==========
+
         raiseSlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                 if (fromUser) {
