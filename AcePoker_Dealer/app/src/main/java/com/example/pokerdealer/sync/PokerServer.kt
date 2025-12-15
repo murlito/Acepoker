@@ -807,7 +807,7 @@ class PokerServer(
             Log.i(TAG, "Победитель: ${winner.name} (Место $winnerSeat). Забирает банк: $totalPot")
             seatPlayers[winnerSeat] = winner.copy(stack = winner.stack + totalPot, bet = 0)
             
-            saveHandHistory(listOf(winnerSeat))
+            // TODO: saveHandHistory(listOf(winnerSeat)) - будет реализовано позже
         } else {
             Log.e(TAG, "Не найден победитель с местом $winnerSeat!")
         }
