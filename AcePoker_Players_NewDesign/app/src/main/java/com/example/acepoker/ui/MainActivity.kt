@@ -45,6 +45,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.acepoker.R
 import com.example.acepoker.admin.AcePokerDeviceAdmin
+import com.example.acepoker.ui.ChipStackView
 import com.example.acepoker.sync.*
 import com.google.gson.Gson
 import kotlin.math.min
@@ -109,6 +110,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
     private lateinit var btnAction: View
     private lateinit var tvActionLabel: TextView
     private lateinit var tvBetAmountDisplay: TextView  // Shows current bet/raise amount in action panel
+    private lateinit var callChipsView: ChipStackView  // Shows chips for call amount
     private lateinit var imgTableBackground: ImageView  // Table background for style selection
     private lateinit var btnAdd: Button
     private lateinit var btnAddStack: Button
@@ -903,6 +905,7 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
         chipStackContainer = findViewById(R.id.chipStackContainer)
         raiseAmountText = findViewById(R.id.raiseAmountText)
         tvBetAmountDisplay = findViewById(R.id.tvBetAmount)  // Main bet display in action panel
+        callChipsView = findViewById(R.id.callChipsView)  // Chips display for call amount
         
         // Swipe blocker (invisible view at top)
         swipeBlocker = findViewById(R.id.swipeBlocker)
@@ -2062,9 +2065,11 @@ class MainActivity : AppCompatActivity(), PokerClient.Callbacks {
                 val amountToCall = state.toCall - myBet
                 tvActionLabel.text = "CALL\n$amountToCall"
                 tvBetAmountDisplay.text = "$$amountToCall"  // Show call amount
+                callChipsView.setAmount(amountToCall)  // Update chips display
             } else {
                 tvActionLabel.text = "CHECK"
                 tvBetAmountDisplay.text = "$0"  // Check = no bet
+                callChipsView.setAmount(0)  // Hide chips for check
             }
         }
         
