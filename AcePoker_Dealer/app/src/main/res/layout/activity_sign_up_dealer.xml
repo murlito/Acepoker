@@ -49,13 +49,13 @@
             android:id="@+id/tvTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Вход дилера"
+            android:text="Введите имя дилера"
             android:textStyle="bold"
             android:textSize="22sp"
             android:textColor="#FFFFFFFF"
             android:gravity="center"
-            android:paddingTop="6dp"
-            android:paddingBottom="10dp" />
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp" />
 
         <EditText
             android:id="@+id/etDealerName"
@@ -72,60 +72,21 @@
             android:paddingStart="14dp"
             android:paddingEnd="14dp" />
 
-        <EditText
-            android:id="@+id/etPassword"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginStart="24dp"
-            android:layout_marginEnd="24dp"
-            android:layout_marginTop="12dp"
-            android:hint="Пароль"
-            android:singleLine="true"
-            android:inputType="textPassword"
-            android:textColor="#FFFFFFFF"
-            android:textColorHint="#B3FFFFFF"
-            android:background="@drawable/bg_input_translucent"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp" />
-
         <Button
             android:id="@+id/btnSignIn"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginStart="24dp"
             android:layout_marginEnd="24dp"
-            android:layout_marginTop="20dp"
-            android:text="Войти"
+            android:layout_marginTop="24dp"
+            android:text="Начать игру"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
             android:backgroundTint="#FF4CAF50" />
 
-        <Button
-            android:id="@+id/btnRegister"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginStart="24dp"
-            android:layout_marginEnd="24dp"
-            android:layout_marginTop="12dp"
-            android:text="Регистрация"
-            android:textAllCaps="false"
-            android:textColor="@android:color/white"
-            android:backgroundTint="#FF2196F3" />
-
-        <TextView
-            android:id="@+id/tvSwitchMode"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Нет аккаунта? Зарегистрируйтесь"
-            android:textColor="#B3FFFFFF"
-            android:textSize="14sp"
-            android:gravity="center"
-            android:padding="8dp" />
-
         <View
             android:layout_width="match_parent"
-            android:layout_height="12dp" />
+            android:layout_height="24dp" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
